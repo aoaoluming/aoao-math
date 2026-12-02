@@ -38,3 +38,17 @@
 | Gemini 4 Neon 纠偏追问 | completed | 25.347 秒 | fc24dde7-eb23-4ba9-ac24-b47632c3edc6 | D:/work/aoao-math-review-runs/20261202-171138-f92a36d980dc/report.md |
 
 本轮请求和初始化模型分别为 claude-opus-5、gemini-4-neon。Neon 支持先验证手控驾驶、实物拼装和触摸料理；经追问撤回“横向道路绝不遮挡”的断言，建议同时测试下方控制带；暂缓复杂玩法不等于断言所有四岁儿童不能玩。其秒数/次数阈值仅为待测建议，不作为幼儿能力标准。Claude 超时后未把历史报告冒充本轮结果；后续如需补齐，可按此精确会话元数据续聊，重新核验完成状态。
+
+
+## 儿童视角直接触控迭代（2026-12-02）
+
+Neon 只读指定截图和非技术操作说明；Claude 读实现。模拟评审，不是真儿童试玩。四轮 Neon 设计评审和两次成功 Claude 技术复核，不冒称每轮双模型都成功。首个 Claude 请求返回 API 503（无可用模型通道），299.778 秒，未作为有效报告；重试成功。
+
+| 轮次 | 状态 | 耗时 | 精确会话 ID | 报告 |
+| --- | --- | --- | --- | --- |
+| neon-1 | completed | 73.859 秒 | `0ffdf191-d803-4a36-8f9d-3bc1463f520b` | [报告](child-reports/neon-1.md) |
+| neon-2 | completed | 69.707 秒 | `0ffdf191-d803-4a36-8f9d-3bc1463f520b` | [报告](child-reports/neon-2.md) |
+| neon-3 | completed | 44.663 秒 | `0ffdf191-d803-4a36-8f9d-3bc1463f520b` | [报告](child-reports/neon-3.md) |
+| neon-4 | completed | 47.866 秒 | `0ffdf191-d803-4a36-8f9d-3bc1463f520b` | [报告](child-reports/neon-4.md) |
+| claude-1 | completed | 376.677 秒 | `de1e681c-cbc2-4fb9-8a94-2ffb81ed048c` | [报告](child-reports/claude-1.md) |
+| claude-2 | completed | 142.088 秒 | `de1e681c-cbc2-4fb9-8a94-2ffb81ed048c` | [报告](child-reports/claude-2.md) |

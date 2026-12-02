@@ -1,3 +1,5 @@
+import { actionArt } from "./interaction-art.js";
+import { directDrag } from "./direct-drag.js";
 import {
   family,
   parkArt,
@@ -7,6 +9,7 @@ import {
   food,
 } from "./world-art.js";
 import { dog } from "./art.js";
+import { foodTin, foodDrag } from "./food-play.js";
 import { mountPond } from "./pond.js";
 import { mountDriving } from "./driving.js";
 import { mountWorkshop } from "./workshop.js";
@@ -51,7 +54,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
     sound.say(t).finally(() => portrait?.classList.remove("speaking"));
   };
   const button = (text, act, cls = "") =>
-    `<button class="world-btn ${cls}" data-world="${act}">${text}</button>`;
+    `<button class="world-btn ${cls}" data-world="${act}">${["confirm","hint","next"].includes(act) ? actionArt(act === "confirm" ? "confirm" : act === "hint" ? "help" : text.includes("蛋糕") ? "cake" : "go") : ""}<span>${text}</span></button>`;
   function flushTime() {
     if (currentQ && taskClock) {
       a.tasks[currentQ.id].activeMs += performance.now() - taskClock;
@@ -90,7 +93,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
       if (await commit()) home();
     };
     root.querySelector("[data-world=repeat]").onclick = () =>
-      sound.say(root.querySelector(".dialogue-text").textContent);
+      sound.say(currentQ?.prompt || root.querySelector(".dialogue-text").textContent);
     stage().onclick = (e) => {
       const w = e.target.closest(".walker");
       if (w) {
@@ -116,7 +119,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
     base("一起准备出发");
     stage().innerHTML =
       picnicArt() +
-      `<div class="intro-family">${family()}</div><div class="chapter-label"><small>WEEKEND LITTLE ADVENTURES</small><h2>${["", "去公园看小鱼", "今天，你是小车长", "给朋友一个惊喜"][r.level]}</h2><p>点点背包，准备出发</p></div><button class="backpack" aria-label="打开背包" data-world="bag"><span class="bag-handle"></span><span class="bag-pocket">★</span></button><div class="choice-tray" hidden></div>`;
+      `<div class="intro-family">${family()}</div><div class="chapter-label"><small>WEEKEND LITTLE ADVENTURES</small><h2>${["", "去公园看小鱼", "今天，你是小车长", "给朋友一个惊喜"][r.level]}</h2><p>点点背包，准备出发</p></div><button class="backpack" aria-label="打开背包" data-world="bag"><span class="bag-handle"></span><span class="bag-pocket">★</span><span class="bag-touch-cue" aria-hidden="true">☝</span></button><div class="choice-tray" hidden></div>`;
     setLine(
       [
         "",
@@ -129,7 +132,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
       const tray = root.querySelector(".choice-tray");
       tray.hidden = false;
       root.querySelector(".backpack").classList.add("open");
-      tray.innerHTML = `<p>${r.level === 1 ? "带哪一盒鱼食？" : r.level === 2 ? "选一张喜欢的车票" : "喜欢哪种气球？"}</p>${[0, 1, 2].map((i) => `<button class="choice-item" data-choice="${i}" aria-label="选择${["金色", "蓝色", "粉色"][i]}" style="--choice:${["#eac07c", "#80b9c5", "#dfa1aa"][i]}">${r.level === 1 ? '<span class="food-tin">鱼粮</span>' : r.level === 2 ? '<span class="ticket">BUS ★</span>' : '<span class="mini-balloon"></span>'}</button>`).join("")}`;
+      tray.innerHTML = `<p>${r.level === 1 ? "带哪一盒鱼食？" : r.level === 2 ? "选一张喜欢的车票" : "喜欢哪种气球？"}</p>${(r.level === 1 ? [0, 1] : [0, 1, 2]).map((i) => `<button class="choice-item" data-choice="${i}" aria-label="选择${["金色", "蓝色", "粉色"][i]}" style="--choice:${["#eac07c", "#80b9c5", "#dfa1aa"][i]}">${r.level === 1 ? foodTin(i) : r.level === 2 ? '<span class="ticket">BUS ★</span>' : '<span class="mini-balloon"></span>'}</button>`).join("")}`;
       sound.tone();
       tray.querySelectorAll("[data-choice]").forEach(
         (b) =>
@@ -142,73 +145,38 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
       );
     });
   }
-  function mapScene(after) {
-    base("你来带路");
-    stage().innerHTML =
-      parkArt(r.level) +
-      `<div class="map-overlay"><div class="map-family ${r.level === 2 ? "map-bus" : ""}">${r.level === 2 ? busArt(4) : family()}</div><div class="route-target">${r.level === 1 ? "小鱼池" : r.level === 2 ? "巴士站" : "生日花园"} ↓</div><div class="map-nodes"></div><div class="map-discovery" hidden></div></div>`;
-    const mover = root.querySelector(".map-family");
-    function position() {
-      const [x, y] = parkNodes[a.node];
-      mover.style.left = x / 10 + "%";
-      mover.style.top = y / 6.2 + "%";
+  function mapScene() {
+    base("点地图，你来带路");
+    stage().innerHTML = parkArt(1) + `<div class="map-overlay direct-map" role="button" tabindex="0" aria-label="点地图走过去，点鱼池进入"><div class="map-family">${family()}</div><div class="map-tap-mark" hidden></div><div class="map-discovery" hidden></div><div class="pond-destination" aria-hidden="true">${foodTin(0)}<span>↓</span></div></div>`;
+    const map = root.querySelector('.direct-map'), mover = root.querySelector('.map-family');
+    let current = a.mapPosition || parkNodes[a.node || 0], arrival = null, activePointer = null;
+    const place = (p) => { mover.style.left=p[0]/10+'%'; mover.style.top=p[1]/6.2+'%'; };
+    place(current);
+    function go(x,y) {
+      if(locked) return;
+      clearTimeout(arrival);
+      const pond = ((x-820)/165)**2+((y-130)/100)**2 < 1;
+      const dest = pond ? [820,215] : [Math.max(65,Math.min(935,x)),Math.max(100,Math.min(565,y))];
+      const duration = Math.max(250,Math.min(1600,Math.hypot(dest[0]-current[0],dest[1]-current[1])*2));
+      mover.style.transitionDuration=duration+'ms';
+      mover.classList.toggle('face-left',dest[0]<current[0]); mover.classList.add('walking');
+      const mark=root.querySelector('.map-tap-mark'); mark.hidden=false; mark.style.left=dest[0]/10+'%';mark.style.top=dest[1]/6.2+'%';
+      current=dest; place(dest);
+      record('exploration',{action:'map_touch_destination',x:Math.round(x),y:Math.round(y),pond}); commit();
+      arrival=setTimeout(()=>{
+        if(dead) return;
+        mover.classList.remove('walking');mark.hidden=true;a.mapPosition=dest;commit();
+        if(pond) {a.node=0;next();}
+        else if(Math.hypot(dest[0]-135,dest[1]-165)<90) sound.effect('water');
+      },duration);
     }
-    function routes() {
-      root.querySelector(".map-nodes").innerHTML = neighbors(a.node)
-        .map(
-          (n) =>
-            `<button class="route-node" data-node="${n}" style="left:${parkNodes[n][0] / 10}%;top:${parkNodes[n][1] / 6.2}%" aria-label="走向${n === 5 ? "池塘" : n === 7 ? "喷泉" : n === 9 ? "长椅" : "路口" + n}">●<span style="transform:rotate(${(Math.atan2(parkNodes[n][1] - parkNodes[a.node][1], parkNodes[n][0] - parkNodes[a.node][0]) * 180) / Math.PI}deg)">➜</span></button>`,
-        )
-        .join("");
-      root.querySelectorAll("[data-node]").forEach(
-        (b) =>
-          (b.onclick = async () => {
-            if (locked) return;
-            locked = true;
-            const n = +b.dataset.node,
-              previous = a.node;
-            mover.classList.add("walking");
-            mover.classList.toggle(
-              "face-left",
-              parkNodes[n][0] < parkNodes[previous][0],
-            );
-            a.node = n;
-            record("exploration", { action: "walk", from: previous, to: n });
-            position();
-            root.querySelector(".map-nodes").innerHTML = "";
-            const ok = await commit();
-            if (!ok) return;
-            later(() => {
-              locked = false;
-              mover.classList.remove("walking");
-              if (n === 5) {
-                a.node = 0;
-                next();
-              } else {
-                routes();
-                if (n === 7 || n === 9) {
-                  const e = root.querySelector(".map-discovery");
-                  e.hidden = false;
-                  e.textContent =
-                    n === 7 ? "噗——喷泉开花啦！" : "嘘，小鸭在打盹。";
-                  e.classList.add("pop");
-                  sound.tone();
-                  later(() => {
-                    e.hidden = true;
-                  }, 2300);
-                }
-              }
-            }, 650);
-          }),
-      );
-    }
-    position();
-    routes();
-    setLine(
-      r.level === 2
-        ? "你来开巴士！点前面的路口，带乘客去下一站。也可以开回来。"
-        : "你来带路！点前面的脚印，带我们走到那边。走错也可以走回来。",
-    );
+    map.onpointerdown=e=>{if(activePointer!==null)return;activePointer={id:e.pointerId,x:e.clientX,y:e.clientY};map.setPointerCapture(e.pointerId);};
+    map.onpointerup=e=>{if(activePointer?.id!==e.pointerId)return;activePointer=null;const b=map.getBoundingClientRect();go((e.clientX-b.left)/b.width*1000,(e.clientY-b.top)/b.height*620);};
+    map.onpointercancel=()=>{activePointer=null;};
+    map.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(820,130);}};
+    cleanup=()=>{clearTimeout(arrival);};
+    setLine("你来带路！想去哪里就点哪里。点点小鱼池，我们一起走过去。");
+    // Visual guidance is a destination marker, never a directional control.
   }
 
   function buildBus() {
@@ -230,6 +198,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
     setLine("手指按住巴士，上下滑动开车。绕开水洼和路障，我们去森林站！");
     cleanup = mountDriving(stage(), {
       state: a,
+      passengers: r.questions[0].answer,
       save: commit,
       record,
       arrived: () => {
@@ -254,18 +223,20 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
   }
   function pondScene(final = false) {
     base(final ? "还可以继续玩一会儿" : "池塘边的自由时光");
-    stage().innerHTML = `<canvas class="pond-canvas"></canvas><div class="pond-bank"><div>${dog("bingo")}</div><div>${dog("bluey")}</div></div><div class="pond-label"><small>THE LITTLE POND</small><h2>${final ? "小鱼也来庆祝啦" : "把鱼食撒在哪里？"}</h2></div><div class="food-picker">${[0, 1].map((i) => `<button data-grain="${i}" aria-label="选择${i ? "鱼粮薄片" : "鱼粮颗粒"}" class="${a.choice % 2 === i ? "selected" : ""}">${food(i ? "flake" : "pellet")}<span>${i ? "薄片" : "颗粒"}</span></button>`).join("")}</div>${final ? '<div class="earned-badge">★ 小冒险完成 · 胡萝卜已入篮</div>' : ""}`;
-    root.querySelectorAll("[data-grain]").forEach(
-      (b) =>
-        (b.onclick = () => {
-          a.choice = +b.dataset.grain;
-          root
-            .querySelectorAll("[data-grain]")
-            .forEach((x) => x.classList.toggle("selected", x === b));
-          record("choice", { food: a.choice });
-          commit();
-        }),
-    );
+    stage().innerHTML = `<canvas class="pond-canvas"></canvas><div class="pond-bank"><div>${dog("bingo")}</div><div>${dog("bluey")}</div></div><div class="pond-label"><small>THE LITTLE POND</small><h2>${final ? "小鱼也来庆祝啦" : "把鱼食撒在哪里？"}</h2></div><div class="food-picker">${[0, 1].map((i) => `<button data-grain="${i}" aria-label="选择${i ? "鱼粮薄片" : "鱼粮颗粒"}" class="${a.choice % 2 === i ? "selected" : ""}">${foodTin(i)}<span class="food-selected" aria-hidden="true">✓</span></button>`).join("")}</div>${final ? '<div class="earned-badge">★ 小冒险完成 · 胡萝卜已入篮</div>' : ""}`;
+    const chooseFood = (b) => {
+      a.choice = +b.dataset.grain;
+      root.querySelectorAll('[data-grain]').forEach(x => {
+        x.classList.toggle('selected', x === b);
+        x.setAttribute('aria-pressed', String(x === b));
+      });
+      record('choice', {food:a.choice}); commit();
+      sound.effect('tap');
+    };
+    root.querySelectorAll('[data-grain]').forEach(b => {
+      b.setAttribute('aria-pressed', String(a.choice % 2 === +b.dataset.grain));
+      b.onclick = e => { if(e.detail === 0) chooseFood(b); };
+    });
     let lastFeed = 0;
     const pond = mountPond(root.querySelector("canvas"), {
       kind: () => a.choice % 2,
@@ -282,10 +253,11 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
         root.querySelector(".pond-bank").classList.add("toss");
       },
     });
-    cleanup = () => pond.destroy();
+    const stopDrag = foodDrag(stage(), root.querySelector("canvas"), pond, chooseFood);
+    cleanup = () => { stopDrag(); pond.destroy(); };
     actions(
       button(
-        final ? "回月亮 ⌂" : "准备下一盒 →",
+        final ? "☾ 回月亮" : "去准备鱼食",
         final ? "home-final" : "next",
       ),
     );
@@ -296,18 +268,20 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
     setLine(
       final
         ? "小鱼吃得好开心！你可以继续喂，也可以带胡萝卜回月亮。"
-        : "点点水面，小鱼就游过来！想换个地方玩，再准备下一盒鱼食。",
+        : "把鱼食盒拖到水面撒一把，也可以点水面喂鱼。小鱼来啦！",
     );
   }
   function busScene(mode) {
     base("宾果的玩具巴士");
+    const q = r.questions[mode==='on'?0:1], initial=q.initial;
+    const amount=Math.abs(q.answer-q.initial), remaining=q.answer;
     stage().innerHTML =
       parkArt(2) +
-      `<div class="bus-stage">${busArt(mode === "off" ? 6 : 4)}</div><div class="bus-stop">${mode === "off" ? "森林站" : "花园站"}<i>BUS</i></div><button class="horn" data-world="horn" aria-label="按喇叭">♬</button><div class="passenger-queue">${mode === "on" ? [4, 5].map((i) => `<button data-passenger="${i}" aria-label="请乘客${i + 1}上车">${passenger(i)}</button>`).join("") : ""}</div><div class="roadline"></div>`;
+      `<div class="bus-stage">${busArt(initial)}</div><div class="bus-stop">${mode === "off" ? "森林站" : "花园站"}<i>BUS</i></div><button class="horn" data-world="horn" aria-label="按喇叭">♬</button><div class="passenger-queue">${mode === "on" ? Array.from({length:amount},(_,n)=>initial+n).map((i) => `<button data-passenger="${i}" aria-label="请乘客${i + 1}上车">${passenger(i)}</button>`).join("") : ""}</div><div class="roadline"></div>`;
     let moved = mode === "on" ? a.boarded || 0 : a.exited || 0;
     const update = () => {
       root.querySelector(".bus-stage").innerHTML = busArt(
-        mode === "on" ? 4 + moved : 6 - moved,
+        mode === "on" ? initial + moved : initial - moved,
       );
       if (mode === "on")
         root.querySelectorAll("[data-passenger]").forEach((b, i) => {
@@ -315,7 +289,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
         });
       else
         root.querySelectorAll("[data-seat]").forEach((seat, i) => {
-          if (i >= 4 && i < 6 - moved) {
+          if (i >= remaining && i < initial - moved) {
             seat.classList.add("wants-off");
             seat.setAttribute("role", "button");
             seat.tabIndex = 0;
@@ -326,13 +300,13 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
             };
           }
         });
-      if (moved === 2) {
+      if (moved === amount) {
         actions(button("关门出发 →", "next"));
         bind("next", next);
       }
     };
     async function move() {
-      if (moved >= 2 || locked) return;
+      if (moved >= amount || locked) return;
       moved++;
       if (mode === "on") a.boarded = moved;
       else a.exited = moved;
@@ -357,8 +331,8 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
     update();
     setLine(
       mode === "on"
-        ? "嘟嘟！点点站台上的两位朋友，请他们上车。你也可以按喇叭！"
-        : "森林站到啦！点点挥手的两位朋友，让他们下车。",
+        ? "嘟嘟！点点站台上的朋友，请他们上车。你也可以按喇叭！"
+        : "森林站到啦！点点挥手的朋友，让他们下车。",
     );
   }
   function playGarden(final = false) {
@@ -425,7 +399,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
     taskClock = document.hidden || d.solved ? 0 : performance.now();
     stage().innerHTML =
       (r.level === 3 ? picnicArt() : parkArt()) +
-      `<div class="task-scene"><div class="task-title"><span>一起帮个小忙</span><h2>${q.title}</h2></div>${r.level === 2 ? `<div class="task-bus">${busArt(q.type === "number" ? q.answer : q.initial)}</div>` : ""}<div class="math-workspace type-${q.type}"></div><div class="task-feedback" aria-live="polite"></div></div>`;
+      `<div class="task-scene"><div class="task-title"><span>一起帮个小忙</span><h2>${q.title}</h2></div>${r.level === 2 && q.type !== "number" ? `<div class="task-bus">${busArt(q.type === "number" ? q.answer : q.initial)}</div>` : ""}<div class="math-workspace type-${q.type}"></div><div class="task-feedback" aria-live="polite"></div></div>`;
     actions(
       button("看一看", "hint", "soft") +
         button(d.solved ? "继续故事 →" : "准备好了 ✓", "confirm"),
@@ -442,6 +416,8 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
           : "我们一起看答案，再点准备好了。",
       );
     });
+    let stopDirect = () => {}, firstVisual = true;
+    cleanup = () => stopDirect();
     bind("confirm", submit);
     if (!d.presented) {
       d.presented = true;
@@ -465,27 +441,58 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
       }
     }
     function paint() {
+      stopDirect();
       const ws = root.querySelector(".math-workspace");
       let markup = "";
       if (q.type === "split") {
         const left = q.initial - d.bowls.reduce((a, b) => a + b, 0);
-        markup = `<div class="shared-tray"><small>待分的小份</small><div>${Array.from({ length: left }, () => food(r.level === 3 ? "cookie" : "pellet")).join("")}</div><b>${left}</b></div><div class="bowl-row">${d.bowls.map((n, i) => `<div class="bowl-unit"><span>${["布鲁伊", "宾果", "爸爸"][i]}的小碗</span><button class="serving-bowl" data-add="${i}" aria-label="给第${i + 1}个碗放一份">${Array.from({ length: n }, () => food(r.level === 3 ? "cookie" : "pellet")).join("")}<b>${n}</b></button><button class="take-back" data-remove="${i}" aria-label="从第${i + 1}个碗取回一份">↶ 取回</button></div>`).join("")}</div>`;
+        const piece = (from) => `<span class="movable-serving" data-from="${from}">${food(r.level === 3 ? "cookie" : "pellet")}</span>`;
+        markup = `<div class="shared-tray" data-bowl="tray"><small>待分的小份</small><div>${Array.from({length:left},()=>piece('tray')).join('')}</div><b>${left}</b></div><div class="bowl-row">${d.bowls.map((n,i)=>`<div class="bowl-unit"><div class="bowl-owner">${dog(['bluey','bingo','dad'][i])}</div><button class="serving-bowl" data-bowl="${i}" data-add="${i}" aria-label="给第${i+1}个碗放一份">${Array.from({length:n},()=>piece(i)).join('')}<b>${n}</b></button></div>`).join('')}</div>`;
       } else if (q.type === "fill") {
-        markup = `<div class="target-note">准备 <b>${q.answer}</b> ${r.level === 2 ? "位乘客" : "小份"}</div><div class="count-tray">${Array.from({ length: d.value }, (_, i) => (r.level === 2 ? passenger(i) : food())).join("")}<strong>${d.value}</strong></div><div class="counter-controls">${button("− 取回", "minus", "soft")}${button("+ 放一份", "plus")}</div>`;
+        const item = (n) => r.level===2 ? passenger(n) : food();
+        markup = `<div class="target-note">准备 <b>${q.answer}</b> ${r.level === 2 ? "位乘客" : "小份"}</div><div class="fill-direct"><div class="count-tray" data-fill-target="plate">${Array.from({length:d.value},(_,n)=>`<span class="movable-serving" data-fill-source="plate">${item(n)}</span>`).join('')}<strong>${d.value}</strong></div><div class="fill-supply" data-fill-target="supply"><span class="supply-arrow" aria-hidden="true">←</span><button data-fill-source="supply" aria-label="拖一份到左边，也可以把左边的拖回来">${item(d.value)}</button></div></div>`;
       } else {
         markup =
           (q.type === "hidden"
             ? `<div class="hidden-still"><div class="total-note">一共 <b>${q.initial + q.answer}</b> 块</div><div class="visible-cookies">${Array.from({ length: q.initial }, () => food("cookie")).join("")}</div><div class="magic-cover ${d.hint >= 2 || d.solved ? "revealed" : ""}"><span>★</span><div>${Array.from({ length: q.answer }, () => food("cookie")).join("")}</div></div></div>`
-            : `<div class="number-context">${index === 0 ? "4 位 + 2 位" : "6 位 − 2 位"}<span>现在车上有几位？</span></div>`) +
+            : `<div class="number-context pictorial-math ${index===0?'addition':'subtraction'}">${index===1?`<div class="math-total">一共 <b>${q.initial}</b> 位</div>`:""}<div class="math-picture-group original"><b>${index===0?q.initial:""}</b><div>${Array.from({length:index===0?q.initial:q.answer},(_,n)=>`<button class="count-child" data-count-child="${n}" aria-label="点点第${n+1}位小朋友">${passenger(n)}</button>`).join('')}</div></div><strong class="math-sign">${index===0?'+':'➜'}</strong><div class="math-picture-group ${index===0?'joining':'leaving'}"><b>${Math.abs(q.answer-q.initial)}</b><div>${Array.from({length:Math.abs(q.answer-q.initial)},(_,n)=>`<button class="count-child" data-count-child="${n+q.initial}" aria-label="点点${index===0?'上车':'下车'}的小朋友">${passenger(n+q.initial)}</button>`).join('')}</div>${index===0?'':'<span class="bus-exit-picture" aria-hidden="true">➜ 🚏</span>'}</div></div>`) +
           `<div class="number-strip">${Array.from({ length: 11 }, (_, n) => `<button data-number="${n}" class="${d.value === n ? "selected" : ""}" aria-label="${n}">${n}</button>`).join("")}</div>`;
       }
       if (d.hint === 1)
         markup += `<div class="visual-hint">${q.type === "split" ? "轮流给每个碗一份，再看看是不是一样多。" : q.type === "hidden" ? "看得见的，加上藏起来的，就是全部点心。" : q.type === "fill" ? `现在有 ${d.value}，准备到 ${q.answer}。` : `${Array.from({ length: q.answer }, (_, i) => passenger(i)).join("")}`}</div>`;
       if (d.hint >= 2)
-        markup += `<div class="visual-hint demonstration">一起看：${q.type === "split" ? Array(q.bowls).fill(q.answer).join(" + ") + ` = ${q.initial}` : q.type === "hidden" ? `${q.initial} + ${q.answer} = ${q.initial + q.answer}` : q.type === "fill" ? `${q.initial} + ${q.answer - q.initial} = ${q.answer}` : `${index === 0 ? "4 + 2" : "6 − 2"} = ${q.answer}`}<button data-demo>照着摆一摆</button></div>`;
+        markup += `<div class="visual-hint demonstration">一起看：${q.type === "split" ? Array(q.bowls).fill(q.answer).join(" + ") + ` = ${q.initial}` : q.type === "hidden" ? `${q.initial} + ${q.answer} = ${q.initial + q.answer}` : q.type === "fill" ? `${q.initial} + ${q.answer - q.initial} = ${q.answer}` : `${q.initial} ${index===0?"+":"−"} ${Math.abs(q.answer-q.initial)} = ${q.answer}`}<button data-demo>照着摆一摆</button></div>`;
+      ws.classList.toggle("math-new", firstVisual);
+      firstVisual = false;
       ws.innerHTML = markup;
+      ws.querySelectorAll('[data-count-child]').forEach(b=>b.onclick=()=>{
+        b.classList.toggle('counted');d.operations++;sound.effect('tap');
+        record('manipulation',{questionId:q.id,action:'touch_count_object',object:b.dataset.countChild});
+      });
+      if(q.type==='fill') stopDirect=directDrag(ws,{
+        source:'[data-fill-source]',target:'[data-fill-target]',disabled:()=>d.solved,
+        drop:(item,dest)=>{
+          const from=item.dataset.fillSource,to=dest.dataset.fillTarget;
+          if(from===to)return;
+          change(to==='plate'?'add':'remove');
+        }
+      });
+      if(q.type === 'split') stopDirect = directDrag(ws, {
+        source:'[data-from]', target:'[data-bowl]', disabled:()=>d.solved,
+        drop:(item,dest)=>{
+          const from=item.dataset.from,to=dest.dataset.bowl;
+          if(from===to)return;
+          if(from==='tray'&&q.initial<=d.bowls.reduce((x,y)=>x+y,0))return;
+          if(from!=='tray'&&d.bowls[+from]<=0)return;
+          if(from!=='tray')d.bowls[+from]--;
+          if(to!=='tray')d.bowls[+to]++;
+          d.operations++;
+          record('manipulation',{questionId:q.id,action:'drag_transfer',from,to,value:taskAnswer(q,d),hintLevel:d.hint});
+          sound.effect('pop');paint();commit();
+        }
+      });
       ws.querySelectorAll("[data-add]").forEach(
-        (b) => (b.onclick = () => change("add", +b.dataset.add)),
+        (b) => (b.onclick = e => { if(!e.target.closest("[data-from]")) change("add", +b.dataset.add); }),
       );
       ws.querySelectorAll("[data-remove]").forEach(
         (b) => (b.onclick = () => change("remove", +b.dataset.remove)),
@@ -523,6 +530,9 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
     }
     async function submit() {
       if (locked) return;
+      if ((q.type==='number'||q.type==='hidden') && d.value===null) {
+        speak('先数一数，再点你选的数字吧。');return;
+      }
       if (d.solved) {
         await next();
         return;
@@ -546,7 +556,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
       locked = false;
       if (correct) {
         paint();
-        root.querySelector("[data-world=confirm]").textContent = "继续故事 →";
+        root.querySelector("[data-world=confirm]").innerHTML = actionArt("go") + "<span>继续故事</span>";
         speak("准备好啦！我们继续出发吧。");
         sound.effect("sparkle");
         confetti();
@@ -581,7 +591,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
       base("终点站 · 回家的路");
       stage().innerHTML =
         parkArt(2) +
-        `<div class="bus-stage end-bus">${busArt(7)}</div><div class="earned-badge">★ 小车长完成旅行 · 胡萝卜已入篮</div><button class="horn" data-world="horn" aria-label="按喇叭">♬</button>`;
+        `<div class="bus-stage end-bus">${busArt(r.questions[2].answer)}</div><div class="earned-badge">★ 小车长完成旅行 · 胡萝卜已入篮</div><button class="horn" data-world="horn" aria-label="按喇叭">♬</button>`;
       bind("horn", () => {
         sound.effect("horn");
         root.querySelector(".toy-bus").classList.toggle("honk");

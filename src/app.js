@@ -140,6 +140,9 @@ function render() {
   if (view === "party") bindPartyExtras();
   if (view === "home")
     petLife = mountPet(app.querySelector(".pet-stage"), {
+      onFeed: () => act("feed"),
+      canFeed: () => !busy,
+      isFull: () => state.pet.fed >= ECONOMY.dailyFood || state.balance < 1,
       log: (type, data) => {
         event(type, data);
         persist();
@@ -230,7 +233,7 @@ async function startLevel(id) {
     id: uid(),
     level: id,
     step: 0,
-    questions: adventureQuestions(id),
+    questions: adventureQuestions(id, Object.values(state.runs).filter(x=>x.level===id).at(-1)?.questions || []),
     startedAt: new Date().toISOString(),
     settled: false,
     adventure: newAdventure(id),

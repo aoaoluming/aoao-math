@@ -29,35 +29,38 @@ with sync_playwright() as pw:
     b=page.locator(f'[data-fruit="{i}"]').bounding_box();page.mouse.move(b['x']+b['width']/2,b['y']+b['height']/2);page.mouse.down();page.mouse.move(*pos(x,270),steps=12);page.mouse.up()
    screenshot('cake');click('next');return
   if level==1:
-   for n in [1,2,6,7,6,2]:page.locator(f'[data-node="{n}"]').click();page.wait_for_timeout(750)
-   screenshot('map')
-   nodes=[3,4,5]
-  else:nodes=[1,2,3,4,5]
-  for n in nodes:page.locator(f'[data-node="{n}"]').click();page.wait_for_timeout(750)
+   box=page.locator('.direct-map').bounding_box()
+   page.locator('.direct-map').tap(position={'x':box['width']*.40,'y':box['height']*.65});page.wait_for_timeout(1000);screenshot('map')
+   page.locator('.direct-map').tap(position={'x':box['width']*.82,'y':box['height']*.21});page.wait_for_timeout(1700)
+ def qs():return page.evaluate("async()=>{const s=await(await import('./src/store.js')).openStore();return s.runs[s.active].questions}")
  def countPlus(n):
-  for _ in range(n):click('plus')
+  for _ in range(n):page.locator('.fill-supply [data-fill-source]').drag_to(page.locator('.count-tray'))
  def confirm():click('confirm');page.wait_for_timeout(250);click('confirm')
  page.goto('http://127.0.0.1:4174');welcome();screenshot('home')
  page.locator('.bunny-ear.left').click();page.wait_for_timeout(400);screenshot('pet-ear')
- page.locator('[data-act="feed"]').click();page.wait_for_timeout(1250);screenshot('pet-eating');page.wait_for_timeout(2400)
+ page.locator('.pet-carrot-basket').drag_to(page.locator('.rabbit-button'));page.wait_for_timeout(1250);screenshot('pet-eating');page.wait_for_timeout(2400)
  begin(1);page.locator('canvas').click(position={'x':350,'y':220});page.locator('canvas').click(position={'x':850,'y':300});page.wait_for_timeout(1200);screenshot('pond');click('next')
- countPlus(2);click('confirm');page.wait_for_timeout(250)
- page.reload();welcome();page.locator('[data-level="1"]').click();assert page.locator('.count-tray strong').inner_text()=='7'
+ countPlus(qs()[0]['answer']-qs()[0]['initial']-1);click('confirm');page.wait_for_timeout(250)
+ page.reload();welcome();page.locator('[data-level="1"]').click();assert int(page.locator('.count-tray strong').inner_text())==qs()[0]['answer']-1
  countPlus(1);screenshot('math-fill');confirm();click('windmill');click('next')
  for i in range(2):
-  for _ in range(4):page.locator(f'[data-add="{i}"]').click()
+  for _ in range(qs()[1]['answer']):page.locator('.shared-tray [data-from]').first.drag_to(page.locator(f'[data-bowl="{i}"]'))
  screenshot('math-split');confirm();page.wait_for_timeout(500);click('home-final')
- begin(2);page.locator('[data-passenger]').nth(0).click();page.locator('[data-passenger]').nth(1).click();screenshot('bus');click('horn');click('next');page.locator('[data-number="6"]').click();confirm()
+ begin(2);page.locator('[data-passenger]').first.wait_for()
+ for b in page.locator('[data-passenger]').all():b.click()
+ screenshot('bus');click('horn');click('next');page.locator(f'[data-number="{qs()[0]["answer"]}"]').click();confirm()
  page.locator('.road-canvas').wait_for();box=page.locator('.world-stage').bounding_box();page.mouse.move(box['x']+250,box['y']+box['height']/2);page.mouse.down()
  for i in range(48):
   page.mouse.move(box['x']+250,box['y']+box['height']*(.4 if i%2 else .65),steps=3);page.wait_for_timeout(1000)
   if i==6:screenshot('driving')
   if page.locator('[data-world="next"]').count():break
  page.mouse.up();click('next')
- page.locator('.wants-off').last.click();page.locator('.wants-off').last.click();click('next');page.locator('[data-number="4"]').click();confirm();countPlus(3);confirm();page.wait_for_timeout(400);click('ride');page.wait_for_timeout(400);click('home-final')
- begin(3);page.locator('[data-balloon="1"]').click();page.locator('[data-balloon="2"]').click();page.wait_for_timeout(1700);screenshot('garden');click('candle');click('next');page.locator('[data-number="3"]').click();screenshot('hidden');confirm();click('bell');click('next')
+
+ for _ in range(qs()[1]['initial']-qs()[1]['answer']):page.locator('.wants-off').last.click()
+ click('next');page.locator(f'[data-number="{qs()[1]["answer"]}"]').click();confirm();countPlus(qs()[2]['answer']-qs()[2]['initial']);confirm();page.wait_for_timeout(400);click('ride');page.wait_for_timeout(400);click('home-final')
+ begin(3);page.locator('[data-balloon="1"]').click();page.locator('[data-balloon="2"]').click();page.wait_for_timeout(1700);screenshot('garden');click('candle');click('next');page.locator(f'[data-number="{qs()[0]["answer"]}"]').click();screenshot('hidden');confirm();click('bell');click('next')
  for i in range(3):
-  for _ in range(3):page.locator(f'[data-add="{i}"]').click()
+  for _ in range(qs()[1]['answer']):page.locator('.shared-tray [data-from]').first.drag_to(page.locator(f'[data-bowl="{i}"]'))
  screenshot('birthday-split');confirm();page.wait_for_timeout(500);click('candle');click('home-final')
  page.wait_for_timeout(300)
  state=page.evaluate('''async()=>{const db=await new Promise(res=>{let r=indexedDB.open('aoao-math',1);r.onsuccess=()=>res(r.result)});return await new Promise(res=>{let r=db.transaction('save').objectStore('save').get('main');r.onsuccess=()=>res(r.result)})}''')

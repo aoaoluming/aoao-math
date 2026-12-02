@@ -4,85 +4,30 @@ export const adventureTitles = [
   "宾果的巴士旅行",
   "花园里的生日会",
 ];
-export function adventureQuestions(level) {
-  const specs =
-    level === 1
-      ? [
-          [
-            "fill",
-            "备齐鱼食",
-            "下一盒要八份，这里有五份。补到八份吧！",
-            "补足与部分整体",
-            8,
-            5,
-          ],
-          [
-            "split",
-            "两边都照顾",
-            "八份鱼食，分到两个碗里一样多。",
-            "等量分配",
-            4,
-            8,
-            2,
-          ],
-        ]
-      : level === 2
-        ? [
-            [
-              "number",
-              "第一站上车",
-              "车上原来有四位，又上来两位。现在有几位？",
-              "加法变化",
-              6,
-              4,
-            ],
-            [
-              "number",
-              "森林站下车",
-              "六位乘客里，两位到站啦。还剩几位？",
-              "减法变化",
-              4,
-              6,
-            ],
-            [
-              "fill",
-              "回程准备",
-              "车上有四位，还能邀请朋友。凑够七位再出发！",
-              "补足",
-              7,
-              4,
-            ],
-          ]
-        : [
-            [
-              "hidden",
-              "蛋糕师的小魔术",
-              "一共九块点心，外面有六块。盖子下面有几块？",
-              "部分与整体",
-              3,
-              6,
-            ],
-            [
-              "split",
-              "给朋友分点心",
-              "九块点心，三个盘子要一样多。",
-              "等量分配",
-              3,
-              9,
-              3,
-            ],
-          ];
-  return specs.map(([type, title, prompt, tag, answer, initial, bowls], i) => ({
-    id: `A${level}-Q${i + 1}`,
-    version: 3,
-    type,
-    title,
-    prompt,
-    tag,
-    answer,
-    initial,
-    bowls: bowls || 0,
-  }));
+const numberWord = n => ['零','一','二','三','四','五','六','七','八','九','十','十一','十二'][n];
+export function adventureQuestionVariants(level) {
+  const table = level === 1 ? [[3,6,2],[4,7,3],[5,8,4],[4,8,5],[5,9,3],[6,10,4],[2,6,5],[3,7,4]]
+    : level === 2 ? [[4,2,2,7],[3,2,1,6],[2,3,2,6],[5,1,3,7],[3,3,2,8],[4,3,1,8],[2,2,1,5],[5,2,3,6]]
+    : [[6,2],[6,3],[6,4],[9,3],[9,4],[9,5],[9,6],[9,7]];
+  return table.map((v,variant)=>{
+    let specs;
+    if(level===1){const [initial,target,share]=v;specs=[
+      ['fill','备齐鱼食',`下一盒要${numberWord(target)}份，这里有${numberWord(initial)}份。补到${numberWord(target)}份吧！`,'补足与部分整体',target,initial],
+      ['split','两边都照顾',`${numberWord(share*2)}份鱼食，分到两个碗里一样多。`,'等量分配',share,share*2,2]];
+    } else if(level===2){const [initial,on,off,target]=v,total=initial+on,left=total-off;specs=[
+      ['number','第一站上车',`车上原来有${numberWord(initial)}位，又上来${numberWord(on)}位。现在有几位？`,'加法变化',total,initial],
+      ['number','森林站下车',`${numberWord(total)}位乘客里，${numberWord(off)}位到站啦。还剩几位？`,'减法变化',left,total],
+      ['fill','回程准备',`车上有${numberWord(left)}位，凑够${numberWord(target)}位再出发！`,'补足',target,left]];
+    } else {const [total,visible]=v;specs=[
+      ['hidden','蛋糕师的小魔术',`一共${numberWord(total)}块点心，外面有${numberWord(visible)}块。盖子下面有几块？`,'部分与整体',total-visible,visible],
+      ['split','给朋友分点心',`${numberWord(total)}块点心，三个盘子要一样多。`,'等量分配',total/3,total,3]];}
+    return specs.map(([type,title,prompt,tag,answer,initial,bowls],i)=>({id:`A${level}-Q${i+1}`,version:4,variant,type,title,prompt,tag,answer,initial,bowls:bowls||0}));
+  });
+}
+export function adventureQuestions(level, previous = [], random = Math.random) {
+  const signature=qs=>qs.map(q=>[q.type,q.initial,q.answer,q.bowls].join(':')).join('|');
+  const candidates=adventureQuestionVariants(level).filter(qs=>signature(qs)!==signature(previous));
+  return candidates[Math.min(candidates.length-1,Math.floor(random()*candidates.length))];
 }
 export function newAdventure(level) {
   return {
@@ -99,7 +44,7 @@ export function newAdventure(level) {
 }
 export function taskDraft(q) {
   return {
-    value: q.type === "fill" ? q.initial : 0,
+    value: q.type === "fill" ? q.initial : null,
     bowls: Array(q.bowls).fill(0),
     attempts: 0,
     hint: 0,

@@ -24,7 +24,7 @@
     ],
     "stage": "bus",
     "overflow": false,
-    "buttons": 5
+    "buttons": 6
   },
   {
     "viewport": [
@@ -51,7 +51,7 @@
     ],
     "stage": "number",
     "overflow": false,
-    "buttons": 15
+    "buttons": 20
   },
   {
     "viewport": [
@@ -78,7 +78,7 @@
     ],
     "stage": "split",
     "overflow": false,
-    "buttons": 10
+    "buttons": 7
   },
   {
     "viewport": [
@@ -132,7 +132,7 @@
     ],
     "stage": "number",
     "overflow": false,
-    "buttons": 15
+    "buttons": 22
   },
   {
     "viewport": [
@@ -159,7 +159,7 @@
     ],
     "stage": "split",
     "overflow": false,
-    "buttons": 10
+    "buttons": 7
   },
   {
     "viewport": [
@@ -213,7 +213,7 @@
     ],
     "stage": "number",
     "overflow": false,
-    "buttons": 15
+    "buttons": 20
   },
   {
     "viewport": [
@@ -240,7 +240,7 @@
     ],
     "stage": "split",
     "overflow": false,
-    "buttons": 10
+    "buttons": 7
   },
   {
     "viewport": [
@@ -267,7 +267,7 @@
     ],
     "stage": "bus",
     "overflow": false,
-    "buttons": 5
+    "buttons": 6
   },
   {
     "viewport": [
@@ -294,7 +294,7 @@
     ],
     "stage": "number",
     "overflow": false,
-    "buttons": 15
+    "buttons": 22
   },
   {
     "viewport": [
@@ -321,6 +321,6 @@
     ],
     "stage": "split",
     "overflow": false,
-    "buttons": 10
+    "buttons": 7
   }
 ]

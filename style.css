@@ -4796,3 +4796,100 @@ canvas:focus-visible {
 }
 .welcome-entry, .welcome-entry .modal { cursor: pointer; }
 .welcome .welcome-hint { margin-top: 24px; color: #947f64; font-size: 18px; }
+/* Child review round 1: tangible food and a separated next action. */
+.choice-item > svg { width: 100px; height: 110px; }
+.food-picker { right: 24px; bottom: 38px; gap: 20px; }
+.food-picker button { position: relative; width: 100px; height: 116px; min-width: 0; padding: 3px; touch-action: none; border: 4px solid #7c9a90; transition: transform .15s; }
+.food-picker button > svg { width: 88px; height: 100px; pointer-events: none; }
+.food-picker button.selected { border-color: #426f69; background: #fff7d7; transform: translateY(-10px); box-shadow: 0 7px #789b79; }
+.food-selected { display:none; position:absolute; right:-7px; top:-9px; background:#447c69; color:white; border:3px solid #fff6dd; border-radius:50%; width:32px; height:32px; }
+.selected .food-selected { display:block; }
+.food-in-hand { position:fixed; z-index:100; pointer-events:none; width:90px; height:100px; transform:translate(-50%,-50%) rotate(-20deg); filter:drop-shadow(0 6px 3px #35576355); }
+.world-actions .world-btn > svg { width: 48px; height: 52px; vertical-align:middle; }
+.pond-canvas { touch-action:none; }
+.direct-map { touch-action:none; cursor:pointer; }
+.map-tap-mark { position:absolute; width:44px; height:25px; border:4px solid #fff6c9; border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 5px #638d6b88; pointer-events:none; }
+.pond-destination { position:absolute; left:77%; top:0; width:66px; height:110px; pointer-events:none; display:flex; flex-direction:column; align-items:center; }
+.pond-destination svg { width:54px; height:60px; }
+.pond-destination span { font-size:36px; color:#fff5cf; text-shadow:0 3px #496c6b; animation:walk-bob .8s alternate infinite; }
+/* Round 2: food goes between real bowls; faces identify recipients. */
+.movable-serving { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; touch-action:none; cursor:grab; }
+.movable-serving .food-piece { width:32px; height:32px; }
+.bowl-owner { height:70px; pointer-events:none; }
+.bowl-owner svg { width:65px; height:70px; }
+.bowl-unit .serving-bowl { touch-action:none; }
+.direct-drag-ghost { position:fixed; z-index:100; pointer-events:none; transform:translate(-50%,-50%) scale(1.35); padding:12px; border-radius:50%; background:#fff5d9bb; box-shadow:0 6px 12px #455b6944; }
+.drag-origin { opacity:.35; }
+.drop-inviting { outline:5px solid #e9b45f; outline-offset:3px; }
+.type-split .shared-tray { min-height:80px; }
+.type-split .bowl-row { align-items:end; }
+.pet-carrot-basket { position:absolute; bottom:4%; right:4%; z-index:5; width:86px; height:100px; padding:3px; background:#fff2d6; border:3px solid #cba476; border-radius:24px; touch-action:none; }
+.pet-carrot-basket svg { width:100%; height:100%; pointer-events:none; }
+.direct-drag-ghost > svg { width:70px; height:80px; }
+/* Round 3: readable actions and objects, not duplicate text controls. */
+.world-actions .action-picture { width:45px; height:45px; display:inline-block; vertical-align:middle; }
+.world-actions .world-btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+.world-actions .world-btn span { font-size:14px; }
+.food-picker { right:28px; bottom:80px; }
+.food-picker button { background:transparent; border-color:transparent; box-shadow:none; border-radius:50%; }
+.food-picker button.selected { background:#fff8d640; border-color:transparent; box-shadow:0 5px 0 #426f69; }
+.food-selected { display:none !important; }
+.food-picker button.selected > svg { transform:rotate(-8deg); }
+.pet-controls [data-act="feed"] { display:none; }
+.pet-carrot-basket { background:transparent; border-color:transparent; box-shadow:none; }
+.pet-carrot-basket.full svg > path:nth-child(-n+3) { visibility:hidden; }
+.fruit-held .ingredient-tray { outline:5px dashed #578c7d; outline-offset:5px; }
+[data-kitchen-undo] { display:none; }
+.bag-touch-cue { position:absolute; right:-35px; top:35%; font-size:48px; animation:walk-bob .9s alternate infinite; }
+.backpack.open .bag-touch-cue { display:none; }
+.road-controls { left:2%; bottom:21%; width:86px; height:45%; min-height:160px; padding:5px; flex-direction:column; border-radius:32px; }
+.road-controls > svg { width:48px; height:48px; position:absolute; top:-48px; }
+.road-touch-track { left:25%; right:25%; top:10%; height:80%; border:0; border-left:4px dashed #789d8b; border-right:4px dashed #789d8b; }
+.road-touch-track i { left:50%; width:44px; height:34px; transform:translate(-50%,-50%); border:3px solid #ab8058; }
+.steer-demo { left:15%; top:35%; font-size:38px; gap:0; }
+.steer-demo b { font-size:42px; }
+/* Round 4: visible gesture affordances and uncluttered destinations. */
+.pet-carrot-basket { right:3%; bottom:3%; width:105px; height:112px; }
+.pet-carrot-basket:not(.full) svg { transform:rotate(-12deg); }
+.moon-toy { right:auto; left:7%; bottom:12%; }
+.pet-drag-guide { position:absolute; left:57%; top:48%; width:30%; height:32%; pointer-events:none; }
+.pet-drag-guide svg { width:100%; height:100%; }
+.direct-used .pet-drag-guide { display:none; }
+.home .reward-chip { position:absolute; left:24px; right:auto; top:auto; bottom:10px; font-size:11px; }
+.home .level-card { padding-bottom:37px; }
+.home .level-card > div:first-child { padding-right:105px; }
+.ingredient-tray { height:60%; }
+.ingredient-tray button:not([data-kitchen-undo]) { height:auto; flex:1; min-height:52px; }
+.fruit-held .ingredient-tray { background:#fff2cd; outline:5px dashed #578c7d; }
+.road-touch-track i { width:60px; height:65px; background:#fff3d6; border-radius:14px; border-width:2px; }
+.road-touch-track i svg { width:100%; height:100%; }
+.lane-dot { position:absolute; left:-18px; width:12px; height:12px; border-radius:50%; background:#578276; transform:translateY(-50%); }
+.lane-one { top:0; }.lane-two { top:50%; }.lane-three { top:100%; }
+@media(prefers-reduced-motion:reduce) { .bag-touch-cue,.pond-destination span { animation:none; } }
+/* Picture-first arithmetic: two countable groups, never a naked equation. */
+.pictorial-math { display:flex; position:relative; align-items:center; justify-content:center; gap:14px; padding:32px 8px 8px; }
+.math-picture-group { padding:10px 12px; background:#e1ebd8; border-radius:22px; min-width:90px; }
+.math-picture-group.joining { background:#f6dfb7; }
+.math-picture-group > b { display:block; font-size:27px; min-height:32px; }
+.math-picture-group > div { display:flex; align-items:end; justify-content:center; flex-wrap:wrap; gap:10px; }
+.count-child { border:0; background:transparent; padding:13px 5px 10px; min-width:52px; min-height:83px; border-radius:16px; position:relative; touch-action:manipulation; }
+.count-child.counted { background:#fff1b9; box-shadow:inset 0 -5px #d3a35a; }
+.count-child .passenger { width:40px; height:55px; }
+.math-sign { font-size:40px; }
+.math-picture-group.leaving { background:#e4ded4; border:3px dashed #9faaa0; transform:translateX(12px); }
+.math-picture-group.leaving .count-child { opacity:.5; }
+.bus-exit-picture { display:block; font-size:25px; }
+.math-total { position:absolute; top:0; left:0; right:0; font-size:18px; }
+.math-total b { font-size:28px; }
+@media(max-height:700px) { .pictorial-math {padding-top:30px;gap:8px;} .count-child {min-width:44px;min-height:68px;padding:12px 2px 4px;} .math-picture-group {padding:4px 8px;} .math-picture-group>div {gap:4px;} }
+.pictorial-math .passenger { display:inline-block; margin:0; }
+.math-new .leaving { animation:children-exit 2.4s ease-out both; }
+.math-new .leaving .count-child { animation:children-fade 2.4s ease-out both; }
+@keyframes children-exit { 0%,40%{transform:translateX(-12px);}100%{transform:translateX(12px);} }
+@keyframes children-fade {0%,40%{opacity:1;}100%{opacity:.5;} }
+@media(prefers-reduced-motion:reduce) { .math-new .leaving,.math-new .leaving .count-child {animation:none;} }
+.fill-direct { display:flex; align-items:center; gap:18px; }
+.fill-direct .count-tray { flex:1; min-width:240px; min-height:110px; margin:12px 0; }
+.fill-supply { position:relative; padding:20px 14px; border:4px solid #bba176; border-radius:25px; background:#e7d4ad; min-width:92px; min-height:110px; display:grid;place-items:center; }
+.fill-supply button { border:0; background:#fff5d8; border-radius:20px; padding:16px; min-width:65px; min-height:70px; touch-action:none; }
+.supply-arrow { position:absolute; top:-10px; left:-20px; font-size:35px; color:#527c72; pointer-events:none; }

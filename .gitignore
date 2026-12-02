@@ -6,3 +6,6 @@ node_modules/
 test-results/
 
 release/
+
+# Local Python verification caches
+__pycache__/

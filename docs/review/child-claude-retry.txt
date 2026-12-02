@@ -1,0 +1,1 @@
+用户要求四岁儿童 iPad 横屏交互评审。上一轮API503无可用通道，现重试。请只读 src/adventure.js、src/direct-drag.js、src/food-play.js、src/kitchen.js。当前已改：地图直接点地移动、鱼食拖投、分餐互拖、水果重摆。最多600字指出当前最危险的3个触控/状态/误判问题及修复建议。无需读图片，不要读取 Neon 报告。不是儿童实际试玩。

@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "map tap destination",
+    "tap pond enters",
+    "two recognizable food choices",
+    "drag food feeds",
+    "cancel does not feed",
+    "no math attempts or currency change",
+    "bowl to bowl transfer",
+    "fruit reposition and return",
+    "drag pet feeding deducts once"
+  ],
+  "errors": []
+}

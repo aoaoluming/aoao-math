@@ -1,0 +1,3 @@
+第2轮，继续纯设计评审，禁止读代码。用户纠正：评审主题是整个游戏交互是否直观，鱼食只是例子；尤其公园地图不应要求点方向按钮，iPad 应直接点地图位置移动，点鱼池去鱼池。请检讨上轮为何漏掉直接触控范式。
+只允许读图片：D:/work/aoao-math/docs/validation-v2/map.png、D:/work/aoao-math/docs/validation-v2/math-split.png、D:/work/aoao-math/docs/validation-v2/pet-ear.png、D:/work/aoao-math/docs/validation-v3/touch-cake.png。截图是改前材料，不声称新版本验收。
+逐项审查直接点场景、拖物体、滑动是否被多余按钮取代；给三个最值得立刻改的具体交互，以及每个操作的拿起/移动/松手/放错/多指/下一步体验。包含地图、分餐和宠物，不限鱼食。最多800字，孩子口吻+设计建议。不读技术材料。
