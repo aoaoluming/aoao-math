@@ -55,7 +55,7 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
     root.querySelector(".weekend-line").textContent = t;
     sound.say(t);
   }
-  function operation(action) {
+  function operation(action, effectKind = null) {
     d().operations++;
     record("exploration", {
       action,
@@ -63,7 +63,20 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
       answer: weekendAnswer(q(), d()),
     });
     persist();
-    sound.effect("pop");
+    sound.effect(
+      effectKind ||
+        (action === "catch_apple"
+          ? "place"
+          : action === "wash"
+            ? "water"
+            : action === "rope"
+              ? "rope"
+              : action === "press"
+                ? "press"
+                : action === "truck"
+                  ? "unload"
+                  : "place"),
+    );
     pulse = performance.now();
     root.querySelector(".weekend-stage")?.classList.add("playing");
   }
@@ -296,6 +309,8 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
       moved: false,
     };
     e.currentTarget.setPointerCapture(e.pointerId);
+    if (h && !["wash", "rope", "press"].includes(held.hit))
+      sound.effect("pickup");
     if (q().type === "catch" && held.hit !== "remove") {
       d().basketX = Math.max(150, Math.min(850, p.x));
       paint();
@@ -314,6 +329,8 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
       const h = hit(e);
       if (h?.dataset.hit === "wash") {
         const i = Number(h.dataset.i);
+        if (Math.hypot(p.x - held.prev.x, p.y - held.prev.y) > 3)
+          sound.effect("rub");
         v.items[i] = Math.min(
           1,
           v.items[i] + Math.hypot(p.x - held.prev.x, p.y - held.prev.y) / 180,
@@ -338,6 +355,12 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
           v.items[i] = 1;
       });
     }
+    if (
+      held.moved &&
+      Math.hypot(p.x - held.prev.x, p.y - held.prev.y) > 3 &&
+      !["wash", "rope"].includes(t.type)
+    )
+      sound.effect(t.type === "truck" ? "roll" : "slide");
     held.prev = p;
     if (t.type === "catch" && held.hit !== "remove")
       root
@@ -457,10 +480,26 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
         h.snapshot.truckX,
       ]);
     if (changed && (t.type !== "catch" || h.hit === "remove")) {
-      operation(t.type);
+      const returning = ["remove", "unpress", "rehang"].includes(h.hit);
+      operation(
+        t.type,
+        returning
+          ? "return"
+          : t.type === "truck"
+            ? v.count > h.snapshot.count
+              ? "unload"
+              : v.load > h.snapshot.load
+                ? "place"
+                : "roll"
+            : null,
+      );
       if (t.type === "truck")
         root.querySelector(".gesture-demo")?.classList.remove("used");
-    } else if (t.type === "catch") persist();
+    } else {
+      if (h.moved && ["remove", "unpress", "rehang", "mud"].includes(h.hit))
+        sound.effect("return");
+      if (t.type === "catch") persist();
+    }
     paint();
   }
   function cancel(e) {
@@ -468,6 +507,7 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
     if (q().type === "catch") d().basketX = held.snapshot.basketX;
     else w.drafts[w.stage] = held.snapshot;
     held = null;
+    sound.effect("return");
     persist();
     paint();
   }

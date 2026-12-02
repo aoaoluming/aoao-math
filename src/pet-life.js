@@ -46,10 +46,7 @@ export function mountPet(
     e.preventDefault();
     e.stopPropagation();
     sound.unlock();
-    if (feeding) {
-      sound.effect("tap");
-      return;
-    }
+    if (feeding) return;
     const part =
       e.target.closest("[data-pet-part]")?.dataset.petPart || "belly";
     act(
@@ -59,7 +56,13 @@ export function mountPet(
           ? "face-react"
           : "belly-react",
     );
-    sound.effect(part === "belly" ? "pop" : "tap");
+    sound.effect(
+      part === "ear"
+        ? "bunny-ear"
+        : part === "face"
+          ? "bunny-face"
+          : "bunny-belly",
+    );
     log("pet_interact", { part });
   };
   button.addEventListener("click", touch);
@@ -125,11 +128,16 @@ export function mountPet(
       reset();
       feeding = true;
       art.classList.add("feeding");
-      sound.effect("tap");
+      sound.effect("bunny-munch");
       const bites = [900, 1600, 2300].map((ms) =>
         setTimeout(() => {
-          if (!dead) sound.effect("pop");
+          if (!dead) sound.effect("bunny-munch");
         }, ms),
+      );
+      bites.push(
+        setTimeout(() => {
+          if (!dead) sound.effect("bunny-content");
+        }, 2700),
       );
       timer = setTimeout(() => {
         bites.forEach(clearTimeout);
@@ -141,6 +149,7 @@ export function mountPet(
     },
     reactFull() {
       act("contented", 2400);
+      sound.effect("bunny-content");
     },
     destroy() {
       dead = true;

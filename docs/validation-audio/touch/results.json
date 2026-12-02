@@ -1,0 +1,45 @@
+{
+  "checks": [
+    [
+      4,
+      "tap counts without removal or math attempt"
+    ],
+    [
+      4,
+      "drag return commits; cancellation restores; no math attempt"
+    ],
+    [
+      5,
+      "tap counts without removal or math attempt"
+    ],
+    [
+      5,
+      "drag return commits; cancellation restores; no math attempt"
+    ],
+    [
+      6,
+      "tap counts without removal or math attempt"
+    ],
+    [
+      6,
+      "drag return commits; cancellation restores; no math attempt"
+    ],
+    [
+      7,
+      "tap counts without removal or math attempt"
+    ],
+    [
+      7,
+      "drag return commits; cancellation restores; no math attempt"
+    ],
+    [
+      8,
+      "tap counts without removal or math attempt"
+    ],
+    [
+      8,
+      "drag return commits; cancellation restores; no math attempt"
+    ]
+  ],
+  "errors": []
+}

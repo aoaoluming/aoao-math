@@ -1,8 +1,33 @@
+import { effectSpecs, renderEffect } from "./effect-voice.js";
 let manifest = window.__AOAO_AUDIO__ || {},
   current = null,
   token = 0,
   muted = false,
-  ctx;
+  ctx,
+  effectBus,
+  speaking = false;
+const playingEffects = new Set(),
+  lastEffect = new Map();
+function duckEffects() {
+  if (effectBus)
+    effectBus.gain.setTargetAtTime(
+      muted ? 0 : speaking ? 0.22 : 1,
+      ctx.currentTime,
+      0.025,
+    );
+}
+function stopEffects() {
+  for (const node of playingEffects) {
+    try {
+      node.stop();
+    } catch {}
+  }
+  playingEffects.clear();
+  lastEffect.clear();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopEffects();
+});
 if (!window.__AOAO_AUDIO__)
   fetch("./assets/audio/manifest.json")
     .then((r) => r.json())
@@ -11,9 +36,13 @@ if (!window.__AOAO_AUDIO__)
 export function mute(v) {
   muted = v;
   if (v) stop();
+  duckEffects();
 }
 export function stop() {
   token++;
+  speaking = false;
+  stopEffects();
+  duckEffects();
   if (current) {
     current.pause();
     current = null;
@@ -23,7 +52,12 @@ export function stop() {
 export function unlock() {
   try {
     ctx ||= new (window.AudioContext || window.webkitAudioContext)();
-    ctx.resume();
+    if (!effectBus) {
+      effectBus = ctx.createGain();
+      effectBus.connect(ctx.destination);
+      duckEffects();
+    }
+    ctx.resume().catch(() => {});
   } catch {}
 }
 export function tone(good = true) {
@@ -33,7 +67,17 @@ export function tone(good = true) {
     const o = ctx.createOscillator(),
       g = ctx.createGain();
     o.connect(g);
-    g.connect(ctx.destination);
+    g.connect(effectBus);
+    playingEffects.add(o);
+    o.addEventListener(
+      "ended",
+      () => {
+        playingEffects.delete(o);
+        o.disconnect();
+        g.disconnect();
+      },
+      { once: true },
+    );
     o.type = "sine";
     o.frequency.setValueAtTime(good ? 620 : 330, ctx.currentTime);
     o.frequency.exponentialRampToValueAtTime(
@@ -47,10 +91,26 @@ export function tone(good = true) {
   } catch {}
 }
 export function effect(kind = "tap") {
-  if (muted) return;
+  if (muted || document.hidden) return false;
+  const now = performance.now(),
+    spec = effectSpecs[kind],
+    cooldownKey = kind.startsWith("bunny-") ? "bunny" : kind;
+  if (now - (lastEffect.get(cooldownKey) ?? -Infinity) < (spec?.cooldown ?? 90))
+    return false;
+  if (playingEffects.size >= 8) return false;
+  lastEffect.set(cooldownKey, now);
   try {
     unlock();
     const at = ctx.currentTime;
+    if (spec) {
+      for (const node of renderEffect(ctx, effectBus, kind, at)) {
+        playingEffects.add(node);
+        node.addEventListener("ended", () => playingEffects.delete(node), {
+          once: true,
+        });
+      }
+      return true;
+    }
     const notes =
       kind === "sparkle"
         ? [523, 659, 784]
@@ -65,7 +125,17 @@ export function effect(kind = "tap") {
       const o = ctx.createOscillator(),
         g = ctx.createGain();
       o.connect(g);
-      g.connect(ctx.destination);
+      g.connect(effectBus);
+      playingEffects.add(o);
+      o.addEventListener(
+        "ended",
+        () => {
+          playingEffects.delete(o);
+          o.disconnect();
+          g.disconnect();
+        },
+        { once: true },
+      );
       o.type = kind === "horn" ? "triangle" : "sine";
       const t = at + i * 0.07;
       o.frequency.setValueAtTime(frequency, t);
@@ -78,41 +148,54 @@ export function effect(kind = "tap") {
       o.start(t);
       o.stop(t + 0.23);
     });
-  } catch {}
+    return true;
+  } catch {
+    return false;
+  }
 }
 export async function say(text) {
   stop();
   const id = token;
   if (muted) return;
-  const file = manifest[text];
-  if (file) {
-    await new Promise((resolve) => {
-      const a = new Audio(
-        file.startsWith("data:") ? file : "./assets/audio/" + file,
-      );
-      current = a;
-      a.onended = resolve;
-      a.onerror = resolve;
-      a.play().catch(() => {
-        document.dispatchEvent(new CustomEvent("audio-blocked"));
-        resolve();
+  speaking = true;
+  duckEffects();
+  try {
+    const file = manifest[text];
+    if (file) {
+      await new Promise((resolve) => {
+        const a = new Audio(
+          file.startsWith("data:") ? file : "./assets/audio/" + file,
+        );
+        current = a;
+        a.onended = resolve;
+        a.onerror = resolve;
+        a.play().catch(() => {
+          document.dispatchEvent(new CustomEvent("audio-blocked"));
+          resolve();
+        });
+        setTimeout(resolve, 20000);
       });
-      setTimeout(resolve, 20000);
-    });
-    return;
-  }
-  if (globalThis.speechSynthesis) {
-    await new Promise((resolve) => {
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "zh-CN";
-      u.rate = 0.85;
-      u.voice =
-        speechSynthesis.getVoices().find((v) => v.lang.startsWith("zh")) ||
-        null;
-      u.onend = resolve;
-      u.onerror = resolve;
-      if (id === token) speechSynthesis.speak(u);
-      setTimeout(resolve, 15000);
-    });
+      return;
+    }
+    if (globalThis.speechSynthesis) {
+      await new Promise((resolve) => {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "zh-CN";
+        u.rate = 0.85;
+        u.voice =
+          speechSynthesis.getVoices().find((v) => v.lang.startsWith("zh")) ||
+          null;
+        u.onend = resolve;
+        u.onerror = resolve;
+        if (id === token) speechSynthesis.speak(u);
+        setTimeout(resolve, 15000);
+      });
+    }
+  } finally {
+    if (id === token) {
+      speaking = false;
+      current = null;
+      duckEffects();
+    }
   }
 }

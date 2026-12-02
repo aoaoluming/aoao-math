@@ -1,3 +1,4 @@
+import * as sound from "./audio.js";
 // Single-pointer direct manipulation. Commit only on a valid release.
 export function directDrag(
   host,
@@ -32,11 +33,13 @@ export function directDrag(
       y: e.clientY,
       moved: false,
     };
+    sound.effect("pickup");
     move(e);
   };
   const move = (e) => {
     if (held?.id !== e.pointerId) return;
     held.moved ||= Math.hypot(e.clientX - held.x, e.clientY - held.y) > 12;
+    if (held.moved) sound.effect("slide");
     held.ghost.style.left = e.clientX + "px";
     held.ghost.style.top = e.clientY - 30 + "px";
     host.querySelectorAll(target).forEach((el) => {
@@ -64,8 +67,11 @@ export function directDrag(
     host
       .querySelectorAll(target)
       .forEach((el) => el.classList.remove("drop-inviting"));
-    if (e.type === "pointerup" && dest) drop(h.item, dest);
-    else if (e.type === "pointerup" && !h.moved && tap) tap(h.item);
+    if (e.type === "pointerup" && dest) {
+      sound.effect("place");
+      drop(h.item, dest);
+    } else if (e.type === "pointerup" && !h.moved && tap) tap(h.item);
+    else sound.effect("return");
   };
   const events = {
     pointerdown: down,

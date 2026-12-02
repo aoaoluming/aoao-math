@@ -74,11 +74,12 @@ export function mountWorkshop(host, { state, record, save, ready }) {
     held = { id: e.pointerId, part: b.dataset.part, ghost, b };
     b.classList.add("picked-up");
     host.querySelector(`[data-socket=${held.part}]`).classList.add("inviting");
-    sound.effect("tap");
+    sound.effect("pickup");
     move(e);
   }
   function move(e) {
     if (held?.id !== e.pointerId) return;
+    sound.effect("slide");
     held.ghost.style.left =
       Math.max(
         held.ghost.offsetWidth / 2 + 8,
@@ -111,11 +112,12 @@ export function mountWorkshop(host, { state, record, save, ready }) {
         ],
         { duration: 320, easing: "ease-out" },
       );
-      sound.effect("pop");
+      sound.effect("place");
       record("exploration", { action: "drag_assemble", part: h.part });
       paint();
       await save();
     } else {
+      sound.effect("return");
       h.b.animate(
         [{ transform: "translateY(-12px)" }, { transform: "translateY(0)" }],
         { duration: 300, easing: "ease-out" },

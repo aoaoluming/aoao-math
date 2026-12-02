@@ -1,0 +1,6 @@
+{
+  "audioSupported": false,
+  "limitation": "This Windows WebKit runtime exposes neither AudioContext nor OfflineAudioContext; audio correctness NOT verified",
+  "petTouchWithoutAudio": "passed",
+  "errors": []
+}

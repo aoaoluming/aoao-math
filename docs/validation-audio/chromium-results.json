@@ -1,0 +1,77 @@
+{
+  "rendered": {
+    "pickup": {
+      "peak": 0.0256,
+      "rms": 0.0042
+    },
+    "place": {
+      "peak": 0.0407,
+      "rms": 0.0053
+    },
+    "return": {
+      "peak": 0.0252,
+      "rms": 0.0047
+    },
+    "slide": {
+      "peak": 0.0236,
+      "rms": 0.0017
+    },
+    "rub": {
+      "peak": 0.0329,
+      "rms": 0.0024
+    },
+    "cut": {
+      "peak": 0.03,
+      "rms": 0.0021
+    },
+    "press": {
+      "peak": 0.0394,
+      "rms": 0.005
+    },
+    "rope": {
+      "peak": 0.0294,
+      "rms": 0.0046
+    },
+    "roll": {
+      "peak": 0.0259,
+      "rms": 0.002
+    },
+    "unload": {
+      "peak": 0.0348,
+      "rms": 0.0056
+    },
+    "bunny-ear": {
+      "peak": 0.0879,
+      "rms": 0.0175
+    },
+    "bunny-face": {
+      "peak": 0.0969,
+      "rms": 0.0228
+    },
+    "bunny-belly": {
+      "peak": 0.0872,
+      "rms": 0.0171
+    },
+    "bunny-munch": {
+      "peak": 0.0353,
+      "rms": 0.002
+    },
+    "bunny-content": {
+      "peak": 0.0858,
+      "rms": 0.0241
+    }
+  },
+  "petTouchVoiceDurations": [
+    0.44,
+    0.38,
+    0.62
+  ],
+  "arbitration": {
+    "burst": 1,
+    "silent": true,
+    "ducked": true,
+    "restored": true
+  },
+  "errors": [],
+  "scope": "waveform and touch triggering, not a claim of human listening or real iPad"
+}

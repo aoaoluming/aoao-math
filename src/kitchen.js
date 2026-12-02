@@ -96,7 +96,10 @@ export function mountKitchen(host, { state, save, record, line, ready }) {
       return;
     const p = point(e),
       button = e.target.closest("[data-fruit]");
-    const existing = k.phase === 2 && !button ? k.fruit.findLastIndex(f=>Math.hypot(f.x-p.x,f.y-p.y)<45) : -1;
+    const existing =
+      k.phase === 2 && !button
+        ? k.fruit.findLastIndex((f) => Math.hypot(f.x - p.x, f.y - p.y) < 45)
+        : -1;
     if (k.phase === 2 && !button && existing < 0) return;
     if (k.phase === 2 && existing < 0 && k.fruit.length >= 18) return;
     e.preventDefault();
@@ -107,7 +110,11 @@ export function mountKitchen(host, { state, save, record, line, ready }) {
       start: p,
       last: p,
       existing,
-      kind: button ? +button.dataset.fruit : existing >= 0 ? k.fruit[existing].kind : null,
+      kind: button
+        ? +button.dataset.fruit
+        : existing >= 0
+          ? k.fruit[existing].kind
+          : null,
     };
     if (k.phase === 2) {
       host.classList.add("fruit-held");
@@ -116,7 +123,7 @@ export function mountKitchen(host, { state, save, record, line, ready }) {
       ghost.innerHTML = fruitIcon(held.kind);
       document.body.append(ghost);
       held.ghost = ghost;
-      sound.effect("tap");
+      sound.effect("pickup");
     }
     move(e);
   }
@@ -125,6 +132,8 @@ export function mountKitchen(host, { state, save, record, line, ready }) {
     const p = point(e);
     if (k.phase === 0) {
       if (inside(p)) {
+        if (Math.hypot(p.x - held.last.x, p.y - held.last.y) > 3)
+          sound.effect("rub");
         const steps = Math.max(
           1,
           Math.ceil(Math.hypot(p.x - held.last.x, p.y - held.last.y) / 15),
@@ -162,7 +171,7 @@ export function mountKitchen(host, { state, save, record, line, ready }) {
           ) {
             k.cut.push(i);
             cutAnimations.set(i, performance.now());
-            sound.effect("pop");
+            sound.effect("cut");
             record("exploration", { action: "slice_fruit", kind: i });
             dirty = true;
           }
@@ -170,6 +179,8 @@ export function mountKitchen(host, { state, save, record, line, ready }) {
       }
     } else {
       dirty = true;
+      if (Math.hypot(p.x - held.last.x, p.y - held.last.y) > 3)
+        sound.effect("slide");
       held.ghost.style.left = e.clientX + "px";
       held.ghost.style.top = e.clientY - 28 + "px";
     }
@@ -183,19 +194,33 @@ export function mountKitchen(host, { state, save, record, line, ready }) {
     h.ghost?.remove();
     host.classList.remove("fruit-held");
     if (k.phase === 2 && e.type === "pointerup" && inside(p)) {
-      const placed = {x:p.x,y:p.y,kind:h.kind};
-      if(h.existing>=0) k.fruit[h.existing]=placed;
+      const placed = { x: p.x, y: p.y, kind: h.kind };
+      if (h.existing >= 0) k.fruit[h.existing] = placed;
       else k.fruit.push(placed);
       syncToppings();
-      sound.effect("pop");
+      sound.effect("place");
       record("exploration", {
         action: "place_fruit",
         kind: h.kind,
         x: Math.round(p.x),
         y: Math.round(p.y),
       });
-    } else if (k.phase === 2 && h.existing>=0 && e.type === 'pointerup' && ((b)=>e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom)(host.querySelector('.ingredient-tray').getBoundingClientRect())) {
-      k.fruit.splice(h.existing,1);syncToppings();record('exploration',{action:'return_fruit'});
+    } else if (
+      k.phase === 2 &&
+      h.existing >= 0 &&
+      e.type === "pointerup" &&
+      ((b) =>
+        e.clientX >= b.left &&
+        e.clientX <= b.right &&
+        e.clientY >= b.top &&
+        e.clientY <= b.bottom)(
+        host.querySelector(".ingredient-tray").getBoundingClientRect(),
+      )
+    ) {
+      sound.effect("return");
+      k.fruit.splice(h.existing, 1);
+      syncToppings();
+      record("exploration", { action: "return_fruit" });
     } else if (k.phase === 0)
       record("exploration", {
         action: "spread_cream",
@@ -357,7 +382,9 @@ export function mountKitchen(host, { state, save, record, line, ready }) {
         }
       }
       ctx.restore();
-      k.fruit.forEach((p,i)=>{if(held?.existing !== i) fruit(p.x,p.y,p.kind,0.68,true);});
+      k.fruit.forEach((p, i) => {
+        if (held?.existing !== i) fruit(p.x, p.y, p.kind, 0.68, true);
+      });
       if (k.phase === 0) {
         oval(833, 333, 93, 60, "#aec4be");
         oval(833, 315, 93, 49, "#6e9790");
