@@ -1,0 +1,7 @@
+let manifest={},current=null,token=0,muted=false,ctx;
+fetch('./assets/audio/manifest.json').then(r=>r.json()).then(m=>manifest=m).catch(()=>{});
+export function mute(v){muted=v;if(v)stop()}
+export function stop(){token++;if(current){current.pause();current=null}globalThis.speechSynthesis?.cancel()}
+export function unlock(){try{ctx ||=new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch{}}
+export function tone(good=true){if(muted)return;try{unlock();const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type='sine';o.frequency.setValueAtTime(good?620:330,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(good?980:440,ctx.currentTime+.18);g.gain.setValueAtTime(.07,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);o.start();o.stop(ctx.currentTime+.36)}catch{}}
+export async function say(text){stop();const id=token;if(muted)return;const file=manifest[text];if(file){await new Promise(resolve=>{const a=new Audio('./assets/audio/'+file);current=a;a.onended=resolve;a.onerror=resolve;a.play().catch(()=>{document.dispatchEvent(new CustomEvent('audio-blocked'));resolve()});setTimeout(resolve,20000)});return}if(globalThis.speechSynthesis){await new Promise(resolve=>{const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.85;u.voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith('zh'))||null;u.onend=resolve;u.onerror=resolve;if(id===token)speechSynthesis.speak(u);setTimeout(resolve,15000)})}}

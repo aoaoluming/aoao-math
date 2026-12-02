@@ -1,0 +1,6 @@
+services:
+  aoao-math:
+    build: .
+    ports:
+      - "8088:80"
+    restart: unless-stopped
