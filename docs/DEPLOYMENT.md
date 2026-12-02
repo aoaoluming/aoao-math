@@ -27,7 +27,7 @@ docker compose ps
 
 如果 NAS 已配置 HTTPS Git 凭据，也可用 `git clone https://github.com/aoaoluming/aoao-math.git` 代替 SSH 克隆。
 
-打开 `http://NAS的局域网IP:8088/`。容器会按 `restart: unless-stopped` 策略在 NAS 重启后恢复运行。
+容器端口绑定 `0.0.0.0:8088`，允许从 NAS 的局域网网卡访问；浏览器中填写 **NAS 实际局域网 IP**，打开 `http://NAS的局域网IP:8088/`。`0.0.0.0` 是监听地址，不是浏览器访问地址。容器会按 `restart: unless-stopped` 策略在 NAS 重启后恢复运行。
 
 仓库现有 compose.yaml：
 
@@ -36,11 +36,11 @@ services:
   aoao-math:
     build: .
     ports:
-      - "8088:80"
+      - "0.0.0.0:8088:80"
     restart: unless-stopped
 ```
 
-若 8088 已占用，将左侧改成其他空闲端口，例如 `"8090:80"`，然后重新执行 `docker compose up -d --build`。右侧容器端口仍保持 80。
+若 8088 已占用，将宿主机端口改成其他空闲端口，例如 `"0.0.0.0:8090:80"`，然后重新执行 `docker compose up -d --build`。右侧容器端口仍保持 80。
 
 ## 三、用飞牛图形界面部署
 
@@ -58,7 +58,7 @@ services:
 可为游戏分配一个独立域名或子域名，然后在 NAS 的反向代理中配置：
 
 - 来源：游戏专用域名，HTTPS，使用该域名的证书。
-- 目标：HTTP，NAS 本机地址，端口 8088。代理运行在 NAS 主机时通常可用 `127.0.0.1:8088`；代理在另一容器里时，应使用其能访问的 NAS 地址。
+- 目标：HTTP，填写 **NAS 实际局域网 IP**，端口 8088。代理所在主机或容器须能访问这个地址。
 - 转发路径：根路径 `/`；不需要 WebSocket。
 
 先确认所选域名确实有 DNS 解析和证书，再使用它。已有的 `aoaoluming.fnos.net` 是 NAS 管理入口，不要直接覆盖其代理规则。只在家里使用也可以保留局域网 IP＋端口访问。
@@ -102,13 +102,14 @@ docker compose up -d --build
 
 ## 七、部署后验收和排查
 
-在 NAS 上：
+先将下面的 `NAS_IP` 替换为 NAS 的实际局域网 IP。HTTP 检查命令也可在局域网内另一台电脑执行：
 
 ```bash
 docker compose ps
 docker compose logs --tail=80 aoao-math
-curl -I http://127.0.0.1:8088/
-curl -I http://127.0.0.1:8088/assets/audio/manifest.json
+NAS_IP="你的NAS局域网IP"
+curl -I "http://${NAS_IP}:8088/"
+curl -I "http://${NAS_IP}:8088/assets/audio/manifest.json"
 ```
 
 网页和音频清单应返回 HTTP 200。再在 iPad 上检查：
@@ -122,7 +123,7 @@ curl -I http://127.0.0.1:8088/assets/audio/manifest.json
 
 | 现象 | 检查 |
 | --- | --- |
-| NAS 本机能打开，iPad 打不开 | iPad 与 NAS 网络互通、防火墙、宿主机端口映射；iPad 上的 localhost 指向 iPad 自己 |
+| NAS 本机能打开，iPad 打不开 | iPad 与 NAS 网络互通、防火墙、宿主机端口映射；访问地址必须是 NAS 的局域网 IP |
 | 更新后仍是旧画面 | 确认拉到了新提交、执行了 `--build`、访问的是正确端口/代理目标；刷新页面，不要为此清存档 |
 | 图片或声音 404 | src/、assets/ 是否完整；反向代理路径是否正确；浏览器网络面板检查具体资源 |
 | 没声音 | 点击页面解锁音频、检查游戏静音开关和设备音量；确认 MP3 请求成功 |

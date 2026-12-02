@@ -191,3 +191,9 @@ NAS 目标为用户的 Linux 飞牛 NAS（https://aoaoluming.fnos.net/），不�
 新增证据在 `docs/validation-v3/`，WebKit 图在其 `webkit/` 子目录；三关流程与 Chromium 布局证据沿用 validation-v2 路径。运行 `python scripts/test-touch-toys.py`；WebKit 检查运行 `python scripts/test-tablet.py webkit`（浏览器位于 .tools/pw-browsers）。
 
 剩余重点：用户/孩子实际试玩反馈；数学面板的场景融合；月团团进一步动作打磨；真实 iPad 音频和后台恢复；NAS 部署及跨设备同步尚未完成。不要将这一轮称作“前三关最终完成”。
+
+## 14. 欢迎页进入方式（2026-12-02）
+
+按用户截图反馈去掉“开始玩 · 打开声音”按钮。欢迎层全屏任意位置单击/轻触都执行同一进入操作并解锁声音，显示轻量文字提示；支持 Enter/空格。进入动作仅执行一次，点击不会穿透到下层关卡或喂食。`#welcome-start` 现指全屏欢迎层，保留测试入口兼容。
+
+部署补充：compose.yaml 显式绑定 `0.0.0.0:8088:80`。DEPLOYMENT.md 的浏览器地址、代理目标及 HTTP 检查统一使用 NAS 实际局域网 IP；不要把监听地址当成访问地址。

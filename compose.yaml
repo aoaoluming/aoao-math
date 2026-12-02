@@ -2,5 +2,5 @@ services:
   aoao-math:
     build: .
     ports:
-      - "8088:80"
+      - "0.0.0.0:8088:80"
     restart: unless-stopped

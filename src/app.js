@@ -737,13 +737,28 @@ async function boot() {
     await persist();
     render();
     const w = modal(
-      `<div class="welcome">${character("rabbit")}<h2>月团团的数学小冒险</h2><p>和布鲁伊一起动动脑，<br>带胡萝卜回月亮，照顾小兔子。</p><button class="primary" id="welcome-start">开始玩 · 打开声音</button></div>`,
+      `<div class="welcome">${character("rabbit")}<h2>月团团的数学小冒险</h2><p>和布鲁伊一起动动脑，<br>带胡萝卜回月亮，照顾小兔子。</p><p class="welcome-hint">轻点任意位置，开始玩</p></div>`,
     );
-    w.querySelector("button").onclick = () => {
+    w.id = "welcome-start";
+    w.classList.add("welcome-entry");
+    w.setAttribute("role", "button");
+    w.setAttribute("aria-label", "轻点任意位置，进入游戏并打开声音");
+    w.tabIndex = 0;
+    let entered = false;
+    const enter = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (entered) return;
+      entered = true;
       sound.unlock();
       w.remove();
       sound.say("欢迎来到月团团的小家！点点兔子，或者去找布鲁伊玩吧！");
     };
+    w.addEventListener("click", enter);
+    w.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") enter(e);
+    });
+    w.focus({ preventScroll: true });
   } catch (e) {
     app.innerHTML = `<div class="loading">暂时无法打开存档。<br>请使用普通浏览窗口，并允许网站储存数据。<br><small>${esc(e.message)}</small></div>`;
   }

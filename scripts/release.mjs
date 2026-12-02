@@ -35,7 +35,7 @@ fs.writeFileSync(
 );
 fs.writeFileSync(
   "release/compose.yaml",
-  'services:\n  aoao-math:\n    build: .\n    ports:\n      - "8088:80"\n    restart: unless-stopped\n',
+  'services:\n  aoao-math:\n    build: .\n    ports:\n      - "0.0.0.0:8088:80"\n    restart: unless-stopped\n',
 );
 fs.copyFileSync("docs/economy.md", "release/ECONOMY.md");
 fs.writeFileSync(

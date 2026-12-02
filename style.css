@@ -4794,3 +4794,5 @@ canvas:focus-visible {
     font-size: 35px;
   }
 }
+.welcome-entry, .welcome-entry .modal { cursor: pointer; }
+.welcome .welcome-hint { margin-top: 24px; color: #947f64; font-size: 18px; }
