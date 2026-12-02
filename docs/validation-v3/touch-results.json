@@ -1,0 +1,16 @@
+{
+  "engine": "Chromium CDP touch",
+  "checks": [
+    "wrong drop returns",
+    "pointercancel releases ghost",
+    "assembly refresh",
+    "steering moves bus",
+    "driving progress refresh",
+    "cream strokes refresh",
+    "tap does not slice",
+    "swipe slices",
+    "fruit drop and refresh",
+    "no math attempts or reward changes"
+  ],
+  "errors": []
+}

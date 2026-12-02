@@ -1,0 +1,326 @@
+[
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "stage": "family",
+    "overflow": false,
+    "buttons": 3
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "stage": "workshop",
+    "overflow": false,
+    "buttons": 5
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "stage": "bus",
+    "overflow": false,
+    "buttons": 5
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "stage": "driving",
+    "overflow": false,
+    "buttons": 3
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "stage": "exit",
+    "overflow": false,
+    "buttons": 3
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "stage": "number",
+    "overflow": false,
+    "buttons": 15
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "stage": "cake",
+    "overflow": false,
+    "buttons": 2
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "stage": "hidden",
+    "overflow": false,
+    "buttons": 15
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "stage": "split",
+    "overflow": false,
+    "buttons": 10
+  },
+  {
+    "viewport": [
+      1180,
+      820
+    ],
+    "stage": "family",
+    "overflow": false,
+    "buttons": 3
+  },
+  {
+    "viewport": [
+      1180,
+      820
+    ],
+    "stage": "workshop",
+    "overflow": false,
+    "buttons": 5
+  },
+  {
+    "viewport": [
+      1180,
+      820
+    ],
+    "stage": "bus",
+    "overflow": false,
+    "buttons": 5
+  },
+  {
+    "viewport": [
+      1180,
+      820
+    ],
+    "stage": "driving",
+    "overflow": false,
+    "buttons": 3
+  },
+  {
+    "viewport": [
+      1180,
+      820
+    ],
+    "stage": "exit",
+    "overflow": false,
+    "buttons": 3
+  },
+  {
+    "viewport": [
+      1180,
+      820
+    ],
+    "stage": "number",
+    "overflow": false,
+    "buttons": 15
+  },
+  {
+    "viewport": [
+      1180,
+      820
+    ],
+    "stage": "cake",
+    "overflow": false,
+    "buttons": 2
+  },
+  {
+    "viewport": [
+      1180,
+      820
+    ],
+    "stage": "hidden",
+    "overflow": false,
+    "buttons": 15
+  },
+  {
+    "viewport": [
+      1180,
+      820
+    ],
+    "stage": "split",
+    "overflow": false,
+    "buttons": 10
+  },
+  {
+    "viewport": [
+      1366,
+      1024
+    ],
+    "stage": "family",
+    "overflow": false,
+    "buttons": 3
+  },
+  {
+    "viewport": [
+      1366,
+      1024
+    ],
+    "stage": "workshop",
+    "overflow": false,
+    "buttons": 5
+  },
+  {
+    "viewport": [
+      1366,
+      1024
+    ],
+    "stage": "bus",
+    "overflow": false,
+    "buttons": 5
+  },
+  {
+    "viewport": [
+      1366,
+      1024
+    ],
+    "stage": "driving",
+    "overflow": false,
+    "buttons": 3
+  },
+  {
+    "viewport": [
+      1366,
+      1024
+    ],
+    "stage": "exit",
+    "overflow": false,
+    "buttons": 3
+  },
+  {
+    "viewport": [
+      1366,
+      1024
+    ],
+    "stage": "number",
+    "overflow": false,
+    "buttons": 15
+  },
+  {
+    "viewport": [
+      1366,
+      1024
+    ],
+    "stage": "cake",
+    "overflow": false,
+    "buttons": 2
+  },
+  {
+    "viewport": [
+      1366,
+      1024
+    ],
+    "stage": "hidden",
+    "overflow": false,
+    "buttons": 15
+  },
+  {
+    "viewport": [
+      1366,
+      1024
+    ],
+    "stage": "split",
+    "overflow": false,
+    "buttons": 10
+  },
+  {
+    "viewport": [
+      1024,
+      650
+    ],
+    "stage": "family",
+    "overflow": false,
+    "buttons": 3
+  },
+  {
+    "viewport": [
+      1024,
+      650
+    ],
+    "stage": "workshop",
+    "overflow": false,
+    "buttons": 5
+  },
+  {
+    "viewport": [
+      1024,
+      650
+    ],
+    "stage": "bus",
+    "overflow": false,
+    "buttons": 5
+  },
+  {
+    "viewport": [
+      1024,
+      650
+    ],
+    "stage": "driving",
+    "overflow": false,
+    "buttons": 3
+  },
+  {
+    "viewport": [
+      1024,
+      650
+    ],
+    "stage": "exit",
+    "overflow": false,
+    "buttons": 3
+  },
+  {
+    "viewport": [
+      1024,
+      650
+    ],
+    "stage": "number",
+    "overflow": false,
+    "buttons": 15
+  },
+  {
+    "viewport": [
+      1024,
+      650
+    ],
+    "stage": "cake",
+    "overflow": false,
+    "buttons": 2
+  },
+  {
+    "viewport": [
+      1024,
+      650
+    ],
+    "stage": "hidden",
+    "overflow": false,
+    "buttons": 15
+  },
+  {
+    "viewport": [
+      1024,
+      650
+    ],
+    "stage": "split",
+    "overflow": false,
+    "buttons": 10
+  }
+]

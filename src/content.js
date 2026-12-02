@@ -1,8 +1,8 @@
 export const levels = [
   {
     id: 1,
-    title: "爸爸的野餐篮",
-    subtitle: "摆一摆 · 比一比 · 凑一凑",
+    title: "公园里的小鱼",
+    subtitle: "自己带路 · 自由喂鱼 · 分一分",
     skill: "数量关系",
     reward: 1,
     color: "peach",
@@ -17,7 +17,7 @@ export const levels = [
   },
   {
     id: 2,
-    title: "宾果的玩具巴士",
+    title: "宾果的巴士旅行",
     subtitle: "上车啦 · 下车啦 · 数一数",
     skill: "加减变化",
     reward: 2,
@@ -33,8 +33,8 @@ export const levels = [
   },
   {
     id: 3,
-    title: "神秘饼干罐",
-    subtitle: "藏起来 · 想一想 · 分一分",
+    title: "花园里的生日会",
+    subtitle: "放气球 · 变魔术 · 分点心",
     skill: "部分与整体",
     reward: 3,
     color: "lavender",

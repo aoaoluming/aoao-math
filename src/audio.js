@@ -46,6 +46,40 @@ export function tone(good = true) {
     o.stop(ctx.currentTime + 0.36);
   } catch {}
 }
+export function effect(kind = "tap") {
+  if (muted) return;
+  try {
+    unlock();
+    const at = ctx.currentTime;
+    const notes =
+      kind === "sparkle"
+        ? [523, 659, 784]
+        : kind === "horn"
+          ? [220, 277]
+          : kind === "water"
+            ? [430, 280]
+            : kind === "pop"
+              ? [680]
+              : [480];
+    notes.forEach((frequency, i) => {
+      const o = ctx.createOscillator(),
+        g = ctx.createGain();
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.type = kind === "horn" ? "triangle" : "sine";
+      const t = at + i * 0.07;
+      o.frequency.setValueAtTime(frequency, t);
+      o.frequency.exponentialRampToValueAtTime(
+        frequency * (kind === "water" ? 0.45 : 1.2),
+        t + 0.12,
+      );
+      g.gain.setValueAtTime(0.045, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      o.start(t);
+      o.stop(t + 0.23);
+    });
+  } catch {}
+}
 export async function say(text) {
   stop();
   const id = token;

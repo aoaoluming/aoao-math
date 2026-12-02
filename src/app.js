@@ -16,6 +16,15 @@ import { openStore, write } from "./store.js";
 import { levels, questions, choices } from "./content.js";
 import { character, storyProp } from "./art.js";
 import * as sound from "./audio.js";
+import { mountAdventure } from "./adventure.js";
+import {
+  adventureQuestions,
+  newAdventure,
+  adventureTitles,
+} from "./adventure-model.js";
+import { mountPet } from "./pet-life.js";
+let petLife;
+let destroyAdventure = () => {};
 const app = document.querySelector("#app");
 let state,
   view = "home",
@@ -102,6 +111,9 @@ function saveQuestionDraft() {
   }
 }
 function transition(v) {
+  destroyAdventure();
+  destroyAdventure = () => {};
+  petLife?.destroy();
   clearTimeout(storyTimer);
   storyGeneration++;
   sound.stop();
@@ -110,6 +122,8 @@ function transition(v) {
   render();
 }
 function render() {
+  if (view === "adventure") return;
+  petLife?.destroy();
   app.innerHTML =
     view === "home"
       ? home()
@@ -123,11 +137,19 @@ function render() {
               ? partyView()
               : parent();
   bind();
+  if (view === "party") bindPartyExtras();
+  if (view === "home")
+    petLife = mountPet(app.querySelector(".pet-stage"), {
+      log: (type, data) => {
+        event(type, data);
+        persist();
+      },
+    });
 }
 function home() {
   rollDay(state);
   const p = state.pet;
-  return `<section class="home animate-in"><div class="stars"></div><header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button><button class="pill" data-act="parent-gate">家长</button></div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage"><div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" data-act="pet" aria-label="摸摸月团团">${character("rabbit")}</button><span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><button class="party-link" data-act="party-menu">🎈 ${state.party && !state.party.finished ? "继续兔子聚会" : "兔子朋友来做客"}</button></div></section><section class="adventure"><div class="section-label"><h2>今天，去哪儿玩？</h2><span>三个小故事 · 一起动动脑</span></div>${levels.map((l) => `<button class="level-card ${l.color}" data-level="${l.id}"><div><span class="level-no">小冒险 0${l.id}</span><span class="level-title">${l.title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span><span class="level-subtitle">${state.active && run()?.level === l.id && !run().settled ? "继续上次的小冒险" : l.subtitle}</span></div><span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span><div class="level-art">${character(l.character)}</div></button>`).join("")}</section></div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
+  return `<section class="home animate-in"><div class="stars"></div><header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button><button class="pill" data-act="parent-gate">家长</button></div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage"><div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button><span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><button class="party-link" data-act="party-menu">🎈 ${state.party && !state.party.finished ? "继续兔子聚会" : "兔子朋友来做客"}</button></div></section><section class="adventure"><div class="section-label"><h2>今天，去哪儿玩？</h2><span>三个小故事 · 一起动动脑</span></div>${levels.map((l) => `<button class="level-card ${l.color}" data-level="${l.id}"><div><span class="level-no">小冒险 0${l.id}</span><span class="level-title">${l.title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span><span class="level-subtitle">${state.active && run()?.level === l.id && !run().settled ? "继续上次的小冒险" : l.subtitle}</span></div><span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span><div class="level-art">${character(l.character)}</div></button>`).join("")}</section></div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
 }
 function top() {
   return `<header class="game-top"><button class="back" data-act="home" aria-label="保存并返回月亮">⌂</button><div class="game-name">${level().title}<small>布鲁伊家的周末 · 第 ${level().id} 个故事</small></div><div class="game-tools"><button class="icon-btn" data-act="repeat" aria-label="再听一遍">🔊</button><span class="pill" style="color:#997340">🥕 ${state.balance}</span></div></header>`;
@@ -199,44 +221,37 @@ function finishView() {
 async function startLevel(id) {
   if (busy) return;
   busy = true;
-  saveQuestionDraft();
-  if (state.active && !run().settled && run().level !== id) {
-    if (!(await persist())) {
-      return;
-    }
-  }
+  destroyAdventure();
+  petLife?.destroy();
   const existing = Object.values(state.runs).find(
-    (r) => r.level === id && !r.settled,
+    (r) => r.level === id && !r.settled && r.adventure?.version === 2,
   );
-  if (existing) {
-    state.active = existing.id;
-  } else {
-    const qs = questions(id).map((q, i) => ({
-      ...q,
-      id: `L${id}-Q${i + 1}`,
-      version: 1,
-      options: choices(q),
-    }));
-    const r = {
-      id: uid(),
-      level: id,
-      step: 0,
-      questions: qs,
-      startedAt: new Date().toISOString(),
-      storySeen: false,
-      settled: false,
-    };
-    state.runs[r.id] = r;
-    state.active = r.id;
-  }
+  const r = existing || {
+    id: uid(),
+    level: id,
+    step: 0,
+    questions: adventureQuestions(id),
+    startedAt: new Date().toISOString(),
+    settled: false,
+    adventure: newAdventure(id),
+  };
+  state.runs[r.id] = r;
+  state.active = r.id;
   if (!(await persist())) return;
   busy = false;
-  if (run().storySeen) enterQuestion();
-  else {
-    storyIndex = 0;
-    transition("story");
-    playStory();
-  }
+  view = "adventure";
+  sound.stop();
+  destroyAdventure = mountAdventure(app, {
+    run: r,
+    save: persist,
+    log: event,
+    home: () => transition("home"),
+    complete: async () => {
+      finish(state, r);
+      event("run_finished", { reward: r.reward });
+      return await persist();
+    },
+  });
 }
 async function playStory() {
   const gen = ++storyGeneration;
@@ -510,29 +525,42 @@ async function act(a) {
     if (feed(state)) {
       event("pet_fed", { fed: state.pet.fed, balance: state.balance });
       if (!(await persist())) return;
-      busy = false;
-      render();
-      app.querySelector(".rabbit-button").classList.add("eating");
-      setTimeout(
-        () => app.querySelector(".rabbit-button")?.classList.remove("eating"),
-        2400,
-      );
-      sound.say(
-        state.pet.fed >= ECONOMY.dailyFood
-          ? "今天吃饱啦，谢谢你照顾我！"
-          : "谢谢你！胡萝卜真好吃！",
-      );
-      toast("咔嚓咔嚓，真好吃！");
+      app.querySelector(".balance").textContent = `🥕 ${state.balance}`;
+      app
+        .querySelectorAll(".food-dot")
+        .forEach((dot, i) => dot.classList.toggle("full", i < state.pet.fed));
+      app.querySelector(".feed-label>span:last-child").textContent =
+        `${state.pet.fed}/${ECONOMY.dailyFood}`;
+      app
+        .querySelector(".rabbit-button")
+        .classList.toggle("weak", state.pet.weak);
+      petLife?.eat();
+      setTimeout(() => {
+        busy = false;
+        if (view === "home") {
+          app.querySelector('[data-act="feed"]').textContent =
+            state.pet.fed >= ECONOMY.dailyFood
+              ? "♡ 已经吃饱啦"
+              : "🥕 喂一根胡萝卜";
+          sound.say(
+            state.pet.fed >= ECONOMY.dailyFood
+              ? "今天吃饱啦，谢谢你照顾我！"
+              : "谢谢你！胡萝卜真好吃！",
+          );
+        }
+      }, 3300);
     } else {
       busy = false;
-      toast(
+      petLife?.reactFull();
+      sound.say(
         state.pet.fed >= ECONOMY.dailyFood
           ? "今天吃饱啦，剩下的存起来吧！"
-          : "胡萝卜吃完啦，去完成一个小冒险吧！",
+          : "篮子空啦。先一起玩一会儿吧！",
       );
     }
     return;
   }
+
   if (a === "mute") {
     state.muted = !state.muted;
     sound.mute(state.muted);
@@ -772,10 +800,35 @@ function partyMenu() {
       }),
   );
 }
+function bindPartyExtras() {
+  app.querySelectorAll("[data-party-theme]").forEach(
+    (b) =>
+      (b.onclick = async () => {
+        state.party.theme = Number(b.dataset.partyTheme);
+        if (await persist()) {
+          app.querySelector(".party-screen").className =
+            `party-screen party-theme-${state.party.theme}`;
+        }
+      }),
+  );
+  app
+    .querySelector("[data-party-photo]")
+    ?.addEventListener("click", async () => {
+      app.querySelectorAll(".living-rabbit").forEach((e) => {
+        e.classList.remove("contented");
+        void e.getBoundingClientRect();
+        e.classList.add("contented");
+      });
+      sound.effect("sparkle");
+      const memory = state.memories?.find((m) => m.id === state.party.id);
+      if (memory) memory.theme = state.party.theme || 0;
+      await persist();
+    });
+}
 function partyView() {
   const p = state.party,
     a = ECONOMY.activities[p.kind];
-  return `<section class="party-screen"><header class="topbar"><button class="secondary" data-act="home">回月亮小家</button><div class="brand">${a.name}</div><span class="pill balance">🥕 ${state.balance}</span></header><h1>${p.finished ? "大家吃饱啦，咔嚓合影！" : `每位兔子分 ${a.portion} 根，一起分享吧！`}</h1><p>${p.finished ? "这张回忆会一直留在月亮相册里。" : "聚会食材已经准备好，点一下盘子，放一根。"}</p><div class="party-stage ${p.finished ? "celebrating" : ""}">${["月团团", "桃桃", "豆豆"].map((name, i) => `<div class="guest guest-${i}">${p.kind === "birthday" ? '<div class="party-hat">✦</div>' : ""}${character("rabbit")}<b>${name}</b><button class="party-plate" data-serve="${i}" aria-label="给${name}分胡萝卜" ${p.served[i] >= a.portion ? "disabled" : ""}>${"🥕".repeat(p.served[i]) || "＋"}<small>${p.served[i]} / ${a.portion}</small></button></div>`).join("")}</div>${p.finished ? '<button class="primary" data-act="home">收好合影，回家啦</button>' : '<p class="party-note">随时回家也没关系，下次继续分，不会重复花胡萝卜。</p>'}<div class="party-table"></div></section>`;
+  return `<section class="party-screen party-theme-${p.theme || 0}"><header class="topbar"><button class="secondary" data-act="home">回月亮小家</button><div class="brand">${a.name}</div><span class="pill balance">🥕 ${state.balance}</span></header><h1>${p.finished ? "大家吃饱啦，咔嚓合影！" : `每位兔子分 ${a.portion} 根，一起分享吧！`}</h1><p>${p.finished ? "这张回忆会一直留在月亮相册里。" : "聚会食材已经准备好，点一下盘子，放一根。"}</p><div class="party-custom"><span>选一块喜欢的桌布</span>${[0, 1].map((i) => `<button data-party-theme="${i}" aria-label="选择${i ? "星空" : "蜜桃"}桌布" style="background:${i ? "#a4b5cd" : "#e7b8a2"}">✦</button>`).join("")}</div><div class="party-stage ${p.finished ? "celebrating" : ""}">${["月团团", "桃桃", "豆豆"].map((name, i) => `<div class="guest guest-${i}">${p.kind === "birthday" ? '<div class="party-hat">✦</div>' : ""}${character("rabbit")}<b>${name}</b><button class="party-plate" data-serve="${i}" aria-label="给${name}分胡萝卜" ${p.served[i] >= a.portion ? "disabled" : ""}>${p.served[i] >= a.portion ? "♡" : "＋"}<small>${p.served[i]} / ${a.portion}</small></button></div>`).join("")}</div>${p.finished ? '<button class="primary" data-party-photo>拍张会动的合影 ✦</button><button class="secondary" data-act="home">回家啦</button>' : '<p class="party-note">随时回家也没关系，下次继续分，不会重复花胡萝卜。</p>'}<div class="party-table"></div></section>`;
 }
 async function serve(index) {
   if (busy) return;
@@ -787,9 +840,15 @@ async function serve(index) {
       served: state.party.served[index],
     });
     if (!(await persist())) return;
-    busy = false;
     render();
-    sound.tone();
+    const rabbit = app.querySelector(`.guest-${index} .living-rabbit`);
+    rabbit?.classList.add("feeding");
+    sound.effect("pop");
+    setTimeout(() => {
+      rabbit?.classList.remove("feeding");
+      rabbit?.classList.add("contented");
+      busy = false;
+    }, 3200);
     if (state.party.finished) sound.say("谢谢你请我们吃饭！一起拍张照片吧！");
   } else busy = false;
 }
