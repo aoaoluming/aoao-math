@@ -4858,6 +4858,43 @@ canvas:focus-visible {
 .home .reward-chip { position:absolute; left:24px; right:auto; top:auto; bottom:10px; font-size:11px; }
 .home .level-card { padding-bottom:37px; }
 .home .level-card > div:first-child { padding-right:105px; }
+
+/* Eight stories: scroll only the story shelf, preserve the pet and large targets. */
+.home .adventure { overflow-y:auto; min-height:0; max-height:calc(100dvh - 155px); padding:4px 12px 20px 4px; overscroll-behavior:contain; }
+.home .level-card { min-height:133px; flex-shrink:0; }
+.weekend-shell { height:100dvh; display:grid;grid-template-rows:92px minmax(0,1fr) 112px; background:#faf1dc;color:#526f6b;overflow:hidden;touch-action:none;user-select:none; }
+.weekend-shell header {display:flex;align-items:center;gap:22px;padding:10px 26px;}
+.weekend-shell h1 {font-size:27px;margin:0;}
+.weekend-shell button {border:0;border-radius:24px;background:#e2ecdc;color:#526f6b;min-width:76px;min-height:72px;touch-action:none;}
+.weekend-shell button svg {width:66px;height:66px;display:block;margin:auto;}
+.weekend-progress {display:flex;gap:12px;margin-left:auto;}
+.weekend-progress i {width:17px;height:17px;background:#d8d4bd;border-radius:50%;}
+.weekend-progress i.lit {background:#89b3a1;}
+.weekend-stage {position:relative;min-height:0;overflow:hidden;background:#e4ecd2;border-radius:28px;margin:0 18px;}
+.weekend-board {width:100%;height:100%;display:block;touch-action:none;}
+.weekend-dad,.weekend-child {position:absolute;pointer-events:none;left:1%;bottom:3%;width:120px;height:170px;}
+.weekend-child {left:12%;width:75px;height:110px;}
+.weekend-dad svg,.weekend-child svg {width:100%;height:100%;}
+.weekend-shell footer {display:flex;align-items:center;gap:20px;padding:12px 32px;}
+.weekend-line {font-size:22px;line-height:1.4;flex:1;margin:0;}
+.weekend-shell footer button {background:#f2d092;width:104px;box-shadow:0 5px 0 #d0ad76;}
+.gesture-demo {position:absolute;width:68px;height:68px;left:48%;top:48%;pointer-events:none;animation:weekend-swipe 2.6s infinite;filter:drop-shadow(0 4px 3px #637b6b66);}
+.gesture-demo.used {display:none;}
+.gesture-demo.press {animation:weekend-press 2s infinite;left:27%;}
+.gesture-demo.truck {left:30%;top:62%;}
+.gesture-demo.rope {top:30%;}
+.gesture-demo.wash {animation:weekend-wash 2s infinite;left:31%;top:36%;}
+@keyframes weekend-swipe {0%,15%{transform:translateX(-50px);opacity:0}25%{opacity:1}80%{transform:translateX(80px);opacity:1}100%{opacity:0;transform:translateX(80px)}}
+@keyframes weekend-wash {0%,100%{transform:translate(-20px,-15px)}50%{transform:translate(35px,25px)}}
+@keyframes weekend-press {0%,100%{transform:scale(1);opacity:.3}50%{transform:scale(.8);opacity:1}}
+.scene-ready {box-shadow:inset 0 0 0 8px #a6c9a1;}
+.weekend-ending {min-height:100dvh;background:#e7edd8;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#526f6b;}
+.weekend-ending>div {display:flex;align-items:flex-end;height:260px;}
+.weekend-ending>div svg:first-child {width:190px;height:260px;}
+.weekend-ending>div svg:last-child {width:120px;height:170px;}
+.weekend-ending button {display:flex;align-items:center;font-size:24px;border:0;border-radius:25px;padding:10px 25px;background:#f2d092;color:#526f6b;}
+.weekend-ending button svg {width:70px;height:70px;}
+@media(max-height:700px){.weekend-shell{grid-template-rows:76px minmax(0,1fr) 90px}.weekend-shell header{padding:4px 22px}.weekend-shell button{min-height:64px}.weekend-line{font-size:19px}.weekend-dad{height:130px;width:90px}.weekend-child{height:85px;width:60px}}
 .ingredient-tray { height:60%; }
 .ingredient-tray button:not([data-kitchen-undo]) { height:auto; flex:1; min-height:52px; }
 .fruit-held .ingredient-tray { background:#fff2cd; outline:5px dashed #578c7d; }
@@ -4893,3 +4930,37 @@ canvas:focus-visible {
 .fill-supply { position:relative; padding:20px 14px; border:4px solid #bba176; border-radius:25px; background:#e7d4ad; min-width:92px; min-height:110px; display:grid;place-items:center; }
 .fill-supply button { border:0; background:#fff5d8; border-radius:20px; padding:16px; min-width:65px; min-height:70px; touch-action:none; }
 .supply-arrow { position:absolute; top:-10px; left:-20px; font-size:35px; color:#527c72; pointer-events:none; }
+/* Immediate physical press feedback; the tool is not an extra dough portion. */
+.cookie-press.pressed {transform:translateY(12px) scale(1.08,.85);transform-box:fill-box;transform-origin:center;}
+.weekend-shell button:active {transform:translateY(3px);}
+@media(min-width:1000px) and (orientation:landscape){
+ .home .home-grid{grid-template-columns:.8fr 1.25fr;gap:2vw;}
+ .home .adventure{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:40px repeat(4,minmax(105px,1fr));gap:13px;max-height:calc(100dvh - 135px);overflow:auto;align-content:start;}
+ .home .section-label{grid-column:1/-1;margin:0;}
+ .home .section-label span{display:none;}
+ .home .level-card{height:100%;min-height:105px;margin:0;padding:12px 14px 30px;border-radius:20px;}
+ .home .level-card>div:first-child{padding-right:55px;}
+ .home .level-title{font-size:18px;}
+ .home .level-no{font-size:10px;margin-bottom:4px;}
+ .home .level-subtitle{font-size:11px;max-width:130px;}
+ .home .level-card .level-art{width:76px;height:76px;right:0;bottom:25px;}
+ .home .level-card .level-art svg{width:100%;height:100%;}
+ .home .reward-chip{font-size:11px;bottom:7px;top:auto;right:10px;}
+}
+.gesture-demo {opacity:.9;animation-name:weekend-guide;}
+.gesture-demo.catch {top:68%;}
+.gesture-demo.rope {left:22%;top:29%;}
+@keyframes weekend-guide {0%,10%{transform:translateX(-22px);opacity:.9}80%,100%{transform:translateX(42px);opacity:.9}}
+.weekend-stage.playing .weekend-child {animation:weekend-bounce .5s ease;}
+.weekend-stage.playing .weekend-dad .dog-arm.right {transform-origin:132px 113px;animation:weekend-wave .5s ease;}
+@keyframes weekend-bounce {50%{transform:translateY(-12px) rotate(-4deg)}}
+@keyframes weekend-wave {50%{transform:rotate(-20deg)}}
+.weekend-shell footer button.has-action {box-shadow:0 5px 0 #d0ad76,0 0 0 4px #ffffffa0;}
+.home .level-card, .home .top-actions button {touch-action:manipulation;}
+.weekend-ending .weekend-result-art {height:130px;}
+.weekend-ending .weekend-result-art svg {width:170px;height:130px;}
+.weekend-ending h1 {font-size:28px;max-width:85vw;text-align:center;}
+.gesture-demo.rope::before {content:"";position:absolute;left:-38px;top:25px;width:130px;border-top:5px dashed #fff5d9;filter:drop-shadow(0 1px 1px #5b7774);}
+.gesture-demo.catch::before {content:"";position:absolute;left:-35px;top:30px;width:125px;height:14px;border-left:5px solid #fff5d9;border-right:5px solid #fff5d9;border-top:5px solid #fff5d9;}
+.weekend-shell footer button[aria-label="摇铃提交答案"] svg{opacity:.65;}
+.weekend-shell footer button.has-action svg{opacity:1;}

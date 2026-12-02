@@ -1,12 +1,18 @@
 export const ECONOMY = {
-  version: 2,
+  version: 3,
   dailyFood: 2,
+  dailyRepeatBudget: 8,
   welcome: 3,
   paidRepeatsPerLevelPerDay: 2,
   levels: {
     1: { first: 3, repeat: 1 },
     2: { first: 5, repeat: 1 },
     3: { first: 8, repeat: 2 },
+    4: { first: 3, repeat: 1 },
+    5: { first: 3, repeat: 1 },
+    6: { first: 4, repeat: 2 },
+    7: { first: 4, repeat: 2 },
+    8: { first: 4, repeat: 2 },
   },
   activities: {
     dinner: {
@@ -27,14 +33,25 @@ export function quoteReward(s, level, day) {
   const conf = ECONOMY.levels[level];
   if (!s.completed[level])
     return { amount: conf.first, kind: "first", label: "首次通关" };
+  const remainingBudget = Math.max(
+    0,
+    ECONOMY.dailyRepeatBudget -
+      s.ledger
+        .filter((e) => e.kind === "repeat" && e.day === day)
+        .reduce((sum, e) => sum + Math.max(0, e.amount), 0),
+  );
   const count = s.ledger.filter(
     (e) => e.kind === "repeat" && e.level === level && e.day === day,
   ).length;
   return {
-    amount: count < ECONOMY.paidRepeatsPerLevelPerDay ? conf.repeat : 0,
+    amount:
+      count < ECONOMY.paidRepeatsPerLevelPerDay
+        ? Math.min(conf.repeat, remainingBudget)
+        : 0,
     kind: "repeat",
     label:
-      count < ECONOMY.paidRepeatsPerLevelPerDay ? "复习奖励" : "今天继续练习",
-    remaining: Math.max(0, ECONOMY.paidRepeatsPerLevelPerDay - count),
+      remainingBudget > 0 && count < ECONOMY.paidRepeatsPerLevelPerDay
+        ? "复习奖励" : "今天继续练习",
+    remaining: remainingBudget > 0 ? Math.max(0, ECONOMY.paidRepeatsPerLevelPerDay - count) : 0,
   };
 }

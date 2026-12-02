@@ -48,6 +48,13 @@ export const levels = [
     ending: "谜底揭开啦！藏起来的和看得见的，合起来刚刚好！",
   },
 ];
+levels.push(...[
+  ['苹果雨野餐','移动篮子 · 接苹果','bingo'],
+  ['玩具洗澡日','擦掉泥巴 · 露出颜色','dad'],
+  ['后院小工程','装车倾倒 · 修花坛','dad'],
+  ['饼干分享工坊','压出饼干 · 分享给家人','bluey'],
+  ['阳台绳子剧场','划断绳子 · 小熊落软篮','bingo'],
+].map(([title,subtitle,character],i)=>({id:i+4,title,subtitle,character,color:['peach','mint','lavender'][i%3],ending:'全家一起准备好啦！'})));
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 export function questions(level) {
   let n = pick([5, 6, 7]),
