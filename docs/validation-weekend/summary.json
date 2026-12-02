@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-02",
+  "implementationCommit": "0ae7bd7",
+  "reviewRounds": 4,
+  "completedModelReports": 8,
+  "nodeTests": 18,
+  "newLevelTouch": {
+    "levels": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "submissions": 20,
+    "intentionalWrong": 10,
+    "refreshResumes": 10,
+    "balance": 21
+  },
+  "layout": {
+    "chromium": 40,
+    "webkit": 40,
+    "sizes": [
+      "1024x650",
+      "1024x768",
+      "1180x820",
+      "1366x1024"
+    ]
+  },
+  "audioCancelMultitouchChecks": 20,
+  "legacyRegression": {
+    "submissions": 8,
+    "correct": 7,
+    "balance": 18,
+    "directTouchAndPet": "passed"
+  },
+  "localAudioEntries": 246,
+  "parent": "isolated synthetic JSON/CSV/backup import/export passed",
+  "builds": [
+    "dist browser smoke",
+    "standalone release browser smoke"
+  ],
+  "unverified": [
+    "physical iPad",
+    "real child enjoyment/replay",
+    "ear verification of all audio",
+    "long session and background hardware behavior"
+  ],
+  "deployed": false,
+  "pushed": false
+}

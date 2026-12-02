@@ -1,0 +1,90 @@
+[
+  {
+    "round": 1,
+    "role": "neon",
+    "model": "gemini-4-neon",
+    "sessionId": "e8125221-e8bf-48b9-900a-63df80e72f18",
+    "status": "completed",
+    "wallSeconds": 73.649,
+    "startedAt": "2026-12-02T10:55:07.078997+00:00",
+    "inputSha256": "5bd59b635297e5b196efc6319202a1b4fcd4f4fd2b63bb2d43c5adec103825df",
+    "report": "round-1-neon.md"
+  },
+  {
+    "round": 1,
+    "role": "claude",
+    "model": "claude-opus-5",
+    "sessionId": "e84df1d1-56bc-4cce-b126-42ec348567e0",
+    "status": "completed",
+    "wallSeconds": 214.385,
+    "startedAt": "2026-12-02T10:55:20.232969+00:00",
+    "inputSha256": "7e4c5157870db7750b87541d9a6b7fc5d7e3030b1f54c9d6d81e0ea3eb83ebbd",
+    "report": "round-1-claude.md"
+  },
+  {
+    "round": 2,
+    "role": "neon",
+    "model": "gemini-4-neon",
+    "sessionId": "e8125221-e8bf-48b9-900a-63df80e72f18",
+    "status": "completed",
+    "wallSeconds": 57.205,
+    "startedAt": "2026-12-02T11:00:19.998249+00:00",
+    "inputSha256": "dad140c6af8fff6fc140e5fdd4285e684e4656fd6ac1f24de77da6f0d2186f27",
+    "report": "round-2-neon.md"
+  },
+  {
+    "round": 2,
+    "role": "claude",
+    "model": "claude-opus-5",
+    "sessionId": "e84df1d1-56bc-4cce-b126-42ec348567e0",
+    "status": "completed",
+    "wallSeconds": 156.217,
+    "startedAt": "2026-12-02T11:00:32.596853+00:00",
+    "inputSha256": "cd95ad9a9af39b6ff78f98081a62ebfa77f10523e20fb80c8db2679cd46d9e9a",
+    "report": "round-2-claude.md"
+  },
+  {
+    "round": 3,
+    "role": "neon",
+    "model": "gemini-4-neon",
+    "sessionId": "e8125221-e8bf-48b9-900a-63df80e72f18",
+    "status": "completed",
+    "wallSeconds": 73.908,
+    "startedAt": "2026-12-02T11:05:09.326200+00:00",
+    "inputSha256": "bf9aa7f0eb4f56ff88ec66183e93932a663c3cdd8254945dd75c19d34506fca4",
+    "report": "round-3-neon.md"
+  },
+  {
+    "round": 3,
+    "role": "claude",
+    "model": "claude-opus-5",
+    "sessionId": "e84df1d1-56bc-4cce-b126-42ec348567e0",
+    "status": "completed",
+    "wallSeconds": 166.321,
+    "startedAt": "2026-12-02T11:05:22.079925+00:00",
+    "inputSha256": "c839deea9199ac7927221f6984ce2dedbd08009af4ce7e0568dca04b155014d0",
+    "report": "round-3-claude.md"
+  },
+  {
+    "round": 4,
+    "role": "neon",
+    "model": "gemini-4-neon",
+    "sessionId": "e8125221-e8bf-48b9-900a-63df80e72f18",
+    "status": "completed",
+    "wallSeconds": 66.228,
+    "startedAt": "2026-12-02T11:10:57.969138+00:00",
+    "inputSha256": "6f4d88ad655e4a4189a7218061326344dfbe6c0e0ffa689d0d35e751b351b964",
+    "report": "round-4-neon.md"
+  },
+  {
+    "round": 4,
+    "role": "claude",
+    "model": "claude-opus-5",
+    "sessionId": "e84df1d1-56bc-4cce-b126-42ec348567e0",
+    "status": "completed",
+    "wallSeconds": 199.498,
+    "startedAt": "2026-12-02T11:11:10.772953+00:00",
+    "inputSha256": "5fc754707a12e6c849b465725e263b81dcfee8fe45a324182d5ea543f7eb6562",
+    "report": "round-4-claude.md"
+  }
+]

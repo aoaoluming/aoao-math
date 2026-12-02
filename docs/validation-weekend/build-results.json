@@ -1,0 +1,20 @@
+[
+  {
+    "artifact": "dist",
+    "eightEntries": true,
+    "touchOpenNewLevels": [
+      4,
+      8
+    ],
+    "errors": []
+  },
+  {
+    "artifact": "release",
+    "eightEntries": true,
+    "touchOpenNewLevels": [
+      4,
+      8
+    ],
+    "errors": []
+  }
+]

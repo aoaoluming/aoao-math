@@ -225,3 +225,24 @@ NAS 目标为用户的 Linux 飞牛 NAS（https://aoaoluming.fnos.net/），不�
 - 加减图示与音频请求专项通过：4+2画4个和2个，6−2图示总数与离开对象一致；进入题目与重听请求正确本地音频；刷新保留题目。最后取消默认选择0后，完整三关通过，但专项截图未刷新（审批HTTP403）。
 - dist与单文件release重新构建，156条本地普通话映射；本轮未部署NAS或推送GitHub。
 - 本轮未新增真实iPad或WebKit验收，第5轮追加设计评审未执行。不要把这些写成已通过。
+
+## 17. 第4～8关扩展开发中（2026-12-02）
+
+本次接手任务的最新状态覆盖前面的“下一步”历史计划。实现已接入 `src/weekend.js` 与 `src/weekend-model.js`，五关为接苹果、擦洗玩具、装车倾倒、压模分饼干、划绳小熊。首页八关自由选，复用旧存档/结算/家长记录，旧schema和前三关beat不变。玩法来源、随机数据、奖励预算和本轮评审状态见 [weekend-design.md](review/weekend-design.md)。四轮共8份新评审报告及对应修改已完成；技术检查通过，尚未真实儿童或iPad验收。
+
+阶段预览仍为 http://localhost:4174 ，本轮已核实进程并重启。测试浏览器：Chromium使用默认LOCALAPPDATA/ms-playwright；WebKit需设置PLAYWRIGHT_BROWSERS_PATH为本项目.tools/pw-browsers。不要把二者路径混用。沙箱本机网络受限时需经工具提权运行隔离浏览器与预览服务。
+
+### 第4～8关交付检查与继续工作
+
+- 可玩入口：http://localhost:4174 。八关自由选择，不清旧存档。新模块 `weekend.js`/`weekend-model.js`；接苹果、擦洗、装运倾倒、压模、划绳五种不同操作。
+- 18项Node测试通过；新五关纯CDP触摸完整流程通过（20提交、10题刷新、余额21）；前三关完整回归仍为8提交/7正确/余额18，旧直接触控与宠物检查通过。
+- Chromium/WebKit各40横屏数学场景通过；自动音频/重听、取消、多指共20项专项通过；家长筛选/导出/备份恢复用隔离合成数据验证通过。
+- 证据统一在 `docs/validation-weekend/`。旧目录未被覆盖。报告、精确会话和采纳/不采纳原因见 `docs/review/child-iteration-log.md` 本轮章节和 `weekend-reports/runs.json`。
+- 重要修复：欢迎层使用直接pointerup进入并吞掉兼容点击，防止刷新后第一次关卡触摸被欢迎层消耗或穿透。不能简单删掉兼容点击拦截。
+- 新关卡操作只有变化才记exploration，数学只在摇铃时记attempt。`feedbackGiven`为一般重试反馈，压模等量比较帮助才设置`support/hintLevel`；记录含draftSnapshot，不把操作失误当数学错误。
+- 经济v3：新增首通共18根；八关复玩共享每日8根总额，仍每关最多两次付奖；旧余额不追溯修改。总首通存量37含领养，长期日净产出上限仍6。
+- 本地音频246条；全部随机题和新故事配音有本地文件。录音文件请求核验通过，未宣称真人耳听或iPad硬件测试。
+- `npm run build` 与 `node scripts/release.mjs` 生成dist和单文件release，未部署NAS/未推送。最终提交见 `git log` 的第4～8关实现提交与验证记录提交。
+- 下一步应观察真实儿童自由玩和重复玩行为、真iPad手指遮挡/后台恢复/声音、长期胡萝卜库存；不要仅根据模型好评提升难度。第7关只有两种整套均分组合，新局避免连续相同，扩展时继续限制总量≤10并补本地语音。
+
+代码实现提交：`0ae7bd7`（Add five touch-first weekend adventures with persistent math and capped rewards）。评审与验证证据单独提交，查最新git log；本次未推送远端。构建产物dist与release均通过Chromium触摸入口冒烟，详见validation-weekend/build-results.json。

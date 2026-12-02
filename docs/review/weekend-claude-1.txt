@@ -1,0 +1,1 @@
+第4～8关本次新开发第一轮技术评审。允许读取 D:/work/aoao-math/src/weekend.js、weekend-model.js、adventure-model.js、economy.js、app.js、model.js、store.js，以及 docs/validation-weekend/round1 PNG截图。请检查触摸、取消、多指、数学数量一致、随机题、刷新续玩、原子奖励和家长日志，并检查画面操作合理性。给3-6条具体修正建议，引用代码证据，限1000中文字，勿改文件。不要将旧报告计入这轮，模拟评审不是儿童试玩。
