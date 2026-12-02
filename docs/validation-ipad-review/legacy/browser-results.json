@@ -1,0 +1,18 @@
+{
+  "errors": [],
+  "attempts": 8,
+  "completed": {
+    "1": 1,
+    "2": 1,
+    "3": 1
+  },
+  "balance": 18,
+  "checks": [
+    "all levels",
+    "wrong retry refresh",
+    "feeding",
+    "branch return",
+    "rewards once",
+    "split manipulations"
+  ]
+}

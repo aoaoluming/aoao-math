@@ -1,0 +1,46 @@
+[
+  {
+    "status": "completed",
+    "started_at": "2026-12-02T11:44:05.037681+00:00",
+    "wall_seconds": 194.787,
+    "session_id": "0d6a57b9-7fe0-4b28-8e5e-a61b14513237",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "input_sha256": "f518a5304a26447fb06c77fe64171f861e8cec476c42034d5d1a3e8750809902",
+    "report": "round-1.md",
+    "source": "D:\\work\\aoao-math-review-runs\\ipad-neon-20261202\\runs\\20261202-194405-7e712708ef42"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-02T11:54:54.455449+00:00",
+    "wall_seconds": 142.401,
+    "session_id": "0d6a57b9-7fe0-4b28-8e5e-a61b14513237",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "input_sha256": "1687b6f6b12c40ad7148e1e5429cd5c59aae5a86531202fed83c31d89ac91031",
+    "report": "round-2.md",
+    "source": "D:\\work\\aoao-math-review-runs\\ipad-neon-20261202\\runs\\20261202-195454-dbf8fc9b3c24"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-02T12:00:32.973702+00:00",
+    "wall_seconds": 198.505,
+    "session_id": "0d6a57b9-7fe0-4b28-8e5e-a61b14513237",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "input_sha256": "936063dc1b2249cd39edda1eaf84853f7e7ae8d710861f8b9b53e03da94d8388",
+    "report": "round-3.md",
+    "source": "D:\\work\\aoao-math-review-runs\\ipad-neon-20261202\\runs\\20261202-200032-72ec39fb2906"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-02T12:07:30.108791+00:00",
+    "wall_seconds": 89.611,
+    "session_id": "0d6a57b9-7fe0-4b28-8e5e-a61b14513237",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "input_sha256": "14cd6a411d4a763419dbeaedc6c7aaa73f37121cb22e5d19772705779d8c152e",
+    "report": "round-4.md",
+    "source": "D:\\work\\aoao-math-review-runs\\ipad-neon-20261202\\runs\\20261202-200730-76df6fea25a4"
+  }
+]

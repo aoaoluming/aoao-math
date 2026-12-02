@@ -54,7 +54,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
     sound.say(t).finally(() => portrait?.classList.remove("speaking"));
   };
   const button = (text, act, cls = "") =>
-    `<button class="world-btn ${cls}" data-world="${act}">${["confirm","hint","next"].includes(act) ? actionArt(act === "confirm" ? "confirm" : act === "hint" ? "help" : text.includes("蛋糕") ? "cake" : "go") : ""}<span>${text}</span></button>`;
+    `<button class="world-btn ${cls}" data-world="${act}">${["confirm", "hint", "next", "repeat", "home", "home-final"].includes(act) ? actionArt(act === "repeat" ? "listen" : act === "home" || act === "home-final" ? "home" : act === "confirm" ? "confirm" : act === "hint" ? "help" : text.includes("蛋糕") ? "cake" : "go") : ""}<span>${["repeat", "home"].includes(act) ? "" : text}</span></button>`;
   function flushTime() {
     if (currentQ && taskClock) {
       a.tasks[currentQ.id].activeMs += performance.now() - taskClock;
@@ -92,8 +92,25 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
       flushTime();
       if (await commit()) home();
     };
-    root.querySelector("[data-world=repeat]").onclick = () =>
-      sound.say(currentQ?.prompt || root.querySelector(".dialogue-text").textContent);
+    const repeatQuestion = () =>
+      sound.say(
+        currentQ?.prompt || root.querySelector(".dialogue-text").textContent,
+      );
+    root.querySelector("[data-world=repeat]").onclick = repeatQuestion;
+    root
+      .querySelector("[data-world=repeat]")
+      .setAttribute("aria-label", "再听一遍原题或说明");
+    const speaker = root.querySelector(".speaker-portrait");
+    speaker.setAttribute("role", "button");
+    speaker.tabIndex = 0;
+    speaker.setAttribute("aria-label", "点角色再听一遍");
+    speaker.onclick = repeatQuestion;
+    speaker.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        repeatQuestion();
+      }
+    };
     stage().onclick = (e) => {
       const w = e.target.closest(".walker");
       if (w) {
@@ -147,34 +164,88 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
   }
   function mapScene() {
     base("点地图，你来带路");
-    stage().innerHTML = parkArt(1) + `<div class="map-overlay direct-map" role="button" tabindex="0" aria-label="点地图走过去，点鱼池进入"><div class="map-family">${family()}</div><div class="map-tap-mark" hidden></div><div class="map-discovery" hidden></div><div class="pond-destination" aria-hidden="true">${foodTin(0)}<span>↓</span></div></div>`;
-    const map = root.querySelector('.direct-map'), mover = root.querySelector('.map-family');
-    let current = a.mapPosition || parkNodes[a.node || 0], arrival = null, activePointer = null;
-    const place = (p) => { mover.style.left=p[0]/10+'%'; mover.style.top=p[1]/6.2+'%'; };
+    stage().innerHTML =
+      parkArt(1) +
+      `<div class="map-overlay direct-map" role="button" tabindex="0" aria-label="点地图走过去，点鱼池进入"><div class="map-family">${family()}</div><div class="map-tap-mark" hidden></div><div class="map-discovery" hidden></div><div class="pond-destination" aria-hidden="true">${foodTin(0)}<span>↓</span></div></div>`;
+    const map = root.querySelector(".direct-map"),
+      mover = root.querySelector(".map-family");
+    let current = a.mapPosition || parkNodes[a.node || 0],
+      arrival = null,
+      activePointer = null;
+    const place = (p) => {
+      mover.style.left = p[0] / 10 + "%";
+      mover.style.top = p[1] / 6.2 + "%";
+    };
     place(current);
-    function go(x,y) {
-      if(locked) return;
+    function go(x, y) {
+      if (locked) return;
       clearTimeout(arrival);
-      const pond = ((x-820)/165)**2+((y-130)/100)**2 < 1;
-      const dest = pond ? [820,215] : [Math.max(65,Math.min(935,x)),Math.max(100,Math.min(565,y))];
-      const duration = Math.max(250,Math.min(1600,Math.hypot(dest[0]-current[0],dest[1]-current[1])*2));
-      mover.style.transitionDuration=duration+'ms';
-      mover.classList.toggle('face-left',dest[0]<current[0]); mover.classList.add('walking');
-      const mark=root.querySelector('.map-tap-mark'); mark.hidden=false; mark.style.left=dest[0]/10+'%';mark.style.top=dest[1]/6.2+'%';
-      current=dest; place(dest);
-      record('exploration',{action:'map_touch_destination',x:Math.round(x),y:Math.round(y),pond}); commit();
-      arrival=setTimeout(()=>{
-        if(dead) return;
-        mover.classList.remove('walking');mark.hidden=true;a.mapPosition=dest;commit();
-        if(pond) {a.node=0;next();}
-        else if(Math.hypot(dest[0]-135,dest[1]-165)<90) sound.effect('water');
-      },duration);
+      const pond = ((x - 820) / 165) ** 2 + ((y - 130) / 100) ** 2 < 1;
+      const dest = pond
+        ? [820, 215]
+        : [Math.max(65, Math.min(935, x)), Math.max(100, Math.min(565, y))];
+      const duration = Math.max(
+        250,
+        Math.min(
+          1600,
+          Math.hypot(dest[0] - current[0], dest[1] - current[1]) * 2,
+        ),
+      );
+      mover.style.transitionDuration = duration + "ms";
+      mover.classList.toggle("face-left", dest[0] < current[0]);
+      mover.classList.add("walking");
+      const mark = root.querySelector(".map-tap-mark");
+      mark.hidden = false;
+      mark.style.left = dest[0] / 10 + "%";
+      mark.style.top = dest[1] / 6.2 + "%";
+      current = dest;
+      place(dest);
+      record("exploration", {
+        action: "map_touch_destination",
+        x: Math.round(x),
+        y: Math.round(y),
+        pond,
+      });
+      commit();
+      arrival = setTimeout(() => {
+        if (dead) return;
+        mover.classList.remove("walking");
+        mark.hidden = true;
+        a.mapPosition = dest;
+        commit();
+        if (pond) {
+          a.node = 0;
+          next();
+        } else if (Math.hypot(dest[0] - 135, dest[1] - 165) < 90)
+          sound.effect("water");
+      }, duration);
     }
-    map.onpointerdown=e=>{if(activePointer!==null)return;activePointer={id:e.pointerId,x:e.clientX,y:e.clientY};map.setPointerCapture(e.pointerId);};
-    map.onpointerup=e=>{if(activePointer?.id!==e.pointerId)return;activePointer=null;const b=map.getBoundingClientRect();go((e.clientX-b.left)/b.width*1000,(e.clientY-b.top)/b.height*620);};
-    map.onpointercancel=()=>{activePointer=null;};
-    map.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(820,130);}};
-    cleanup=()=>{clearTimeout(arrival);};
+    map.onpointerdown = (e) => {
+      if (activePointer !== null) return;
+      activePointer = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      map.setPointerCapture(e.pointerId);
+    };
+    map.onpointerup = (e) => {
+      if (activePointer?.id !== e.pointerId) return;
+      activePointer = null;
+      const b = map.getBoundingClientRect();
+      go(
+        ((e.clientX - b.left) / b.width) * 1000,
+        ((e.clientY - b.top) / b.height) * 620,
+      );
+    };
+    map.onpointercancel = () => {
+      activePointer = null;
+    };
+    map.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        go(820, 130);
+      }
+    };
+    cleanup = () => {
+      clearTimeout(arrival);
+    };
     setLine("你来带路！想去哪里就点哪里。点点小鱼池，我们一起走过去。");
     // Visual guidance is a destination marker, never a directional control.
   }
@@ -226,16 +297,19 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
     stage().innerHTML = `<canvas class="pond-canvas"></canvas><div class="pond-bank"><div>${dog("bingo")}</div><div>${dog("bluey")}</div></div><div class="pond-label"><small>THE LITTLE POND</small><h2>${final ? "小鱼也来庆祝啦" : "把鱼食撒在哪里？"}</h2></div><div class="food-picker">${[0, 1].map((i) => `<button data-grain="${i}" aria-label="选择${i ? "鱼粮薄片" : "鱼粮颗粒"}" class="${a.choice % 2 === i ? "selected" : ""}">${foodTin(i)}<span class="food-selected" aria-hidden="true">✓</span></button>`).join("")}</div>${final ? '<div class="earned-badge">★ 小冒险完成 · 胡萝卜已入篮</div>' : ""}`;
     const chooseFood = (b) => {
       a.choice = +b.dataset.grain;
-      root.querySelectorAll('[data-grain]').forEach(x => {
-        x.classList.toggle('selected', x === b);
-        x.setAttribute('aria-pressed', String(x === b));
+      root.querySelectorAll("[data-grain]").forEach((x) => {
+        x.classList.toggle("selected", x === b);
+        x.setAttribute("aria-pressed", String(x === b));
       });
-      record('choice', {food:a.choice}); commit();
-      sound.effect('tap');
+      record("choice", { food: a.choice });
+      commit();
+      sound.effect("tap");
     };
-    root.querySelectorAll('[data-grain]').forEach(b => {
-      b.setAttribute('aria-pressed', String(a.choice % 2 === +b.dataset.grain));
-      b.onclick = e => { if(e.detail === 0) chooseFood(b); };
+    root.querySelectorAll("[data-grain]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(a.choice % 2 === +b.dataset.grain));
+      b.onclick = (e) => {
+        if (e.detail === 0) chooseFood(b);
+      };
     });
     let lastFeed = 0;
     const pond = mountPond(root.querySelector("canvas"), {
@@ -253,13 +327,18 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
         root.querySelector(".pond-bank").classList.add("toss");
       },
     });
-    const stopDrag = foodDrag(stage(), root.querySelector("canvas"), pond, chooseFood);
-    cleanup = () => { stopDrag(); pond.destroy(); };
+    const stopDrag = foodDrag(
+      stage(),
+      root.querySelector("canvas"),
+      pond,
+      chooseFood,
+    );
+    cleanup = () => {
+      stopDrag();
+      pond.destroy();
+    };
     actions(
-      button(
-        final ? "☾ 回月亮" : "去准备鱼食",
-        final ? "home-final" : "next",
-      ),
+      button(final ? "☾ 回月亮" : "去准备鱼食", final ? "home-final" : "next"),
     );
     bind("next", next);
     bind("home-final", async () => {
@@ -273,11 +352,22 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
   }
   function busScene(mode) {
     base("宾果的玩具巴士");
-    const q = r.questions[mode==='on'?0:1], initial=q.initial;
-    const amount=Math.abs(q.answer-q.initial), remaining=q.answer;
+    const q = r.questions[mode === "on" ? 0 : 1],
+      initial = q.initial;
+    const amount = Math.abs(q.answer - q.initial),
+      remaining = q.answer;
     stage().innerHTML =
       parkArt(2) +
-      `<div class="bus-stage">${busArt(initial)}</div><div class="bus-stop">${mode === "off" ? "森林站" : "花园站"}<i>BUS</i></div><button class="horn" data-world="horn" aria-label="按喇叭">♬</button><div class="passenger-queue">${mode === "on" ? Array.from({length:amount},(_,n)=>initial+n).map((i) => `<button data-passenger="${i}" aria-label="请乘客${i + 1}上车">${passenger(i)}</button>`).join("") : ""}</div><div class="roadline"></div>`;
+      `<div class="bus-stage">${busArt(initial)}</div><div class="bus-stop">${mode === "off" ? "森林站" : "花园站"}<i>BUS</i></div><button class="horn" data-world="horn" aria-label="按喇叭">♬</button><div class="passenger-queue">${
+        mode === "on"
+          ? Array.from({ length: amount }, (_, n) => initial + n)
+              .map(
+                (i) =>
+                  `<button data-passenger="${i}" aria-label="请乘客${i + 1}上车">${passenger(i)}</button>`,
+              )
+              .join("")
+          : ""
+      }</div><div class="roadline"></div>`;
     let moved = mode === "on" ? a.boarded || 0 : a.exited || 0;
     const update = () => {
       root.querySelector(".bus-stage").innerHTML = busArt(
@@ -416,7 +506,8 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
           : "我们一起看答案，再点准备好了。",
       );
     });
-    let stopDirect = () => {}, firstVisual = true;
+    let stopDirect = () => {},
+      firstVisual = true;
     cleanup = () => stopDirect();
     bind("confirm", submit);
     if (!d.presented) {
@@ -446,53 +537,87 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
       let markup = "";
       if (q.type === "split") {
         const left = q.initial - d.bowls.reduce((a, b) => a + b, 0);
-        const piece = (from) => `<span class="movable-serving" data-from="${from}">${food(r.level === 3 ? "cookie" : "pellet")}</span>`;
-        markup = `<div class="shared-tray" data-bowl="tray"><small>待分的小份</small><div>${Array.from({length:left},()=>piece('tray')).join('')}</div><b>${left}</b></div><div class="bowl-row">${d.bowls.map((n,i)=>`<div class="bowl-unit"><div class="bowl-owner">${dog(['bluey','bingo','dad'][i])}</div><button class="serving-bowl" data-bowl="${i}" data-add="${i}" aria-label="给第${i+1}个碗放一份">${Array.from({length:n},()=>piece(i)).join('')}<b>${n}</b></button></div>`).join('')}</div>`;
+        const piece = (from) =>
+          `<span class="movable-serving" data-from="${from}">${food(r.level === 3 ? "cookie" : "pellet")}</span>`;
+        markup = `<div class="shared-tray" data-bowl="tray"><small>待分的小份</small><div>${Array.from({ length: left }, () => piece("tray")).join("")}</div><b>${left}</b></div><div class="bowl-row">${d.bowls.map((n, i) => `<div class="bowl-unit"><div class="bowl-owner">${dog(["bluey", "bingo", "dad"][i])}</div><button class="serving-bowl" data-bowl="${i}" data-add="${i}" aria-label="给第${i + 1}个碗放一份">${Array.from({ length: n }, () => piece(i)).join("")}<b>${n}</b></button></div>`).join("")}</div>`;
       } else if (q.type === "fill") {
-        const item = (n) => r.level===2 ? passenger(n) : food();
-        markup = `<div class="target-note">准备 <b>${q.answer}</b> ${r.level === 2 ? "位乘客" : "小份"}</div><div class="fill-direct"><div class="count-tray" data-fill-target="plate">${Array.from({length:d.value},(_,n)=>`<span class="movable-serving" data-fill-source="plate">${item(n)}</span>`).join('')}<strong>${d.value}</strong></div><div class="fill-supply" data-fill-target="supply"><span class="supply-arrow" aria-hidden="true">←</span><button data-fill-source="supply" aria-label="拖一份到左边，也可以把左边的拖回来">${item(d.value)}</button></div></div>`;
+        const item = (n) => (r.level === 2 ? passenger(n) : food());
+        markup = `<div class="target-note">准备 <b>${q.answer}</b> ${r.level === 2 ? "位乘客" : "小份"}</div><div class="fill-direct"><div class="count-tray" data-fill-target="plate">${Array.from({ length: d.value }, (_, n) => `<span class="movable-serving" data-fill-source="plate">${item(n)}</span>`).join("")}<strong>${d.value}</strong></div><div class="fill-supply" data-fill-target="supply"><span class="supply-arrow" aria-hidden="true">←</span><button data-fill-source="supply" aria-label="拖一份到左边，也可以把左边的拖回来">${item(d.value)}</button></div></div>`;
       } else {
         markup =
           (q.type === "hidden"
             ? `<div class="hidden-still"><div class="total-note">一共 <b>${q.initial + q.answer}</b> 块</div><div class="visible-cookies">${Array.from({ length: q.initial }, () => food("cookie")).join("")}</div><div class="magic-cover ${d.hint >= 2 || d.solved ? "revealed" : ""}"><span>★</span><div>${Array.from({ length: q.answer }, () => food("cookie")).join("")}</div></div></div>`
-            : `<div class="number-context pictorial-math ${index===0?'addition':'subtraction'}">${index===1?`<div class="math-total">一共 <b>${q.initial}</b> 位</div>`:""}<div class="math-picture-group original"><b>${index===0?q.initial:""}</b><div>${Array.from({length:index===0?q.initial:q.answer},(_,n)=>`<button class="count-child" data-count-child="${n}" aria-label="点点第${n+1}位小朋友">${passenger(n)}</button>`).join('')}</div></div><strong class="math-sign">${index===0?'+':'➜'}</strong><div class="math-picture-group ${index===0?'joining':'leaving'}"><b>${Math.abs(q.answer-q.initial)}</b><div>${Array.from({length:Math.abs(q.answer-q.initial)},(_,n)=>`<button class="count-child" data-count-child="${n+q.initial}" aria-label="点点${index===0?'上车':'下车'}的小朋友">${passenger(n+q.initial)}</button>`).join('')}</div>${index===0?'':'<span class="bus-exit-picture" aria-hidden="true">➜ 🚏</span>'}</div></div>`) +
+            : `<div class="number-context pictorial-math ${index === 0 ? "addition" : "subtraction"}">${index === 1 ? `<div class="math-total">一共 <b>${q.initial}</b> 位</div>` : ""}<div class="math-picture-group original"><b>${index === 0 ? q.initial : ""}</b><div>${Array.from({ length: index === 0 ? q.initial : q.answer }, (_, n) => `<button class="count-child" data-count-child="${n}" aria-label="点点第${n + 1}位小朋友">${passenger(n)}</button>`).join("")}</div></div><strong class="math-sign">${index === 0 ? "+" : "➜"}</strong><div class="math-picture-group ${index === 0 ? "joining" : "leaving"}"><b>${Math.abs(q.answer - q.initial)}</b><div>${Array.from({ length: Math.abs(q.answer - q.initial) }, (_, n) => `<button class="count-child" data-count-child="${n + q.initial}" aria-label="点点${index === 0 ? "上车" : "下车"}的小朋友">${passenger(n + q.initial)}</button>`).join("")}</div>${index === 0 ? "" : '<span class="bus-exit-picture" aria-hidden="true">➜ 🚏</span>'}</div></div>`) +
           `<div class="number-strip">${Array.from({ length: 11 }, (_, n) => `<button data-number="${n}" class="${d.value === n ? "selected" : ""}" aria-label="${n}">${n}</button>`).join("")}</div>`;
       }
       if (d.hint === 1)
         markup += `<div class="visual-hint">${q.type === "split" ? "轮流给每个碗一份，再看看是不是一样多。" : q.type === "hidden" ? "看得见的，加上藏起来的，就是全部点心。" : q.type === "fill" ? `现在有 ${d.value}，准备到 ${q.answer}。` : `${Array.from({ length: q.answer }, (_, i) => passenger(i)).join("")}`}</div>`;
       if (d.hint >= 2)
-        markup += `<div class="visual-hint demonstration">一起看：${q.type === "split" ? Array(q.bowls).fill(q.answer).join(" + ") + ` = ${q.initial}` : q.type === "hidden" ? `${q.initial} + ${q.answer} = ${q.initial + q.answer}` : q.type === "fill" ? `${q.initial} + ${q.answer - q.initial} = ${q.answer}` : `${q.initial} ${index===0?"+":"−"} ${Math.abs(q.answer-q.initial)} = ${q.answer}`}<button data-demo>照着摆一摆</button></div>`;
+        markup += `<div class="visual-hint demonstration">一起看：${q.type === "split" ? Array(q.bowls).fill(q.answer).join(" + ") + ` = ${q.initial}` : q.type === "hidden" ? `${q.initial} + ${q.answer} = ${q.initial + q.answer}` : q.type === "fill" ? `${q.initial} + ${q.answer - q.initial} = ${q.answer}` : `${q.initial} ${index === 0 ? "+" : "−"} ${Math.abs(q.answer - q.initial)} = ${q.answer}`}<button data-demo>照着摆一摆</button></div>`;
       ws.classList.toggle("math-new", firstVisual);
       firstVisual = false;
       ws.innerHTML = markup;
-      ws.querySelectorAll('[data-count-child]').forEach(b=>b.onclick=()=>{
-        b.classList.toggle('counted');d.operations++;sound.effect('tap');
-        record('manipulation',{questionId:q.id,action:'touch_count_object',object:b.dataset.countChild});
-      });
-      if(q.type==='fill') stopDirect=directDrag(ws,{
-        source:'[data-fill-source]',target:'[data-fill-target]',disabled:()=>d.solved,
-        drop:(item,dest)=>{
-          const from=item.dataset.fillSource,to=dest.dataset.fillTarget;
-          if(from===to)return;
-          change(to==='plate'?'add':'remove');
-        }
-      });
-      if(q.type === 'split') stopDirect = directDrag(ws, {
-        source:'[data-from]', target:'[data-bowl]', disabled:()=>d.solved,
-        drop:(item,dest)=>{
-          const from=item.dataset.from,to=dest.dataset.bowl;
-          if(from===to)return;
-          if(from==='tray'&&q.initial<=d.bowls.reduce((x,y)=>x+y,0))return;
-          if(from!=='tray'&&d.bowls[+from]<=0)return;
-          if(from!=='tray')d.bowls[+from]--;
-          if(to!=='tray')d.bowls[+to]++;
-          d.operations++;
-          record('manipulation',{questionId:q.id,action:'drag_transfer',from,to,value:taskAnswer(q,d),hintLevel:d.hint});
-          sound.effect('pop');paint();commit();
-        }
-      });
+      ws.querySelectorAll("[data-count-child]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            b.classList.toggle("counted");
+            d.operations++;
+            sound.effect("tap");
+            record("manipulation", {
+              questionId: q.id,
+              action: "touch_count_object",
+              object: b.dataset.countChild,
+            });
+          }),
+      );
+      if (q.type === "fill")
+        stopDirect = directDrag(ws, {
+          source: "[data-fill-source]",
+          target: "[data-fill-target]",
+          disabled: () => d.solved,
+          drop: (item, dest) => {
+            const from = item.dataset.fillSource,
+              to = dest.dataset.fillTarget;
+            if (from === to) return;
+            change(to === "plate" ? "add" : "remove");
+          },
+        });
+      if (q.type === "split")
+        stopDirect = directDrag(ws, {
+          source: "[data-from]",
+          target: "[data-bowl]",
+          disabled: () => d.solved,
+          drop: (item, dest) => {
+            const from = item.dataset.from,
+              to = dest.dataset.bowl;
+            if (from === to) return;
+            if (
+              from === "tray" &&
+              q.initial <= d.bowls.reduce((x, y) => x + y, 0)
+            )
+              return;
+            if (from !== "tray" && d.bowls[+from] <= 0) return;
+            if (from !== "tray") d.bowls[+from]--;
+            if (to !== "tray") d.bowls[+to]++;
+            d.operations++;
+            record("manipulation", {
+              questionId: q.id,
+              action: "drag_transfer",
+              from,
+              to,
+              value: taskAnswer(q, d),
+              hintLevel: d.hint,
+            });
+            sound.effect("pop");
+            paint();
+            commit();
+          },
+        });
       ws.querySelectorAll("[data-add]").forEach(
-        (b) => (b.onclick = e => { if(!e.target.closest("[data-from]")) change("add", +b.dataset.add); }),
+        (b) =>
+          (b.onclick = (e) => {
+            if (!e.target.closest("[data-from]")) change("add", +b.dataset.add);
+          }),
       );
       ws.querySelectorAll("[data-remove]").forEach(
         (b) => (b.onclick = () => change("remove", +b.dataset.remove)),
@@ -530,8 +655,9 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
     }
     async function submit() {
       if (locked) return;
-      if ((q.type==='number'||q.type==='hidden') && d.value===null) {
-        speak('先数一数，再点你选的数字吧。');return;
+      if ((q.type === "number" || q.type === "hidden") && d.value === null) {
+        speak("先数一数，再点你选的数字吧。");
+        return;
       }
       if (d.solved) {
         await next();
@@ -556,7 +682,8 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
       locked = false;
       if (correct) {
         paint();
-        root.querySelector("[data-world=confirm]").innerHTML = actionArt("go") + "<span>继续故事</span>";
+        root.querySelector("[data-world=confirm]").innerHTML =
+          actionArt("go") + "<span>继续故事</span>";
         speak("准备好啦！我们继续出发吧。");
         sound.effect("sparkle");
         confetti();

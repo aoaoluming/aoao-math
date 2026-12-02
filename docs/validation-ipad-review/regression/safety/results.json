@@ -1,0 +1,96 @@
+{
+  "checks": [
+    [
+      4,
+      1,
+      "entry and replay audio"
+    ],
+    [
+      4,
+      3,
+      "entry and replay audio"
+    ],
+    [
+      4,
+      "pointercancel restores objects"
+    ],
+    [
+      4,
+      "second finger ignored, no math error or scroll"
+    ],
+    [
+      5,
+      1,
+      "entry and replay audio"
+    ],
+    [
+      5,
+      3,
+      "entry and replay audio"
+    ],
+    [
+      5,
+      "pointercancel restores objects"
+    ],
+    [
+      5,
+      "second finger ignored, no math error or scroll"
+    ],
+    [
+      6,
+      1,
+      "entry and replay audio"
+    ],
+    [
+      6,
+      3,
+      "entry and replay audio"
+    ],
+    [
+      6,
+      "pointercancel restores objects"
+    ],
+    [
+      6,
+      "second finger ignored, no math error or scroll"
+    ],
+    [
+      7,
+      1,
+      "entry and replay audio"
+    ],
+    [
+      7,
+      3,
+      "entry and replay audio"
+    ],
+    [
+      7,
+      "pointercancel restores objects"
+    ],
+    [
+      7,
+      "second finger ignored, no math error or scroll"
+    ],
+    [
+      8,
+      1,
+      "entry and replay audio"
+    ],
+    [
+      8,
+      3,
+      "entry and replay audio"
+    ],
+    [
+      8,
+      "pointercancel restores objects"
+    ],
+    [
+      8,
+      "second finger ignored, no math error or scroll"
+    ]
+  ],
+  "errors": [],
+  "scope": "emulated touch and requested local audio, not ear verification or iPad hardware"
+}

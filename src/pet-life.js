@@ -1,6 +1,15 @@
+import { carrotArt } from "./interaction-art.js";
 import { directDrag } from "./direct-drag.js";
 import * as sound from "./audio.js";
-export function mountPet(stage, { log = () => {}, onFeed = () => {}, canFeed = () => true, isFull = () => false } = {}) {
+export function mountPet(
+  stage,
+  {
+    log = () => {},
+    onFeed = () => {},
+    canFeed = () => true,
+    isFull = () => false,
+  } = {},
+) {
   const button = stage.querySelector(".rabbit-button");
   if (!button) return { destroy() {}, eat() {} };
   const art = button.querySelector("svg");
@@ -82,19 +91,36 @@ export function mountPet(stage, { log = () => {}, onFeed = () => {}, canFeed = (
     );
   }
   schedule();
-  const basket = document.createElement('button');
-  basket.className='pet-carrot-basket';basket.setAttribute('aria-label','把胡萝卜拖给月团团');
-  basket.innerHTML='<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M42 35Q18 10 26 8Q47 7 51 31Q54 4 68 10Q75 17 58 37" fill="#82ae72" stroke="#507d64" stroke-width="4"/><path d="M30 36Q52 22 72 42Q65 72 35 95Q27 66 30 36" fill="#ecaa65" stroke="#a87343" stroke-width="4"/><path d="M33 51L48 57M51 70L61 72" stroke="#c7894d" stroke-width="4"/><path d="M12 80H88L80 106H20Z" fill="#cba476" stroke="#8b7259" stroke-width="4"/></svg>';
+  const basket = document.createElement("button");
+  basket.className = "pet-carrot-basket";
+  basket.setAttribute("aria-label", "把胡萝卜拖给月团团");
+  basket.innerHTML =
+    '<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M42 35Q18 10 26 8Q47 7 51 31Q54 4 68 10Q75 17 58 37" fill="#82ae72" stroke="#507d64" stroke-width="4"/><path d="M30 36Q52 22 72 42Q65 72 35 95Q27 66 30 36" fill="#ecaa65" stroke="#a87343" stroke-width="4"/><path d="M33 51L48 57M51 70L61 72" stroke="#c7894d" stroke-width="4"/><path d="M12 80H88L80 106H20Z" fill="#cba476" stroke="#8b7259" stroke-width="4"/></svg>';
   stage.append(basket);
-  const guide=document.createElement('div');guide.className='pet-drag-guide';guide.setAttribute('aria-hidden','true');
-  guide.innerHTML='<svg viewBox="0 0 180 90"><path d="M170 80Q100 90 25 15M25 15L30 37M25 15L48 17" fill="none" stroke="#fff2cc" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round"/></svg>';
-  stage.append(guide);guide.hidden=isFull();
-  basket.classList.toggle("full",isFull());
-  const stopDrag=directDrag(stage,{source:'.pet-carrot-basket',target:'.rabbit-button',disabled:()=>feeding||!canFeed()||isFull(),drop:()=>onFeed(),tap:()=>onFeed()});
-  basket.onclick=e=>{if(e.detail===0)onFeed();};
+  const guide = document.createElement("div");
+  guide.className = "pet-drag-guide";
+  guide.setAttribute("aria-hidden", "true");
+  guide.innerHTML =
+    '<svg viewBox="0 0 180 90"><path d="M170 80Q100 90 25 15M25 15L30 37M25 15L48 17" fill="none" stroke="#fff2cc" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round"/></svg>';
+  stage.append(guide);
+  guide.hidden = isFull();
+  basket.classList.toggle("full", isFull());
+  const stopDrag = directDrag(stage, {
+    source: ".pet-carrot-basket",
+    ghostArt: carrotArt,
+    ghostClass: "pet-food-in-hand",
+    target: ".rabbit-button",
+    disabled: () => feeding || !canFeed() || isFull(),
+    drop: () => onFeed(),
+    tap: () => onFeed(),
+  });
+  basket.onclick = (e) => {
+    if (e.detail === 0) onFeed();
+  };
   return {
     eat() {
-      basket.classList.toggle("full",isFull());guide.hidden=true;
+      basket.classList.toggle("full", isFull());
+      guide.hidden = true;
       clearTimeout(timer);
       reset();
       feeding = true;
@@ -118,7 +144,9 @@ export function mountPet(stage, { log = () => {}, onFeed = () => {}, canFeed = (
     },
     destroy() {
       dead = true;
-      stopDrag();basket.remove();guide.remove();
+      stopDrag();
+      basket.remove();
+      guide.remove();
       clearTimeout(timer);
       clearTimeout(ambient);
       button.removeEventListener("click", touch);

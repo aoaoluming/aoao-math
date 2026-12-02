@@ -68,9 +68,7 @@ export function mountWorkshop(host, { state, record, save, ready }) {
     ghost.className = "part-in-hand";
     ghost.innerHTML = art(b.dataset.part, true);
     document.body.append(ghost);
-    const box = host
-      .querySelector(`[data-socket=${b.dataset.part}]`)
-      .getBoundingClientRect();
+    const box = b.getBoundingClientRect();
     ghost.style.width = box.width + "px";
     ghost.style.height = box.height + "px";
     held = { id: e.pointerId, part: b.dataset.part, ghost, b };
@@ -81,7 +79,11 @@ export function mountWorkshop(host, { state, record, save, ready }) {
   }
   function move(e) {
     if (held?.id !== e.pointerId) return;
-    held.ghost.style.left = e.clientX + "px";
+    held.ghost.style.left =
+      Math.max(
+        held.ghost.offsetWidth / 2 + 8,
+        Math.min(innerWidth - held.ghost.offsetWidth / 2 - 8, e.clientX),
+      ) + "px";
     held.ghost.style.top = e.clientY - 28 + "px";
   }
   async function end(e) {
@@ -117,6 +119,14 @@ export function mountWorkshop(host, { state, record, save, ready }) {
       h.b.animate(
         [{ transform: "translateY(-12px)" }, { transform: "translateY(0)" }],
         { duration: 300, easing: "ease-out" },
+      );
+      slot.animate(
+        [
+          { opacity: 0.25, filter: "drop-shadow(0 0 0 #e9bb72)" },
+          { opacity: 0.85, filter: "drop-shadow(0 0 12px #e9bb72)" },
+          { opacity: 0.25, filter: "drop-shadow(0 0 0 #e9bb72)" },
+        ],
+        { duration: 1400, iterations: 1 },
       );
       record("exploration", { action: "part_returned", part: h.part });
     }

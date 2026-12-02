@@ -4964,3 +4964,45 @@ canvas:focus-visible {
 .gesture-demo.catch::before {content:"";position:absolute;left:-35px;top:30px;width:125px;height:14px;border-left:5px solid #fff5d9;border-right:5px solid #fff5d9;border-top:5px solid #fff5d9;}
 .weekend-shell footer button[aria-label="摇铃提交答案"] svg{opacity:.65;}
 .weekend-shell footer button.has-action svg{opacity:1;}
+/* Neon whole-experience review: pictures carry navigation, words assist adults. */
+@media(min-width:1000px) and (orientation:landscape){
+ .home .level-card>div:first-child{padding-left:101px;padding-right:0;}
+ .home .level-card .level-art{left:4px;right:auto;top:8px;bottom:auto;width:105px;height:88px;}
+ .home .level-card .level-title{font-size:16px;}
+ .home .level-card .level-subtitle{font-size:10px;}
+ .home .level-no{letter-spacing:0;font-size:10px;}
+ .home .pet-name{bottom:-4px;z-index:5;background:#e5e4dc;padding:3px 10px;border-radius:12px;}
+}
+.home .party-link{display:inline-flex;align-items:center;gap:6px;}
+.home .party-link svg{width:43px;height:43px;}
+.speaker-portrait[role=button],.weekend-dad[role=button]{cursor:pointer;touch-action:manipulation;pointer-events:auto;}
+.world-header .round .action-picture{width:42px;height:42px;}
+.weekend-shell footer button[aria-label="提交摆好的答案"] svg{opacity:.55;}
+.weekend-shell footer button.has-action svg{opacity:1;}
+.weekend-shell .reward-carrots,.weekend-ending .reward-carrots{display:flex;align-items:center;justify-content:center;height:70px;gap:12px;}
+.weekend-ending .reward-carrots svg{width:52px!important;height:64px!important;}
+.weekend-ending .weekend-result-art{height:105px;}
+.pet-food-in-hand{background:transparent;padding:0;box-shadow:none;}
+.pet-stage .rabbit-button.drop-inviting{outline:none;filter:drop-shadow(0 0 12px #f7dd9b);}
+.pet-stage.is-dragging .bunny-mouth{opacity:0;}
+.pet-stage.is-dragging .bunny-mouth-open{opacity:1;}
+.pet-stage.is-dragging .pet-drag-guide{opacity:0;}
+.part-in-hand{transform:translate(-50%,-50%);}
+.compare-again .quantity-reference,.compare-again [data-hit=garden],.compare-again .weekend-objects>g:first-child{animation:compare-pulse 1.4s ease 2;}
+@keyframes compare-pulse{50%{filter:drop-shadow(0 0 9px #dfa95c);}}
+@media(max-height:700px){.weekend-ending>div:first-child{height:180px;}.weekend-ending>div:first-child svg:first-child{height:180px;width:132px;}.weekend-ending>div:first-child svg:last-child{height:120px;width:90px;}.weekend-ending h1{margin:12px 0;font-size:24px;}}
+/* Follow-up visual review: reserve picture space and use one submit state. */
+@media(orientation:landscape){
+ .home .level-card .level-art{transform:none;top:5px;height:88px;width:108px;}
+ .home .level-card .reward-chip{left:116px;right:10px;width:auto;}
+}
+.weekend-ending .weekend-result-art{height:110px;flex:none;margin:10px 0;align-items:center;}
+.weekend-ending .weekend-result-art svg{width:135px!important;height:110px!important;}
+.weekend-ending h1{margin:12px 0;}
+.weekend-shell button[aria-label="提交摆好的答案"]{opacity:1;background:#d4e5df;}
+.world-shell [data-world="confirm"]{background:#d4e5df;}
+.compare-again .quantity-reference,.compare-again .answer-container{animation:comparePulse .7s ease-in-out 3;}
+.steer-bus.rolling:before{content:"";position:absolute;left:-45px;top:52%;width:40px;height:30px;border-top:5px solid #f5e5bb;border-bottom:5px solid #f5e5bb;animation:roadTrail .3s alternate infinite;}
+@keyframes roadTrail{to{transform:translateX(-15px);opacity:.3;}}
+.weekend-shell footer button[aria-label="提交摆好的答案"] svg{opacity:1;}
+.steer-bus.rolling:before{border-color:#fff8dc;filter:drop-shadow(0 1px 1px #917859);}

@@ -2,7 +2,10 @@ import { busArt } from "./world-art.js";
 import * as sound from "./audio.js";
 
 // Logical coordinates stay fixed across landscape tablet sizes.
-export function mountDriving(host, { state, save, record, arrived, passengers = 6 }) {
+export function mountDriving(
+  host,
+  { state, save, record, arrived, passengers = 6 },
+) {
   const W = 1000,
     H = 600,
     finish = 4200;
@@ -12,7 +15,7 @@ export function mountDriving(host, { state, save, record, arrived, passengers = 
     <div class="steer-bus">${busArt(passengers)}</div>
     <div class="road-progress" aria-label="到站进度"><span>🏡</span><div><i></i></div><span>🌳</span></div>
     <div class="road-controls"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="27"/><circle cx="36" cy="36" r="8"/><path d="M10 29L29 34M43 34L62 29M36 44V63"/></svg><div class="steer-demo"><span>☝</span><b>↕</b></div><div class="road-touch-track"><span class="lane-dot lane-one"></span><span class="lane-dot lane-two"></span><span class="lane-dot lane-three"></span><i><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M25 7L30 2L35 7M25 53L30 58L35 53" fill="none" stroke="#426e70" stroke-width="4"/><rect x="8" y="16" width="44" height="28" rx="7" fill="#f0c680" stroke="#426e70" stroke-width="3"/><path d="M15 22H44V32H15Z" fill="#bddfe0"/><circle cx="18" cy="45" r="5" fill="#426e70"/><circle cx="42" cy="45" r="5" fill="#426e70"/></svg></i></div></div>
-    <button class="road-horn" aria-label="按喇叭"><svg viewBox="0 0 80 70" aria-hidden="true"><path d="M18 28H37L57 13V57L37 42H18Z"/><path d="M65 23Q77 35 65 47"/></svg></button>
+    <button class="road-horn" aria-label="按喇叭"><svg viewBox="0 0 80 70" aria-hidden="true"><circle cx="22" cy="42" r="14"/><path d="M35 37H46L61 18V54L46 43H35Z"/><path d="M67 25Q77 35 67 45"/></svg></button>
     <div class="road-splash" aria-hidden="true"></div>`;
   host.classList.add("driving-play");
   const canvas = host.querySelector("canvas"),
@@ -40,7 +43,12 @@ export function mountDriving(host, { state, save, record, arrived, passengers = 
   const clamp = (y) => Math.max(222, Math.min(432, y));
   function input(e) {
     if (pointer !== null || done || e.target.closest("button")) return;
-    pointer = { id: e.pointerId, y: e.clientY, busY: targetY, control:!!e.target.closest(".road-controls") };
+    pointer = {
+      id: e.pointerId,
+      y: e.clientY,
+      busY: targetY,
+      control: !!e.target.closest(".road-controls"),
+    };
     host.setPointerCapture(e.pointerId);
     lastInput = performance.now();
     running = true;
@@ -52,9 +60,11 @@ export function mountDriving(host, { state, save, record, arrived, passengers = 
     targetY = clamp(
       pointer.busY + ((e.clientY - pointer.y) / host.clientHeight) * H * 1.35,
     );
-    if(pointer.control) {
-      const box=host.querySelector('.road-touch-track').getBoundingClientRect();
-      targetY=clamp(222+(e.clientY-box.top)/box.height*210);
+    if (pointer.control) {
+      const box = host
+        .querySelector(".road-touch-track")
+        .getBoundingClientRect();
+      targetY = clamp(222 + ((e.clientY - box.top) / box.height) * 210);
     }
     lastInput = performance.now();
   }

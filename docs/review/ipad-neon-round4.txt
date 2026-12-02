@@ -1,0 +1,2 @@
+请继续纯视觉儿童体验复评。只读取 D:/work/aoao-math-review-runs/ipad-neon-20261202/round4/ 的PNG与experience.txt，禁止代码/CSS/测试/Claude分析。此轮对上轮P1-P5做定点复核，必须实际Read新图：apples-caught-1.png 至 apples-caught-5.png、21-apples-countable.png、26-truck-before.png、27-truck-loaded.png、29-truck-unloaded.png、22-wash-before.png、25-wash-retry.png、30-press-before.png、31-press-held.png、33-rope-before.png、38-wrong-answer.png、wrong-answer-clear-check.png。其余本轮画面也允许查看。
+按最多5项回复：上轮各问题解决/仍存/待观察及画面证据；如果还有直接阻碍操作的明显遮挡请具体指出，不为凑5项重复已解决项。声音、跟手、真实儿童兴趣仍只能待观察。模拟儿童评审不是儿童试玩；不读技术文件、不改文件。

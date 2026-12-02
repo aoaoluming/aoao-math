@@ -1,0 +1,13 @@
+{
+  "errors": [],
+  "completed": {
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1
+  },
+  "balance": 21,
+  "attempts": 20,
+  "pointerInput": "CDP touch only"
+}

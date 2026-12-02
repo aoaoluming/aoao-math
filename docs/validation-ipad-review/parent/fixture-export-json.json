@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-02T12:00:13.605Z",
+  "profileId": "acd069ff-1f0d-476e-b57e-c552dd710172",
+  "runs": {
+    "fixture-4": {
+      "id": "fixture-4",
+      "level": 4,
+      "step": 0,
+      "questions": [
+        {
+          "id": "A4-Q1",
+          "version": 1,
+          "variant": 7,
+          "type": "catch",
+          "tag": "数量关系",
+          "title": "苹果雨野餐",
+          "prompt": "爸爸要三个苹果，宾果要三个。一共接多少个？",
+          "answer": 6,
+          "initial": 0,
+          "bowls": 0,
+          "a": 3,
+          "b": 3
+        },
+        {
+          "id": "A4-Q2",
+          "version": 1,
+          "variant": 7,
+          "type": "catch",
+          "tag": "数量关系",
+          "title": "苹果雨野餐",
+          "prompt": "篮子里有四个苹果，准备到五个吧。",
+          "answer": 5,
+          "initial": 4,
+          "bowls": 0,
+          "a": 4,
+          "b": 1
+        }
+      ],
+      "startedAt": "2026-12-02T12:00:12.932Z",
+      "adventure": {
+        "version": 2,
+        "flowVersion": 3,
+        "beat": 0,
+        "node": 0,
+        "choice": 0,
+        "decor": [],
+        "tasks": {},
+        "rides": 0,
+        "exploration": 0
+      },
+      "settled": true,
+      "reward": 3,
+      "rewardKind": "first",
+      "finishedAt": "2026-12-02T12:00:12.933Z"
+    },
+    "fixture-5": {
+      "id": "fixture-5",
+      "level": 5,
+      "step": 0,
+      "questions": [
+        {
+          "id": "A5-Q1",
+          "version": 1,
+          "variant": 3,
+          "type": "wash",
+          "tag": "数量关系",
+          "title": "玩具洗澡日",
+          "prompt": "爸爸要洗两个玩具，宾果要洗两个。一共洗干净多少个？",
+          "answer": 4,
+          "initial": 8,
+          "bowls": 0,
+          "a": 2,
+          "b": 2
+        },
+        {
+          "id": "A5-Q2",
+          "version": 1,
+          "variant": 3,
+          "type": "wash",
+          "tag": "数量关系",
+          "title": "玩具洗澡日",
+          "prompt": "八个玩具，留下三个明天洗，今天洗干净其余的。",
+          "answer": 5,
+          "initial": 8,
+          "bowls": 0,
+          "a": 3,
+          "b": 3
+        }
+      ],
+      "startedAt": "2026-12-02T12:00:12.933Z",
+      "adventure": {
+        "version": 2,
+        "flowVersion": 3,
+        "beat": 0,
+        "node": 0,
+        "choice": 0,
+        "decor": [],
+        "tasks": {},
+        "rides": 0,
+        "exploration": 0
+      },
+      "settled": true,
+      "reward": 3,
+      "rewardKind": "first",
+      "finishedAt": "2026-12-02T12:00:12.933Z"
+    },
+    "fixture-6": {
+      "id": "fixture-6",
+      "level": 6,
+      "step": 0,
+      "questions": [
+        {
+          "id": "A6-Q1",
+          "version": 1,
+          "variant": 3,
+          "type": "truck",
+          "tag": "补足",
+          "title": "后院小工程",
+          "prompt": "花坛已经有两块积木，运来一些，补到四块吧。",
+          "answer": 4,
+          "initial": 2,
+          "bowls": 0,
+          "a": 2,
+          "b": 2
+        },
+        {
+          "id": "A6-Q2",
+          "version": 1,
+          "variant": 3,
+          "type": "truck",
+          "tag": "补足",
+          "title": "后院小工程",
+          "prompt": "花坛已经有三块积木，运来一些，补到七块吧。",
+          "answer": 7,
+          "initial": 3,
+          "bowls": 0,
+          "a": 3,
+          "b": 3
+        }
+      ],
+      "startedAt": "2026-12-02T12:00:12.933Z",
+      "adventure": {
+        "version": 2,
+        "flowVersion": 3,
+        "beat": 0,
+        "node": 0,
+        "choice": 0,
+        "decor": [],
+        "tasks": {},
+        "rides": 0,
+        "exploration": 0
+      },
+      "settled": true,
+      "reward": 4,
+      "rewardKind": "first",
+      "finishedAt": "2026-12-02T12:00:12.933Z"
+    },
+    "fixture-7": {
+      "id": "fixture-7",
+      "level": 7,
+      "step": 0,
+      "questions": [
+        {
+          "id": "A7-Q1",
+          "version": 1,
+          "variant": 1,
+          "type": "press",
+          "tag": "等量分配",
+          "title": "饼干分享工坊",
+          "prompt": "六份面团，做饼干分给两个盘子，每盘一样多。",
+          "answer": 3,
+          "initial": 6,
+          "bowls": 2,
+          "a": 3,
+          "b": 1
+        },
+        {
+          "id": "A7-Q2",
+          "version": 1,
+          "variant": 1,
+          "type": "press",
+          "tag": "等量分配",
+          "title": "饼干分享工坊",
+          "prompt": "九份面团，做饼干分给三个盘子，每盘一样多。",
+          "answer": 3,
+          "initial": 9,
+          "bowls": 3,
+          "a": 4,
+          "b": 2
+        }
+      ],
+      "startedAt": "2026-12-02T12:00:12.933Z",
+      "adventure": {
+        "version": 2,
+        "flowVersion": 3,
+        "beat": 0,
+        "node": 0,
+        "choice": 0,
+        "decor": [],
+        "tasks": {},
+        "rides": 0,
+        "exploration": 0
+      },
+      "settled": true,
+      "reward": 4,
+      "rewardKind": "first",
+      "finishedAt": "2026-12-02T12:00:12.933Z"
+    },
+    "fixture-8": {
+      "id": "fixture-8",
+      "level": 8,
+      "step": 0,
+      "questions": [
+        {
+          "id": "A8-Q1",
+          "version": 1,
+          "variant": 6,
+          "type": "rope",
+          "tag": "减法变化",
+          "title": "阳台绳子剧场",
+          "prompt": "挂着七只小熊，送三只到下面的软篮。绳子上留下其余的小熊。",
+          "answer": 4,
+          "initial": 7,
+          "bowls": 0,
+          "a": 2,
+          "b": 3
+        },
+        {
+          "id": "A8-Q2",
+          "version": 1,
+          "variant": 6,
+          "type": "rope",
+          "tag": "减法变化",
+          "title": "阳台绳子剧场",
+          "prompt": "挂着六只小熊，送一只到下面的软篮。绳子上留下其余的小熊。",
+          "answer": 5,
+          "initial": 6,
+          "bowls": 0,
+          "a": 3,
+          "b": 1
+        }
+      ],
+      "startedAt": "2026-12-02T12:00:12.933Z",
+      "adventure": {
+        "version": 2,
+        "flowVersion": 3,
+        "beat": 0,
+        "node": 0,
+        "choice": 0,
+        "decor": [],
+        "tasks": {},
+        "rides": 0,
+        "exploration": 0
+      },
+      "settled": true,
+      "reward": 4,
+      "rewardKind": "first",
+      "finishedAt": "2026-12-02T12:00:12.933Z"
+    }
+  },
+  "events": [
+    {
+      "id": "fixture-event-4",
+      "type": "attempt",
+      "at": "2026-12-02T12:00:12.932Z",
+      "runId": "fixture-4",
+      "level": 4,
+      "question": {
+        "id": "A4-Q1",
+        "version": 1,
+        "variant": 7,
+        "type": "catch",
+        "tag": "数量关系",
+        "title": "苹果雨野餐",
+        "prompt": "爸爸要三个苹果，宾果要三个。一共接多少个？",
+        "answer": 6,
+        "initial": 0,
+        "bowls": 0,
+        "a": 3,
+        "b": 3
+      },
+      "answer": 6,
+      "correct": true,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1234,
+      "draftSnapshot": {
+        "items": [],
+        "count": 0,
+        "load": 0,
+        "truckX": 260,
+        "basketX": 500,
+        "plates": [
+          0,
+          0
+        ],
+        "attempts": 0,
+        "operations": 0,
+        "solved": false,
+        "activeMs": 0
+      },
+      "outcome": "首次独立答对"
+    },
+    {
+      "id": "fixture-event-5",
+      "type": "attempt",
+      "at": "2026-12-02T12:00:12.933Z",
+      "runId": "fixture-5",
+      "level": 5,
+      "question": {
+        "id": "A5-Q1",
+        "version": 1,
+        "variant": 3,
+        "type": "wash",
+        "tag": "数量关系",
+        "title": "玩具洗澡日",
+        "prompt": "爸爸要洗两个玩具，宾果要洗两个。一共洗干净多少个？",
+        "answer": 4,
+        "initial": 8,
+        "bowls": 0,
+        "a": 2,
+        "b": 2
+      },
+      "answer": 4,
+      "correct": true,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1234,
+      "draftSnapshot": {
+        "items": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count": 0,
+        "load": 0,
+        "truckX": 260,
+        "basketX": 500,
+        "plates": [
+          0,
+          0
+        ],
+        "attempts": 0,
+        "operations": 0,
+        "solved": false,
+        "activeMs": 0
+      },
+      "outcome": "首次独立答对"
+    },
+    {
+      "id": "fixture-event-6",
+      "type": "attempt",
+      "at": "2026-12-02T12:00:12.933Z",
+      "runId": "fixture-6",
+      "level": 6,
+      "question": {
+        "id": "A6-Q1",
+        "version": 1,
+        "variant": 3,
+        "type": "truck",
+        "tag": "补足",
+        "title": "后院小工程",
+        "prompt": "花坛已经有两块积木，运来一些，补到四块吧。",
+        "answer": 4,
+        "initial": 2,
+        "bowls": 0,
+        "a": 2,
+        "b": 2
+      },
+      "answer": 4,
+      "correct": true,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1234,
+      "draftSnapshot": {
+        "items": [],
+        "count": 2,
+        "load": 0,
+        "truckX": 260,
+        "basketX": 500,
+        "plates": [
+          0,
+          0
+        ],
+        "attempts": 0,
+        "operations": 0,
+        "solved": false,
+        "activeMs": 0
+      },
+      "outcome": "首次独立答对"
+    },
+    {
+      "id": "fixture-event-7",
+      "type": "attempt",
+      "at": "2026-12-02T12:00:12.933Z",
+      "runId": "fixture-7",
+      "level": 7,
+      "question": {
+        "id": "A7-Q1",
+        "version": 1,
+        "variant": 1,
+        "type": "press",
+        "tag": "等量分配",
+        "title": "饼干分享工坊",
+        "prompt": "六份面团，做饼干分给两个盘子，每盘一样多。",
+        "answer": 3,
+        "initial": 6,
+        "bowls": 2,
+        "a": 3,
+        "b": 1
+      },
+      "answer": [
+        3,
+        3
+      ],
+      "correct": true,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1234,
+      "draftSnapshot": {
+        "items": [],
+        "count": 0,
+        "load": 0,
+        "truckX": 260,
+        "basketX": 500,
+        "plates": [
+          0,
+          0
+        ],
+        "attempts": 0,
+        "operations": 0,
+        "solved": false,
+        "activeMs": 0
+      },
+      "outcome": "首次独立答对"
+    },
+    {
+      "id": "fixture-event-8",
+      "type": "attempt",
+      "at": "2026-12-02T12:00:12.933Z",
+      "runId": "fixture-8",
+      "level": 8,
+      "question": {
+        "id": "A8-Q1",
+        "version": 1,
+        "variant": 6,
+        "type": "rope",
+        "tag": "减法变化",
+        "title": "阳台绳子剧场",
+        "prompt": "挂着七只小熊，送三只到下面的软篮。绳子上留下其余的小熊。",
+        "answer": 4,
+        "initial": 7,
+        "bowls": 0,
+        "a": 2,
+        "b": 3
+      },
+      "answer": 4,
+      "correct": true,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1234,
+      "draftSnapshot": {
+        "items": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count": 0,
+        "load": 0,
+        "truckX": 260,
+        "basketX": 500,
+        "plates": [
+          0,
+          0
+        ],
+        "attempts": 0,
+        "operations": 0,
+        "solved": false,
+        "activeMs": 0
+      },
+      "outcome": "首次独立答对"
+    }
+  ]
+}

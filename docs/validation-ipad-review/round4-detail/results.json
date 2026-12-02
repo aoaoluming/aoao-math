@@ -1,0 +1,15 @@
+{
+  "caughtCounts": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "stockDoesNotOverlapTruck": true,
+  "checkOpacityBeforeAfter": [
+    "1",
+    "1"
+  ],
+  "errors": []
+}

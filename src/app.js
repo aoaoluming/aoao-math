@@ -1,4 +1,6 @@
-import {mountWeekend,weekendCover} from './weekend.js';
+import { homeCover } from "./home-art.js";
+import { actionArt } from "./interaction-art.js";
+import { mountWeekend, weekendCover } from "./weekend.js";
 import {
   initial,
   uid,
@@ -153,7 +155,7 @@ function render() {
 function home() {
   rollDay(state);
   const p = state.pet;
-  return `<section class="home animate-in"><div class="stars"></div><header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button><button class="pill" data-act="parent-gate">家长</button></div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage"><div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button><span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><button class="party-link" data-act="party-menu">🎈 ${state.party && !state.party.finished ? "继续兔子聚会" : "兔子朋友来做客"}</button></div></section><section class="adventure"><div class="section-label"><h2>今天，去哪儿玩？</h2><span>八个小故事 · 自由选着玩</span></div>${levels.map((l) => `<button class="level-card ${l.color}" data-level="${l.id}"><div><span class="level-no">小冒险 0${l.id}</span><span class="level-title">${l.title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span><span class="level-subtitle">${state.active && run()?.level === l.id && !run().settled ? "继续上次的小冒险" : l.subtitle}</span></div><span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span><div class="level-art">${l.id>=4?weekendCover(l.id):character(l.character)}</div></button>`).join("")}</section></div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
+  return `<section class="home animate-in"><div class="stars"></div><header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button><button class="pill" data-act="parent-gate">家长</button></div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage"><div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button><span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><button class="party-link" data-act="party-menu">${actionArt("home")} ${state.party && !state.party.finished ? "继续兔子聚会" : "兔子朋友来做客"}</button></div></section><section class="adventure"><div class="section-label"><h2>今天，去哪儿玩？</h2><span>八个小故事 · 自由选着玩</span></div>${levels.map((l) => `<button class="level-card ${l.color}" data-level="${l.id}"><div><span class="level-no">小冒险 0${l.id}</span><span class="level-title">${l.title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span><span class="level-subtitle">${state.active && run()?.level === l.id && !run().settled ? "继续上次的小冒险" : l.subtitle}</span></div><span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span><div class="level-art">${homeCover(l.id)}</div></button>`).join("")}</section></div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
 }
 function top() {
   return `<header class="game-top"><button class="back" data-act="home" aria-label="保存并返回月亮">⌂</button><div class="game-name">${level().title}<small>布鲁伊家的周末 · 第 ${level().id} 个故事</small></div><div class="game-tools"><button class="icon-btn" data-act="repeat" aria-label="再听一遍">🔊</button><span class="pill" style="color:#997340">🥕 ${state.balance}</span></div></header>`;
@@ -234,7 +236,12 @@ async function startLevel(id) {
     id: uid(),
     level: id,
     step: 0,
-    questions: adventureQuestions(id, Object.values(state.runs).filter(x=>x.level===id).at(-1)?.questions || []),
+    questions: adventureQuestions(
+      id,
+      Object.values(state.runs)
+        .filter((x) => x.level === id)
+        .at(-1)?.questions || [],
+    ),
     startedAt: new Date().toISOString(),
     settled: false,
     adventure: newAdventure(id),
@@ -245,7 +252,7 @@ async function startLevel(id) {
   busy = false;
   view = "adventure";
   sound.stop();
-  destroyAdventure = (id>=4?mountWeekend:mountAdventure)(app, {
+  destroyAdventure = (id >= 4 ? mountWeekend : mountAdventure)(app, {
     run: r,
     save: persist,
     log: event,
@@ -755,9 +762,19 @@ async function boot() {
       if (entered) return;
       entered = true;
       if (e.type === "pointerup") {
-        const swallowClick = (click) => { click.preventDefault(); click.stopImmediatePropagation(); };
-        document.addEventListener("click", swallowClick, { capture: true, once: true });
-        document.addEventListener("pointerdown", () => document.removeEventListener("click", swallowClick, true), { capture: true, once: true });
+        const swallowClick = (click) => {
+          click.preventDefault();
+          click.stopImmediatePropagation();
+        };
+        document.addEventListener("click", swallowClick, {
+          capture: true,
+          once: true,
+        });
+        document.addEventListener(
+          "pointerdown",
+          () => document.removeEventListener("click", swallowClick, true),
+          { capture: true, once: true },
+        );
       }
       sound.unlock();
       w.remove();
@@ -778,7 +795,9 @@ async function boot() {
       welcomePointer = null;
       if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < 16) enter(e);
     });
-    w.addEventListener("pointercancel", () => { welcomePointer = null; });
+    w.addEventListener("pointercancel", () => {
+      welcomePointer = null;
+    });
     w.addEventListener("click", enter);
     w.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") enter(e);
