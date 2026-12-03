@@ -1,0 +1,600 @@
+import { actionArt, carrotArt, gestureHand } from "./interaction-art.js";
+import { dog } from "./art.js";
+import { mountDriving } from "./driving.js";
+import * as sound from "./audio.js";
+import {
+  bonusStories,
+  bonusDraft,
+  bonusAnswer,
+  fitCartridge,
+  tooBigLine,
+} from "./bonus-model.js";
+import {
+  at,
+  cellSize,
+  coverBonus,
+  fishArt,
+  fuelBar,
+  fuelTank,
+  fishBoard,
+  landscape,
+  magnetArt,
+} from "./bonus-art.js";
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const magnetHome = { x: 461, y: 148 };
+const tank = { x: 185, y: 346 };
+const rackX = 638;
+const rackY = (index) => 175 + 104 * index;
+const fishOrigins = [
+  [272, 253],
+  [397, 243],
+  [547, 241],
+  [652, 277],
+  [343, 360],
+  [487, 381],
+  [617, 369],
+];
+
+// Touch buttons commit on release. Chromium and iPad can omit a compatibility
+// click after a captured board drag, and may dispatch one on an ordinary tap.
+function onButton(button, action) {
+  let finger = null;
+  let justTapped = -Infinity;
+  button.onpointerdown = (e) => {
+    if (e.pointerType === "touch" && e.isPrimary)
+      finger = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  };
+  button.onpointercancel = () => {
+    finger = null;
+  };
+  button.onpointerup = (e) => {
+    if (finger?.id !== e.pointerId) return;
+    const p = finger;
+    finger = null;
+    if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 18) return;
+    justTapped = performance.now();
+    action();
+  };
+  button.onclick = (e) => {
+    if (!e.detail || performance.now() - justTapped > 500) action();
+  };
+}
+
+export function mountBonus(root, { run, save, log, home, complete }) {
+  const story = bonusStories[run.level];
+  const fuel = run.level === 9;
+  const state = (run.adventure.bonus ??= {
+    version: 1,
+    stage: 0,
+    drafts: {},
+    roads: {},
+  });
+  let board, held, countMark, roadCleanup, guideTimer, frame, lastPaint;
+  let destroyed = false,
+    advancing = false,
+    clock = 0;
+  const math = () => state.stage % 2 === 1;
+  const driving = () => fuel && !math();
+  const question = () => run.questions[Math.floor(state.stage / 2)];
+  const draft = () => (state.drafts[state.stage] ??= bonusDraft(question()));
+  const line = () =>
+    math() ? question().prompt : state.stage === 2 ? story.bridge : story.intro;
+  const finishControl = () => root.querySelector("[data-bonus=advance]");
+
+  function speak(words) {
+    root.querySelector(".weekend-line").textContent = words;
+    sound.say(words);
+  }
+
+  function flushClock() {
+    if (clock && state.stage < 4 && math() && !draft().solved)
+      draft().activeMs += performance.now() - clock;
+    clock =
+      !document.hidden && state.stage < 4 && math() ? performance.now() : 0;
+  }
+
+  function operation(name, effect) {
+    draft().operations++;
+    log("exploration", {
+      action: name,
+      questionId: math() ? question().id : null,
+      answer: bonusAnswer(question(), draft()),
+      beat: state.stage,
+    });
+    sound.effect(effect);
+    if (!math()) {
+      finishControl()?.classList.add("has-action");
+      finishControl()?.classList.remove("free-continue");
+    }
+    if (root.querySelector(".weekend-line"))
+      root.querySelector(".weekend-line").textContent = line();
+    save();
+  }
+
+  function mark(x, y) {
+    countMark = { x, y, until: performance.now() + 850 };
+    paint(performance.now());
+  }
+
+  function fuelScene() {
+    const q = question(),
+      d = draft();
+    const gapX = tank.x + q.initial * cellSize;
+    const cartridge = d.cartridge;
+    const installed =
+      cartridge !== null && !(held?.role === "installed" && held.moved)
+        ? at(
+            gapX,
+            tank.y,
+            `<g class="fuel-grab" data-bonus-hit="installed" data-index="${cartridge}">${fuelBar(q.sizes[cartridge])}<path d="M9 5V20M17 5V20" stroke="#69492e" stroke-width="3.5" stroke-linecap="round"/></g>`,
+          )
+        : "";
+    const slots = q.sizes
+      .map((size, i) =>
+        at(
+          rackX,
+          rackY(i),
+          i === cartridge ||
+            (held?.role === "can" && held.index === i && held.moved)
+            ? `<rect width="${size * cellSize}" height="50" rx="11" fill="#d7b89155" stroke="#bb9c76" stroke-width="3" stroke-dasharray="6 5"/>`
+            : `<g data-bonus-hit="can" data-index="${i}">${fuelBar(size)}</g>`,
+        ),
+      )
+      .join("");
+    let ghost = "";
+    if (held?.moved) {
+      const size = q.sizes[held.index];
+      const over = inTank(held.point);
+      const x = over
+        ? gapX
+        : clamp(held.point.x - held.grabX, 4, 996 - size * cellSize);
+      const y = over
+        ? tank.y - (size > q.capacity - q.initial ? 12 : 2)
+        : clamp(held.point.y - 42, 12, 480);
+      ghost = at(x, y, `<g class="bonus-ghost">${fuelBar(size)}</g>`);
+    }
+    return `<rect class="fuel-rack" x="618" y="138" width="328" height="322" rx="32" fill="#f0debb" stroke="#bcaa88" stroke-width="4"/>
+      <path d="M632 246h299m-299 104h299" stroke="#e0cba5" stroke-width="5"/>
+      ${fuelTank(q, tank, installed)}
+      ${slots}${ghost}`;
+  }
+
+  function fishPosition(index, t) {
+    const [x, y] =
+      fishOrigins[(index + question().variant) % fishOrigins.length];
+    const phase = index * 1.3 + question().variant * 0.8;
+    return {
+      x: x + Math.sin(t / 1450 + phase) * (math() ? 8 : 13),
+      y: y + Math.cos(t / 1700 + phase) * 10,
+    };
+  }
+
+  function fishScene(t) {
+    const q = question(),
+      d = draft();
+    let bucketRow = 0,
+      objects = "";
+    for (let i = 0; i < d.inBucket.length; i++) {
+      const inBucket = d.inBucket[i];
+      const position = inBucket
+        ? {
+            x: bucketRow >= 6 ? 862 : 824 + (bucketRow % 3) * 47,
+            y: 345 + Math.floor(bucketRow++ / 3) * 28,
+          }
+        : fishPosition(i, t);
+      if (held?.moved && held.fish === i) continue;
+      objects += `<g transform="translate(${position.x} ${position.y})"
+        data-bonus-hit="${inBucket ? "bucket-fish" : "pond-fish"}" data-index="${i}">
+        <ellipse cx="-6" cy="0" rx="39" ry="23" fill="transparent"/>
+        ${fishArt(0, 0, i, inBucket ? 0.63 : 1)}</g>`;
+    }
+    const p =
+      held?.role === "magnet" && held.moved
+        ? {
+            x: held.point.x,
+            y: held.point.y + held.magnetOffset,
+          }
+        : magnetHome;
+    const magnet = `<path d="M175 114Q${p.x - 60} ${Math.max(104, p.y - 135)} ${p.x} ${p.y - 27}" fill="none" stroke="#82694f" stroke-width="5" pointer-events="none"/>
+      ${at(p.x, p.y, `<g data-bonus-hit="magnet"><rect x="-46" y="-58" width="92" height="94" rx="19" fill="transparent"/><path d="M0-33V-24" stroke="#82694f" stroke-width="5" stroke-linecap="round"/>${magnetArt(0, 0)}</g>`)}`;
+    const ghost =
+      held?.moved && held.fish !== undefined
+        ? at(
+            held.point.x,
+            held.point.y +
+              (held.role === "magnet" ? 36 + held.magnetOffset : -38),
+            `<g class="bonus-ghost">${fishArt(0, 0, held.fish, 0.92)}</g>`,
+          )
+        : "";
+    return fishBoard(q, math()) + objects + magnet + ghost;
+  }
+
+  function paint(t) {
+    if (!board || driving() || destroyed) return;
+    const circle =
+      countMark?.until > t
+        ? `<circle class="bonus-ghost" cx="${countMark.x}" cy="${countMark.y}" r="29" fill="none" stroke="#fff1a0" stroke-width="5"/>`
+        : "";
+    board.querySelector(".bonus-objects").innerHTML =
+      (fuel ? fuelScene() : fishScene(t)) + circle;
+  }
+
+  function guide(mode = "start") {
+    clearTimeout(guideTimer);
+    if (!board || driving()) return;
+    board.querySelector(".bonus-guide").innerHTML = "";
+    if (draft().solved) return;
+    guideTimer = setTimeout(
+      () => {
+        if (held || !board || document.hidden) return;
+        const guideLayer = board.querySelector(".bonus-guide");
+        if (fuel) {
+          if (mode === "retry") {
+            const q = question();
+            const answer = bonusAnswer(q, draft());
+            guideLayer.innerHTML = Array.from(
+              { length: q.capacity - answer },
+              (_, i) =>
+                `<rect class="bonus-slot-flash" x="${tank.x + (answer + i) * cellSize + 3}" y="${tank.y + 4}" width="42" height="42" rx="8"/>`,
+            ).join("");
+          } else if (draft().cartridge === null) {
+            // Demonstrate the grab and direction without pointing to the answer.
+            guideLayer.innerHTML = gestureHand(
+              rackX + 22,
+              rackY(0) + 24,
+              -150,
+              58,
+            );
+          }
+        } else {
+          guideLayer.innerHTML = gestureHand(
+            magnetHome.x,
+            magnetHome.y,
+            -57,
+            91,
+          );
+        }
+      },
+      mode === "start" ? 2700 : 50,
+    );
+  }
+
+  function point(e) {
+    const box = board.getBoundingClientRect();
+    const scale = Math.min(box.width / 1000, box.height / 540);
+    return {
+      x: clamp(
+        (e.clientX - box.left - (box.width - 1000 * scale) / 2) / scale,
+        0,
+        1000,
+      ),
+      y: clamp(
+        (e.clientY - box.top - (box.height - 540 * scale) / 2) / scale,
+        0,
+        540,
+      ),
+    };
+  }
+
+  const inTank = ({ x, y }) => x >= 155 && x <= 540 && y >= 293 && y <= 431;
+  const inBucket = ({ x, y }) => x >= 767 && x <= 965 && y >= 286 && y <= 493;
+  const inPond = ({ x, y }) =>
+    ((x - 485) / 333) ** 2 + ((y - 305) / 196) ** 2 <= 1;
+
+  function down(e) {
+    if (held || advancing || draft().solved || e.button !== 0) return;
+    const target = e.target.closest("[data-bonus-hit]");
+    if (!target) return;
+    const p = point(e),
+      role = target.dataset.bonusHit,
+      index = Number(target.dataset.index);
+    clearTimeout(guideTimer);
+    countMark = null;
+    board.querySelector(".bonus-guide").innerHTML = "";
+    held = {
+      id: e.pointerId,
+      role,
+      index,
+      point: p,
+      start: p,
+      moved: false,
+      grabX:
+        role === "can"
+          ? p.x - rackX
+          : p.x - tank.x - question().initial * cellSize,
+      magnetOffset: role === "magnet" ? clamp(magnetHome.y - p.y, 0, 35) : 0,
+      fish: role === "bucket-fish" ? index : undefined,
+    };
+    board.setPointerCapture(e.pointerId);
+  }
+
+  function move(e) {
+    if (held?.id !== e.pointerId) return;
+    const p = point(e);
+    if (!held.moved && Math.hypot(p.x - held.start.x, p.y - held.start.y) < 12)
+      return;
+    if (!held.moved && held.role !== "pond-fish") sound.effect("pickup");
+    held.moved = true;
+    if (held.role === "magnet" && held.fish === undefined) {
+      const t = lastPaint || performance.now();
+      const dx = p.x - held.point.x,
+        dy = p.y - held.point.y;
+      const magnetY = held.point.y + held.magnetOffset;
+      const lengthSquared = dx ** 2 + dy ** 2;
+      const nearby = draft()
+        .inBucket.flatMap((stored, i) => {
+          if (stored) return [];
+          const fish = fishPosition(i, t);
+          const along = lengthSquared
+            ? clamp(
+                ((fish.x - held.point.x) * dx + (fish.y - magnetY) * dy) /
+                  lengthSquared,
+                0,
+                1,
+              )
+            : 0;
+          const distance = Math.hypot(
+            fish.x - held.point.x - along * dx,
+            fish.y - magnetY - along * dy,
+          );
+          return distance <= 43 ? [{ index: i, distance }] : [];
+        })
+        .sort((a, b) => a.distance - b.distance)[0];
+      if (nearby) {
+        held.fish = nearby.index;
+        sound.effect("pop");
+      }
+    }
+    held.point = p;
+    paint(performance.now());
+  }
+
+  function up(e) {
+    if (held?.id !== e.pointerId) return;
+    const drag = held,
+      p = point(e);
+    held = null;
+    if (!drag.moved) {
+      mark(p.x, p.y);
+      if (drag.role === "pond-fish") guide("tool");
+      return;
+    }
+    let guideMode = null,
+      rejected = null;
+    if (fuel) {
+      if (drag.role === "can" && inTank(p)) {
+        if (fitCartridge(question(), draft(), drag.index))
+          operation("fuel_load", "place");
+        else {
+          guideMode = "retry";
+          rejected = drag.index;
+          speak(tooBigLine);
+        }
+      } else if (
+        drag.role === "installed" &&
+        !inTank(p) &&
+        p.x > 550 &&
+        fitCartridge(question(), draft(), null)
+      )
+        operation("fuel_return", "return");
+    } else if (
+      drag.role === "magnet" &&
+      drag.fish !== undefined &&
+      inBucket(p)
+    ) {
+      draft().inBucket[drag.fish] = true;
+      operation("magnet_catch", "water");
+    } else if (drag.role === "bucket-fish" && inPond(p)) {
+      draft().inBucket[drag.index] = false;
+      operation("magnet_return", "return");
+    }
+    if (guideMode) {
+      sound.effect("return");
+      guide(guideMode);
+    }
+    paint(performance.now());
+    if (rejected !== null) {
+      const rackBlock = board.querySelector(
+        `[data-bonus-hit="can"][data-index="${rejected}"]`,
+      );
+      const gapX = tank.x + question().initial * cellSize;
+      rackBlock?.animate(
+        [
+          {
+            transform: `translate(${gapX - rackX}px,${tank.y - 12 - rackY(rejected)}px)`,
+          },
+          { transform: "translate(0, -5px)", offset: 0.8 },
+          { transform: "translate(0, 0)" },
+        ],
+        { duration: 310, easing: "ease-out" },
+      );
+    }
+  }
+
+  function cancel(e) {
+    if (held?.id !== e.pointerId) return;
+    held = null;
+    paint(performance.now());
+  }
+
+  function tick(t) {
+    if (!advancing && !document.hidden && t - lastPaint > 33) {
+      lastPaint = t;
+      if (countMark?.until <= t) {
+        countMark = null;
+        paint(t);
+      } else if (!fuel) {
+        for (const fish of board.querySelectorAll(
+          '[data-bonus-hit="pond-fish"]',
+        )) {
+          const { x, y } = fishPosition(Number(fish.dataset.index), t);
+          fish.setAttribute("transform", `translate(${x} ${y})`);
+        }
+      }
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  function clearStage() {
+    clearTimeout(guideTimer);
+    cancelAnimationFrame(frame);
+    roadCleanup?.();
+    roadCleanup = null;
+    board = held = countMark = null;
+  }
+
+  async function next() {
+    if (advancing || destroyed) return;
+    advancing = true;
+    flushClock();
+    state.stage++;
+    run.step = Math.min(1, Math.floor(state.stage / 2));
+    if ((await save()) && !destroyed) {
+      advancing = false;
+      show();
+    }
+  }
+
+  async function submit() {
+    if (advancing || held) return;
+    if (!math() || draft().solved) return next();
+    advancing = true;
+    const q = question(),
+      d = draft(),
+      answer = bonusAnswer(q, d);
+    flushClock();
+    d.attempts++;
+    d.solved = answer === q.answer;
+    log("attempt", {
+      question: q,
+      answer,
+      correct: d.solved,
+      attemptNumber: d.attempts,
+      hintLevel: 0,
+      hintAvailable: false,
+      feedbackGiven: !!d.feedbackGiven,
+      activeMs: Math.round(d.activeMs),
+      draftSnapshot: structuredClone(d),
+      strategy: "场景实物操作",
+      beat: state.stage,
+      outcome: !d.solved
+        ? "尚未答对"
+        : d.attempts === 1
+          ? "首次独立答对"
+          : "独立重试后答对",
+    });
+    if (!d.solved) d.feedbackGiven = true;
+    if (!(await save()) || destroyed) return;
+    advancing = false;
+    if (d.solved) {
+      finishControl().innerHTML = actionArt("go");
+      finishControl().ariaLabel = "继续故事";
+      speak("准备好啦！点小脚印，继续出发吧。");
+      sound.effect("sparkle");
+      root.querySelector(".weekend-stage").classList.add("scene-ready");
+    } else {
+      speak("还可以调整。再听一遍，摆好以后点绿色对勾。");
+      if (fuel) guide("retry");
+      const stage = root.querySelector(".weekend-stage");
+      stage.classList.remove("compare-again");
+      requestAnimationFrame(() => stage.classList.add("compare-again"));
+    }
+  }
+
+  async function ending() {
+    if (!run.settled && !(await complete())) return;
+    if (destroyed) return;
+    root.innerHTML = `<section class="weekend-ending"><div>${dog("dad")}${dog("bingo")}</div>
+      <h1>${story.ending}</h1><div class="weekend-result-art">${coverBonus(run.level)}</div>
+      <div class="reward-carrots" aria-label="获得${run.reward}根胡萝卜">${Array.from({ length: run.reward }, carrotArt).join("")}</div>
+      <button data-bonus="home">${actionArt("home")}回家看看月团团</button></section>`;
+    onButton(root.querySelector("button"), home);
+    sound.say(story.ending);
+  }
+
+  function show() {
+    clearStage();
+    if (state.stage >= 4) {
+      ending();
+      return;
+    }
+    const road = driving(),
+      isMath = math(),
+      solved = !road && draft().solved;
+    root.innerHTML = `<section class="weekend-shell bonus-shell">
+      <header><button data-bonus="home" aria-label="回家">${actionArt("home")}</button><h1>${story.title}</h1>
+        <div class="weekend-progress">${[0, 1, 2, 3].map((i) => `<i class="${i <= state.stage ? "lit" : ""}"></i>`).join("")}</div>
+        <button data-bonus="repeat" aria-label="重听">${actionArt("listen")}</button></header>
+      <div class="weekend-stage bonus-stage" data-stage="${state.stage}">
+        ${
+          road
+            ? ""
+            : `<svg class="weekend-board" viewBox="0 0 1000 540">${landscape(!fuel)}<g class="bonus-objects"></g><g class="bonus-guide"></g></svg>
+          <div class="weekend-dad">${dog("dad")}</div>`
+        }
+      </div>
+      <footer><p class="weekend-line"></p>${road ? "" : `<button data-bonus="advance" aria-label="${isMath && !solved ? "提交摆好的答案" : "继续故事"}" class="${isMath || draft().operations ? "has-action" : "free-continue"}">${actionArt(isMath && !solved ? "confirm" : "go")}</button>`}</footer></section>`;
+    onButton(root.querySelector("[data-bonus=home]"), async () => {
+      if (advancing) return;
+      held = null;
+      flushClock();
+      if ((await save()) && !destroyed) home();
+    });
+    const repeat = () => speak(line());
+    onButton(root.querySelector("[data-bonus=repeat]"), repeat);
+    if (road) {
+      roadCleanup = mountDriving(root.querySelector(".bonus-stage"), {
+        state: (state.roads[state.stage] ??= {}),
+        save,
+        record: log,
+        arrived: next,
+        distanceToStop: state.stage === 0 ? 1170 : 1430,
+        routeOffset: question().variant + state.stage,
+      });
+    } else {
+      board = root.querySelector(".weekend-board");
+      const speaker = root.querySelector(".weekend-dad");
+      onButton(speaker, repeat);
+      speaker.tabIndex = 0;
+      speaker.setAttribute("role", "button");
+      speaker.setAttribute("aria-label", "点爸爸再听一遍");
+      speaker.onkeydown = (e) => {
+        if (!["Enter", " "].includes(e.key)) return;
+        e.preventDefault();
+        repeat();
+      };
+      onButton(finishControl(), submit);
+      board.addEventListener("pointerdown", down);
+      board.addEventListener("pointermove", move);
+      board.addEventListener("pointerup", up);
+      board.addEventListener("pointercancel", cancel);
+      board.addEventListener("lostpointercapture", cancel);
+      lastPaint = performance.now();
+      paint(lastPaint);
+      frame = requestAnimationFrame(tick);
+      guide();
+      save();
+    }
+    flushClock();
+    if (solved) speak("准备好啦！点小脚印，继续出发吧。");
+    else repeat();
+  }
+
+  function suspend() {
+    flushClock();
+    held = null;
+    save();
+  }
+  window.addEventListener("pagehide", suspend);
+  document.addEventListener("visibilitychange", suspend);
+  show();
+  return () => {
+    flushClock();
+    destroyed = true;
+    clearStage();
+    sound.stop();
+    window.removeEventListener("pagehide", suspend);
+    document.removeEventListener("visibilitychange", suspend);
+  };
+}

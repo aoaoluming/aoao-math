@@ -5006,3 +5006,39 @@ canvas:focus-visible {
 @keyframes roadTrail{to{transform:translateX(-15px);opacity:.3;}}
 .weekend-shell footer button[aria-label="提交摆好的答案"] svg{opacity:1;}
 .steer-bus.rolling:before{border-color:#fff8dc;filter:drop-shadow(0 1px 1px #917859);}
+
+.home .section-label { display:flex; align-items:center; justify-content:space-between; }
+.home .adventure-page svg { width:46px; height:33px; }
+.bonus-ghost, .bonus-guide { pointer-events:none; }
+.bonus-ghost { filter:drop-shadow(0 4px 3px #62514066); }
+.bonus-gesture { animation:bonus-demo 1.2s ease-in-out 2 both; }
+@keyframes bonus-demo {
+  0% {opacity:0;}
+  18% {opacity:1;transform:translate(0,0);}
+  75% {opacity:1;transform:translate(var(--guide-x),var(--guide-y));}
+  100% {opacity:0;transform:translate(var(--guide-x),var(--guide-y));}
+}
+.bonus-stage .weekend-dad {left:1%; max-width:11%;}
+.bonus-stage.driving-play {touch-action:none;}
+.bonus-stage .road-horn {min-width:0;min-height:0;}
+
+.gesture-demo.press {top:40%;left:32%;animation:weekend-press 2s ease-in-out 2;}
+
+.home .adventure-page {touch-action:manipulation;border-radius:17px;display:inline-flex;align-items:center;gap:4px;justify-content:center;width:102px;min-height:46px;margin:0 max(18px,14%) 0 auto;border:2px solid #fff0bf;background:#eac37f;color:#384f62;box-shadow:0 3px 0 #303e59;}
+.home .adventure-page span.adventure-page-dots {display:inline-flex;gap:7px;margin-right:9px;}
+.adventure-page-dots i {width:10px;height:10px;border:2px solid currentColor;border-radius:50%;}
+.adventure-page-dots i.current {background:currentColor;}
+.bonus-shell footer button.free-continue {background:#e7dfcb;color:#536b65;box-shadow:0 4px 0 #c4b797;}
+.compare-again .fuel-rack {animation:comparePulse .7s ease-in-out 2;}
+.mud-target {fill:none;stroke:#fff0bb;stroke-width:6;stroke-dasharray:8 7;pointer-events:none;}
+
+.fuel-grab {filter:drop-shadow(0 2px 1px #78523266);}
+.bonus-slot-flash {animation:bonus-slot 1s ease-in-out 2 both;fill:#f5cc74;fill-opacity:.65;stroke:#996737;stroke-width:4;stroke-dasharray:4 4;}
+@keyframes bonus-slot {0%,100%{opacity:.5}50%{opacity:1}}
+
+.press-demo-ring {stroke-dasharray:100;animation:press-demo-fill 2s ease-in-out 2 both;}
+@keyframes press-demo-fill {
+  0%,14% {stroke-dashoffset:97;}
+  65%,87% {stroke-dashoffset:0;}
+  100% {stroke-dashoffset:97;}
+}

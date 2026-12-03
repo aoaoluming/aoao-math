@@ -1,3 +1,5 @@
+import { bonusStories } from "./bonus-model.js";
+
 export const levels = [
   {
     id: 1,
@@ -55,6 +57,9 @@ levels.push(...[
   ['饼干分享工坊','压出饼干 · 分享给家人','bluey'],
   ['阳台绳子剧场','划断绳子 · 小熊落软篮','bingo'],
 ].map(([title,subtitle,character],i)=>({id:i+4,title,subtitle,character,color:['peach','mint','lavender'][i%3],ending:'全家一起准备好啦！'})));
+levels.push(...Object.entries(bonusStories).map(([id, story]) => ({
+  id: Number(id), ...story, color: id === "9" ? "peach" : "mint",
+})));
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 export function questions(level) {
   let n = pick([5, 6, 7]),

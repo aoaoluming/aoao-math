@@ -5,9 +5,15 @@ import {
   weekendBridges,
   weekendEndings,
 } from "../src/weekend-model.js";
+import { bonusStories, bonusVariants, tooBigLine } from "../src/bonus-model.js";
 const path = "assets/audio/lines.json";
 const lines = JSON.parse(fs.readFileSync(path, "utf8"));
 lines.push(
+  tooBigLine,
+  ...Object.entries(bonusStories).flatMap(([level, story]) => [
+    story.intro, story.bridge, story.ending,
+    ...bonusVariants(Number(level)).flat().map((q) => q.prompt),
+  ]),
   ...weekendIntros,
   ...weekendBridges,
   ...weekendEndings,

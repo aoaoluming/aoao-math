@@ -1,5 +1,8 @@
+import { coverBonus } from "./bonus-art.js";
+import { bonusStories } from "./bonus-model.js";
 import { weekendCover } from "./weekend.js";
 export function homeCover(level) {
+  if (bonusStories[level]) return coverBonus(level);
   if (level >= 4) return weekendCover(level);
   const art =
     level === 1

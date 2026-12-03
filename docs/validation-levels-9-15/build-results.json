@@ -1,0 +1,18 @@
+[
+  {
+    "artifact": "dist",
+    "levels": [
+      9,
+      15
+    ],
+    "errors": []
+  },
+  {
+    "artifact": "release",
+    "levels": [
+      9,
+      15
+    ],
+    "errors": []
+  }
+]

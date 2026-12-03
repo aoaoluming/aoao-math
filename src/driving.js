@@ -4,11 +4,11 @@ import * as sound from "./audio.js";
 // Logical coordinates stay fixed across landscape tablet sizes.
 export function mountDriving(
   host,
-  { state, save, record, arrived, passengers = 6 },
+  { state, save, record, arrived, passengers = 6, distanceToStop = 4200, routeOffset = 0 },
 ) {
   const W = 1000,
     H = 600,
-    finish = 4200;
+    finish = distanceToStop;
   state.roadTrip ??= { distance: 0, y: 330, bumps: 0 };
   const trip = state.roadTrip;
   host.innerHTML = `<canvas class="road-canvas" aria-label="公路、水洼和路障"></canvas>
@@ -151,7 +151,7 @@ export function mountDriving(
       const travel = -250 + i * 240,
         x = 1000 - (trip.distance - travel);
       if (x < -80 || x > 1100) continue;
-      const lane = [0, 2, 1, 0, 1, 2, 0, 2][i % 8],
+      const lane = [0, 2, 1, 0, 1, 2, 0, 2][(i + routeOffset) % 8],
         y = 230 + lane * 100,
         puddle = i % 3 !== 1;
       if (puddle) {
