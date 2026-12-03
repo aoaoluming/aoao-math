@@ -1,0 +1,8 @@
+{
+  "source": "isolated synthetic fixtures, not child data",
+  "jsonEvents": 5,
+  "csvRows": 5,
+  "backupBalance": 21,
+  "filterLevels": 15,
+  "backupImport": "passed with automatic previous-save download"
+}

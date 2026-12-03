@@ -21,6 +21,24 @@ import {
   magnetArt,
 } from "./bonus-art.js";
 
+import {
+  homeWorkshopStories,
+  workshopAnswer,
+  workshopCorrect,
+  workshopDraft,
+} from "./workshop-model.js";
+import {
+  animationFor,
+  toolStart,
+  workshopCover,
+  workshopScene,
+} from "./workshop-art.js";
+import {
+  beginWorkshop,
+  moveWorkshop,
+  releaseWorkshop,
+} from "./workshop-play.js";
+
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const magnetHome = { x: 461, y: 148 };
 const tank = { x: 185, y: 346 };
@@ -64,23 +82,30 @@ function onButton(button, action) {
 export function mountBonus(root, { run, save, log, home, complete }) {
   const story = bonusStories[run.level];
   const fuel = run.level === 9;
+  const workshop = !!homeWorkshopStories[run.level];
   const state = (run.adventure.bonus ??= {
     version: 1,
     stage: 0,
     drafts: {},
     roads: {},
   });
-  let board, held, countMark, roadCleanup, guideTimer, frame, lastPaint;
+  let board, held, countMark, motion, roadCleanup, guideTimer, frame, lastPaint;
   let destroyed = false,
     advancing = false,
     clock = 0;
   const math = () => state.stage % 2 === 1;
   const driving = () => fuel && !math();
   const question = () => run.questions[Math.floor(state.stage / 2)];
-  const draft = () => (state.drafts[state.stage] ??= bonusDraft(question()));
+  const draft = () =>
+    (state.drafts[state.stage] ??= workshop
+      ? workshopDraft(question(), state.stage)
+      : bonusDraft(question()));
+  const currentAnswer = () =>
+    workshop ? workshopAnswer(draft()) : bonusAnswer(question(), draft());
   const line = () =>
     math() ? question().prompt : state.stage === 2 ? story.bridge : story.intro;
   const finishControl = () => root.querySelector("[data-bonus=advance]");
+  const repeatControl = () => root.querySelector("[data-bonus=repeat]");
 
   function speak(words) {
     root.querySelector(".weekend-line").textContent = words;
@@ -96,10 +121,14 @@ export function mountBonus(root, { run, save, log, home, complete }) {
 
   function operation(name, effect) {
     draft().operations++;
+    if (workshop) {
+      repeatControl()?.classList.remove("workshop-rehear");
+      root.querySelector(".bonus-stage")?.classList.remove("workshop-retry");
+    }
     log("exploration", {
       action: name,
       questionId: math() ? question().id : null,
-      answer: bonusAnswer(question(), draft()),
+      answer: currentAnswer(),
       beat: state.stage,
     });
     sound.effect(effect);
@@ -216,8 +245,45 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       countMark?.until > t
         ? `<circle class="bonus-ghost" cx="${countMark.x}" cy="${countMark.y}" r="29" fill="none" stroke="#fff1a0" stroke-width="5"/>`
         : "";
-    board.querySelector(".bonus-objects").innerHTML =
-      (fuel ? fuelScene() : fishScene(t)) + circle;
+    board.querySelector(".bonus-objects").innerHTML = workshop
+      ? workshopScene(question(), draft(), {
+          held,
+          math: math(),
+          mark: countMark?.until > t ? countMark : null,
+        })
+      : (fuel ? fuelScene() : fishScene(t)) + circle;
+    if (workshop && motion && t < motion.start + motion.duration) {
+      const target = board.querySelector(
+        `[data-workshop="item"][data-index="${motion.index}"]`,
+      );
+      const frames = animationFor(question(), draft(), motion);
+      if (target && frames.length) {
+        target.style.pointerEvents = "none";
+        const animation = target.animate(frames, {
+          duration: motion.duration,
+          easing: "ease-out",
+        });
+        animation.currentTime = Math.max(0, t - motion.start);
+        animation.onfinish = () => {
+          target.style.pointerEvents = "";
+        };
+      }
+      if (motion.name === "delivery_unload") {
+        const bed = board.querySelector('[data-workshop="tip"]');
+        if (bed) {
+          bed.style.transformOrigin = `${draft().truckX + 51}px 439px`;
+          const tip = bed.animate(
+            [
+              { transform: "rotate(-2deg)" },
+              { transform: "rotate(26deg)", offset: 0.34 },
+              { transform: "rotate(0deg)" },
+            ],
+            { duration: motion.duration, easing: "ease-in-out" },
+          );
+          tip.currentTime = Math.max(0, t - motion.start);
+        }
+      }
+    }
   }
 
   function guide(mode = "start") {
@@ -229,7 +295,10 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       () => {
         if (held || !board || document.hidden) return;
         const guideLayer = board.querySelector(".bonus-guide");
-        if (fuel) {
+        if (workshop) {
+          const cue = toolStart(question(), draft());
+          if (cue) guideLayer.innerHTML = gestureHand(...cue);
+        } else if (fuel) {
           if (mode === "retry") {
             const q = question();
             const answer = bonusAnswer(q, draft());
@@ -284,7 +353,9 @@ export function mountBonus(root, { run, save, log, home, complete }) {
 
   function down(e) {
     if (held || advancing || draft().solved || e.button !== 0) return;
-    const target = e.target.closest("[data-bonus-hit]");
+    const target = e.target.closest(
+      workshop ? "[data-workshop]" : "[data-bonus-hit]",
+    );
     if (!target) return;
     const p = point(e),
       role = target.dataset.bonusHit,
@@ -292,6 +363,14 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     clearTimeout(guideTimer);
     countMark = null;
     board.querySelector(".bonus-guide").innerHTML = "";
+    if (workshop) {
+      held = beginWorkshop(question(), e, p, target);
+      if (held) {
+        motion = null;
+        board.setPointerCapture(e.pointerId);
+      }
+      return;
+    }
     held = {
       id: e.pointerId,
       role,
@@ -312,6 +391,20 @@ export function mountBonus(root, { run, save, log, home, complete }) {
   function move(e) {
     if (held?.id !== e.pointerId) return;
     const p = point(e);
+    if (workshop) {
+      const moved = held.moved,
+        previous = held.point,
+        stampCount = held.stamped?.size;
+      moveWorkshop(question(), draft(), held, p);
+      if (held.moved && Math.hypot(p.x - previous.x, p.y - previous.y) > 7) {
+        if (held.role === "truck") sound.effect("roll");
+        if (held.role === "lift") sound.effect("slide");
+      }
+      if (held.moved && !moved) sound.effect("pickup");
+      if (held.stamped?.size > stampCount) sound.effect("press");
+      if (held.moved) paint(performance.now());
+      return;
+    }
     if (!held.moved && Math.hypot(p.x - held.start.x, p.y - held.start.y) < 12)
       return;
     if (!held.moved && held.role !== "pond-fish") sound.effect("pickup");
@@ -355,6 +448,17 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     const drag = held,
       p = point(e);
     held = null;
+    if (workshop) {
+      const result = releaseWorkshop(question(), draft(), drag, p);
+      if (result) {
+        motion = result.motion;
+        operation(result.name, result.effect);
+      } else if (drag.role === "item" && !drag.moved) mark(p.x, p.y);
+      else if (drag.moved) sound.effect("return");
+      paint(performance.now());
+      if (!math() || !result) guide();
+      return;
+    }
     if (!drag.moved) {
       mark(p.x, p.y);
       if (drag.role === "pond-fish") guide("tool");
@@ -424,7 +528,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       if (countMark?.until <= t) {
         countMark = null;
         paint(t);
-      } else if (!fuel) {
+      } else if (!workshop && !fuel) {
         for (const fish of board.querySelectorAll(
           '[data-bonus-hit="pond-fish"]',
         )) {
@@ -441,7 +545,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     cancelAnimationFrame(frame);
     roadCleanup?.();
     roadCleanup = null;
-    board = held = countMark = null;
+    board = held = countMark = motion = null;
   }
 
   async function next() {
@@ -462,10 +566,10 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     advancing = true;
     const q = question(),
       d = draft(),
-      answer = bonusAnswer(q, d);
+      answer = currentAnswer();
     flushClock();
     d.attempts++;
-    d.solved = answer === q.answer;
+    d.solved = workshop ? workshopCorrect(q, answer) : answer === q.answer;
     log("attempt", {
       question: q,
       answer,
@@ -492,11 +596,18 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       finishControl().ariaLabel = "继续故事";
       speak("准备好啦！点小脚印，继续出发吧。");
       sound.effect("sparkle");
-      root.querySelector(".weekend-stage").classList.add("scene-ready");
+      const scene = root.querySelector(".weekend-stage");
+      scene.classList.remove("workshop-retry");
+      repeatControl()?.classList.remove("workshop-rehear");
+      scene.classList.add("scene-ready");
     } else {
       speak("还可以调整。再听一遍，摆好以后点绿色对勾。");
       if (fuel) guide("retry");
       const stage = root.querySelector(".weekend-stage");
+      if (workshop) {
+        stage.classList.add("workshop-retry");
+        repeatControl().classList.add("workshop-rehear");
+      }
       stage.classList.remove("compare-again");
       requestAnimationFrame(() => stage.classList.add("compare-again"));
     }
@@ -506,7 +617,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     if (!run.settled && !(await complete())) return;
     if (destroyed) return;
     root.innerHTML = `<section class="weekend-ending"><div>${dog("dad")}${dog("bingo")}</div>
-      <h1>${story.ending}</h1><div class="weekend-result-art">${coverBonus(run.level)}</div>
+      <h1>${story.ending}</h1><div class="weekend-result-art">${workshop ? workshopCover(run.level) : coverBonus(run.level)}</div>
       <div class="reward-carrots" aria-label="获得${run.reward}根胡萝卜">${Array.from({ length: run.reward }, carrotArt).join("")}</div>
       <button data-bonus="home">${actionArt("home")}回家看看月团团</button></section>`;
     onButton(root.querySelector("button"), home);
@@ -522,7 +633,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     const road = driving(),
       isMath = math(),
       solved = !road && draft().solved;
-    root.innerHTML = `<section class="weekend-shell bonus-shell">
+    root.innerHTML = `<section class="weekend-shell bonus-shell${workshop ? " workshop-shell" : ""}">
       <header><button data-bonus="home" aria-label="回家">${actionArt("home")}</button><h1>${story.title}</h1>
         <div class="weekend-progress">${[0, 1, 2, 3].map((i) => `<i class="${i <= state.stage ? "lit" : ""}"></i>`).join("")}</div>
         <button data-bonus="repeat" aria-label="重听">${actionArt("listen")}</button></header>
@@ -530,7 +641,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
         ${
           road
             ? ""
-            : `<svg class="weekend-board" viewBox="0 0 1000 540">${landscape(!fuel)}<g class="bonus-objects"></g><g class="bonus-guide"></g></svg>
+            : `<svg class="weekend-board" viewBox="0 0 1000 540">${workshop ? "" : landscape(!fuel)}<g class="bonus-objects"></g><g class="bonus-guide"></g></svg>
           <div class="weekend-dad">${dog("dad")}</div>`
         }
       </div>
@@ -541,8 +652,11 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       flushClock();
       if ((await save()) && !destroyed) home();
     });
-    const repeat = () => speak(line());
-    onButton(root.querySelector("[data-bonus=repeat]"), repeat);
+    const repeat = () => {
+      repeatControl().classList.remove("workshop-rehear");
+      speak(line());
+    };
+    onButton(repeatControl(), repeat);
     if (road) {
       roadCleanup = mountDriving(root.querySelector(".bonus-stage"), {
         state: (state.roads[state.stage] ??= {}),
@@ -583,7 +697,8 @@ export function mountBonus(root, { run, save, log, home, complete }) {
 
   function suspend() {
     flushClock();
-    held = null;
+    held = motion = null;
+    if (!document.hidden) paint(performance.now());
     save();
   }
   window.addEventListener("pagehide", suspend);

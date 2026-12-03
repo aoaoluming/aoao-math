@@ -6,6 +6,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 engine, out = sys.argv[1], Path(sys.argv[2])
+levels = [int(arg) for arg in sys.argv[3:]] or [9, 15]
 out.mkdir(parents=True, exist_ok=True)
 with sync_playwright() as p:
     browser = getattr(p, engine).launch()
@@ -18,7 +19,7 @@ with sync_playwright() as p:
         page.goto("http://127.0.0.1:4174")
         page.locator("#welcome-start").tap()
         page.locator("#welcome-start").wait_for(state="detached")
-        for level in (9, 15):
+        for level in levels:
             for stage in (1, 3):
                 page.evaluate("""async ({level, stage}) => {
                   const store = await import('./src/store.js');
@@ -48,6 +49,12 @@ with sync_playwright() as p:
                   })
                 })""")
                 assert not bounds["overflow"], bounds
+                if level == 11:
+                    clearance = page.evaluate("""() =>
+                      document.querySelector('[data-workshop="pump"]').getBoundingClientRect().top -
+                      document.querySelector('.quantity-reference').getBoundingClientRect().bottom
+                    """)
+                    assert clearance >= 15, (width,height,clearance)
                 assert all(w >= 44 and h >= 44 and x >= 0 and y >= 0 and right <= width
                            and bottom <= height for w, h, x, y, right, bottom in bounds["buttons"]), bounds
                 page.locator('[data-bonus="advance"]').tap()

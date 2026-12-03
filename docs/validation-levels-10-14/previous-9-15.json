@@ -1,0 +1,32 @@
+{
+  "touch": "Chromium CDP",
+  "attempts": 6,
+  "correct": 4,
+  "reward_delta": 8,
+  "pet_unchanged": true,
+  "reloads": 2,
+  "two_finger_cancel": true,
+  "verified_bucket_loads": [
+    1,
+    3,
+    6
+  ],
+  "verified_returns_to_occupied_water": 5,
+  "local_audio_requests": [
+    "0ad50e93e2d14ce2.mp3",
+    "14e7c8d944707c15.mp3",
+    "211128f9bbd3105c.mp3",
+    "22a609bf514a74f8.mp3",
+    "47069fc0002ce0a4.mp3",
+    "54da37d12ef5cff3.mp3",
+    "57093d9c190dbcdd.mp3",
+    "6cff006e74342e17.mp3",
+    "a7874f4506d3cf72.mp3",
+    "b75663b37b2f1265.mp3",
+    "c61b897e97296e7b.mp3",
+    "cc4ca11db98ef1e4.mp3",
+    "e79e1729af29a20f.mp3",
+    "f612aaed02d19737.mp3"
+  ],
+  "page_errors": []
+}

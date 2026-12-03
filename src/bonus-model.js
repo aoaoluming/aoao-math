@@ -1,3 +1,5 @@
+import { homeWorkshopStories, workshopQuestion } from "./workshop-model.js";
+
 export const tooBigLine = "这块放不下。看看油箱里还有多少空位。";
 
 export const bonusStories = {
@@ -9,6 +11,7 @@ export const bonusStories = {
     bridge: "油加满啦！开巴士去找宾果，再到下一站。",
     ending: "油箱加满了！巴士带着全家到家啦。",
   },
+  ...homeWorkshopStories,
   15: {
     title: "后院磁钓鱼",
     subtitle: "拖磁铁 · 钓玩具鱼",
@@ -44,7 +47,7 @@ export function bonusVariants(level) {
           answer: capacity,
           prompt: `油箱有${number(capacity)}格，已经有${number(initial)}格油。拖一块油块，刚好加满。`,
         };
-      } else {
+      } else if (level === 15) {
         const initial = 5 + (variant % 3);
         const target = 2 + (variant % 2);
         spec = {
@@ -56,6 +59,8 @@ export function bonusVariants(level) {
             ? `池里有${number(initial)}条玩具鱼。钓走一些，池里留下${number(target)}条鱼。`
             : `宾果想看看${number(target)}条玩具鱼。钓${number(target)}条放进桶吧。`,
         };
+      } else {
+        spec = workshopQuestion(level, variant, index);
       }
       return {
         id: `A${level}-Q${index + 1}`,

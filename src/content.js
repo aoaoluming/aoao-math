@@ -58,7 +58,7 @@ levels.push(...[
   ['阳台绳子剧场','划断绳子 · 小熊落软篮','bingo'],
 ].map(([title,subtitle,character],i)=>({id:i+4,title,subtitle,character,color:['peach','mint','lavender'][i%3],ending:'全家一起准备好啦！'})));
 levels.push(...Object.entries(bonusStories).map(([id, story]) => ({
-  id: Number(id), ...story, color: id === "9" ? "peach" : "mint",
+  id: Number(id), ...story, color: ["peach", "mint", "lavender"][(Number(id) - 9) % 3],
 })));
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 export function questions(level) {
