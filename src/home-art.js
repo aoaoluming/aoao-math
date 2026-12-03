@@ -7,7 +7,10 @@ import { bonusStories } from "./bonus-model.js";
 import { weekendCover } from "./weekend.js";
 import { studioStories } from "./math-studio-model.js";
 import { studioCover } from "./math-studio.js";
+import { discoveryStories } from "./discovery-model.js";
+import { discoveryCover } from "./discovery-art.js";
 export function homeCover(level) {
+  if (discoveryStories[level]) return discoveryCover(level);
   if (studioStories[level]) return studioCover(level);
   if (playroomStories[level]) return playroomCover(level);
   if (homeWorkshopStories[level]) return workshopCover(level);

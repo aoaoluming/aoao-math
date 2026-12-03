@@ -1,0 +1,36 @@
+[
+  {
+    "artifact": "dist",
+    "pages": [
+      8,
+      7,
+      5,
+      3,
+      6,
+      3
+    ],
+    "trial_entries": [
+      30,
+      31,
+      32
+    ],
+    "errors": []
+  },
+  {
+    "artifact": "release",
+    "pages": [
+      8,
+      7,
+      5,
+      3,
+      6,
+      3
+    ],
+    "trial_entries": [
+      30,
+      31,
+      32
+    ],
+    "errors": []
+  }
+]

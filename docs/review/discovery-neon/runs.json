@@ -1,0 +1,102 @@
+[
+  {
+    "run_id": "20261203-122130-22df90df6740",
+    "stage": "design",
+    "status": "completed",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "session_id": "b89b8e2a-f14d-40b7-8ca9-80db0b82c56f",
+    "requested_session_id": "b89b8e2a-f14d-40b7-8ca9-80db0b82c56f",
+    "wall_seconds": 77.895,
+    "started_at": "2026-12-03T04:21:30.231873+00:00",
+    "input_sha256": "7b7cee0fb20d240c12cf15405fe5105198ff3664328595781e53f367982fb3de",
+    "images_read": [
+      "design/24-26-beads.png",
+      "design/27-29-shoes.png",
+      "design/30-32-measure.png"
+    ],
+    "report": "design.md"
+  },
+  {
+    "run_id": "20261203-123110-d0001a9b5ebc",
+    "stage": "playable-1",
+    "status": "completed",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "session_id": "b89b8e2a-f14d-40b7-8ca9-80db0b82c56f",
+    "requested_session_id": "b89b8e2a-f14d-40b7-8ca9-80db0b82c56f",
+    "wall_seconds": 102.207,
+    "started_at": "2026-12-03T04:31:10.222795+00:00",
+    "input_sha256": "b2aee603899e88f30406c9c7a2b4b9884073740e3b955a7088f0f8ae144be289",
+    "images_read": [
+      "design/real-one/24-free.png",
+      "design/real-one/24-1-ready.png",
+      "design/real-one/25-1-ready.png",
+      "design/real-one/26-1-ready.png",
+      "design/real-one/27-free.png",
+      "design/real-one/27-1-solved.png",
+      "design/real-one/28-3-ready.png",
+      "design/real-one/29-1-ready.png",
+      "design/real-one/30-free.png",
+      "design/real-one/31-1-ready.png",
+      "design/real-one/32-3-solved.png",
+      "design/real-one/32-complete.png",
+      "design/real-one/home.png"
+    ],
+    "report": "playable-1.md"
+  },
+  {
+    "run_id": "20261203-123700-db6910b05510",
+    "stage": "playable-2",
+    "status": "completed",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "session_id": "b89b8e2a-f14d-40b7-8ca9-80db0b82c56f",
+    "requested_session_id": "b89b8e2a-f14d-40b7-8ca9-80db0b82c56f",
+    "wall_seconds": 81.386,
+    "started_at": "2026-12-03T04:37:00.105414+00:00",
+    "input_sha256": "0c7f3a6199b7ca7a65c2f736caf9a71e02c936775a71d5463a046d31f8464596",
+    "images_read": [
+      "design/real-two/24-1-ready.png",
+      "design/real-two/25-1-ready.png",
+      "design/real-two/26-1-threading.png",
+      "design/real-two/26-1-ready.png",
+      "design/real-two/27-free.png",
+      "design/real-two/28-3-ready.png",
+      "design/real-two/29-1-ready.png",
+      "design/real-two/30-1-measuring.png",
+      "design/real-two/31-1-ready.png",
+      "design/real-two/32-3-solved.png",
+      "design/real-two/32-complete.png",
+      "design/real-two/home.png",
+      "design/real-two/small-31-1-ready.png",
+      "design/real-two/small-32-3-solved.png",
+      "design/real-two/small-home.png"
+    ],
+    "report": "playable-2.md"
+  },
+  {
+    "run_id": "20261203-124222-22ef52f35fe2",
+    "stage": "focused",
+    "status": "completed",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "session_id": "b89b8e2a-f14d-40b7-8ca9-80db0b82c56f",
+    "requested_session_id": "b89b8e2a-f14d-40b7-8ca9-80db0b82c56f",
+    "wall_seconds": 50.462,
+    "started_at": "2026-12-03T04:42:22.750785+00:00",
+    "input_sha256": "e4d2ea527938000b0bee774a8489cc9ff000cb385918505600fa9f97fd8d961a",
+    "images_read": [
+      "design/focused/26-1-threading.png",
+      "design/focused/small-26-1-ready.png",
+      "design/focused/small-28-3-ready.png",
+      "design/focused/1180-shoe-box.png",
+      "design/focused/small-31-1-ready.png",
+      "design/focused/small-32-3-solved.png",
+      "design/focused/small-32-complete.png",
+      "design/focused/small-home.png",
+      "design/focused/small-home-5.png"
+    ],
+    "report": "focused.md"
+  }
+]

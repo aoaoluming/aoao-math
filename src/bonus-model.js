@@ -1,10 +1,12 @@
 import { playroomStories, playroomQuestion } from "./playroom-model.js";
 import { homeWorkshopStories, workshopQuestion } from "./workshop-model.js";
 import { studioStories, studioQuestion } from "./math-studio-model.js";
+import { discoveryStories, discoveryQuestion } from "./discovery-model.js";
 
 export const tooBigLine = "这块放不下。看看油箱里还有多少空位。";
 
 export const bonusStories = {
+  ...discoveryStories,
   ...studioStories,
   ...playroomStories,
   9: {
@@ -63,6 +65,8 @@ export function bonusVariants(level) {
             ? `池里有${number(initial)}条玩具鱼。钓走一些，池里留下${number(target)}条鱼。`
             : `宾果想看看${number(target)}条玩具鱼。钓${number(target)}条放进桶吧。`,
         };
+      } else if (discoveryStories[level]) {
+        spec = { ...discoveryQuestion(level, variant, index), layoutKey: variant };
       } else {
         spec =
           level >= 21

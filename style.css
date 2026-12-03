@@ -5177,6 +5177,24 @@ canvas:focus-visible {
   transform: rotate(45deg);
 }
 .moon-curtain.has-peek .moon-curtain-ring::after { transform: translateY(3px) rotate(225deg); }
+.discovery-test-drive { animation: discovery-drive 1.1s ease-in-out both; }
+.discovery-family-hop { animation: discovery-hop .65s ease-out; }
+.discovery-count-dot { animation: discovery-dot .32s ease-out both; }
+.discovery-open-door { animation: discovery-door .62s ease-out 2; }
+.discovery-bell-idle { opacity: .57; }
+.discovery-bell-ready { transform-box: fill-box; transform-origin: center 15%; animation: discovery-bell .58s ease-out 2; }
+.weekend-ending .weekend-result-art .discovery-result-picture { width: min(280px, 55vw) !important; }
+.home .adventure-pager .adventure-page { width: max-content; min-width: 138px; padding: 0 8px; }
+.home .adventure-page > svg { flex: 0 0 38px; width: 38px; height: 31px; }
+@keyframes discovery-drive { to { transform: translateX(var(--drive-length)); } }
+@keyframes discovery-hop { 34% { transform: translateY(-23px); } }
+@keyframes discovery-dot { from { transform: translateY(7px); opacity: .45; } }
+@keyframes discovery-door { 40% { opacity: .5; } }
+@keyframes discovery-bell { 30% { transform: rotate(-10deg); } 68% { transform: rotate(10deg); } }
+@media (max-width: 1150px) {
+  .home .adventure-page span.adventure-page-dots { gap: 5px; margin-right: 5px; }
+  .adventure-page-dots i { width: 8px; height: 8px; }
+}
 .moon-curtain-ring svg { width: 100%; height: 100%; display: block; pointer-events: none; }
 .pet-stroke .bunny-head { transform: translateX(var(--pet-stroke-lean, 0)); transition: transform .12s ease-out; }
 .pet-stroke .bunny-eyes { opacity: 0; }

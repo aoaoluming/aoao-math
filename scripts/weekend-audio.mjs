@@ -7,11 +7,13 @@ import {
 } from "../src/weekend-model.js";
 import { bonusStories, bonusVariants, tooBigLine } from "../src/bonus-model.js";
 import { studioLines } from "../src/math-studio-model.js";
+import { discoveryLines } from "../src/discovery-model.js";
 const path = "assets/audio/lines.json";
 const lines = JSON.parse(fs.readFileSync(path, "utf8"));
 lines.push(
   tooBigLine,
   ...Object.values(studioLines),
+  ...Object.values(discoveryLines),
   ...Object.entries(bonusStories).flatMap(([level, story]) => [
     story.intro, story.bridge, story.ending,
     ...bonusVariants(Number(level)).flat().map((q) => q.prompt),

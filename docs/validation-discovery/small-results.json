@@ -1,0 +1,18 @@
+{
+  "levels": [
+    24,
+    26,
+    28,
+    29,
+    31,
+    32
+  ],
+  "viewport": [
+    1024,
+    650
+  ],
+  "attempts": 16,
+  "correct": 12,
+  "reward": 24,
+  "errors": []
+}

@@ -29,7 +29,7 @@ export function adventureQuestionVariants(level) {
   });
 }
 export function adventureQuestions(level, previous = [], random = Math.random) {
-  const signature=qs=>qs.map(q=>[q.type,q.initial,q.answer,q.bowls].join(':')).join('|');
+  const signature=qs=>qs.map(q=>[q.type,q.initial,q.answer,q.bowls,q.layoutKey].join(':')).join('|');
   const candidates=adventureQuestionVariants(level).filter(qs=>signature(qs)!==signature(previous));
   return candidates[Math.min(candidates.length-1,Math.floor(random()*candidates.length))];
 }

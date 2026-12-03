@@ -1,0 +1,14 @@
+{
+  "levels": [
+    23,
+    24,
+    27,
+    30,
+    32
+  ],
+  "filters": 32,
+  "json_attempts": 5,
+  "csv_rows": 5,
+  "backup_restore": true,
+  "synthetic_balance": 23
+}

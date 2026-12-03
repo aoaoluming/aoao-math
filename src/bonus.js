@@ -49,6 +49,9 @@ import {
 import { playroomCover, playroomGuide, playroomScene } from "./playroom-art.js";
 import { studioStories, studioDraft, studioAnswer, studioNeeds, studioRetry, finishStudioAttempt } from "./math-studio-model.js";
 import { studioScene, studioGuide, studioCover, releaseStudio, studioAnimation } from "./math-studio.js";
+import { discoveryStories, discoveryDraft, discoveryAnswer, discoveryNeeds, discoveryRetry } from "./discovery-model.js";
+import { discoveryScene, discoveryGuide, discoveryCover, discoveryResult } from "./discovery-art.js";
+import { releaseDiscovery, discoveryAnimation } from "./discovery-play.js";
 import {
   beginPlayroom,
   movePlayroom,
@@ -77,15 +80,16 @@ export function mountBonus(root, { run, save, log, home, complete }) {
   const fuel = run.level === 9;
   const playroom = !!playroomStories[run.level];
   const studio = !!studioStories[run.level];
-  const workshop = studio || playroom || !!homeWorkshopStories[run.level];
-  const roomScene = studio ? studioScene : playroom ? playroomScene : workshopScene;
-  const roomGuide = studio ? studioGuide : playroom ? playroomGuide : toolStart;
-  const roomCover = studio ? studioCover : playroom ? playroomCover : workshopCover;
-  const createDraft = studio ? studioDraft : playroom ? playroomDraft : workshopDraft;
-  const beginRoom = studio || playroom ? beginPlayroom : beginWorkshop;
-  const moveRoom = studio || playroom ? movePlayroom : moveWorkshop;
-  const releaseRoom = studio ? releaseStudio : playroom ? releasePlayroom : releaseWorkshop;
-  const roomAnimation = studio ? studioAnimation : playroom ? playroomAnimation : animationFor;
+  const discovery = !!discoveryStories[run.level];
+  const workshop = discovery || studio || playroom || !!homeWorkshopStories[run.level];
+  const roomScene = discovery ? discoveryScene : studio ? studioScene : playroom ? playroomScene : workshopScene;
+  const roomGuide = discovery ? discoveryGuide : studio ? studioGuide : playroom ? playroomGuide : toolStart;
+  const roomCover = discovery ? discoveryCover : studio ? studioCover : playroom ? playroomCover : workshopCover;
+  const createDraft = discovery ? discoveryDraft : studio ? studioDraft : playroom ? playroomDraft : workshopDraft;
+  const beginRoom = discovery || studio || playroom ? beginPlayroom : beginWorkshop;
+  const moveRoom = discovery || studio || playroom ? movePlayroom : moveWorkshop;
+  const releaseRoom = discovery ? releaseDiscovery : studio ? releaseStudio : playroom ? releasePlayroom : releaseWorkshop;
+  const roomAnimation = discovery ? discoveryAnimation : studio ? studioAnimation : playroom ? playroomAnimation : animationFor;
   const state = (run.adventure.bonus ??= {
     version: 1,
     stage: 0,
@@ -104,7 +108,8 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       ? createDraft(question(), state.stage)
       : bonusDraft(question()));
   const currentAnswer = () =>
-    studio ? studioAnswer(question(), draft())
+    discovery ? discoveryAnswer(question(), draft())
+      : studio ? studioAnswer(question(), draft())
       : workshop
       ? playroom
         ? playroomAnswer(question(), draft())
@@ -254,6 +259,9 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       const useObject = q.type !== "roll-trials" || !!studioNeeds(q, d);
       finishControl().classList.toggle("studio-submit-quiet", math() && !d.solved && useObject);
     }
+    if (discovery) {
+      finishControl().classList.toggle("studio-submit-quiet", math() && !draft().solved);
+    }
     const circle =
       countMark?.until > t
         ? `<circle class="bonus-ghost" cx="${countMark.x}" cy="${countMark.y}" r="29" fill="none" stroke="#fff1a0" stroke-width="5"/>`
@@ -269,7 +277,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       if (playroom) animatePlayroomDetails(board, draft(), motion, t);
       const target = board.querySelector(
         motion.role
-          ? `[data-workshop="${motion.role}"]`
+          ? `[data-workshop="${motion.role}"]${discovery ? `[data-index="${motion.index}"]` : ""}`
           : `[data-workshop="item"][data-index="${motion.index}"]`,
       );
       const frames = roomAnimation(question(), draft(), motion);
@@ -486,7 +494,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
         motion = result.motion;
         if (result.name) operation(result.name, result.effect);
         else sound.effect(result.effect);
-      } else if (["item", "guess-cookie", "light-socket"].includes(drag.role) && !drag.moved) mark(p.x, p.y);
+      } else if (["item", "guess-cookie", "light-socket", "field-bead", "field-shoe", "unit-piece"].includes(drag.role) && !drag.moved) mark(p.x, p.y);
       else if (drag.moved) sound.effect("return");
       paint(performance.now());
       if (result?.hint === "drum") {
@@ -503,7 +511,13 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       if (result?.cue === "trial-prediction") speak(studioNeeds(question(), draft()));
       if (result?.name === "trial_record" && math() && draft().records.length === question().plan.length)
         speak(studioNeeds(question(), draft()));
-      if (studio || !math() || !result) guide(result?.cue ? "retry" : "start");
+      if (result?.hint === "shoe-bounce") {
+        board.querySelector(`[data-workshop="field-shoe"][data-index="${drag.index}"]`)?.animate([
+          { transform: "translateX(0)" }, { transform: "translateX(7px)" },
+          { transform: "translateX(-5px)" }, { transform: "translateX(0)" },
+        ], { duration: 270 });
+      }
+      if (studio || discovery || !math() || !result) guide(result?.cue ? "retry" : "start");
       return;
     }
     if (!drag.moved) {
@@ -613,7 +627,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     const q = question(),
       d = draft(),
       answer = currentAnswer();
-    const missing = studio && studioNeeds(q, d);
+    const missing = discovery ? discoveryNeeds(q, d) : studio && studioNeeds(q, d);
     if (missing) {
       speak(missing);
       guide("retry");
@@ -624,7 +638,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     flushClock();
     d.attempts++;
     d.solved = workshop
-      ? playroom || studio
+      ? playroom || studio || discovery
         ? playroomCorrect(q, answer)
         : workshopCorrect(q, answer)
       : answer === q.answer;
@@ -656,14 +670,14 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       finishControl().ariaLabel = "继续故事";
       speak("准备好啦！点小脚印，继续出发吧。");
       sound.effect("sparkle");
-      if (playroom || studio) paint(performance.now());
+      if (playroom || studio || discovery) paint(performance.now());
       const scene = root.querySelector(".weekend-stage");
       scene.classList.remove("workshop-retry");
       repeatControl()?.classList.remove("workshop-rehear");
       scene.classList.add("scene-ready");
     } else {
-      if (studio) paint(performance.now());
-      speak(studio ? studioRetry[q.type] : "还可以调整。再听一遍，摆好以后点绿色对勾。");
+      if (studio || discovery) paint(performance.now());
+      speak(discovery ? discoveryRetry[q.type] : studio ? studioRetry[q.type] : "还可以调整。再听一遍，摆好以后点绿色对勾。");
       if (fuel) guide("retry");
       const stage = root.querySelector(".weekend-stage");
       if (workshop) {
@@ -679,7 +693,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     if (!run.settled && !(await complete())) return;
     if (destroyed) return;
     root.innerHTML = `<section class="weekend-ending"><div>${dog("dad")}${dog("bingo")}</div>
-      <h1>${story.ending}</h1><div class="weekend-result-art">${workshop ? roomCover(run.level) : coverBonus(run.level)}</div>
+      <h1>${story.ending}</h1><div class="weekend-result-art">${discovery ? discoveryResult(run.level, run.questions.at(-1)) : workshop ? roomCover(run.level) : coverBonus(run.level)}</div>
       <div class="reward-carrots" aria-label="获得${run.reward}根胡萝卜">${Array.from({ length: run.reward }, carrotArt).join("")}</div>
       <button data-bonus="home">${actionArt("home")}回家看看月团团</button></section>`;
     bindTap(root.querySelector("button"), home);
@@ -704,7 +718,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
           road
             ? ""
             : `<svg class="weekend-board" viewBox="0 0 1000 540">${workshop ? "" : landscape(!fuel)}<g class="bonus-objects"></g><g class="bonus-guide"></g></svg>
-          <div class="weekend-dad">${dog("dad")}</div>`
+          ${discovery && question().type === "shoe-pairs" ? "" : `<div class="weekend-dad">${dog("dad")}</div>`}`
         }
       </div>
       <footer><p class="weekend-line"></p>${road ? "" : `<button data-bonus="advance" aria-label="${isMath && !solved ? "提交摆好的答案" : "继续故事"}" class="${isMath || draft().operations ? "has-action" : "free-continue"}">${actionArt(isMath && !solved ? "confirm" : "go")}</button>`}</footer></section>`;
@@ -731,15 +745,17 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     } else {
       board = root.querySelector(".weekend-board");
       const speaker = root.querySelector(".weekend-dad");
-      bindTap(speaker, repeat);
-      speaker.tabIndex = 0;
-      speaker.setAttribute("role", "button");
-      speaker.setAttribute("aria-label", "点爸爸再听一遍");
-      speaker.onkeydown = (e) => {
-        if (!["Enter", " "].includes(e.key)) return;
-        e.preventDefault();
-        repeat();
-      };
+      if (speaker) {
+        bindTap(speaker, repeat);
+        speaker.tabIndex = 0;
+        speaker.setAttribute("role", "button");
+        speaker.setAttribute("aria-label", "点爸爸再听一遍");
+        speaker.onkeydown = (e) => {
+          if (!["Enter", " "].includes(e.key)) return;
+          e.preventDefault();
+          repeat();
+        };
+      }
       bindTap(finishControl(), submit);
       board.addEventListener("pointerdown", down);
       board.addEventListener("pointermove", move);
