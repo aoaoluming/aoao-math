@@ -1,0 +1,20 @@
+[
+  {
+    "artifact": "dist",
+    "opened": [
+      21,
+      22,
+      23
+    ],
+    "errors": []
+  },
+  {
+    "artifact": "release",
+    "opened": [
+      21,
+      22,
+      23
+    ],
+    "errors": []
+  }
+]

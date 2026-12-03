@@ -25,6 +25,9 @@ export const ECONOMY = {
     18: { first: 4, repeat: 2 },
     19: { first: 4, repeat: 2 },
     20: { first: 4, repeat: 2 },
+    21: { first: 4, repeat: 2 },
+    22: { first: 4, repeat: 2 },
+    23: { first: 4, repeat: 2 },
   },
   activities: {
     dinner: {

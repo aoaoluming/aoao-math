@@ -5069,8 +5069,125 @@ canvas:focus-visible {
 @keyframes moon-toy-turn {from{transform:rotate(-10deg) translate(-6px,2px)}to{transform:rotate(-17deg) translate(-11px,4px)}}
 .toy-gaze .bunny-eyes {animation:none;transform:translate(-9px,-3px);}
 .toy-gaze .bunny-ear.left {animation:ear-fold .45s 2;}
+.studio-light-on { animation: studio-lantern .42s var(--light-delay) both; }
+.studio-earned { animation: studio-reward .85s ease-out; }
+@keyframes studio-reward { 35% { transform: scale(1.1); box-shadow: 0 0 0 4px #eac885a0 } }
+.studio-light-retry { animation: studio-lantern-retry .65s var(--light-delay) 2; }
+.studio-predict-choice { animation: studio-predict .75s ease-in-out 3; opacity: .55; }
+.studio-bell-ready { transform-box: fill-box; transform-origin: center 25%; animation: studio-bell .58s ease-in-out 2; }
+.weekend-shell footer .studio-submit-quiet:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+@keyframes studio-lantern { from { opacity: .46 } to { opacity: 1; filter: drop-shadow(0 0 12px #ffe999) } }
+@keyframes studio-lantern-retry { 50% { filter: drop-shadow(0 0 10px #f6a87d); opacity: .54 } }
+@keyframes studio-bell { 30% { transform: rotate(-13deg) } 68% { transform: rotate(13deg) } }
+@keyframes studio-predict { 50% { opacity: 1; stroke-width: 6px } }
+@media (prefers-reduced-motion: reduce) {
+  .studio-light-on, .studio-light-retry, .studio-bell-ready, .studio-predict-choice { animation-duration: .01ms; animation-delay: 0ms; }
+}
 .toy-watch .bunny-head,.toy-paw .bunny-head {transform:rotate(-7deg) translate(-3px,5px);transition:transform .24s ease;}
 .toy-watch .bunny-eyes,.toy-paw .bunny-eyes {animation:none;transform:translate(-4px,3px);}
 .toy-paw .bunny-arm.left {animation:toy-nudge .68s ease both;}
 .toy-paw .bunny-ear.left {animation:ear-fold .5s ease;}
 @keyframes toy-nudge {0%,100%{transform:translateX(0)}17%,44%{transform:translate(-17px,12px) rotate(22deg)}}
+
+.pet-stage .rabbit-button { touch-action: none; }
+.moon-curtain {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  left: var(--curtain-x);
+  top: var(--curtain-y);
+  width: var(--curtain-w);
+  height: var(--curtain-h);
+}
+.moon-curtain-rod {
+  position: absolute;
+  inset: -4px -7px auto;
+  height: 7px;
+  border-radius: 8px;
+  background: #987a83;
+  box-shadow: inset 0 2px #cfaa9d;
+}
+.moon-curtain-rod::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 3px;
+  width: 30px;
+  height: 9px;
+  border: solid #987a83;
+  border-width: 3px 3px 0 0;
+  border-radius: 0 8px 0 0;
+}
+.moon-curtain::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--curtain-slide);
+  border-inline: 2px solid #b59bae;
+}
+.moon-curtain-fabric {
+  position: absolute;
+  top: var(--curtain-slide);
+  left: 0;
+  right: 0;
+  height: 100%;
+  border-radius: 5px 5px 13px 11px;
+  background: repeating-linear-gradient(91deg,#a78eb4 0%,#c8afd4 12%,#bea1ce 16%,#a68ab5 23%);
+  box-shadow: inset 0 -9px #9279a1, inset 0 5px #d3bde0;
+  transform-origin: top;
+  transform: scaleY(var(--curtain-fold));
+  transition: transform 90ms ease-out, top 90ms ease-out;
+}
+.moon-curtain.has-peek .moon-curtain-fabric {
+  clip-path: polygon(0 0,100% 0,100% 98%,45% 100%,36% 78%,29% 56%,22% 54%,16% 63%,12% 95%,0 99%);
+}
+.moon-curtain-ring {
+  position: absolute;
+  left: calc(100% + 14px);
+  top: var(--curtain-drop);
+  width: 46px;
+  height: 46px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: ns-resize;
+}
+.moon-curtain-ring::after {
+  content: "";
+  position: absolute;
+  top: 34px;
+  left: 19px;
+  width: 8px;
+  height: 8px;
+  border: solid #ead6b5;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.moon-curtain.has-peek .moon-curtain-ring::after { transform: translateY(3px) rotate(225deg); }
+.moon-curtain-ring svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.pet-stroke .bunny-head { transform: translateX(var(--pet-stroke-lean, 0)); transition: transform .12s ease-out; }
+.pet-stroke .bunny-eyes { opacity: 0; }
+.pet-stroke .bunny-smile-eyes { opacity: 1; }
+.pet-stroke .bunny-cheeks { fill: #e99d9c; }
+.bunny-pet-glints { opacity: 0; }
+.pet-stroke .bunny-pet-glints { opacity: 1; animation: moon-pet-glints .55s ease-out; }
+@keyframes moon-pet-glints { from { opacity: 0; transform: translateY(5px) } }
+.pet-surprise .bunny-eyes { animation: moon-peek-eyes .48s both; transform-origin: 130px 148px; }
+.pet-surprise .bunny-mouth-open { opacity: 1; }
+.pet-surprise .bunny-mouth { opacity: 0; }
+.pet-surprise .bunny-ear.left { animation: ear-fold .37s reverse; }
+.pet-peeking .bunny-eyes { transform: translateX(-3px); }
+@keyframes moon-peek-eyes { 38% { transform: scaleY(1.25) translateY(-3px) } }

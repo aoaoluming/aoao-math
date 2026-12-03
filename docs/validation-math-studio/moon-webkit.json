@@ -1,0 +1,11 @@
+{
+  "engine": "WebKit",
+  "viewport": [
+    1024,
+    650
+  ],
+  "tap_curtain": true,
+  "ear": true,
+  "web_audio": false,
+  "errors": []
+}

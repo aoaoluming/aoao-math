@@ -261,7 +261,11 @@ async function startLevel(id) {
     run: r,
     save: persist,
     log: event,
-    home: () => transition("home"),
+    home: () => {
+      transition("home");
+      if (id >= 21 && r.settled && r.reward > 0)
+        app.querySelector(".balance")?.classList.add("studio-earned");
+    },
     complete: async () => {
       finish(state, r);
       event("run_finished", { reward: r.reward });
@@ -494,14 +498,14 @@ function exportCsv() {
   );
 }
 const analysisPrompt = `你是一位幼儿数学学习观察者。分析随附的 aoao-math JSON，孩子4岁，能数到100、理解1000和10000、会简单加减。\n只依据事件中的题目、答案、提示、重复练习和家长标记提出假设，不作心理或医学诊断。\n1. 按知识点统计无提示首次答对、独立重试答对、提示后答对、演示后完成，列出样本数。重复相同题目不可视为全新独立证据。\n2. 每项可能的理解偏差引用具体 event id / runId / question.id 和答案序列，至少提出一种其他解释（误触、题意、注意力）。\n3. activeMs 是本题累计前台时长，不是每次尝试的纯思考时间。不能据此断言能力不足。\n4. 提出2到3道用于验证每项假设的新题，保留同一数学关系，改变物品或题目表述。\n5. 推荐下一关故事、教学目标、数值范围、提示路径、答案与干扰项的数学依据。题目应可用实物操作完成，不依赖识字。\n6. 输出：观察事实、可能解释、不确定性、验证题、下一关建议。样本不足明确说明。`;
-const adventurePage = (level) => level >= 16 ? 2 : level >= 9 ? 1 : 0;
+const adventurePage = (level) => level >= 21 ? 3 : level >= 16 ? 2 : level >= 9 ? 1 : 0;
 
 function adventurePager() {
   const arrow = (left) => `<svg viewBox="0 0 52 38" aria-hidden="true"><path d="${left ? "M31 9L17 19L31 29" : "M19 9L33 19L19 29"}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   return `<div class="adventure-pager">
-    ${homePage === 1 ? `<button class="adventure-back" data-adventure-back aria-label="上一页冒险">${arrow(true)}</button>` : ""}
-    <button class="adventure-page" data-adventure-page aria-label="${homePage === 2 ? "上一页冒险" : "下一页冒险"}">${arrow(homePage===2)}
-      <span class="adventure-page-dots" aria-hidden="true">${[0,1,2].map(page=>`<i class="${homePage===page?"current":""}"></i>`).join("")}</span>
+    ${homePage > 0 && homePage < 3 ? `<button class="adventure-back" data-adventure-back aria-label="上一页冒险">${arrow(true)}</button>` : ""}
+    <button class="adventure-page" data-adventure-page aria-label="${homePage === 3 ? "上一页冒险" : "下一页冒险"}">${arrow(homePage===3)}
+      <span class="adventure-page-dots" aria-hidden="true">${[0,1,2,3].map(page=>`<i class="${homePage===page?"current":""}"></i>`).join("")}</span>
     </button>
   </div>`;
 }
@@ -516,9 +520,9 @@ function bindAdventureLinks() {
     bindAdventureLinks();
   };
   const next = app.querySelector("[data-adventure-page]");
-  if (next) bindTap(next, () => go(homePage === 2 ? 1 : homePage + 1));
+  if (next) bindTap(next, () => go(homePage === 3 ? 2 : homePage + 1));
   const back = app.querySelector("[data-adventure-back]");
-  if (back) bindTap(back, () => go(0));
+  if (back) bindTap(back, () => go(homePage - 1));
   app.querySelectorAll("[data-level]").forEach((button) => {
     bindTap(button, () => {
       sound.unlock();

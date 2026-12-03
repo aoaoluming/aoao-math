@@ -1,9 +1,11 @@
 import { playroomStories, playroomQuestion } from "./playroom-model.js";
 import { homeWorkshopStories, workshopQuestion } from "./workshop-model.js";
+import { studioStories, studioQuestion } from "./math-studio-model.js";
 
 export const tooBigLine = "这块放不下。看看油箱里还有多少空位。";
 
 export const bonusStories = {
+  ...studioStories,
   ...playroomStories,
   9: {
     title: "巴士加油站",
@@ -63,7 +65,9 @@ export function bonusVariants(level) {
         };
       } else {
         spec =
-          level >= 16
+          level >= 21
+            ? studioQuestion(level, variant, index)
+            : level >= 16
             ? playroomQuestion(level, variant, index)
             : workshopQuestion(level, variant, index);
       }

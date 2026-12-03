@@ -1,0 +1,26 @@
+[
+  {
+    "viewport": [
+      1180,
+      820
+    ],
+    "hide_reveal": true,
+    "two_pointer_cancel": true,
+    "stroke_vs_tap": true,
+    "old_wind_and_ear": true,
+    "feeding_delta": -1,
+    "errors": []
+  },
+  {
+    "viewport": [
+      1024,
+      650
+    ],
+    "hide_reveal": true,
+    "two_pointer_cancel": true,
+    "stroke_vs_tap": true,
+    "old_wind_and_ear": true,
+    "feeding_delta": -1,
+    "errors": []
+  }
+]

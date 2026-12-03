@@ -1,5 +1,6 @@
 import { carrotArt } from "./interaction-art.js";
 import { mountMoonToys } from "./pet-toys.js";
+import { mountMoonComfort } from "./pet-comfort.js";
 import { directDrag } from "./direct-drag.js";
 import * as sound from "./audio.js";
 export function mountPet(
@@ -35,6 +36,9 @@ export function mountPet(
       "toy-gaze",
       "toy-watch",
       "toy-paw",
+      "pet-stroke",
+      "pet-peeking",
+      "pet-surprise",
     );
   }
   function act(mode, duration = 2300) {
@@ -47,13 +51,9 @@ export function mountPet(
       if (!dead) reset();
     }, duration);
   }
-  const touch = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const tapPart = (part) => {
     sound.unlock();
     if (feeding) return;
-    const part =
-      e.target.closest("[data-pet-part]")?.dataset.petPart || "belly";
     act(
       part === "ear"
         ? "ear-react"
@@ -70,21 +70,26 @@ export function mountPet(
     );
     log("pet_interact", { part });
   };
+  const touch = (e) => {
+    if (e.detail === 0) tapPart(e.target.closest("[data-pet-part]")?.dataset.petPart || "belly");
+  };
+  const available = () => !feeding && !dead && !stage.classList.contains("is-dragging") && canFeed();
+  const comfort = mountMoonComfort(stage, button, {
+    act, log, onTap: tapPart,
+    canPlay: () => available() && !toys.pointerActive(),
+    clearReaction: () => { clearTimeout(timer); reset(); },
+  });
   button.addEventListener("click", touch);
   const toys = mountMoonToys(stage, {
     act,
     log,
-    canPlay: () =>
-      !feeding &&
-      !dead &&
-      !stage.classList.contains("is-dragging") &&
-      canFeed(),
+    canPlay: () => available() && !comfort.pointerActive(),
   });
   function schedule() {
     clearTimeout(ambient);
     ambient = setTimeout(
       () => {
-        if (!document.hidden && !feeding && !dead && !toys.busy()) {
+        if (!document.hidden && !feeding && !dead && !toys.busy() && !comfort.busy()) {
           let n = Math.floor(Math.random() * modes.length);
           if (n === previous) n = (n + 1) % modes.length;
           previous = n;
@@ -115,7 +120,7 @@ export function mountPet(
     ghostArt: carrotArt,
     ghostClass: "pet-food-in-hand",
     target: ".rabbit-button",
-    disabled: () => feeding || toys.pointerActive() || !canFeed() || isFull(),
+    disabled: () => feeding || toys.pointerActive() || comfort.pointerActive() || !canFeed() || isFull(),
     drop: () => onFeed(),
     tap: () => onFeed(),
   });
@@ -128,6 +133,7 @@ export function mountPet(
     },
     eat(done) {
       toys.stop();
+      comfort.stop();
       bites.forEach(clearTimeout);
       basket.classList.toggle("full", isFull());
       guide.hidden = true;
@@ -162,6 +168,7 @@ export function mountPet(
     destroy() {
       dead = true;
       toys.destroy();
+      comfort.destroy();
       stopDrag();
       basket.remove();
       guide.remove();

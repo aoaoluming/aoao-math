@@ -17,6 +17,7 @@ export function rabbit() {
   <g class="bunny-smile-eyes" fill="none" stroke="#54546e" stroke-width="4" stroke-linecap="round"><path d="M84 146Q93 137 102 146M157 146Q166 137 175 146"/></g>
   <g class="bunny-cheeks" fill="#e9b6ae" stroke="none"><ellipse cx="75" cy="164" rx="15" ry="9"/><ellipse cx="184" cy="164" rx="15" ry="9"/></g>
   <path d="M124 159Q130 155 136 159L130 166Z" fill="#bd8d90" stroke="none"/><path class="bunny-mouth" d="M118 173Q124 181 130 172Q136 181 142 173" fill="none" stroke-width="2.5"/><ellipse class="bunny-mouth-open" cx="130" cy="176" rx="9" ry="10" fill="#ac7c81" stroke="none"/>
+  <g class="bunny-pet-glints" stroke="none" fill="#efd38a" pointer-events="none"><path d="M42 133l3 6 6 3-6 3-3 6-3-6-6-3 6-3zM217 118l3 5 5 3-5 2-3 5-2-5-5-2 5-3z"/></g>
   </g><g class="bunny-arm left"><path d="M73 197Q59 204 73 231Q89 239 94 222L88 200" fill="#fff5df"/></g><g class="bunny-arm right"><path d="M179 197Q196 204 183 231Q168 239 163 222L167 200" fill="#fff5df"/></g>
   <g class="held-carrot" stroke="none"><g class="carrot-leaves" fill="#88a573"><path d="M132 222Q110 207 121 199Q136 207 137 220Q132 193 145 196Q150 209 139 224Q156 204 163 214Q158 225 138 230Z"/></g><path class="carrot-root" d="M126 220Q145 215 150 231L130 264Q121 274 121 260Z" fill="#dc965b"/><path d="M128 234L139 238M125 245L132 248" stroke="#be7a48" stroke-width="3"/></g>
   </g></svg>`;

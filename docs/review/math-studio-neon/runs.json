@@ -1,0 +1,101 @@
+[
+  {
+    "run_id": "20261203-114247-d8b96b9d1581",
+    "stage": "design",
+    "status": "completed",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "session_id": "09e56493-c1e9-438e-905c-f1f19f0adb60",
+    "requested_session_id": "09e56493-c1e9-438e-905c-f1f19f0adb60",
+    "wall_seconds": 125.857,
+    "started_at": "2026-12-03T03:42:47.109851+00:00",
+    "input_sha256": "faa52a566c509651b2dbeedc311eadcb7b82ea77917d7061070de738ffac0d76",
+    "report": "design.md",
+    "images_read": [
+      "design/21-cloth.png",
+      "design/22-roll-record.png",
+      "design/23-light-patterns.png",
+      "design/moon-curtain-and-petting.png"
+    ]
+  },
+  {
+    "run_id": "20261203-115253-a98746a83526",
+    "stage": "actual-touch",
+    "status": "completed",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "session_id": "09e56493-c1e9-438e-905c-f1f19f0adb60",
+    "requested_session_id": "09e56493-c1e9-438e-905c-f1f19f0adb60",
+    "wall_seconds": 110.926,
+    "started_at": "2026-12-03T03:52:53.592290+00:00",
+    "input_sha256": "be51b9f50ea863f854655bbcc187c0596ffd1f7dbd5a69f83c07434edc280117",
+    "report": "actual-touch.md",
+    "images_read": [
+      "design/math-live/1180-820-21-free.png",
+      "design/math-live/1180-820-21-1-guess.png",
+      "design/math-live/1180-820-21-1-revealed.png",
+      "design/math-live/1180-820-21-3-guess.png",
+      "design/math-live/1180-820-21-3-revealed.png",
+      "design/math-live/1180-820-22-1-landing.png",
+      "design/math-live/1180-820-22-1-compare.png",
+      "design/math-live/1180-820-22-3-landing.png",
+      "design/math-live/1180-820-22-3-compare.png",
+      "design/math-live/1180-820-23-free-lit.png",
+      "design/math-live/1180-820-23-1-wrong.png",
+      "design/math-live/1180-820-23-1-lit.png",
+      "design/math-live/1180-820-23-3-lit.png",
+      "design/math-live/1180-820-23-complete.png",
+      "design/math-live/1180-820-home-return.png"
+    ]
+  },
+  {
+    "run_id": "20261203-120133-a88a45a6b1ba",
+    "stage": "actual-touch-recheck",
+    "status": "completed",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "session_id": "09e56493-c1e9-438e-905c-f1f19f0adb60",
+    "requested_session_id": "09e56493-c1e9-438e-905c-f1f19f0adb60",
+    "wall_seconds": 73.868,
+    "started_at": "2026-12-03T04:01:33.464003+00:00",
+    "input_sha256": "00b7146d831f403ccb28138c2730f2f89cb2ab14aa5c2f169c0aef3cb96396d5",
+    "report": "actual-touch-recheck.md",
+    "images_read": [
+      "design/final-live/1180-820-21-free.png",
+      "design/final-live/1180-820-21-1-guess.png",
+      "design/final-live/1180-820-21-1-revealed.png",
+      "design/final-live/1180-820-22-1-landing.png",
+      "design/final-live/1024-650-22-3-compare.png",
+      "design/final-live/1180-820-23-1-wrong.png",
+      "design/final-live/1024-650-23-3-lit.png",
+      "design/final-live/1180-820-23-complete.png",
+      "design/final-live/1180-820-stroking.png",
+      "design/final-live/1024-650-home.png",
+      "design/final-live/1024-650-hide.png",
+      "design/final-live/1024-650-surprise.png"
+    ]
+  },
+  {
+    "run_id": "20261203-120719-4deaa97abade",
+    "stage": "focused-final",
+    "status": "completed",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "session_id": "09e56493-c1e9-438e-905c-f1f19f0adb60",
+    "requested_session_id": "09e56493-c1e9-438e-905c-f1f19f0adb60",
+    "wall_seconds": 52.813,
+    "started_at": "2026-12-03T04:07:19.047493+00:00",
+    "input_sha256": "4eb773f8025ef88d56743620d7be8c92d2145f4c1ad149e4aaa29942f44d0a2d",
+    "report": "focused-final.md",
+    "images_read": [
+      "design/focused-final/1180-820-21-1-guess.png",
+      "design/focused-final/1180-820-21-1-revealed.png",
+      "design/focused-final/1024-650-22-1-compare.png",
+      "design/focused-final/1024-650-22-3-compare.png",
+      "design/focused-final/1180-820-stroking.png",
+      "design/focused-final/1024-650-home.png",
+      "design/focused-final/1024-650-hide.png",
+      "design/focused-final/1024-650-surprise.png"
+    ]
+  }
+]
