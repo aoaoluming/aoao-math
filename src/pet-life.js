@@ -1,4 +1,5 @@
 import { carrotArt } from "./interaction-art.js";
+import { mountMoonToys } from "./pet-toys.js";
 import { directDrag } from "./direct-drag.js";
 import * as sound from "./audio.js";
 export function mountPet(
@@ -13,6 +14,7 @@ export function mountPet(
   const button = stage.querySelector(".rabbit-button");
   if (!button) return { destroy() {}, eat() {} };
   const art = button.querySelector("svg");
+  let bites = [];
   let timer,
     ambient,
     feeding = false,
@@ -30,6 +32,9 @@ export function mountPet(
       "sniffing",
       "feeding",
       "contented",
+      "toy-gaze",
+      "toy-watch",
+      "toy-paw",
     );
   }
   function act(mode, duration = 2300) {
@@ -66,23 +71,20 @@ export function mountPet(
     log("pet_interact", { part });
   };
   button.addEventListener("click", touch);
-  const toy = document.createElement("button");
-  toy.className = "moon-toy";
-  toy.setAttribute("aria-label", "转转月亮小风车");
-  toy.innerHTML = "<span>✣</span><i></i>";
-  stage.append(toy);
-  toy.onclick = () => {
-    if (feeding) return;
-    toy.classList.toggle("turning");
-    act("looking", 3000);
-    sound.effect("sparkle");
-    log("pet_interact", { part: "windmill" });
-  };
+  const toys = mountMoonToys(stage, {
+    act,
+    log,
+    canPlay: () =>
+      !feeding &&
+      !dead &&
+      !stage.classList.contains("is-dragging") &&
+      canFeed(),
+  });
   function schedule() {
     clearTimeout(ambient);
     ambient = setTimeout(
       () => {
-        if (!document.hidden && !feeding && !dead) {
+        if (!document.hidden && !feeding && !dead && !toys.busy()) {
           let n = Math.floor(Math.random() * modes.length);
           if (n === previous) n = (n + 1) % modes.length;
           previous = n;
@@ -113,7 +115,7 @@ export function mountPet(
     ghostArt: carrotArt,
     ghostClass: "pet-food-in-hand",
     target: ".rabbit-button",
-    disabled: () => feeding || !canFeed() || isFull(),
+    disabled: () => feeding || toys.pointerActive() || !canFeed() || isFull(),
     drop: () => onFeed(),
     tap: () => onFeed(),
   });
@@ -121,7 +123,12 @@ export function mountPet(
     if (e.detail === 0) onFeed();
   };
   return {
-    eat() {
+    isEating() {
+      return feeding;
+    },
+    eat(done) {
+      toys.stop();
+      bites.forEach(clearTimeout);
       basket.classList.toggle("full", isFull());
       guide.hidden = true;
       clearTimeout(timer);
@@ -129,7 +136,7 @@ export function mountPet(
       feeding = true;
       art.classList.add("feeding");
       sound.effect("bunny-munch");
-      const bites = [900, 1600, 2300].map((ms) =>
+      bites = [900, 1600, 2300].map((ms) =>
         setTimeout(() => {
           if (!dead) sound.effect("bunny-munch");
         }, ms),
@@ -145,6 +152,7 @@ export function mountPet(
         feeding = false;
         reset();
         act("contented", 1800);
+        done?.();
       }, 3200);
     },
     reactFull() {
@@ -153,11 +161,13 @@ export function mountPet(
     },
     destroy() {
       dead = true;
+      toys.destroy();
       stopDrag();
       basket.remove();
       guide.remove();
       clearTimeout(timer);
       clearTimeout(ambient);
+      bites.forEach(clearTimeout);
       button.removeEventListener("click", touch);
     },
   };

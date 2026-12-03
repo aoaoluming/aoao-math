@@ -1,9 +1,12 @@
+import { playroomStories } from "./playroom-model.js";
+import { playroomCover } from "./playroom-art.js";
 import { homeWorkshopStories } from "./workshop-model.js";
 import { workshopCover } from "./workshop-art.js";
 import { coverBonus } from "./bonus-art.js";
 import { bonusStories } from "./bonus-model.js";
 import { weekendCover } from "./weekend.js";
 export function homeCover(level) {
+  if (playroomStories[level]) return playroomCover(level);
   if (homeWorkshopStories[level]) return workshopCover(level);
   if (bonusStories[level]) return coverBonus(level);
   if (level >= 4) return weekendCover(level);

@@ -1,0 +1,25 @@
+{
+  "engine": "Chromium CDP touch",
+  "levels": [
+    17
+  ],
+  "explicit_attempts": 4,
+  "correct": 2,
+  "reloads": 2,
+  "home_reopens": 1,
+  "multi_touch_cancel": 2,
+  "reward": 4,
+  "pet_unchanged": true,
+  "visible_retry_cue": 10,
+  "audio_requests": [
+    "0f75b2312c1b394c.mp3",
+    "211128f9bbd3105c.mp3",
+    "3a9c77fc895b7c83.mp3",
+    "48b085079ce66f70.mp3",
+    "6aa797d53ee9f7df.mp3",
+    "6cff006e74342e17.mp3",
+    "b75663b37b2f1265.mp3",
+    "edd3c9712209219f.mp3"
+  ],
+  "errors": []
+}

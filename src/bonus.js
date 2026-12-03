@@ -1,3 +1,4 @@
+import { bindTap } from "./direct-drag.js";
 import { actionArt, carrotArt, gestureHand } from "./interaction-art.js";
 import { dog } from "./art.js";
 import { mountDriving } from "./driving.js";
@@ -39,6 +40,21 @@ import {
   releaseWorkshop,
 } from "./workshop-play.js";
 
+import {
+  playroomStories,
+  playroomAnswer,
+  playroomCorrect,
+  playroomDraft,
+} from "./playroom-model.js";
+import { playroomCover, playroomGuide, playroomScene } from "./playroom-art.js";
+import {
+  beginPlayroom,
+  movePlayroom,
+  releasePlayroom,
+  playroomAnimation,
+  animatePlayroomDetails,
+} from "./playroom-play.js";
+
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const magnetHome = { x: 461, y: 148 };
 const tank = { x: 185, y: 346 };
@@ -54,35 +70,19 @@ const fishOrigins = [
   [617, 369],
 ];
 
-// Touch buttons commit on release. Chromium and iPad can omit a compatibility
-// click after a captured board drag, and may dispatch one on an ordinary tap.
-function onButton(button, action) {
-  let finger = null;
-  let justTapped = -Infinity;
-  button.onpointerdown = (e) => {
-    if (e.pointerType === "touch" && e.isPrimary)
-      finger = { id: e.pointerId, x: e.clientX, y: e.clientY };
-  };
-  button.onpointercancel = () => {
-    finger = null;
-  };
-  button.onpointerup = (e) => {
-    if (finger?.id !== e.pointerId) return;
-    const p = finger;
-    finger = null;
-    if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 18) return;
-    justTapped = performance.now();
-    action();
-  };
-  button.onclick = (e) => {
-    if (!e.detail || performance.now() - justTapped > 500) action();
-  };
-}
-
 export function mountBonus(root, { run, save, log, home, complete }) {
   const story = bonusStories[run.level];
   const fuel = run.level === 9;
-  const workshop = !!homeWorkshopStories[run.level];
+  const playroom = !!playroomStories[run.level];
+  const workshop = playroom || !!homeWorkshopStories[run.level];
+  const roomScene = playroom ? playroomScene : workshopScene;
+  const roomGuide = playroom ? playroomGuide : toolStart;
+  const roomCover = playroom ? playroomCover : workshopCover;
+  const createDraft = playroom ? playroomDraft : workshopDraft;
+  const beginRoom = playroom ? beginPlayroom : beginWorkshop;
+  const moveRoom = playroom ? movePlayroom : moveWorkshop;
+  const releaseRoom = playroom ? releasePlayroom : releaseWorkshop;
+  const roomAnimation = playroom ? playroomAnimation : animationFor;
   const state = (run.adventure.bonus ??= {
     version: 1,
     stage: 0,
@@ -98,10 +98,14 @@ export function mountBonus(root, { run, save, log, home, complete }) {
   const question = () => run.questions[Math.floor(state.stage / 2)];
   const draft = () =>
     (state.drafts[state.stage] ??= workshop
-      ? workshopDraft(question(), state.stage)
+      ? createDraft(question(), state.stage)
       : bonusDraft(question()));
   const currentAnswer = () =>
-    workshop ? workshopAnswer(draft()) : bonusAnswer(question(), draft());
+    workshop
+      ? playroom
+        ? playroomAnswer(question(), draft())
+        : workshopAnswer(draft())
+      : bonusAnswer(question(), draft());
   const line = () =>
     math() ? question().prompt : state.stage === 2 ? story.bridge : story.intro;
   const finishControl = () => root.querySelector("[data-bonus=advance]");
@@ -246,17 +250,20 @@ export function mountBonus(root, { run, save, log, home, complete }) {
         ? `<circle class="bonus-ghost" cx="${countMark.x}" cy="${countMark.y}" r="29" fill="none" stroke="#fff1a0" stroke-width="5"/>`
         : "";
     board.querySelector(".bonus-objects").innerHTML = workshop
-      ? workshopScene(question(), draft(), {
+      ? roomScene(question(), draft(), {
           held,
           math: math(),
           mark: countMark?.until > t ? countMark : null,
         })
       : (fuel ? fuelScene() : fishScene(t)) + circle;
     if (workshop && motion && t < motion.start + motion.duration) {
+      if (playroom) animatePlayroomDetails(board, draft(), motion, t);
       const target = board.querySelector(
-        `[data-workshop="item"][data-index="${motion.index}"]`,
+        motion.role
+          ? `[data-workshop="${motion.role}"]`
+          : `[data-workshop="item"][data-index="${motion.index}"]`,
       );
-      const frames = animationFor(question(), draft(), motion);
+      const frames = roomAnimation(question(), draft(), motion);
       if (target && frames.length) {
         target.style.pointerEvents = "none";
         const animation = target.animate(frames, {
@@ -296,7 +303,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
         if (held || !board || document.hidden) return;
         const guideLayer = board.querySelector(".bonus-guide");
         if (workshop) {
-          const cue = toolStart(question(), draft());
+          const cue = roomGuide(question(), draft());
           if (cue) guideLayer.innerHTML = gestureHand(...cue);
         } else if (fuel) {
           if (mode === "retry") {
@@ -364,7 +371,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     countMark = null;
     board.querySelector(".bonus-guide").innerHTML = "";
     if (workshop) {
-      held = beginWorkshop(question(), e, p, target);
+      held = beginRoom(question(), e, p, target);
       if (held) {
         motion = null;
         board.setPointerCapture(e.pointerId);
@@ -395,7 +402,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       const moved = held.moved,
         previous = held.point,
         stampCount = held.stamped?.size;
-      moveWorkshop(question(), draft(), held, p);
+      moveRoom(question(), draft(), held, p);
       if (held.moved && Math.hypot(p.x - previous.x, p.y - previous.y) > 7) {
         if (held.role === "truck") sound.effect("roll");
         if (held.role === "lift") sound.effect("slide");
@@ -449,13 +456,25 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       p = point(e);
     held = null;
     if (workshop) {
-      const result = releaseWorkshop(question(), draft(), drag, p);
+      const result = releaseRoom(question(), draft(), drag, p);
       if (result) {
         motion = result.motion;
-        operation(result.name, result.effect);
+        if (result.name) operation(result.name, result.effect);
+        else sound.effect(result.effect);
       } else if (drag.role === "item" && !drag.moved) mark(p.x, p.y);
       else if (drag.moved) sound.effect("return");
       paint(performance.now());
+      if (result?.hint === "drum") {
+        for (const drum of board.querySelectorAll('[data-workshop="drum"]'))
+          drum.animate(
+            [
+              { filter: "none" },
+              { filter: "drop-shadow(0 0 9px #f9c766)" },
+              { filter: "none" },
+            ],
+            { duration: 620, iterations: 2 },
+          );
+      }
       if (!math() || !result) guide();
       return;
     }
@@ -569,7 +588,11 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       answer = currentAnswer();
     flushClock();
     d.attempts++;
-    d.solved = workshop ? workshopCorrect(q, answer) : answer === q.answer;
+    d.solved = workshop
+      ? playroom
+        ? playroomCorrect(q, answer)
+        : workshopCorrect(q, answer)
+      : answer === q.answer;
     log("attempt", {
       question: q,
       answer,
@@ -596,6 +619,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       finishControl().ariaLabel = "继续故事";
       speak("准备好啦！点小脚印，继续出发吧。");
       sound.effect("sparkle");
+      if (playroom) paint(performance.now());
       const scene = root.querySelector(".weekend-stage");
       scene.classList.remove("workshop-retry");
       repeatControl()?.classList.remove("workshop-rehear");
@@ -617,10 +641,10 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     if (!run.settled && !(await complete())) return;
     if (destroyed) return;
     root.innerHTML = `<section class="weekend-ending"><div>${dog("dad")}${dog("bingo")}</div>
-      <h1>${story.ending}</h1><div class="weekend-result-art">${workshop ? workshopCover(run.level) : coverBonus(run.level)}</div>
+      <h1>${story.ending}</h1><div class="weekend-result-art">${workshop ? roomCover(run.level) : coverBonus(run.level)}</div>
       <div class="reward-carrots" aria-label="获得${run.reward}根胡萝卜">${Array.from({ length: run.reward }, carrotArt).join("")}</div>
       <button data-bonus="home">${actionArt("home")}回家看看月团团</button></section>`;
-    onButton(root.querySelector("button"), home);
+    bindTap(root.querySelector("button"), home);
     sound.say(story.ending);
   }
 
@@ -646,7 +670,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
         }
       </div>
       <footer><p class="weekend-line"></p>${road ? "" : `<button data-bonus="advance" aria-label="${isMath && !solved ? "提交摆好的答案" : "继续故事"}" class="${isMath || draft().operations ? "has-action" : "free-continue"}">${actionArt(isMath && !solved ? "confirm" : "go")}</button>`}</footer></section>`;
-    onButton(root.querySelector("[data-bonus=home]"), async () => {
+    bindTap(root.querySelector("[data-bonus=home]"), async () => {
       if (advancing) return;
       held = null;
       flushClock();
@@ -656,7 +680,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       repeatControl().classList.remove("workshop-rehear");
       speak(line());
     };
-    onButton(repeatControl(), repeat);
+    bindTap(repeatControl(), repeat);
     if (road) {
       roadCleanup = mountDriving(root.querySelector(".bonus-stage"), {
         state: (state.roads[state.stage] ??= {}),
@@ -669,7 +693,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     } else {
       board = root.querySelector(".weekend-board");
       const speaker = root.querySelector(".weekend-dad");
-      onButton(speaker, repeat);
+      bindTap(speaker, repeat);
       speaker.tabIndex = 0;
       speaker.setAttribute("role", "button");
       speaker.setAttribute("aria-label", "点爸爸再听一遍");
@@ -678,7 +702,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
         e.preventDefault();
         repeat();
       };
-      onButton(finishControl(), submit);
+      bindTap(finishControl(), submit);
       board.addEventListener("pointerdown", down);
       board.addEventListener("pointermove", move);
       board.addEventListener("pointerup", up);

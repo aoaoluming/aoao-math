@@ -36,7 +36,9 @@ with sync_playwright() as p:
                 }""", {"level": level, "stage": stage})
                 page.reload()
                 page.locator("#welcome-start").tap()
-                if not page.locator(f'[data-level="{level}"]').count():
+                for _ in range(2):
+                    if page.locator(f'[data-level="{level}"]').count():
+                        break
                     page.locator("[data-adventure-page]").tap()
                 page.locator(f'[data-level="{level}"]').tap()
                 page.locator(f'.bonus-stage[data-stage="{stage}"]').wait_for()

@@ -5051,3 +5051,26 @@ canvas:focus-visible {
 .workshop-shell button.workshop-rehear {background:#f2ce88;box-shadow:0 0 0 3px #fff0b5,0 3px 0 #b9925e;animation:workshop-listen-cue 1s ease-in-out 2;}
 .workshop-rehear .action-picture path:first-child {fill:#fff0c6;}
 @keyframes workshop-listen-cue {50% {box-shadow:0 0 0 6px #f2ce8866,0 3px 0 #b9925e;}}
+
+.home .adventure-pager {display:flex;align-items:center;gap:8px;margin-left:auto;}
+.home .adventure-pager .adventure-page {margin:0 6px 0 0;}
+.home .adventure-back {display:grid;place-items:center;width:48px;height:46px;border:2px solid #fff0bf;border-radius:17px;background:#eac37f;color:#384f62;touch-action:manipulation;}
+.home .adventure-back svg {width:40px;height:32px;}
+.playroom-cross {animation:playroom-cross 1.2s ease both;}
+@keyframes playroom-cross {to {transform:translateX(var(--cross));}}
+
+.pet-stage .moon-toy {bottom:33%;left:6%;width:66px;height:87px;touch-action:none;}
+.moon-toy svg,.moon-ball svg {display:block;width:100%;height:100%;pointer-events:none;}
+.moon-wind-leaves {transform-origin:38px 41px;}
+.moon-ball {position:absolute;z-index:4;bottom:14px;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;transform:translateX(-50%);touch-action:none;cursor:grab;}
+.moon-ball:active {cursor:grabbing;}
+.moon-ball svg {filter:drop-shadow(0 3px 2px #5346686b);}
+.toy-gaze .bunny-head {animation:moon-toy-turn .52s ease-out both;}
+@keyframes moon-toy-turn {from{transform:rotate(-10deg) translate(-6px,2px)}to{transform:rotate(-17deg) translate(-11px,4px)}}
+.toy-gaze .bunny-eyes {animation:none;transform:translate(-9px,-3px);}
+.toy-gaze .bunny-ear.left {animation:ear-fold .45s 2;}
+.toy-watch .bunny-head,.toy-paw .bunny-head {transform:rotate(-7deg) translate(-3px,5px);transition:transform .24s ease;}
+.toy-watch .bunny-eyes,.toy-paw .bunny-eyes {animation:none;transform:translate(-4px,3px);}
+.toy-paw .bunny-arm.left {animation:toy-nudge .68s ease both;}
+.toy-paw .bunny-ear.left {animation:ear-fold .5s ease;}
+@keyframes toy-nudge {0%,100%{transform:translateX(0)}17%,44%{transform:translate(-17px,12px) rotate(22deg)}}

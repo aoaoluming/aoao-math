@@ -1,8 +1,10 @@
+import { playroomStories, playroomQuestion } from "./playroom-model.js";
 import { homeWorkshopStories, workshopQuestion } from "./workshop-model.js";
 
 export const tooBigLine = "这块放不下。看看油箱里还有多少空位。";
 
 export const bonusStories = {
+  ...playroomStories,
   9: {
     title: "巴士加油站",
     subtitle: "手控巴士 · 整块加油",
@@ -60,7 +62,10 @@ export function bonusVariants(level) {
             : `宾果想看看${number(target)}条玩具鱼。钓${number(target)}条放进桶吧。`,
         };
       } else {
-        spec = workshopQuestion(level, variant, index);
+        spec =
+          level >= 16
+            ? playroomQuestion(level, variant, index)
+            : workshopQuestion(level, variant, index);
       }
       return {
         id: `A${level}-Q${index + 1}`,
