@@ -96,6 +96,34 @@ export const balanceY = (d, side) => {
 };
 const stageX = (i) => 226 + i * 77;
 const propX = (i) => 224 + i * 77;
+const dragLift = 28;
+const shadowHookY = 347;
+
+export function shadowDrop(q, d, held, point) {
+  if (held?.role !== "item" || !held.moved) return null;
+  const placed = d.items[held.index] === "stage";
+  const y = point.y - dragLift;
+  // The rest tray and the lowest edge of the hook band share this boundary.
+  if (placed && point.x >= 160 && point.x <= 843 && point.y >= 405 && y <= 461)
+    return { tray: true };
+  if (point.x < stageX(0) - 52 || point.x > stageX(q.initial - 1) + 52 ||
+      y < 175 || y > 377 || (point.y >= 379 && held.start.y - point.y < 14))
+    return null;
+  const occupied = new Set(Object.entries(d.clips)
+    .filter(([index]) => Number(index) !== held.index)
+    .map(([, clip]) => clip));
+  let clip = null;
+  // Look at most two clip spacings away. Equal distances favor the left clip.
+  let distance = 154;
+  for (let i = 0; i < q.initial; i++) {
+    const delta = Math.abs(point.x - stageX(i));
+    if (!occupied.has(i) && delta < distance) {
+      clip = i;
+      distance = delta;
+    }
+  }
+  return clip === null ? null : { clip };
+}
 const drumX = (i) => (i ? 691 : 311);
 const balanceX = (i) => (i ? 740 : 258);
 
@@ -360,17 +388,20 @@ function shadow(q, d, held) {
   const lamp = held?.role === "lamp" ? held.point.x : d.lamp;
   const active = d.items.flatMap((place, i) => (place === "stage" ? [i] : []));
   const size = 1.23 + ((lamp - 209) / 520) * 0.5;
+  const drop = shadowDrop(q, d, held, held?.point);
   return (
     rect(180, 130, 647, 200, "#efe1d3", "#ab9475", 26) +
     `<path d="M${lamp - 23} 451L180 373L182 136H823L824 373L${lamp + 23} 451Z" fill="#f5cb69" opacity=".35" pointer-events="none"/>` +
     line("M201 329H807", "#bfa784", 12) +
-    rect(183, 379, 635, 62, "#ead5ad", "#ad906a", 17) +
+    rect(183, 379, 635, 62, "#ead5ad", drop?.tray ? "#95632e" : "#ad906a", 17) +
     line("M200 482H807", "#b8966d", 17) +
     active
       .map((i) => at(stageX(d.clips[i] ?? i), 222, cutout(i % 2, true), size))
       .join("") +
     many(q.initial, (i) =>
-      rect(stageX(i) - 7, 318, 14, 22, "#bc9267", "#9c7959", 4),
+      (drop?.clip === i
+        ? rect(stageX(i) - 34, 307, 68, 65, "#fff0bf", "#986230", 14)
+        : "") + rect(stageX(i) - 7, 318, 14, 22, "#bc9267", "#9c7959", 4),
     ) +
     hit(
       "lamp",
@@ -389,8 +420,8 @@ function shadow(q, d, held) {
           "item",
           at(
             p === "stage" ? stageX(d.clips[i] ?? i) : propX(i),
-            p === "stage" ? 347 : 420,
-            cutout(i % 2),
+            p === "stage" ? shadowHookY : 420,
+            rect(-48, -47, 96, 92, "transparent", "none", 1) + cutout(i % 2),
             0.75,
           ),
           i,
@@ -451,10 +482,14 @@ export function playroomScene(q, d, { held, math, mark }) {
           : q.type === "shadow"
             ? cutout((held?.index ?? 0) % 2)
             : carrot;
-  const ghost =
-    held?.role === "item" && held.moved
-      ? `<g class="bonus-ghost">${at(held.point.x - (q.type === "bridge" ? 20 : 0), held.point.y - 28, element, 0.95)}</g>`
-      : "";
+  let ghost = "";
+  if (held?.role === "item" && held.moved) {
+    const drop = q.type === "shadow" ? shadowDrop(q, d, held, held.point) : null;
+    const snapped = drop?.clip !== undefined;
+    const x = snapped ? stageX(drop.clip) : held.point.x - (q.type === "bridge" ? 20 : 0);
+    const y = snapped ? shadowHookY : held.point.y - dragLift;
+    ghost = `<g class="bonus-ghost">${at(x, y, element, snapped ? 0.75 : 0.95)}</g>`;
+  }
   return (
     art +
     ghost +
@@ -462,14 +497,23 @@ export function playroomScene(q, d, { held, math, mark }) {
   );
 }
 
-export const playroomGuide = (q) =>
-  ({
+export function playroomGuide(q, d) {
+  if (q.type === "shadow") {
+    const index = d.items.indexOf("stock");
+    if (index < 0) return [d.lamp, 482, d.lamp > 500 ? -90 : 90, 0, "swipe"];
+    const x = propX(index);
+    const start = { x, y: 420 };
+    const end = { x, y: shadowHookY + dragLift };
+    const drop = shadowDrop(q, d, { role: "item", index, moved: true, start }, end);
+    return drop ? [x, 420, stageX(drop.clip) - x, end.y - 420] : null;
+  }
+  return ({
     pins: [500, 436, -40, -135, "swipe"],
     drums: [311, 280, 0, 0, "tap"],
     bridge: [221, 422, 115, -155],
-    shadow: [224, 414, 1, -77],
     scales: [204, 479, 58, -170],
   })[q.type];
+}
 
 export function playroomCover(level) {
   const symbol = {

@@ -1,4 +1,4 @@
-import { pinPoint, ballHome, balanceY } from "./playroom-art.js";
+import { pinPoint, ballHome, balanceY, shadowDrop } from "./playroom-art.js";
 import { playroomAnswer } from "./playroom-model.js";
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -114,19 +114,16 @@ export function releasePlayroom(q, d, held, p) {
     }
   }
   if (q.type === "shadow") {
-    if (place === "stage" && inside(p, 143, 377, 860, 488)) {
+    const drop = shadowDrop(q, d, held, p);
+    if (drop?.tray) {
       d.items[i] = "stock";
       delete d.clips[i];
       return offer("shadow_take_down", "return");
     }
-    if (place === "stock" && inside(p, 180, 282, 825, 374)) {
+    if (drop?.clip !== undefined && (place !== "stage" || d.clips[i] !== drop.clip)) {
       d.items[i] = "stage";
-      const proposed = Math.round((p.x - 226) / 77);
-      const taken = Object.values(d.clips);
-      d.clips[i] = Array.from({ length: q.initial }, (_, n) => n)
-        .filter((n) => !taken.includes(n))
-        .sort((a, b) => Math.abs(a - proposed) - Math.abs(b - proposed))[0];
-      return offer("shadow_hang", "place");
+      d.clips[i] = drop.clip;
+      return offer(place === "stage" ? "shadow_move" : "shadow_hang", "place");
     }
   }
   if (q.type === "scales") {

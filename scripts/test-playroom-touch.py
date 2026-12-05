@@ -11,9 +11,10 @@ OUT.mkdir(parents=True, exist_ok=True)
 BASE = "http://127.0.0.1:4174"
 MANIFEST = json.loads(Path("assets/audio/manifest.json").read_text(encoding="utf8"))
 LEVELS = [int(n) for n in sys.argv[2:]] or [16, 17, 18, 19, 20]
+VIEWPORT = {"width": 1024, "height": 650} if "small" in OUT.name else {"width": 1180, "height": 820}
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
-    context = browser.new_context(viewport={"width": 1180, "height": 820},
+    context = browser.new_context(viewport=VIEWPORT,
                                   is_mobile=True, has_touch=True)
     page = context.new_page()
     page.set_default_timeout(8000)
@@ -136,6 +137,14 @@ with sync_playwright() as pw:
             item(0,230,422)
             assert not current()[2]["planks"]
         elif level==19:
+            edge, below_clip = board(252, 443), board(245, 402)
+            item(0, 245, 402)
+            assert current()[2]["clips"].get("0") == 0, "release below the clip"
+            item(0, 450, 421)
+            drag(edge, below_clip, cancel=True, extra=True)
+            assert current()[2]["items"][0] == "stock"
+            drag(edge, below_clip, "19-low-release-preview")
+            assert current()[2]["clips"].get("0") == 0, "grab at the edge of the prop"
             item(0,650,338,"19-held-prop")
             assert current()[2]["items"][0]=="stage"
             assert current()[2]["clips"]["0"]==6
