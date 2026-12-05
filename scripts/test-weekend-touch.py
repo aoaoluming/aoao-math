@@ -1,6 +1,6 @@
 import json,pathlib,time,sys
 from playwright.sync_api import sync_playwright
-out=pathlib.Path('docs/validation-weekend/touch');out.mkdir(parents=True,exist_ok=True)
+out=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else 'docs/validation-weekend/touch');out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
  b=p.chromium.launch(headless=True);c=b.new_context(viewport={'width':1180,'height':820},has_touch=True,is_mobile=True);pg=c.new_page();pg.set_default_timeout(12000);errors=[];pg.on('pageerror',lambda e:(errors.append(str(e)),print('PAGEERROR',str(e),flush=True)));cdp=c.new_cdp_session(pg)
  pg.goto('http://127.0.0.1:4174',wait_until='domcontentloaded')
@@ -17,11 +17,35 @@ with sync_playwright() as p:
  def state():return pg.evaluate("async()=>await(await import('./src/store.js')).openStore()")
  def current():
   s=state();r=s['runs'][s['active']];w=r['adventure']['weekend'];return r,r['questions'][0 if w['stage']<2 else 1],w['drafts'][str(w['stage'])]
+ def free_play(level,phase):
+  pg.locator('.weekend-board').wait_for()
+  pg.screenshot(path=str(out/f'{level}-free-{phase}.png'))
+  before=current()[2]['operations']
+  if level==4:
+   x=float(pg.locator('[data-falling-x]').get_attribute('data-falling-x'))
+   touch('touchStart',coord(x,495));deadline=time.time()+15
+   while current()[2]['operations']==before and time.time()<deadline:
+    x=float(pg.locator('[data-falling-x]').get_attribute('data-falling-x'))
+    touch('touchMove',coord(x,495));pg.wait_for_timeout(80)
+   touch('touchEnd')
+  elif level==5:
+   for _ in range(6):swipe((262,225),(308,235))
+  elif level==6:
+   tap('[data-hit="supply"]')
+   swipe((300,365),(640,365))
+   tap('rect[data-hit="tip"]')
+  elif level==7:
+   touch('touchStart',center('[data-hit="press"][data-i="0"]'));pg.wait_for_timeout(240);touch('touchEnd')
+  elif level==8:
+   swipe((190,195),(250,195))
+  pg.wait_for_timeout(150)
+  assert current()[2]['operations']>before,(level,phase)
+  tap('[data-weekend="advance"]')
  tap('#welcome-start')
  start=int(sys.argv[1]) if len(sys.argv)>1 else 4
  for level in range(start,9):
   pg.locator(f'[data-level="{level}"]').scroll_into_view_if_needed();tap(f'[data-level="{level}"]');print('level',level,flush=True)
-  tap('[data-weekend="advance"]')
+  free_play(level,0)
   for phase in [1,3]:
    r,q,d=current();assert r['adventure']['weekend']['stage']==phase
    before=len([e for e in state()['events'] if e['type']=='attempt']);tap('[data-weekend="advance"]');assert len([e for e in state()['events'] if e['type']=='attempt'])==before+1
@@ -53,7 +77,7 @@ with sync_playwright() as p:
    assert len([e for e in state()['events'] if e['type']=='attempt'])==before+1
    pg.screenshot(path=str(out/f'level-{level}-phase-{phase}.png'));tap('[data-weekend="advance"]');assert current()[2]['solved']
    tap('[data-weekend="advance"]')
-   if phase==1:tap('[data-weekend="advance"]')
-  pg.locator('.weekend-ending').wait_for();tap('[data-weekend="home"]')
+   if phase==1:free_play(level,2)
+  pg.locator('.weekend-ending').wait_for();pg.screenshot(path=str(out/f'{level}-ending.png'));tap('[data-weekend="home"]')
  s=state();assert all(str(l) in s['completed'] for l in range(start,9));assert len([e for e in s['events'] if e['type']=='attempt'])==(9-start)*4;assert s['balance']==3+sum([3,3,4,4,4][start-4:]);assert not errors,errors
  (out/'results.json').write_text(json.dumps({'errors':errors,'completed':s['completed'],'balance':s['balance'],'attempts':len([e for e in s['events'] if e['type']=='attempt']),'pointerInput':'CDP touch only'},ensure_ascii=False,indent=2),encoding='utf8');print('PASS',9-start,'touch flows',flush=True);b.close()

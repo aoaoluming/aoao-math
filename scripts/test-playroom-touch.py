@@ -249,6 +249,10 @@ with sync_playwright() as pw:
             advance()
             if phase == 1:
                 stage(2)
+                snap(f"{level}-free-2")
+                before_free = len(attempts())
+                exercise(level)
+                assert len(attempts()) == before_free
                 advance()
         page.locator(".weekend-ending").wait_for()
         snap(f"{level}-complete")

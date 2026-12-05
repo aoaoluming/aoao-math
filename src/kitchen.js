@@ -1,4 +1,5 @@
 import * as sound from "./audio.js";
+import { bindTap } from "./direct-drag.js";
 
 export const fruitIcon = (kind) =>
   `<svg viewBox="0 0 90 90" aria-hidden="true">${kind === 0 ? '<path d="M18 28Q45 8 72 28Q78 48 45 80Q12 48 18 28" fill="#db797c" stroke="#b45e65" stroke-width="4"/><path d="M45 28L25 14L41 17L46 7L51 17L68 13Z" fill="#7da578"/><path d="M29 37L32 42M48 36L47 42M60 42L57 47M39 54L41 59M50 64L48 68" stroke="#ffddac" stroke-width="4" stroke-linecap="round"/>' : kind === 1 ? '<circle cx="45" cy="45" r="33" fill="#e8c56c" stroke="#c49e55" stroke-width="4"/><circle cx="45" cy="45" r="26" fill="#fff0b3"/><path d="M44 29L48 43L62 47L47 50L40 63L39 49L27 42L41 40Z" fill="#d4ae66"/>' : '<circle cx="45" cy="45" r="34" fill="#a8bf7c" stroke="#839765" stroke-width="4"/><circle cx="45" cy="45" r="15" fill="#edf0bc"/>' + Array.from({ length: 10 }, (_, i) => `<ellipse cx="45" cy="22" rx="2" ry="4" fill="#657955" transform="rotate(${i * 36} 45 45)"/>`).join("")}</svg>`;
@@ -75,14 +76,15 @@ export function mountKitchen(host, { state, save, record, line, ready }) {
       ][k.phase],
     );
   }
-  next.onclick = () => {
+  bindTap(next, () => {
+    if (next.hidden || held) return;
     k.phase++;
     host.classList.remove("kitchen-touched");
     record("exploration", { action: "kitchen_phase", phase: k.phase });
     save();
     update();
     instructions();
-  };
+  });
   function syncToppings() {
     state.toppings = k.fruit.map((p) => ({
       x: Math.round(((p.x - 130) / 540) * 100),

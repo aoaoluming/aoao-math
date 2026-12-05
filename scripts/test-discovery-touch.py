@@ -141,12 +141,7 @@ with sync_playwright() as p:
         drag(role("unit-stock",kind), point(pos,y),cancel=cancel,two=cancel,picture=picture)
         assert current()[1]["pieces"][lane] == d["pieces"][lane] + int(not cancel)
 
-    pg.goto("http://127.0.0.1:4174")
-    tap("#welcome-start")
-    original = saved()
-    for level in levels:
-        open_level(level)
-        stage(0)
+    def free_play(level, phase):
         q, d = current()
         before = len(attempts())
         if level <= 26:
@@ -161,8 +156,16 @@ with sync_playwright() as p:
             tap(role("mat-car"))
             assert current()[1]["drove"]
         assert len(attempts()) == before
-        shot(f"{level}-free")
+        shot(f"{level}-free" if phase == 0 else f"{level}-free-{phase}")
         advance()
+
+    pg.goto("http://127.0.0.1:4174")
+    tap("#welcome-start")
+    original = saved()
+    for level in levels:
+        open_level(level)
+        stage(0)
+        free_play(level, 0)
         for n in (1,3):
             stage(n)
             q,d = current()
@@ -258,7 +261,7 @@ with sync_playwright() as p:
             advance()
             if n==1:
                 stage(2)
-                advance()
+                free_play(level, 2)
         pg.locator('.weekend-result-art').wait_for()
         shot(f"{level}-complete")
         tap('[data-bonus="home"]')

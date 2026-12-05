@@ -1,5 +1,5 @@
 import { actionArt } from "./interaction-art.js";
-import { directDrag } from "./direct-drag.js";
+import { bindTap, directDrag } from "./direct-drag.js";
 import {
   family,
   parkArt,
@@ -129,7 +129,8 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
   }
   const stage = () => root.querySelector(".world-stage");
   function bind(name, fn) {
-    root.querySelector(`[data-world="${name}"]`)?.addEventListener("click", fn);
+    const control = root.querySelector(`[data-world="${name}"]`);
+    if (control) bindTap(control, fn);
   }
   function setLine(text) {
     speak(text);

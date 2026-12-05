@@ -154,6 +154,12 @@ with sync_playwright() as p:
             advance()
             if phase == 1:
                 stage(2)
+                count = len(attempts())
+                tap(role("cloth"))
+                assert current()[1]["open"]
+                tap(role("cloth"))
+                assert not current()[1]["open"] and len(attempts()) == count
+                photo("21-free-2")
                 advance()
         tap('[data-bonus="home"]')
 
@@ -196,6 +202,13 @@ with sync_playwright() as p:
             advance()
             if phase == 1:
                 stage(2)
+                count = len(attempts())
+                drag(role("trial-ball"), board(580, 263))
+                page.locator(role("trial-bead")).wait_for(state="visible")
+                side = current()[1]["pending"]
+                drag(role("trial-bead"), board(604 if side == 0 else 811, 419))
+                assert current()[1]["records"] == [side] and len(attempts()) == count
+                photo("22-free-2")
                 advance()
         tap('[data-bonus="home"]')
 
@@ -232,6 +245,11 @@ with sync_playwright() as p:
             advance()
             if phase == 1:
                 stage(2)
+                count = len(attempts())
+                drag(role("light-stock", 1), center(role("light-socket", 0)))
+                drag(role("light-pull"), board(882, 464))
+                assert current()[1]["lit"] and len(attempts()) == count
+                photo("23-free-2")
                 advance()
         photo("23-complete")
         tap('[data-bonus="home"]')

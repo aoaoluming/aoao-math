@@ -9,6 +9,7 @@ import {
 } from "./weekend-model.js";
 import { dog } from "./art.js";
 import { actionArt, carrotArt, gestureHand } from "./interaction-art.js";
+import { bindTap } from "./direct-drag.js";
 import * as sound from "./audio.js";
 const apple = (x, y, s = 1) =>
   `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-14Q-23-27-24-4Q-22 22 0 19Q22 22 24-4Q23-27 0-14" fill="#e67c65" stroke="#805b48" stroke-width="3"/><path d="M0-12L3-26" stroke="#805b48" stroke-width="4"/><ellipse cx="12" cy="-23" rx="10" ry="5" fill="#79a773"/></g>`;
@@ -187,10 +188,10 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
     root.innerHTML = `<section class="weekend-shell"><header><button data-weekend="home" aria-label="回家">${actionArt("home")}</button><h1>${weekendTitles[r.level - 4]}</h1><div class="weekend-progress">${[0, 1, 2, 3].map((i) => `<i class="${i <= w.stage ? "lit" : ""}"></i>`).join("")}</div><button data-weekend="repeat" aria-label="重听原题">${actionArt("listen")}</button></header><div class="weekend-stage"><svg class="weekend-board" viewBox="0 0 1000 540"><rect width="1000" height="540" fill="${t.type === "press" ? "#ead7b9" : t.type === "wash" ? "#d4e7e5" : "#e4ecd2"}"/>${["wash", "press"].includes(t.type) ? '<path d="M0 150H1000M0 300H1000M0 450H1000M200 0V540M400 0V540M600 0V540M800 0V540" stroke="#ffffff44" stroke-width="4"/>' : '<path d="M0 145Q260 90 500 150T1000 125V0H0" fill="#bbd8d8"/><path d="M0 500Q400 450 1000 500V540H0" fill="#c6d8ac"/>'}${t.type === "press" ? '<rect x="140" y="150" width="795" height="370" rx="35" fill="#bd9670"/><rect x="150" y="155" width="775" height="345" rx="30" fill="#f3dfbb"/>' : t.type === "wash" ? '<path d="M150 190V130Q150 115 180 115H205" fill="none" stroke="#7babae" stroke-width="18"/>' : t.type === "rope" ? '<path d="M180 520V135M910 520V135M180 480H910" stroke="#c09c7b" stroke-width="15" fill="none"/>' : ""}${t.type === "catch" ? '<g><path d="M12 480L185 465L220 535H0Z" fill="#e4b39b"/><path d="M25 485L45 531M75 480L95 533M125 475L145 535M12 500H205M4 520H214" stroke="#fff0cf" stroke-width="7"/></g>' : ""}<g class="weekend-objects"></g><g class="undo-gesture"></g></svg><div class="weekend-dad">${dog("dad")}</div><div class="weekend-child">${dog("bingo")}</div><div class="gesture-demo ${t.type}" aria-hidden="true"><svg viewBox="0 0 100 100">${t.type === "press"
       ? '<circle cx="48" cy="49" r="45" fill="none" stroke="#fff5d9" stroke-width="8"/><circle class="press-demo-ring" cx="48" cy="49" r="45" pathLength="100" transform="rotate(-90 48 49)" fill="none" stroke="#426f68" stroke-width="8" stroke-linecap="round"/>'
       : ""}<path d="M38 80L20 54Q15 42 25 42L37 52V16Q37 4 47 15V40Q63 29 76 44L79 67Q72 87 55 89Z" fill="#fff3d9" stroke="#8f816b" stroke-width="4"/></svg></div></div><footer><p class="weekend-line"></p><button data-weekend="advance" aria-label="${math() ? "提交摆好的答案" : "继续故事"}">${math() ? actionArt("confirm") : actionArt("go")}</button></footer></section>`;
-    root.querySelector("[data-weekend=home]").onclick = async () => {
+    bindTap(root.querySelector("[data-weekend=home]"), async () => {
       flush();
       if (await persist()) home();
-    };
+    });
     const repeatQuestion = () => {
       replayGesture();
       sound.say(
@@ -201,7 +202,7 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
             : weekendIntros[r.level - 4],
       );
     };
-    root.querySelector("[data-weekend=repeat]").onclick = repeatQuestion;
+    bindTap(root.querySelector("[data-weekend=repeat]"), repeatQuestion);
     const speaker = root.querySelector(".weekend-dad");
     speaker.setAttribute("role", "button");
     speaker.tabIndex = 0;
@@ -213,7 +214,7 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
         repeatQuestion();
       }
     };
-    root.querySelector("[data-weekend=advance]").onclick = async () => {
+    bindTap(root.querySelector("[data-weekend=advance]"), async () => {
       if (locked || held) return;
       if (!math() || d().solved) {
         await next();
@@ -276,7 +277,7 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
             root.querySelector('[data-hit="mud"]')?.animate([{opacity: 1}, {opacity: .48}, {opacity: 1}], {duration: 680, iterations: 2});
         }
       }
-    };
+    });
     if (d().solved) {
       root.querySelector("[data-weekend=advance]").innerHTML = actionArt("go");
     }
@@ -628,7 +629,7 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
     if (!r.settled && !(await complete())) return;
     if (dead) return;
     root.innerHTML = `<section class="weekend-ending"><div>${dog("dad")}${dog("bingo")}</div><h1>${weekendEndings[r.level - 4]}</h1><div class="weekend-result-art">${weekendCover(r.level)}</div><p>胡萝卜已放进月团团的篮子：${r.reward} 根</p><div class="reward-carrots" aria-label="获得${r.reward}根胡萝卜">${Array.from({ length: r.reward || 0 }, carrotArt).join("")}</div><button data-weekend="home">${actionArt("home")}回家看看月团团</button></section>`;
-    root.querySelector("button").onclick = home;
+    bindTap(root.querySelector("button"), home);
     sound.say(weekendEndings[r.level - 4]);
   }
   function hide() {
