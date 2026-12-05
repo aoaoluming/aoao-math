@@ -37,11 +37,13 @@ export function mountWorkshop(host, { state, record, save, ready }) {
         `<button data-part="${id}" aria-label="拖动${{ roof: "车顶", wheels: "两个轮胎", sign: "星星车牌" }[id]}">${art(id)}</button>`,
     )
     .join("")}</div>
-  <div class="garage-hand" aria-hidden="true">☝</div><div class="garage-confetti" aria-hidden="true"></div>`;
+  <svg class="garage-trail" aria-hidden="true"><path/></svg><div class="garage-hand" aria-hidden="true">☝</div><div class="garage-confetti" aria-hidden="true"></div>`;
   let held = null,
     dead = false,
+    saving = false,
     notified = false;
   const paint = () => {
+    if (dead) return;
     for (const id of Object.keys(parts)) {
       const installed = state.build.includes(id);
       host
@@ -49,8 +51,27 @@ export function mountWorkshop(host, { state, record, save, ready }) {
         .classList.toggle("installed", installed);
       host.querySelector(`[data-part=${id}]`).disabled = installed;
     }
+    const next = Object.keys(parts).find((id) => !state.build.includes(id));
+    if (next) {
+      const hand = host.querySelector(".garage-hand");
+      const frame = host.getBoundingClientRect();
+      const source = host.querySelector(`[data-part=${next}]`).getBoundingClientRect();
+      const socket = host.querySelector(`[data-socket=${next}]`).getBoundingClientRect();
+      const x = source.left + source.width / 2 - frame.left;
+      const y = source.top + source.height / 2 - frame.top;
+      const toX = socket.left + socket.width / 2 - frame.left;
+      const toY = socket.top + socket.height / 2 - frame.top;
+      hand.style.left = `${x}px`;
+      hand.style.top = `${y}px`;
+      hand.style.setProperty("--garage-dx", `${toX - x}px`);
+      hand.style.setProperty("--garage-dy", `${toY - y}px`);
+      host.querySelector(".garage-trail path").setAttribute("d",
+        `M${x - 25} ${y} Q${(x + toX) / 2} ${Math.min(y, toY) - 22} ${toX + 18} ${toY}`,
+      );
+    }
     if (
       Object.keys(parts).every((id) => state.build.includes(id)) &&
+      !saving &&
       !notified
     ) {
       notified = true;
@@ -60,7 +81,7 @@ export function mountWorkshop(host, { state, record, save, ready }) {
   };
   function down(e) {
     const b = e.target.closest("[data-part]");
-    if (!b || b.disabled || held) return;
+    if (!b || b.disabled || held || saving || !e.isPrimary || e.button !== 0) return;
     e.preventDefault();
     host.setPointerCapture(e.pointerId);
     host.classList.add("touched");
@@ -89,20 +110,31 @@ export function mountWorkshop(host, { state, record, save, ready }) {
   }
   async function end(e) {
     if (held?.id !== e.pointerId) return;
+    const released = e.type === "pointerup";
+    if (released) move(e);
     const h = held;
     held = null;
     const slot = host.querySelector(`[data-socket=${h.part}]`),
       box = slot.getBoundingClientRect();
-    const success =
-      e.type === "pointerup" &&
-      e.clientX > box.left - 35 &&
-      e.clientX < box.right + 35 &&
-      e.clientY > box.top - 35 &&
-      e.clientY < box.bottom + 65;
+    const ghost = h.ghost.getBoundingClientRect();
+    const overlapWidth = Math.max(
+      0, Math.min(box.right, ghost.right) - Math.max(box.left, ghost.left),
+    );
+    const overlapHeight = Math.max(
+      0, Math.min(box.bottom, ghost.bottom) - Math.max(box.top, ghost.top),
+    );
+    const overlapArea = overlapWidth * overlapHeight;
+    const requiredArea = 0.25 * Math.min(box.width, ghost.width) *
+      Math.min(box.height, ghost.height);
+    const fingerNearSocket =
+      e.clientX > box.left - 35 && e.clientX < box.right + 35 &&
+      e.clientY > box.top - 35 && e.clientY < box.bottom + 65;
+    const success = released && (fingerNearSocket || overlapArea >= requiredArea);
     h.b.classList.remove("picked-up");
     slot.classList.remove("inviting");
     h.ghost.remove();
     if (success) {
+      saving = true;
       state.build.push(h.part);
       slot.animate(
         [
@@ -113,11 +145,15 @@ export function mountWorkshop(host, { state, record, save, ready }) {
         { duration: 320, easing: "ease-out" },
       );
       sound.effect("place");
+      host.classList.remove("touched");
       record("exploration", { action: "drag_assemble", part: h.part });
       paint();
-      await save();
+      if (!(await save()) || dead) return;
+      saving = false;
+      paint();
     } else {
       sound.effect("return");
+      host.classList.remove("touched");
       h.b.animate(
         [{ transform: "translateY(-12px)" }, { transform: "translateY(0)" }],
         { duration: 300, easing: "ease-out" },
@@ -130,22 +166,35 @@ export function mountWorkshop(host, { state, record, save, ready }) {
         ],
         { duration: 1400, iterations: 1 },
       );
-      record("exploration", { action: "part_returned", part: h.part });
+      if (released) record("exploration", { action: "part_returned", part: h.part });
     }
   }
   host.addEventListener("pointerdown", down);
   host.addEventListener("pointermove", move);
   host.addEventListener("pointerup", end);
   host.addEventListener("pointercancel", end);
+  host.addEventListener("lostpointercapture", end);
+  const replay = () => {
+    if (held || notified) return;
+    host.classList.add("touched");
+    void host.offsetWidth;
+    host.classList.remove("touched");
+  };
+  host.addEventListener("replay-gesture", replay);
+  const resize = new ResizeObserver(paint);
+  resize.observe(host);
   paint();
   return () => {
     dead = true;
     held?.ghost.remove();
     held = null;
+    resize.disconnect();
     host.classList.remove("workshop-play", "touched", "assembled");
     host.removeEventListener("pointerdown", down);
     host.removeEventListener("pointermove", move);
     host.removeEventListener("pointerup", end);
     host.removeEventListener("pointercancel", end);
+    host.removeEventListener("lostpointercapture", end);
+    host.removeEventListener("replay-gesture", replay);
   };
 }

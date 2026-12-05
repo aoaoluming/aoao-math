@@ -88,7 +88,12 @@ test("hanging, moving and choosing to check a light pattern are separate", () =>
   touch(q, d, "light-socket", 0, stock, p);
   assert(d.sockets.every((n) => n === null));
   d.sockets = q.answer.map((n) => 1 - n);
-  assert.deepEqual(touch(q, d, "light-pull", 0, stock), { submit: true });
+  const ring = { x: 882, y: 395 };
+  assert.equal(touch(q, d, "light-pull", 0, ring), null);
+  assert.deepEqual(
+    touch(q, d, "light-pull", 0, { x: 891, y: 412 }, ring),
+    { submit: true },
+  );
   finishStudioAttempt(q, d);
   assert(d.lit && d.peek);
   assert.equal(d.stopAt, 0);

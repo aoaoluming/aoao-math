@@ -1,0 +1,112 @@
+[
+  {
+    "label": "claude-default",
+    "status": "agent_failed",
+    "requested_model": "haiku",
+    "init_model": "deepseek-v4-flash[1m]",
+    "session_id": "50cd5582-3cf4-49a2-a190-32949b9ad732",
+    "wall_seconds": 186.794,
+    "input_sha256": "d14d82e1e13728c6b04846e677aaa36a8ae80a2af497b0568cdc996dad34c53d",
+    "review_usable": false,
+    "report": null
+  },
+  {
+    "label": "claude-initial",
+    "status": "timed_out",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "session_id": "b60ac482-1a03-464c-9f1a-86c5312f5dfd",
+    "wall_seconds": 240.476,
+    "input_sha256": "d14d82e1e13728c6b04846e677aaa36a8ae80a2af497b0568cdc996dad34c53d",
+    "review_usable": false,
+    "report": null
+  },
+  {
+    "label": "neon-1",
+    "status": "completed",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "session_id": "d595ed97-2d54-4e23-a115-7a0d48baa85c",
+    "wall_seconds": 102.593,
+    "input_sha256": "0f0ac9dfe54fef1dd73c6192be7a8e9bd5e234c8482df12aead8a1f295f40e07",
+    "review_usable": true,
+    "report": "neon-1.md"
+  },
+  {
+    "label": "claude-2",
+    "status": "completed",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "session_id": "d4594e95-f71e-4dcf-9cda-80ae3fb141f8",
+    "wall_seconds": 118.933,
+    "input_sha256": "472ba61ff15276ffcf0d0edc4a7ed3655aef6ad3e940076ab84c8128ee16ea94",
+    "review_usable": true,
+    "report": "claude-2.md"
+  },
+  {
+    "label": "neon-2",
+    "status": "completed",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "session_id": "41e83a06-2a8a-42c8-b820-28beda306b89",
+    "wall_seconds": 109.656,
+    "input_sha256": "251100dd1768b4149119ccaaf955137a6098c72bf006b38056b97d553015d47f",
+    "review_usable": true,
+    "report": "neon-2.md"
+  },
+  {
+    "label": "claude-3",
+    "status": "completed",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "session_id": "d4594e95-f71e-4dcf-9cda-80ae3fb141f8",
+    "wall_seconds": 69.288,
+    "input_sha256": "7449e0d27e47479f790b0b962664d0c82473504f65c5e2e7a2cda5cccf042eb2",
+    "review_usable": true,
+    "report": "claude-3.md"
+  },
+  {
+    "label": "claude-final",
+    "status": "completed",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "session_id": "d4594e95-f71e-4dcf-9cda-80ae3fb141f8",
+    "wall_seconds": 96.004,
+    "input_sha256": "3394ed08554f1ce7802be37433de79333f8bdbe71627b9a9ce5373a82c81351c",
+    "review_usable": true,
+    "report": "claude-final.md"
+  },
+  {
+    "label": "neon-image-read-failed",
+    "status": "completed",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "session_id": "b6572162-0b65-4c00-8e54-0c48d370f1be",
+    "wall_seconds": 215.857,
+    "input_sha256": "f7bdcccfac945e666cb1f6b1bb2e69f2f1fb4e90baf3486102b470a41e5bc9f9",
+    "review_usable": false,
+    "report": "neon-image-read-failed.md"
+  },
+  {
+    "label": "neon-final",
+    "status": "completed",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "session_id": "da0c149d-ca40-422c-b52e-1244a261aac3",
+    "wall_seconds": 30.25,
+    "input_sha256": "b6f95a0295c288768798e5bfb76c476e9163b9a4c06443935e9c299689988898",
+    "review_usable": true,
+    "report": "neon-final.md"
+  },
+  {
+    "label": "neon-garage",
+    "status": "completed",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "session_id": "f6c59ff2-8c77-46c2-b105-c4da92a44619",
+    "wall_seconds": 12.799,
+    "input_sha256": "d614f3440d934b3caa2a766856eb25ebcbd3e8e0f23095f225407942a44a2ab5",
+    "review_usable": true,
+    "report": "neon-garage.md"
+  }
+]

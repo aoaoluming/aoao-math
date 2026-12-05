@@ -14,8 +14,8 @@ export const actionArt = (kind) => {
 export const carrotArt = () =>
   '<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M42 35Q18 10 26 8Q47 7 51 31Q54 4 68 10Q75 17 58 37" fill="#82ae72" stroke="#507d64" stroke-width="4"/><path d="M30 36Q52 22 72 42Q65 72 35 95Q27 66 30 36" fill="#ecaa65" stroke="#a87343" stroke-width="4"/><path d="M33 51L48 57M51 70L61 72" stroke="#c7894d" stroke-width="4"/></svg>';
 
-export const gestureHand = (x, y, dx, dy) =>
-  `<g transform="translate(${x} ${y})" pointer-events="none"><g class="bonus-gesture" aria-hidden="true" style="--guide-x:${dx}px;--guide-y:${dy}px">
+export const gestureHand = (x, y, dx, dy, gesture = "drag") =>
+  `<g transform="translate(${x} ${y})" pointer-events="none"><g class="bonus-gesture gesture-${gesture}" aria-hidden="true" style="--guide-x:${dx}px;--guide-y:${dy}px">
     <circle cy="-8" r="27" fill="none" stroke="#fff9dc" stroke-width="5"/>
     <path d="M7 29L-12 10Q-15 2-9 2L-1 8V-14Q0-22 7-15V-1Q22-4 23 7L22 18Q19 27 7 29Z" fill="#fff3d7" stroke="#806c58" stroke-width="3"/>
   </g></g>`;

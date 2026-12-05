@@ -2,7 +2,8 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 const root = process.cwd(),
-  port = Number(process.env.PORT || 4173);
+  port = Number(process.env.PORT || 4173),
+  host = process.env.AOAO_PREVIEW_HOST || "0.0.0.0";
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -44,6 +45,6 @@ http
       }
     });
   })
-  .listen(port, "0.0.0.0", () =>
+  .listen(port, host, () =>
     console.log(`Aoao Math: http://localhost:${port}`),
   );

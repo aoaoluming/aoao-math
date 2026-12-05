@@ -26,9 +26,10 @@ with sync_playwright() as p:
    r,q,d=current();assert r['adventure']['weekend']['stage']==phase
    before=len([e for e in state()['events'] if e['type']=='attempt']);tap('[data-weekend="advance"]');assert len([e for e in state()['events'] if e['type']=='attempt'])==before+1
    if level==4:
-    x=float(pg.locator('[data-falling-x]').get_attribute('data-falling-x'));touch('touchStart',coord(x,390));end=time.time()+55
+    # Grab below the basket so the gesture cannot start on a stored apple.
+    x=float(pg.locator('[data-falling-x]').get_attribute('data-falling-x'));touch('touchStart',coord(x,495));end=time.time()+55
     while current()[2]['count']<q['answer'] and time.time()<end:
-     x=float(pg.locator('[data-falling-x]').get_attribute('data-falling-x'));touch('touchMove',coord(x,390));pg.wait_for_timeout(80)
+     x=float(pg.locator('[data-falling-x]').get_attribute('data-falling-x'));touch('touchMove',coord(x,495));pg.wait_for_timeout(80)
     touch('touchEnd');assert current()[2]['count']==q['answer'],(current()[2],q)
    if level==5:
     for i in range(q['answer']):

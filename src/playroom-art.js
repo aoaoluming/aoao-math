@@ -464,8 +464,8 @@ export function playroomScene(q, d, { held, math, mark }) {
 
 export const playroomGuide = (q) =>
   ({
-    pins: [500, 436, -40, -135],
-    drums: [311, 280, 0, -29],
+    pins: [500, 436, -40, -135, "swipe"],
+    drums: [311, 280, 0, 0, "tap"],
     bridge: [221, 422, 115, -155],
     shadow: [224, 414, 1, -77],
     scales: [204, 479, 58, -170],

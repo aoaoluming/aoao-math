@@ -156,6 +156,7 @@ export function mountPet(
         bites.forEach(clearTimeout);
         if (dead) return;
         feeding = false;
+        guide.hidden = isFull();
         reset();
         act("contented", 1800);
         done?.();

@@ -39,6 +39,7 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
     motion = null,
     counted = null,
     undoGuideTimer,
+      gestureGuideTimer,
     undoShown = false;
   const math = () => w.stage === 1 || w.stage === 3;
   const q = () => r.questions[w.stage < 2 ? 0 : 1];
@@ -122,7 +123,7 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
       html = v.plates
         .map(
           (n, i) =>
-            `<g transform="translate(${v.plates.length === 2 ? 350 + i * 290 : 290 + i * 240} 320)">${portrait(["dad", "bingo", "bluey"][i], -26, -192, 48)}<ellipse rx="108" ry="133" fill="#fcf0db" stroke="#a8bbb0" stroke-width="8"/><g data-hit="press" data-i="${i}"><g class="cookie-press ${held?.hit === "press" && held.index === i ? "pressed" : ""}"><ellipse cy="-55" rx="48" ry="24" fill="#a0bab9" stroke="#648583" stroke-width="5"/><path d="M-22-58V-89Q0-110 22-89V-58" fill="#e9bb79" stroke="#8f7959" stroke-width="7"/><g transform="translate(0 -77) scale(.48)">${cookie(0, 0)}</g></g></g>${held?.hit === "press" && held.index === i ? `<g class="press-feedback" transform="translate(78 -90)"><circle r="33" fill="#fff8e5" stroke="#c7d6c8" stroke-width="6"/><circle r="33" fill="none" stroke="#79a798" stroke-width="7" stroke-dasharray="${Math.min(1, (performance.now() - held.time) / 180) * 207} 207" transform="rotate(-90)"/>${cookie(0, 0)}</g><ellipse cy="-38" rx="44" ry="10" fill="#e9bd80"/>` : ""}${Array.from({ length: n }, (_, j) => `<g data-hit="unpress" data-i="${i}">${cookie(-42 + (j % 2) * 81, 12 + Math.floor(j / 2) * 58)}</g>`).join("")}</g>`,
+            `<g transform="translate(${v.plates.length === 2 ? 350 + i * 290 : 290 + i * 240} 320)">${portrait(["dad", "bingo", "bluey"][i], -26, -192, 48)}<ellipse rx="108" ry="133" fill="#fcf0db" stroke="#a8bbb0" stroke-width="8"/><g data-hit="press" data-i="${i}"><rect x="-60" y="-116" width="120" height="92" rx="26" fill="transparent"/><g class="cookie-press ${held?.hit === "press" && held.index === i ? "pressed" : ""}"><ellipse cy="-55" rx="48" ry="24" fill="#a0bab9" stroke="#648583" stroke-width="5"/><rect x="-30" y="-100" width="60" height="48" rx="20" fill="#e9bb79" stroke="#8f7959" stroke-width="6"/><ellipse cy="-87" rx="28" ry="16" fill="#f2cf94" stroke="#8f7959" stroke-width="4"/><g transform="translate(0 -86) scale(.42)">${cookie(0, 0)}</g></g></g>${held?.hit === "press" && held.index === i ? `<g class="press-feedback" pointer-events="none" transform="translate(0 -72)"><circle r="62" fill="none" stroke="#f8edc7" stroke-width="8"/><circle r="62" pathLength="100" fill="none" stroke="#537f73" stroke-width="7" stroke-dasharray="${Math.min(1, (performance.now() - held.time) / 180) * 100} 100" transform="rotate(-90)"/></g><ellipse cy="-38" rx="44" ry="10" fill="#e9bd80"/>` : ""}${Array.from({ length: n }, (_, j) => `<g data-hit="unpress" data-i="${i}">${cookie(-42 + (j % 2) * 81, 12 + Math.floor(j / 2) * 58)}</g>`).join("")}</g>`,
         )
         .join("");
     if (t.type === "rope")
@@ -131,9 +132,13 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
           const x = 220 + i * 90;
           return n
             ? `<g data-hit="rehang" data-i="${i}">${bear(285 + i * 65, motion?.kind === "rope" && motion.indices.includes(i) ? 300 + 138 * Math.min(1, (performance.now() - motion.time) / 400) : 425, 0.6)}</g>`
-            : `<g><path class="toy-rope" data-hit="rope" data-i="${i}" d="M${x} 138V270" stroke="#b58f64" stroke-width="5" stroke-dasharray="7 2"/><path data-hit="rope" data-i="${i}" d="M${x} 144V261" stroke="transparent" stroke-width="45"/>${bear(x, 300, 0.72)}</g>`;
+            : `<g><path class="toy-rope" data-hit="rope" data-i="${i}" d="M${x} 138V270" stroke="#8b6a49" stroke-width="7" stroke-dasharray="8 3"/><path data-hit="rope" data-i="${i}" d="M${x} 144V261" stroke="transparent" stroke-width="45"/>${bear(x, 300, 0.72)}</g>`;
         })
         .join("")}`;
+    if (t.type === "rope" && held?.swipe) {
+      const { from, to } = held.swipe;
+      html += `<path d="M${from.x} ${from.y}L${to.x} ${to.y}" fill="none" stroke="#785b3f" stroke-width="9" stroke-linecap="round" pointer-events="none"/><path d="M${from.x} ${from.y}L${to.x} ${to.y}" fill="none" stroke="#fff1b7" stroke-width="5" stroke-linecap="round" pointer-events="none"/>`;
+    }
     if (
       held?.moved &&
       ["remove", "unpress", "rehang", "mud"].includes(held.hit)
@@ -167,6 +172,7 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
   }
   function show() {
     clearTimeout(undoGuideTimer);
+    clearTimeout(gestureGuideTimer);
     undoShown = false;
     held = null;
     last = 0;
@@ -185,7 +191,8 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
       flush();
       if (await persist()) home();
     };
-    const repeatQuestion = () =>
+    const repeatQuestion = () => {
+      replayGesture();
       sound.say(
         math()
           ? t.prompt
@@ -193,6 +200,7 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
             ? weekendBridges[r.level - 4]
             : weekendIntros[r.level - 4],
       );
+    };
     root.querySelector("[data-weekend=repeat]").onclick = repeatQuestion;
     const speaker = root.querySelector(".weekend-dad");
     speaker.setAttribute("role", "button");
@@ -302,9 +310,10 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
       ?.closest("[data-hit]");
   }
   function down(e) {
-    if (held || locked || d().solved) return;
+    if (held || locked || d().solved || !e.isPrimary || e.button !== 0) return;
     e.preventDefault();
     clearTimeout(undoGuideTimer);
+    clearTimeout(gestureGuideTimer);
     root.querySelector(".undo-gesture").innerHTML = "";
     root.querySelector(".gesture-demo")?.classList.add("used");
     const p = pos(e),
@@ -353,18 +362,25 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
         350,
         Math.min(640, held.snapshot.truckX + p.x - held.start.x),
       );
-    if (t.type === "rope" && held.moved && held.hit !== "rehang") {
+    if (t.type === "rope" && held.moved && held.hit !== "rehang" &&
+        Math.abs(p.x - held.start.x) >= 16 &&
+        Math.abs(p.x - held.prev.x) >= Math.max(1, Math.abs(p.y - held.prev.y) * 0.35)) {
+      const from = held.prev;
       v.items.forEach((n, i) => {
         const x = 220 + i * 90;
+        const across = (x - from.x) / (p.x - from.x || 1);
+        const y = from.y + (p.y - from.y) * Math.max(0, Math.min(1, across));
         if (
           !n &&
-          Math.min(p.x, held.prev.x) <= x + 12 &&
-          Math.max(p.x, held.prev.x) >= x - 12 &&
-          p.y >= 145 &&
-          p.y <= 265
+          Math.min(p.x, from.x) <= x + 12 &&
+          Math.max(p.x, from.x) >= x - 12 &&
+          y >= 140 &&
+          y <= 270
         )
           v.items[i] = 1;
       });
+      const trail = held.swipe?.from ?? from;
+      held.swipe = { from: Math.hypot(trail.x - p.x, trail.y - p.y) <= 170 ? trail : from, to: p };
     }
     if (
       held.moved &&
@@ -528,6 +544,8 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
       if (h.moved && ["remove", "unpress", "rehang", "mud"].includes(h.hit))
         sound.effect("return");
       if (t.type === "catch") persist();
+      if (t.type === "rope" && h.hit !== "rehang" && v.items.includes(0))
+        gestureGuideTimer = setTimeout(replayGesture, 850);
     }
     paint();
   }
@@ -539,6 +557,14 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
     sound.effect("return");
     persist();
     paint();
+    gestureGuideTimer = setTimeout(replayGesture, 1400);
+  }
+  function replayGesture() {
+    if (dead || held || document.hidden || w.stage >= 4 || d().solved) return;
+    const demo = root.querySelector(".gesture-demo");
+    demo.classList.add("used");
+    void demo.offsetWidth;
+    demo.classList.remove("used");
   }
   function tick(now) {
     if (dead) return;
@@ -622,6 +648,7 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
     flush();
     dead = true;
     clearTimeout(undoGuideTimer);
+    clearTimeout(gestureGuideTimer);
     cancelAnimationFrame(raf);
     held = null;
     sound.stop();

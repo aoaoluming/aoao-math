@@ -512,6 +512,10 @@ export function discoveryScene(q, d, { held, mark }) {
 
 export function discoveryGuide(q, d) {
   if (q.type === "rope-beads") {
+    if (q.mode === "thread" && !d.free)
+      return d.operations
+        ? [beadBell.x, beadBell.y, 0, 0, "tap"]
+        : [beadBin.x, beadBin.y, 0, -50];
     if (q.mode === "thread" && d.beads[0].length < d.beads[1].length)
       return [
         beadBin.x,
@@ -532,9 +536,15 @@ export function discoveryGuide(q, d) {
     return null;
   }
   if (q.type === "shoe-pairs") {
+    if (!d.free) {
+      const loose = d.shoes.indexOf(null);
+      if (loose < 0) return [shoeGate.x, shoeGate.y, 0, 0, "tap"];
+      const from = shoeStockPoint(d, loose);
+      return [from.x, from.y, 0, -48];
+    }
     const next = q.slots.findIndex((_, i) => !d.shoes.includes(i));
     if (next < 0)
-      return q.mode === "pair" ? [shoeGate.x, shoeGate.y, 0, -17] : null;
+      return q.mode === "pair" ? [shoeGate.x, shoeGate.y, 0, 0, "tap"] : null;
     const shoe = q.stock.findIndex(
       (item, i) =>
         d.shoes[i] === null &&

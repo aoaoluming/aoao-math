@@ -32,6 +32,16 @@ import { bindTap } from "./direct-drag.js";
 let petLife;
 let destroyAdventure = () => {};
 const app = document.querySelector("#app");
+// Keep system text and image gestures outside the play surface.
+for (const type of ["selectstart", "dragstart", "contextmenu"]) {
+  document.addEventListener(type, (event) => {
+    if (event.target instanceof Element &&
+        event.target.closest("[data-play-surface], .rotate-device") &&
+        !event.target.closest("input, textarea, select, [contenteditable]")) {
+      event.preventDefault();
+    }
+  });
+}
 let state,
   view = "home",
   busy = false,
@@ -130,6 +140,7 @@ function transition(v) {
 }
 function render() {
   if (view === "adventure") return;
+  app.toggleAttribute("data-play-surface", view !== "parent");
   petLife?.destroy();
   app.innerHTML =
     view === "home"
@@ -255,6 +266,7 @@ async function startLevel(id) {
   if (!(await persist())) return;
   busy = false;
   view = "adventure";
+  app.setAttribute("data-play-surface", "");
   sound.stop();
   const mount = bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
   destroyAdventure = mount(app, {
@@ -398,6 +410,7 @@ async function goHome() {
 function modal(html) {
   const e = document.createElement("div");
   e.className = "overlay";
+  e.toggleAttribute("data-play-surface", view !== "parent");
   e.innerHTML = `<div class="modal">${html}</div>`;
   document.body.append(e);
   return e;

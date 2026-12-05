@@ -92,10 +92,12 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
       flushTime();
       if (await commit()) home();
     };
-    const repeatQuestion = () =>
+    const repeatQuestion = () => {
+      stage().dispatchEvent(new Event("replay-gesture"));
       sound.say(
         currentQ?.prompt || root.querySelector(".dialogue-text").textContent,
       );
+    };
     root.querySelector("[data-world=repeat]").onclick = repeatQuestion;
     root
       .querySelector("[data-world=repeat]")
@@ -221,7 +223,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
       }, duration);
     }
     map.onpointerdown = (e) => {
-      if (activePointer !== null) return;
+      if (activePointer !== null || !e.isPrimary || e.button !== 0) return;
       activePointer = { id: e.pointerId, x: e.clientX, y: e.clientY };
       map.setPointerCapture(e.pointerId);
     };
@@ -234,9 +236,11 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
         ((e.clientY - b.top) / b.height) * 620,
       );
     };
-    map.onpointercancel = () => {
-      activePointer = null;
+    const cancel = (e) => {
+      if (activePointer?.id === e.pointerId) activePointer = null;
     };
+    map.onpointercancel = cancel;
+    map.onlostpointercapture = cancel;
     map.onkeydown = (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();

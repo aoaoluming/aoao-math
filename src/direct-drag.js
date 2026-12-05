@@ -15,8 +15,8 @@ export function directDrag(
   let held;
   const down = (e) => {
     const item = e.target.closest(source);
-    if (!item || held || disabled()) return;
-    host.classList.add("direct-used", "is-dragging");
+    if (!item || held || !e.isPrimary || e.button !== 0 || disabled()) return;
+    host.classList.add("is-dragging");
     e.preventDefault();
     e.stopPropagation();
     host.setPointerCapture(e.pointerId);
@@ -55,6 +55,8 @@ export function directDrag(
   };
   const end = (e) => {
     if (held?.id !== e.pointerId) return;
+    if (e.type === "pointerup")
+      held.moved ||= Math.hypot(e.clientX - held.x, e.clientY - held.y) > 12;
     const h = held;
     held = null;
     host.classList.remove("is-dragging");
@@ -103,7 +105,6 @@ export function bindTap(button, action) {
     if (finger?.id !== e.pointerId) return;
     const p = finger;
     finger = null;
-    if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 18) return;
     // The action can replace its button before the compatibility click arrives.
     // Block that click on the document, including when it would hit a new card.
     const clear = () => {
@@ -121,7 +122,7 @@ export function bindTap(button, action) {
     document.addEventListener("click", suppress, true);
     document.addEventListener("pointerdown", clear, true);
     document.addEventListener("keydown", clear, true);
-    action();
+    if (Math.hypot(e.clientX - p.x, e.clientY - p.y) <= 18) action();
   };
   button.onclick = () => action();
 }

@@ -433,7 +433,7 @@ export function toolStart(q, draft) {
       return draft.items.includes("stock")
         ? draft.operations
           ? [558, 230, 90, 0]
-          : [pump.x, pump.y - 20, 0, 15]
+          : [pump.x, pump.y, 0, 0, "tap"]
         : null;
     case "delivery": {
       if (!draft.items.includes("cart"))
@@ -444,7 +444,7 @@ export function toolStart(q, draft) {
     }
     case "roller": {
       return draft.items.includes("raw")
-        ? [253, 224, 246, 26]
+        ? [253, 224, 246, 26, "swipe"]
         : moveFirst("ready", 388, 406);
     }
     case "lift": {

@@ -118,6 +118,10 @@ export function mountBonus(root, { run, save, log, home, complete }) {
   const line = () =>
     math() ? question().prompt : state.stage === 2 ? story.bridge : story.intro;
   const finishControl = () => root.querySelector("[data-bonus=advance]");
+  const freeContinueReady = () =>
+    studio && question().type === "light-pattern"
+      ? draft().tested || draft().lit
+      : draft().operations > 0;
   const repeatControl = () => root.querySelector("[data-bonus=repeat]");
 
   function speak(words) {
@@ -146,8 +150,9 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     });
     sound.effect(effect);
     if (!math()) {
-      finishControl()?.classList.add("has-action");
-      finishControl()?.classList.remove("free-continue");
+      const ready = Boolean(freeContinueReady());
+      finishControl()?.classList.toggle("has-action", ready);
+      finishControl()?.classList.toggle("free-continue", !ready);
     }
     if (root.querySelector(".weekend-line"))
       root.querySelector(".weekend-line").textContent = line();
@@ -360,7 +365,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
           );
         }
       },
-      mode === "start" ? 2700 : 50,
+      mode === "start" ? 2700 : mode === "after-roll" ? 620 : 50,
     );
   }
 
@@ -387,7 +392,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     ((x - 485) / 333) ** 2 + ((y - 305) / 196) ** 2 <= 1;
 
   function down(e) {
-    if (held || advancing || draft().solved || e.button !== 0) return;
+    if (held || advancing || draft().solved || !e.isPrimary || e.button !== 0) return;
     const target = e.target.closest(
       workshop ? "[data-workshop]" : "[data-bonus-hit]",
     );
@@ -482,6 +487,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     if (held?.id !== e.pointerId) return;
     const drag = held,
       p = point(e);
+    if (p.x !== drag.point.x || p.y !== drag.point.y) move(e);
     held = null;
     if (workshop) {
       const result = releaseRoom(question(), draft(), drag, p);
@@ -494,7 +500,10 @@ export function mountBonus(root, { run, save, log, home, complete }) {
         motion = result.motion;
         if (result.name) operation(result.name, result.effect);
         else sound.effect(result.effect);
-      } else if (["item", "guess-cookie", "light-socket", "field-bead", "field-shoe", "unit-piece"].includes(drag.role) && !drag.moved) mark(p.x, p.y);
+      } else if (["item", "guess-cookie", "light-stock", "light-socket", "field-bead", "field-shoe", "unit-piece"].includes(drag.role) && !drag.moved) {
+        mark(p.x, p.y);
+        if (drag.role === "light-stock") sound.effect("tap");
+      }
       else if (drag.moved) sound.effect("return");
       paint(performance.now());
       if (result?.hint === "drum") {
@@ -517,7 +526,11 @@ export function mountBonus(root, { run, save, log, home, complete }) {
           { transform: "translateX(-5px)" }, { transform: "translateX(0)" },
         ], { duration: 270 });
       }
-      if (studio || discovery || !math() || !result) guide(result?.cue ? "retry" : "start");
+      if (studio || discovery || !math() || !result) {
+        const promptNow = result?.cue || drag.role === "light-stock" || drag.role === "light-pull";
+        if (result?.name === "trial_roll") guide("after-roll");
+        else guide(promptNow ? "retry" : "start");
+      }
       return;
     }
     if (!drag.moved) {
@@ -581,6 +594,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     if (held?.id !== e.pointerId) return;
     held = null;
     paint(performance.now());
+    guide();
   }
 
   function tick(t) {
@@ -678,7 +692,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     } else {
       if (studio || discovery) paint(performance.now());
       speak(discovery ? discoveryRetry[q.type] : studio ? studioRetry[q.type] : "还可以调整。再听一遍，摆好以后点绿色对勾。");
-      if (fuel) guide("retry");
+      if (fuel || studio) guide("retry");
       const stage = root.querySelector(".weekend-stage");
       if (workshop) {
         stage.classList.add("workshop-retry");
@@ -721,7 +735,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
           ${discovery && question().type === "shoe-pairs" ? "" : `<div class="weekend-dad">${dog("dad")}</div>`}`
         }
       </div>
-      <footer><p class="weekend-line"></p>${road ? "" : `<button data-bonus="advance" aria-label="${isMath && !solved ? "提交摆好的答案" : "继续故事"}" class="${isMath || draft().operations ? "has-action" : "free-continue"}">${actionArt(isMath && !solved ? "confirm" : "go")}</button>`}</footer></section>`;
+      <footer><p class="weekend-line"></p>${road ? "" : `<button data-bonus="advance" aria-label="${isMath && !solved ? "提交摆好的答案" : "继续故事"}" class="${isMath || freeContinueReady() ? "has-action" : "free-continue"}">${actionArt(isMath && !solved ? "confirm" : "go")}</button>`}</footer></section>`;
     bindTap(root.querySelector("[data-bonus=home]"), async () => {
       if (advancing) return;
       held = null;
@@ -731,6 +745,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     const repeat = () => {
       repeatControl().classList.remove("workshop-rehear");
       speak(line());
+      guide("repeat");
     };
     bindTap(repeatControl(), repeat);
     if (road) {
@@ -770,7 +785,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     }
     flushClock();
     if (solved) speak("准备好啦！点小脚印，继续出发吧。");
-    else repeat();
+    else speak(line());
   }
 
   function suspend() {

@@ -4854,7 +4854,6 @@ canvas:focus-visible {
 .moon-toy { right:auto; left:7%; bottom:12%; }
 .pet-drag-guide { position:absolute; left:57%; top:48%; width:30%; height:32%; pointer-events:none; }
 .pet-drag-guide svg { width:100%; height:100%; }
-.direct-used .pet-drag-guide { display:none; }
 .home .reward-chip { position:absolute; left:24px; right:auto; top:auto; bottom:10px; font-size:11px; }
 .home .level-card { padding-bottom:37px; }
 .home .level-card > div:first-child { padding-right:105px; }
@@ -5209,3 +5208,98 @@ canvas:focus-visible {
 .pet-surprise .bunny-ear.left { animation: ear-fold .37s reverse; }
 .pet-peeking .bunny-eyes { transform: translateX(-3px); }
 @keyframes moon-peek-eyes { 38% { transform: scaleY(1.25) translateY(-3px) } }
+:is([data-play-surface], .rotate-device),
+:is([data-play-surface], .rotate-device) * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+[data-play-surface] img {
+  -webkit-user-drag: none;
+}
+
+[data-play-surface] :is(input, textarea, select, [contenteditable]) {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.welcome-entry {
+  touch-action: manipulation;
+}
+
+.bonus-gesture.gesture-tap {
+  animation: bonus-tap-demo 1.25s ease-out 2 both;
+}
+
+.bonus-gesture.gesture-swipe {
+  animation-timing-function: cubic-bezier(.56, .08, .32, 1);
+}
+
+@keyframes bonus-tap-demo {
+  0% { opacity: 0; transform: translateY(10px); }
+  30% { opacity: 1; transform: translateY(0); }
+  45% { transform: scale(.88); }
+  70% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; }
+}
+
+.garage-slot:not(.installed) {
+  opacity: .76;
+  border-color: #54766e;
+}
+
+.garage-slot:not(.installed) svg {
+  opacity: .16;
+}
+
+.garage-slot.inviting {
+  opacity: 1;
+  border-color: #fff2b8;
+  background: #fff2b847;
+}
+
+.workshop-play .garage-hand {
+  right: auto;
+  z-index: 2;
+  animation: garage-part-demo 2.1s ease-in-out 2 both;
+}
+
+.garage-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  fill: none;
+  stroke: #fff1ba;
+  stroke-width: 5;
+  stroke-dasharray: 7 7;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 1px #6c745c);
+  animation: garage-trail-demo 2.1s ease-in-out 2 both;
+}
+
+.touched .garage-trail, .assembled .garage-trail {
+  display: none;
+}
+
+@keyframes garage-trail-demo {
+  0%, 100% { opacity: 0; }
+  20%, 75% { opacity: 1; }
+}
+
+@keyframes garage-part-demo {
+  0% { opacity: 0; transform: translate(-25%, -15%); }
+  20% { opacity: 1; transform: translate(-25%, -15%); }
+  75% { opacity: 1; transform: translate(calc(var(--garage-dx) - 25%), calc(var(--garage-dy) - 15%)); }
+  100% { opacity: 0; transform: translate(calc(var(--garage-dx) - 25%), calc(var(--garage-dy) - 15%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bonus-gesture, .bonus-gesture.gesture-tap, .workshop-play .garage-hand, .garage-trail {
+    animation: none;
+  }
+}

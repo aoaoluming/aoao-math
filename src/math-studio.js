@@ -84,8 +84,8 @@ function snackScene(q, d, held) {
       at(
         handle.x,
         handle.y + lift,
-        rect(-36, -31, 72, 63, "transparent", "none") +
-          '<path d="M-25-19H24L19 11Q2 15-12 22Z" fill="#f2d499" stroke="#947955" stroke-width="3"/>' +
+        rect(-46, -38, 92, 76, "transparent", "none") +
+          `<path d="M-33-24H30L24 13Q2 22-17 27Z" fill="${d.free ? "#f2d499" : "#dec6a2"}" stroke="#947955" stroke-width="3"/>` +
           line(d.open ? "M-8 0l8 9 8-9" : "M-8 8l8-9 8 9", "#786a59", 3),
       ),
     ) +
@@ -97,12 +97,17 @@ function snackScene(q, d, held) {
       at(
         guessStock.x,
         guessStock.y,
-        rect(-48, -41, 96, 82, "transparent", "none") +
-          at(-17, 7, cookie()) +
-          at(14, -8, cookie()),
+        rect(-58, -45, 116, 90, "transparent", "none") +
+          rect(-35, -14, 70, 37, "#e2ae73", "#9a684b", 11) +
+          line("M-31-4H31M-31 6H31M-30 15H30", "#9a684b", 3) +
+          at(0, -13, cookie(), 0.82) +
+          line("M-43 19Q0 33 43 19", "#98694f", 6),
       ),
     ) +
     rect(306, 380, 535, 133, d.free ? "#efe5d9" : "#fff2df", "#b8a58f", 35) +
+    (!d.guess && !d.open
+      ? `<circle cx="${guessX(0)}" cy="416" r="24" fill="none" stroke="#af8d72" stroke-width="3" stroke-dasharray="5 5"/>`
+      : "") +
     (d.open
       ? many(q.initial - q.visible, (i) =>
           line(`M${snackX(q.visible + i)} 319L${guessX(i)} 377`, "#e6b85e", 3),
@@ -164,14 +169,14 @@ function rollScene(q, d, held) {
           at(
             x,
             y,
-            rect(-39, -32, 78, 64, "transparent", "none") +
+            rect(-46, -36, 92, 76, "transparent", "none") +
               (i === d.start && !done && d.pending === null
                 ? circle(0, 14, 38, "#fff0b4", "#d4a650", 2)
                 : "") +
               line(
                 "M-33 15q12 17 33 17t33-17",
-                i === d.start ? "#cd9446" : "#9f837a",
-                8,
+                i === d.start && d.pending === null ? "#cd9446" : "#9f837a",
+                11,
               ),
           ),
           i,
@@ -216,8 +221,11 @@ function rollScene(q, d, held) {
         ),
       )
       .join("") +
-    (!done ? hit("trial-ball", at(p.x, p.y, ball)) : "") +
+    (!done ? hit("trial-ball", at(p.x, p.y, circle(0, 0, 43, "transparent", "none") + ball)) : "") +
     rect(505, 339, 408, 163, "#f2e9d6", "#c1a889", 22) +
+    (d.pending !== null && !held
+      ? `<path d="M478 388 Q${(478 + tubeX[d.pending]) / 2} 314 ${tubeX[d.pending] - 35} 369" fill="none" stroke="#9b794c" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round" pointer-events="none"/>`
+      : "") +
     tubeX
       .map((x, i) =>
         hit(
@@ -235,10 +243,11 @@ function rollScene(q, d, held) {
                 d.comparison === i
                   ? "#8b659f"
                   : d.pending === i
-                    ? "#cb9250"
+                    ? "#95633c"
                     : "#b6a387",
                 19,
               ) +
+              (d.pending === i ? line("M-37-53Q0-68 37-53", "#d59a40", 6) : "") +
               line("M-25-52v81M25-52v81", "#fff9ec", 4) +
               at(0, 64, badge(i), 0.7) +
               many(grouped[i], (j) =>
@@ -282,7 +291,8 @@ function rollScene(q, d, held) {
           at(
             beadHome.x,
             beadHome.y,
-            circle(0, 0, 30, "#f4e2c4", "#e5c48e") + bead,
+            circle(0, 0, 38, "transparent", "none") +
+              circle(0, 0, 33, "#fff1ca", "#9a6e44", 4) + at(0, 0, bead, 1.3),
           ),
         )
       : "")
@@ -310,10 +320,42 @@ const sourceBulbs = [
   { x: 447, y: 431 },
 ];
 const pull = { x: 882, y: 395 };
+const lightLift = 22;
+const raisedLight = ({ x, y }) => ({ x, y: y - lightLift });
+
+// Use the displayed bulb as the drop reference, including its lift above
+// the finger. Keep fixed bulbs in the distance check so they can't redirect
+// a drop into the first editable socket.
+function lightTarget(q, d, point) {
+  const offset = d.free ? 0 : q.fixed.length;
+  const total = offset + d.sockets.length;
+  const radiusX = Math.min(58, 320 / (total - 1));
+  const { x, y } = raisedLight(point);
+  let nearest = -1;
+  let distance = Infinity;
+  for (let i = 0; i < total; i++) {
+    const socket = socketPoint(q, d, i);
+    const score = ((x - socket.x) / radiusX) ** 2 +
+      ((y - socket.y) / 68) ** 2;
+    if (score < distance) {
+      nearest = i;
+      distance = score;
+    }
+  }
+  return distance <= 1 && nearest >= offset ? nearest - offset : -1;
+}
+
 function lightScene(q, d, held) {
   const fixed = d.free ? [] : q.fixed;
   const all = fixed.concat(d.sockets);
   const stop = d.stopAt === null ? Infinity : fixed.length + d.stopAt;
+  const pullReady = d.free
+    ? d.sockets.some((kind) => kind !== null)
+    : d.sockets.every((kind) => kind !== null);
+  const candidate = held?.moved &&
+    (held.role === "light-stock" ||
+      (held.role === "light-socket" && d.sockets[held.index] !== null))
+    ? lightTarget(q, d, held.point) : -1;
   const tug =
     held?.role === "light-pull"
       ? Math.max(0, Math.min(44, held.point.y - held.start.y))
@@ -335,14 +377,17 @@ function lightScene(q, d, held) {
           y,
           i < fixed.length
             ? art
-            : rect(-35, -37, 70, 74, "transparent", "none") + art,
+            : rect(-43, -45, 86, 90, "transparent", "none") + art,
         );
         const cue = problem
           ? `<circle cx="${x}" cy="${y}" r="39" fill="none" stroke="#c77856" stroke-width="4" stroke-dasharray="7 6" pointer-events="none"/>`
           : "";
+        const landing = candidate >= 0 && i === candidate + fixed.length
+          ? `<g pointer-events="none"><circle cx="${x}" cy="${y}" r="39" fill="#ffe7a3" fill-opacity=".48" stroke="#a8672c" stroke-width="5"/><circle cx="${x}" cy="${y}" r="34" fill="none" stroke="#fff3b4" stroke-width="4"/></g>`
+          : "";
         return i < fixed.length
           ? content
-          : hit("light-socket", content + cue, i - fixed.length);
+          : hit("light-socket", content + cue + landing, i - fixed.length);
       })
       .join("") +
     rect(224, 382, 302, 107, "#e5d0b1", "#b69779", 28) +
@@ -350,7 +395,7 @@ function lightScene(q, d, held) {
       .map(({ x, y }, i) =>
         hit(
           "light-stock",
-          at(x, y, rect(-47, -43, 94, 86, "transparent", "none") + bulb(i)),
+          at(x, y, rect(-58, -49, 116, 98, "transparent", "none") + bulb(i)),
           i,
         ),
       )
@@ -361,9 +406,10 @@ function lightScene(q, d, held) {
       at(
         pull.x,
         pull.y + tug,
-        rect(-36, -37, 72, 74, "transparent", "none") +
-          circle(0, 0, 25, "#e7bc83", "#967153", 5) +
-          circle(0, 0, 10, "#f4e7d3", "#967153", 3),
+        rect(-46, -45, 92, 90, "transparent", "none") +
+          circle(0, 0, 25, pullReady ? "#ffda7a" : "#d8cebe", pullReady ? "#9e6235" : "#a89b89", 5) +
+          circle(0, 0, 10, "#f4e7d3", pullReady ? "#9e6235" : "#a89b89", 3) +
+          (pullReady && !d.lit ? line("M0 32v16m-8-8 8 8 8-8", "#8b592f", 4) : ""),
       ),
     )
   );
@@ -388,7 +434,7 @@ export function studioScene(q, d, { held, mark }) {
     landscape(false) +
     `<g class="answer-container">${art}</g>` +
     (ghost
-      ? `<g class="bonus-ghost">${at(held.point.x, held.point.y - 22, ghost)}</g>`
+      ? `<g class="bonus-ghost">${at(held.point.x, held.point.y - lightLift, ghost)}</g>`
       : "") +
     (mark ? circle(mark.x, mark.y, 30, "none", "#fff1a0", 5) : "")
   );
@@ -400,7 +446,7 @@ export function studioGuide(q, d) {
     return d.free
       ? [h.x, h.y, 0, d.open ? 95 : -95]
       : d.guess
-        ? [907, 448, 0, -18]
+        ? [907, 448, 0, 0, "tap"]
         : [205, 453, 188, -27];
   }
   if (q.type === "roll-trials") {
@@ -409,13 +455,19 @@ export function studioGuide(q, d) {
       return [beadHome.x, beadHome.y, tubeX[d.pending] - beadHome.x, 44];
     if (d.prediction === null && !d.free) return null;
     const p = cradles[d.start];
-    return [p.x, p.y, 95, 51];
+    return [p.x, p.y, 95, 51, "swipe"];
   }
   const next = d.sockets.indexOf(null);
+  if (!d.free && d.stopAt !== null) {
+    const p = socketPoint(q, d, q.fixed.length + d.stopAt);
+    return [p.x, p.y, 375 - p.x, 431 - p.y];
+  }
   if (next < 0 || (d.free && d.sockets.some((n) => n !== null) && !d.lit))
     return [pull.x, pull.y, 0, 60];
   const p = socketPoint(q, d, next + (d.free ? 0 : q.fixed.length));
-  return [304, 431, p.x - 304, p.y - 431];
+  return d.free
+    ? [304, 431, p.x - 304, p.y + lightLift - 431]
+    : [375, 431, p.x - 375, p.y + lightLift - 431];
 }
 
 const action = (name, effect, motion) => ({ name, effect, motion });
@@ -425,7 +477,9 @@ const within = (p, x, y, w, h) =>
 export function releaseStudio(q, d, h, p) {
   const { role, index, moved } = h;
   if (q.type === "cloth") {
-    if (role === "cloth" && (!moved || Math.abs(p.y - h.start.y) >= 24)) {
+    const clothY = p.y - h.start.y;
+    if (role === "cloth" && (!moved || (Math.abs(clothY) >= 12 &&
+        Math.abs(clothY) >= Math.abs(p.x - h.start.x) * 0.55))) {
       const open = moved ? p.y < h.start.y : !d.open;
       if (open === d.open) return null;
       d.open = open;
@@ -458,7 +512,7 @@ export function releaseStudio(q, d, h, p) {
       if (
         role !== "trial-bead" ||
         !moved ||
-        !within(p, tubeX[d.pending] - 81, 336, 162, 171)
+        !within({ x: p.x, y: p.y - lightLift }, tubeX[d.pending] - 94, 324, 188, 179)
       )
         return null;
       if (d.free && d.records.length >= 6) d.records.shift();
@@ -498,20 +552,20 @@ export function releaseStudio(q, d, h, p) {
     }
     return null;
   }
-  if (role === "light-pull" && (!moved || p.y - h.start.y > 20)) {
+  const pullY = p.y - h.start.y;
+  const pulled = pullY >= 12 && pullY >= Math.abs(p.x - h.start.x) * 0.55;
+  if (role === "light-pull" && (pulled || (d.free && !moved))) {
     if (!d.free) return { submit: true };
+    if (!d.sockets.some((n) => n !== null)) return null;
     d.lit = !d.lit;
+    d.tested = true;
     return action("lights_switch", "sparkle");
   }
   if (role !== "light-stock" && role !== "light-socket") return null;
   const bulbKind = role === "light-stock" ? index : d.sockets[index];
   if (!moved || bulbKind === null) return null;
-  const offset = d.free ? 0 : q.fixed.length;
-  const to = d.sockets.findIndex((_, i) => {
-    const { x, y } = socketPoint(q, d, offset + i);
-    return Math.abs(p.x - x) <= 36 && Math.abs(p.y - y) <= 63;
-  });
-  if (role === "light-socket" && within(p, 176, 347, 398, 160)) {
+  const to = lightTarget(q, d, p);
+  if (role === "light-socket" && within(raisedLight(p), 204, 366, 342, 139)) {
     d.sockets[index] = null;
   } else if (to >= 0 && (role !== "light-socket" || to !== index)) {
     if (role === "light-socket") d.sockets[index] = d.sockets[to];
