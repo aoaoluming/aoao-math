@@ -1,3 +1,5 @@
+import { storyMathStories } from "./story-math-model.js";
+import { mountStoryMath } from "./story-math.js";
 import { homeCover } from "./home-art.js";
 import { actionArt } from "./interaction-art.js";
 import { mountWeekend } from "./weekend.js";
@@ -31,6 +33,7 @@ import { mountPartyPlay } from "./party-play.js";
 import { mountPet } from "./pet-life.js";
 import { bindTap } from "./direct-drag.js";
 let petLife;
+let storageFailed = false;
 let destroyParty = () => {};
 let destroyAdventure = () => {};
 const app = document.querySelector("#app");
@@ -83,10 +86,12 @@ function toast(t) {
   toastTimer = setTimeout(() => e.classList.remove("show"), 3000);
 }
 async function persist() {
+  if (storageFailed) return false;
   try {
     await write(state);
     return true;
   } catch (e) {
+    storageFailed = true;
     busy = true;
     app.insertAdjacentHTML(
       "beforeend",
@@ -275,7 +280,7 @@ async function startLevel(id) {
   view = "adventure";
   app.setAttribute("data-play-surface", "");
   sound.stop();
-  const mount = bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
+  const mount = storyMathStories[id] ? mountStoryMath : bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
   destroyAdventure = mount(app, {
     run: r,
     save: persist,
@@ -518,7 +523,7 @@ function exportCsv() {
   );
 }
 const analysisPrompt = `你是一位幼儿数学学习观察者。分析随附的 aoao-math JSON，孩子4岁，能数到100、理解1000和10000、会简单加减。\n只依据事件中的题目、答案、提示、重复练习和家长标记提出假设，不作心理或医学诊断。\n1. 按知识点统计无提示首次答对、独立重试答对、提示后答对、演示后完成，列出样本数。重复相同题目不可视为全新独立证据。\n2. 每项可能的理解偏差引用具体 event id / runId / question.id 和答案序列，至少提出一种其他解释（误触、题意、注意力）。\n3. activeMs 是本题累计前台时长，不是每次尝试的纯思考时间。不能据此断言能力不足。\n4. 提出2到3道用于验证每项假设的新题，保留同一数学关系，改变物品或题目表述。\n5. 推荐下一关故事、教学目标、数值范围、提示路径、答案与干扰项的数学依据。题目应可用实物操作完成，不依赖识字。\n6. 输出：观察事实、可能解释、不确定性、验证题、下一关建议。样本不足明确说明。`;
-const adventurePages = [1, 9, 16, 21, 24, 30];
+const adventurePages = [1, 9, 16, 21, 24, 30, 33, 38];
 const lastAdventurePage = adventurePages.length - 1;
 const adventurePage = (level) => adventurePages.findLastIndex((first) => level >= first);
 
@@ -765,7 +770,7 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 window.addEventListener("pagehide", () => {
-  if (state) {
+  if (state && !storageFailed) {
     saveQuestionDraft();
     write(state);
   }
@@ -797,7 +802,7 @@ async function boot() {
       }
     }
     state = await openStore();
-    if (bonusStories[run()?.level] && !run().settled) homePage = adventurePage(run().level);
+    if ((bonusStories[run()?.level] || storyMathStories[run()?.level]) && !run().settled) homePage = adventurePage(run().level);
     rollDay(state);
     sound.mute(state.muted);
     await persist();

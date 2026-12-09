@@ -1,3 +1,4 @@
+import { storyMathStories } from "./story-math-model.js";
 import { bonusStories } from "./bonus-model.js";
 
 export const levels = [
@@ -60,6 +61,7 @@ levels.push(...[
 levels.push(...Object.entries(bonusStories).map(([id, story]) => ({
   id: Number(id), ...story, color: ["peach", "mint", "lavender"][(Number(id) - 9) % 3],
 })));
+levels.push(...Object.entries(storyMathStories).map(([id,story])=>({id:+id,...story,color:["peach","mint","lavender"][(+id-33)%3]})));
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 export function questions(level) {
   let n = pick([5, 6, 7]),

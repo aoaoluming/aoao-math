@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "transient settlement failure cannot flush done/reward in background",
+    "reload retries and pays once",
+    "jump visible left edge accepted",
+    "explicit hint marked in final attempt",
+    "festival selected route/question survives reload",
+    "snack cancellation restores quantity",
+    "pump clamped before travel so outside jitter cannot fill",
+    "direct star drag aligns, refresh restores, cancellation does not submit"
+  ],
+  "engine": "Chromium CDP touch"
+}

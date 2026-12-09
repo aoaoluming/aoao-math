@@ -1,0 +1,1 @@
+请用中文审查本轮实施分镜，最多5个明确问题与改法、800字内。只读 D:/work/aoao-math/docs/review/story-math-2026-12-09/design-brief.md、storyboard.svg 和 D:/work/aoao-math/docs/review/rabbit-2026-12-09/next-ten-design.md。禁止读代码/CSS/测试/其他模型报告。你是四岁、不识字、有简单加减能力的横屏iPad玩家。上轮十关设计已讨论通过，这轮补充计数珠回答、41实物分配和各关手势的可实现分镜。PNG工具传递历史不可靠，直接读取SVG视觉材料，不声称看到PNG/听声音/实际跟手。检查首步、动作差异、正式题是否泄露答案、算术与后果的连接、下一步可发现性；不要为多样性否定已批准的33～35投掷三变体。

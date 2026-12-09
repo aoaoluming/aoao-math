@@ -1,0 +1,118 @@
+Actual app.js lines 30-56:
+30:   adventureTitles,
+31: } from "./adventure-model.js";
+32: import { mountPartyPlay } from "./party-play.js";
+33: import { mountPet } from "./pet-life.js";
+34: import { bindTap } from "./direct-drag.js";
+35: let petLife;
+36: let storageFailed = false;
+37: let destroyParty = () => {};
+38: let destroyAdventure = () => {};
+39: const app = document.querySelector("#app");
+40: // Keep system text and image gestures outside the play surface.
+41: for (const type of ["selectstart", "dragstart", "contextmenu"]) {
+42:   document.addEventListener(type, (event) => {
+43:     if (event.target instanceof Element &&
+44:         event.target.closest("[data-play-surface], .rotate-device") &&
+45:         !event.target.closest("input, textarea, select, [contenteditable]")) {
+46:       event.preventDefault();
+47:     }
+48:   });
+49: }
+50: let state,
+51:   view = "home",
+52:   busy = false,
+53:   storyIndex = 0,
+54:   storyTimer,
+55:   storyGeneration = 0,
+56:   toastTimer,
+
+Actual app.js lines 93-123:
+93:   } catch (e) {
+94:     storageFailed = true;
+95:     busy = true;
+96:     app.insertAdjacentHTML(
+97:       "beforeend",
+98:       '<div class="saving-error">存档暂时无法写入。请保留此页面，并导出备份。<button id="emergency">导出备份</button></div>',
+99:     );
+100:     document.querySelector("#emergency").onclick = () =>
+101:       download("aoao-backup.json", JSON.stringify(state, null, 2));
+102:     return false;
+103:   }
+104: }
+105: function event(type, data = {}) {
+106:   state.events.push({
+107:     id: uid(),
+108:     type,
+109:     at: new Date().toISOString(),
+110:     sessionId,
+111:     runId: run()?.id ?? null,
+112:     level: run()?.level ?? null,
+113:     questionIndex: run()?.step ?? null,
+114:     ...data,
+115:   });
+116: }
+117: function runningTime() {
+118:   return elapsed + (tickStart ? performance.now() - tickStart : 0);
+119: }
+120: function stopTimer() {
+121:   if (tickStart) {
+122:     elapsed += performance.now() - tickStart;
+123:     tickStart = 0;
+
+Actual app.js lines 280-304:
+280:   view = "adventure";
+281:   app.setAttribute("data-play-surface", "");
+282:   sound.stop();
+283:   const mount = storyMathStories[id] ? mountStoryMath : bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
+284:   destroyAdventure = mount(app, {
+285:     run: r,
+286:     save: persist,
+287:     log: event,
+288:     home: () => {
+289:       transition("home");
+290:       if (id >= 21 && r.settled && r.reward > 0)
+291:         app.querySelector(".balance")?.classList.add("studio-earned");
+292:     },
+293:     complete: async () => {
+294:       finish(state, r);
+295:       event("run_finished", { reward: r.reward });
+296:       return await persist();
+297:     },
+298:   });
+299: }
+300: async function playStory() {
+301:   const gen = ++storyGeneration;
+302:   await sound.say(level().story[storyIndex][1]);
+303:   if (gen !== storyGeneration || view !== "story" || document.hidden) return;
+304:   storyTimer = setTimeout(() => nextStory(), 1800);
+
+Actual app.js lines 751-778:
+751:     }
+752:   };
+753: }
+754: document.addEventListener("visibilitychange", () => {
+755:   if (!state) return;
+756:   if (document.hidden) {
+757:     stopTimer();
+758:     saveQuestionDraft();
+759:     event("page_hidden");
+760:     persist();
+761:     clearTimeout(storyTimer);
+762:     storyGeneration++;
+763:     sound.stop();
+764:   } else {
+765:     rollDay(state);
+766:     if (view === "game" && !solved) tickStart = performance.now();
+767:     event("page_visible");
+768:     persist();
+769:     if (view === "home") render();
+770:   }
+771: });
+772: window.addEventListener("pagehide", () => {
+773:   if (state && !storageFailed) {
+774:     saveQuestionDraft();
+775:     write(state);
+776:   }
+777: });
+778: document.addEventListener("audio-blocked", () =>

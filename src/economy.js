@@ -37,6 +37,17 @@ export const ECONOMY = {
     30: { first: 4, repeat: 2 },
     31: { first: 4, repeat: 2 },
     32: { first: 4, repeat: 2 },
+    33: { first: 4, repeat: 2 },
+    34: { first: 4, repeat: 2 },
+    35: { first: 4, repeat: 2 },
+    36: { first: 4, repeat: 2 },
+    37: { first: 4, repeat: 2 },
+    38: { first: 4, repeat: 2 },
+    39: { first: 4, repeat: 2 },
+    40: { first: 4, repeat: 2 },
+    41: { first: 4, repeat: 2 },
+    42: { first: 4, repeat: 2 },
+
   },
   activities: {
     dinner: {

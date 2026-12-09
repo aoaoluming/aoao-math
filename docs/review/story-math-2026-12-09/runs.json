@@ -1,0 +1,142 @@
+[
+  {
+    "status": "completed",
+    "session_id": "e1f61bc1-12a6-41a9-af62-5d3257747183",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "wall_seconds": 129.92,
+    "input_sha256": "a398445419382d0c1caf979b6a94da115d273b0cc98828c91505c6cfa88ddf79",
+    "label": "neon-design",
+    "raw_run": "D:\\work\\aoao-math-review-runs\\20261209-115306-21cdf63ba3fd",
+    "materials": [
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/design-brief.md",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/storyboard.svg",
+      "D:/work/aoao-math/docs/review/rabbit-2026-12-09/next-ten-design.md"
+    ],
+    "report": "neon-design-report.md"
+  },
+  {
+    "status": "completed",
+    "session_id": "e1f61bc1-12a6-41a9-af62-5d3257747183",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "wall_seconds": 98.853,
+    "input_sha256": "ccb5e14cb94de3ad79d28b0c9ab2cbc5a90a4d9be2e89acbedfcdd7923cfb269",
+    "label": "neon-round1",
+    "raw_run": "D:\\work\\aoao-math-review-runs\\20261209-120433-f39adcee904a",
+    "materials": [
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/prototypes/33-0-free.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/prototypes/33-0-math.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/prototypes/33-0-loaded.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/prototypes/33-0-delivered.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/prototypes/34-0-math.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/prototypes/36-0-free.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/prototypes/36-0-loaded.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/prototypes/36-0-delivered.svg"
+    ],
+    "report": "neon-round1-report.md"
+  },
+  {
+    "status": "completed",
+    "session_id": "f6c7f292-66ca-4e9d-9ad4-69f5170a4912",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "effort": "low",
+    "wall_seconds": 119.612,
+    "input_sha256": "fd41dfcdce4e97ee07de20937098f0bea736fb23a54694a3ac5853e5804815d4",
+    "label": "claude-round1",
+    "raw_run": "D:\\work\\aoao-math-review-runs\\20261209-120433-dc49aeb15bdf",
+    "materials": [
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/tech-round1/story-math-model.js",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/tech-round1/story-math-art.js",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/tech-round1/story-math.js"
+    ],
+    "report": "claude-round1-report.md"
+  },
+  {
+    "status": "completed",
+    "session_id": "f6c7f292-66ca-4e9d-9ad4-69f5170a4912",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "effort": "low",
+    "wall_seconds": 188.579,
+    "input_sha256": "12f320132857ee20b9388fe79d331c5377a5d7b5ddc4f8d1d98424f903194722",
+    "label": "claude-round2",
+    "raw_run": "D:\\work\\aoao-math-review-runs\\20261209-121239-8edfa849ba36",
+    "materials": [
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/tech-round2/story-math.js",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/tech-round2/story-math-art.js",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/tech-round2/story-math-model.js",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/tech-round2/app-fragments.txt",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/boundaries/results.json"
+    ],
+    "report": "claude-round2-report.md"
+  },
+  {
+    "status": "completed",
+    "session_id": "e1f61bc1-12a6-41a9-af62-5d3257747183",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "wall_seconds": 94.098,
+    "input_sha256": "b41b2c79523eef0e051e2b904e42b18e2b56c22527f61365c65e5e4a82dd45fd",
+    "label": "neon-round2",
+    "raw_run": "D:\\work\\aoao-math-review-runs\\20261209-121434-b967b1c52129",
+    "materials": [
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round2/33-0-math.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round2/33-0-loaded.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round2/33-0-delivered.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round2/34-0-math.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round2/35-0-loaded.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round2/36-0-loaded.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round2/36-0-delivered.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round2/38-0-math.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round2/39-0-free.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round2/40-0-math.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round2/41-0-math.svg"
+    ],
+    "report": "neon-round2-report.md"
+  },
+  {
+    "status": "completed",
+    "session_id": "f6c7f292-66ca-4e9d-9ad4-69f5170a4912",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "effort": "low",
+    "wall_seconds": 70.12,
+    "input_sha256": "575eb71895258d6a4081727be4feaf638fa75bb7c136a7ade99e8cf0d994c1c1",
+    "label": "claude-round3",
+    "raw_run": "D:\\work\\aoao-math-review-runs\\20261209-122037-96f733105848",
+    "materials": [
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/tech-round3/story-math.js",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/tech-round3/story-math-art.js",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/tech-round3/story-math-model.js",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/boundaries/results.json"
+    ],
+    "report": "claude-round3-report.md"
+  },
+  {
+    "status": "completed",
+    "session_id": "e1f61bc1-12a6-41a9-af62-5d3257747183",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "wall_seconds": 40.625,
+    "input_sha256": "fa1771c6fe5cd82a11a48886be9b0124d9da265de34c573cd63cc2916562dab7",
+    "label": "neon-round3",
+    "raw_run": "D:\\work\\aoao-math-review-runs\\20261209-122422-52ceb4888222",
+    "materials": [
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round3/38-0-math.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round3/39-0-free.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round3/40-0-math.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round3/41-0-math.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round3/36-0-loaded.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/round3/36-0-delivered.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/festival/42-0-choose.svg",
+      "D:/work/aoao-math/docs/review/story-math-2026-12-09/festival/42-1-choose.svg"
+    ],
+    "report": "neon-round3-report.md"
+  }
+]

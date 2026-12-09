@@ -1,3 +1,4 @@
+import { storyMathStories, storyMathVariants } from "./story-math-model.js";
 import { bonusStories, bonusVariants } from "./bonus-model.js";
 import {weekendVariants} from './weekend-model.js';
 export const adventureTitles = [
@@ -8,6 +9,7 @@ export const adventureTitles = [
 ];
 const numberWord = n => ['零','一','二','三','四','五','六','七','八','九','十','十一','十二'][n];
 export function adventureQuestionVariants(level) {
+  if(storyMathStories[level]) return storyMathVariants(level);
   if(bonusStories[level])return bonusVariants(level);
   if(level>=4)return weekendVariants(level);
   const table = level === 1 ? [[3,6,2],[4,7,3],[5,8,4],[4,8,5],[5,9,3],[6,10,4],[2,6,5],[3,7,4]]
@@ -30,7 +32,7 @@ export function adventureQuestionVariants(level) {
 }
 export function adventureQuestions(level, previous = [], random = Math.random) {
   const signature=qs=>qs.map(q=>[q.type,q.initial,q.answer,q.bowls,q.layoutKey].join(':')).join('|');
-  const candidates=adventureQuestionVariants(level).filter(qs=>signature(qs)!==signature(previous));
+  const candidates=adventureQuestionVariants(level).filter(qs=>storyMathStories[level] ? qs[0].variant!==previous[0]?.variant : signature(qs)!==signature(previous));
   return candidates[Math.min(candidates.length-1,Math.floor(random()*candidates.length))];
 }
 export function newAdventure(level) {

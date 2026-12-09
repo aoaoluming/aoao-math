@@ -5358,3 +5358,39 @@ canvas:focus-visible {
 .party-screen.party-play-screen {padding-bottom:max(44px,env(safe-area-inset-bottom));}
 .bubble-sky svg.bubble-trail {width:54px;height:64px;opacity:.9;}
 @keyframes bubble-guide {0%,15%{translate:0 0;opacity:.9}80%{translate:150px -120px;opacity:.9}100%{translate:150px -120px;opacity:0}}
+.story-math-shell {height:100dvh;padding:12px 3vw max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;background:#f4e5cf;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+.story-math-shell header {height:65px;flex-shrink:0;display:flex;align-items:center;gap:14px;}
+.story-math-shell header h1 {flex:1;text-align:center;font-size:23px;margin:0;color:#635875;}
+.story-math-shell button {touch-action:none;padding:4px 10px;border-radius:22px;background:#fff3db;color:#74627e;min-width:64px;min-height:58px;}
+.story-math-shell button[hidden] {display:none;}
+.story-math-shell .action-picture {width:57px;height:53px;display:block;}
+.story-math-stage {flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;overflow:hidden;}
+.story-math-board {display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+.story-math-board text {font-family:inherit;fill:#7a6580;}
+.story-math-board .story-number {font-size:54px;text-anchor:middle;}
+.story-math-board [data-story] {cursor:grab;}
+.story-math-shell footer {height:70px;flex-shrink:0;display:flex;align-items:center;gap:18px;}
+.story-math-line {flex:1;max-width:85%;margin:0;color:#6a5d76;font-size:18px;line-height:1.5;}
+.story-math-shell footer button {min-width:86px;background:#dedacb;}
+.story-math-shell footer button.story-ready {background:#f1cc7a;box-shadow:0 0 0 4px #fff2be;}
+.story-math-progress {display:flex;gap:7px;}
+.story-math-progress i {width:15px;height:15px;border-radius:50%;background:#d2c6cf;}
+.story-math-progress i.lit {background:#bc9fc4;}
+.story-route-choices {display:flex;align-items:center;justify-content:center;gap:20px;width:100%;}
+.story-route-choices button {width:30%;border:5px solid #d6bfbb;min-height:200px;background:#fff3de;}
+.story-route-choices button svg {width:100%;display:block;}
+.story-route-choices button:disabled {opacity:.45;}
+.story-wolf-hit .story-wolf-hat {animation:story-hat 1.3s ease-in-out infinite;}
+.story-success-spark {animation:story-stars 1.5s ease-in-out infinite;}
+@keyframes story-hat {50%{translate:12px -65px;rotate:16deg;}}
+@keyframes story-stars {50%{opacity:.5;translate:0 -8px;}}
+@media(max-height:700px){.story-math-shell{gap:4px;padding-top:8px}.story-math-shell header{height:58px}.story-math-shell header h1{font-size:20px}.story-math-line{font-size:15px}.story-math-shell footer{height:60px}.story-math-shell .action-picture{width:50px;height:46px}}
+.story-pack-flow {animation:story-pack 1.3s ease both;}
+@keyframes story-pack {0%{opacity:.3;translate:-30px -10px}25%,75%{opacity:1;translate:0 0}100%{opacity:0;translate:30px 20px}}
+.story-route-choices button {position:relative;}
+.story-route-choices button:disabled:after {content:'✓';position:absolute;right:12px;top:10px;color:#6f927f;font-size:38px;}
+.story-choice-hand {position:absolute;bottom:10px;left:45%;font-size:48px;pointer-events:none;animation:story-choice-pulse 2s infinite;}
+@keyframes story-choice-pulse {50%{translate:0 9px;}}
+.story-boat-bump {transform-box:fill-box;transform-origin:center;animation:story-boat-rock .3s ease-in-out infinite;}
+@keyframes story-boat-rock {0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.story-math-board [data-story=count] {cursor:pointer;}

@@ -1,0 +1,165 @@
+{
+  "tasks": [
+    {
+      "level": 33,
+      "episode": 0,
+      "prompt": "左边有五根胡萝卜，右边有四根胡萝卜。合起来有多少？用计数珠摆出来，再拉绳确认。",
+      "file": "2b65c3db8c353ac1.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 33,
+      "episode": 1,
+      "prompt": "左边有四根胡萝卜，右边有四根胡萝卜。合起来有多少？用计数珠摆出来，再拉绳确认。",
+      "file": "6fad2ea6d9c26b0f.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 34,
+      "episode": 0,
+      "prompt": "原来有八根胡萝卜，四根胡萝卜离开了，斜线划掉的是离开的。还剩多少？用计数珠摆出来，再拉绳确认。",
+      "file": "8365eb88afab9f4f.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 34,
+      "episode": 1,
+      "prompt": "原来有七根胡萝卜，四根胡萝卜离开了，斜线划掉的是离开的。还剩多少？用计数珠摆出来，再拉绳确认。",
+      "file": "ae385b01d32c23b1.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 35,
+      "episode": 0,
+      "prompt": "已经有四根胡萝卜，要准备六根胡萝卜。还要添多少？用计数珠摆出来，再拉绳确认。",
+      "file": "3a657ae6b036fe9f.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 35,
+      "episode": 1,
+      "prompt": "已经有三根胡萝卜，要准备六根胡萝卜。还要添多少？用计数珠摆出来，再拉绳确认。",
+      "file": "23acc8306338a551.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 36,
+      "episode": 0,
+      "prompt": "左边有五滴水，右边有四滴水。合起来有多少？用计数珠摆出来，再拉绳确认。",
+      "file": "d6b99b4c3c707e5e.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 36,
+      "episode": 1,
+      "prompt": "左边有四滴水，右边有四滴水。合起来有多少？用计数珠摆出来，再拉绳确认。",
+      "file": "c1e61ebd0e8d450f.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 37,
+      "episode": 0,
+      "prompt": "原来有八位乘客，四位乘客离开了，斜线划掉的是离开的。还剩多少？用计数珠摆出来，再拉绳确认。",
+      "file": "147785f3e1a3eec8.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 37,
+      "episode": 1,
+      "prompt": "原来有七位乘客，四位乘客离开了，斜线划掉的是离开的。还剩多少？用计数珠摆出来，再拉绳确认。",
+      "file": "2be16c92b76d07ac.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 38,
+      "episode": 0,
+      "prompt": "上面有八颗星星，下面有四颗。可以拖大把手把两排对齐。上面比下面多几颗？用计数珠摆出来，再拉绳确认。",
+      "file": "9927608ce30d0a16.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 38,
+      "episode": 1,
+      "prompt": "上面有七颗星星，下面有四颗。可以拖大把手把两排对齐。上面比下面多几颗？用计数珠摆出来，再拉绳确认。",
+      "file": "1fa9d0a6033daa10.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 39,
+      "episode": 0,
+      "prompt": "已经有四格气，要准备六格气。还要添多少？用计数珠摆出来，再拉绳确认。",
+      "file": "876bd91817b8eb8e.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 39,
+      "episode": 1,
+      "prompt": "已经有三格气，要准备六格气。还要添多少？用计数珠摆出来，再拉绳确认。",
+      "file": "fe85213eb69653d8.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 40,
+      "episode": 0,
+      "prompt": "一共八颗果子，一袋放了四颗。另一袋有几颗？用计数珠摆出来，再拉绳确认。",
+      "file": "41c579f3551773bb.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 40,
+      "episode": 1,
+      "prompt": "一共七颗果子，一袋放了四颗。另一袋有几颗？用计数珠摆出来，再拉绳确认。",
+      "file": "898d49e678312034.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 41,
+      "episode": 0,
+      "prompt": "这里有六份点心。分进两个车厢，让两边一样多。摆好后，拉绳确认。",
+      "file": "b8c673db03e6047d.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 41,
+      "episode": 1,
+      "prompt": "这里有八份点心。分进两个车厢，让两边一样多。摆好后，拉绳确认。",
+      "file": "5f0087dcb77906b7.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 42,
+      "episode": 0,
+      "prompt": "已经有四颗星星，要准备六颗星星。还要添多少？用计数珠摆出来，再拉绳确认。",
+      "file": "5a3c24622df90407.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 42,
+      "episode": 1,
+      "prompt": "原来有七滴水，四滴水离开了，斜线划掉的是离开的。还剩多少？用计数珠摆出来，再拉绳确认。",
+      "file": "dff8074cdfac6165.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    }
+  ],
+  "note": "Local Mandarin requests, not a claim about actual iPad sound playback."
+}

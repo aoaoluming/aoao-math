@@ -1,0 +1,26 @@
+[
+  {
+    "path": "source",
+    "http": 200,
+    "page7": "33..37",
+    "page8": "38..42",
+    "festivalSpray": true,
+    "errors": []
+  },
+  {
+    "path": "dist/",
+    "http": 200,
+    "page7": "33..37",
+    "page8": "38..42",
+    "festivalSpray": true,
+    "errors": []
+  },
+  {
+    "path": "release/",
+    "http": 200,
+    "page7": "33..37",
+    "page8": "38..42",
+    "festivalSpray": true,
+    "errors": []
+  }
+]
