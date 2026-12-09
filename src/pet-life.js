@@ -1,6 +1,7 @@
 import { carrotArt } from "./interaction-art.js";
 import { mountMoonToys } from "./pet-toys.js";
 import { mountMoonComfort } from "./pet-comfort.js";
+import { mountPetBubbles } from "./pet-bubbles.js";
 import { directDrag } from "./direct-drag.js";
 import * as sound from "./audio.js";
 export function mountPet(
@@ -74,22 +75,27 @@ export function mountPet(
     if (e.detail === 0) tapPart(e.target.closest("[data-pet-part]")?.dataset.petPart || "belly");
   };
   const available = () => !feeding && !dead && !stage.classList.contains("is-dragging") && canFeed();
+  let bubbles;
   const comfort = mountMoonComfort(stage, button, {
     act, log, onTap: tapPart,
-    canPlay: () => available() && !toys.pointerActive(),
+    canPlay: () => available() && !toys.pointerActive() && !bubbles?.busy(),
     clearReaction: () => { clearTimeout(timer); reset(); },
   });
   button.addEventListener("click", touch);
   const toys = mountMoonToys(stage, {
     act,
     log,
-    canPlay: () => available() && !comfort.pointerActive(),
+    canPlay: () => available() && !comfort.pointerActive() && !bubbles?.busy(),
+  });
+  bubbles = mountPetBubbles(stage, {
+    log, canPlay: () => available() && !comfort.pointerActive() && !toys.pointerActive(),
+    prepare: () => { toys.stop(); comfort.stop(); },
   });
   function schedule() {
     clearTimeout(ambient);
     ambient = setTimeout(
       () => {
-        if (!document.hidden && !feeding && !dead && !toys.busy() && !comfort.busy()) {
+        if (!document.hidden && !feeding && !dead && !toys.busy() && !comfort.busy() && !bubbles.busy()) {
           let n = Math.floor(Math.random() * modes.length);
           if (n === previous) n = (n + 1) % modes.length;
           previous = n;
@@ -120,7 +126,7 @@ export function mountPet(
     ghostArt: carrotArt,
     ghostClass: "pet-food-in-hand",
     target: ".rabbit-button",
-    disabled: () => feeding || toys.pointerActive() || comfort.pointerActive() || !canFeed() || isFull(),
+    disabled: () => feeding || toys.pointerActive() || comfort.pointerActive() || bubbles.busy() || !canFeed() || isFull(),
     drop: () => onFeed(),
     tap: () => onFeed(),
   });
@@ -132,6 +138,7 @@ export function mountPet(
       return feeding;
     },
     eat(done) {
+      bubbles.stop();
       toys.stop();
       comfort.stop();
       bites.forEach(clearTimeout);
@@ -169,6 +176,7 @@ export function mountPet(
     destroy() {
       dead = true;
       toys.destroy();
+      bubbles.destroy();
       comfort.destroy();
       stopDrag();
       basket.remove();

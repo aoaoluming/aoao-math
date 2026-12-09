@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+<rect width="1200" height="850" fill="#fff4df"/>
+<style>text{font-family:Microsoft YaHei,sans-serif;fill:#58465b} .label{font-size:22px}.small{font-size:18px}.line{fill:none;stroke:#ad715a;stroke-width:6;stroke-linecap:round}</style>
+<defs><g id="rabbit"><ellipse cy="-70" rx="13" ry="36" fill="#fff" stroke="#987d94" stroke-width="3"/><ellipse cx="30" cy="-70" rx="13" ry="36" fill="#fff" stroke="#987d94" stroke-width="3"/><ellipse cx="15" cy="5" rx="50" ry="57" fill="#fff" stroke="#987d94" stroke-width="3"/><circle cx="0" cy="-5" r="4"/><circle cx="30" cy="-5" r="4"/><path d="M8 12Q15 22 24 12" class="line"/></g></defs>
+<text x="30" y="35" class="label">兔子互动分镜：孩子操作 → 现场变化 → 可撤回与重玩（非答题）</text>
+<g transform="translate(20 60)"><rect width="1160" height="235" rx="24" fill="#f5dcd0"/><text x="20" y="32" class="label">晚饭：划动搅汤 → 拖汤勺分餐 → 兔子喝汤、合影</text>
+<ellipse cx="155" cy="150" rx="95" ry="48" fill="#dca572" stroke="#98735e" stroke-width="5"/><ellipse cx="155" cy="127" rx="90" ry="28" fill="#eaba69"/><path d="M110 120Q155 80 198 124Q163 158 118 126" class="line"/><path d="M155 90L230 50" class="line"/>
+<text x="280" y="120" class="label">→ 手指慢慢画圈，汤里的菜随手转</text><text x="280" y="156" class="small">进度可见；松手停下；不按速度；搅好后拖勺到碗</text>
+<g transform="translate(820 130) scale(.7)"><use href="#rabbit"/></g><ellipse cx="840" cy="195" rx="50" ry="16" fill="#fff"/>
+<g transform="translate(1010 130) scale(.7)"><use href="#rabbit"/></g><ellipse cx="1030" cy="195" rx="50" ry="16" fill="#fff"/>
+</g>
+<g transform="translate(20 315)"><rect width="1160" height="235" rx="24" fill="#e6d9ef"/><text x="20" y="32" class="label">生日：自由摆水果蛋糕 → 划过蜡烛吹灭 → 兔子鼓掌、合影</text>
+<rect x="70" y="125" width="220" height="75" rx="20" fill="#e8b086"/><ellipse cx="180" cy="125" rx="110" ry="32" fill="#fff1e1"/><circle cx="135" cy="125" r="12" fill="#d97680"/><circle cx="220" cy="120" r="12" fill="#a694ce"/>
+<path d="M125 95V65M180 95V65M235 95V65" stroke="#719eaa" stroke-width="9"/><path d="M125 60Q108 45 125 33Q142 45 125 60M180 60Q163 45 180 33Q197 45 180 60M235 60Q218 45 235 33Q252 45 235 60" fill="#edb74d"/>
+<text x="335" y="100" class="label">水果能拿回、重摆；摆好后自己拉铃开始</text><text x="335" y="143" class="label">→ 划过烛火，火焰逐个熄灭；漏了可再划</text><text x="335" y="185" class="small">不使用麦克风；不额外扣粮；刷新保留装饰与熄灭状态</text>
+<g transform="translate(1010 140) scale(.7)"><use href="#rabbit"/></g>
+</g>
+<g transform="translate(20 570)"><rect width="1160" height="255" rx="24" fill="#dbe6df"/><text x="20" y="32" class="label">免费新玩具：摇泡泡棒 → 泡泡跟手飘出 → 点泡泡，兔子伸爪追泡泡</text>
+<path d="M90 200L140 130" stroke="#ae8498" stroke-width="12"/><circle cx="150" cy="115" r="35" fill="none" stroke="#ae8498" stroke-width="9"/>
+<g fill="#ffffff66" stroke="#80a9c1" stroke-width="4"><circle cx="300" cy="110" r="27"/><circle cx="390" cy="160" r="20"/><circle cx="480" cy="90" r="34"/></g>
+<path d="M200 120Q280 200 380 70" class="line"/><text x="540" y="100" class="label">慢划也出泡泡，停手就停；点破有小水花</text><text x="540" y="145" class="small">首指控制、取消恢复、不挡喂食和旧玩具</text><text x="540" y="185" class="small">演示手随时重看；无数学判错与奖励产出</text>
+<g transform="translate(1030 180) scale(.7)"><use href="#rabbit"/></g>
+</g></svg>

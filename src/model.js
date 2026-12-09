@@ -84,12 +84,12 @@ export function startParty(s, kind) {
   rollDay(s);
   const activity = ECONOMY.activities[kind];
   if (!activity) return false;
-  if (s.party && !s.party.finished) return false;
+  if (s.party && (!s.party.finished || (s.party.play && s.party.play.phase !== "done"))) return false;
   const reserve = Math.max(0, ECONOMY.dailyFood - s.pet.fed);
   if (s.balance < activity.cost + reserve) return false;
   const id = uid();
   s.balance -= activity.cost;
-  s.party = { id, kind, served: [0, 0, 0], finished: false };
+  s.party = { id, kind, version: 2, cost: activity.cost, served: [0, 0, 0], finished: false };
   s.ledger.push({
     id,
     amount: -activity.cost,

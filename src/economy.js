@@ -43,13 +43,13 @@ export const ECONOMY = {
       name: "请朋友吃晚饭",
       cost: 6,
       portion: 2,
-      description: "团团请两位兔子朋友来做客，每位准备 2 根胡萝卜。",
+      description: "把胡萝卜煮成香香的汤，搅汤、舀汤，请三只兔子一起喝。",
     },
     birthday: {
       name: "月亮生日会",
       cost: 12,
       portion: 4,
-      description: "给兔子朋友办一场生日会，每位准备 4 根胡萝卜，留下合影！",
+      description: "一起装饰水果蛋糕、划灭蜡烛，留下生日合影！",
     },
   },
 };

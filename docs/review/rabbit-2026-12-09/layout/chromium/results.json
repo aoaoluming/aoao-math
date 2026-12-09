@@ -1,0 +1,223 @@
+{
+  "engine": "chromium",
+  "scenes": [
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "kind": "dinner",
+      "phase": "stir",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "kind": "dinner",
+      "phase": "serve",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "kind": "dinner",
+      "phase": "done",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "kind": "birthday",
+      "phase": "decorate",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "kind": "birthday",
+      "phase": "candles",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "kind": "birthday",
+      "phase": "done",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "kind": "dinner",
+      "phase": "stir",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "kind": "dinner",
+      "phase": "serve",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "kind": "dinner",
+      "phase": "done",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "kind": "birthday",
+      "phase": "decorate",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "kind": "birthday",
+      "phase": "candles",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "kind": "birthday",
+      "phase": "done",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "kind": "dinner",
+      "phase": "stir",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "kind": "dinner",
+      "phase": "serve",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "kind": "dinner",
+      "phase": "done",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "kind": "birthday",
+      "phase": "decorate",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "kind": "birthday",
+      "phase": "candles",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "kind": "birthday",
+      "phase": "done",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "kind": "dinner",
+      "phase": "stir",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "kind": "dinner",
+      "phase": "serve",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "kind": "dinner",
+      "phase": "done",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "kind": "birthday",
+      "phase": "decorate",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "kind": "birthday",
+      "phase": "candles",
+      "overflow": false
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "kind": "birthday",
+      "phase": "done",
+      "overflow": false
+    }
+  ],
+  "bubbleTap": "4 sizes passed",
+  "note": "WebKit verifies touch taps and layout; moving gestures use Chromium CDP, sound needs actual iPad"
+}
