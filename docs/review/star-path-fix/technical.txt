@@ -1,0 +1,1 @@
+只读定点审查 src/outing-play.js 的新星路点按逻辑、src/story-math.js的outingPreview提交与取消、scripts/test-story-math-touch.py新点按测试。目标：58-62支持点下一颗星或连续滑动，按下预览松手保存取消退回；检查轻微移动、多指、恢复与旧档，最多3个可复现阻碍。不要编辑或委派。用户真实反馈不会玩，已有Neon设计评审。

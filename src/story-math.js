@@ -101,7 +101,7 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
     clearTimeout(idleTimer);
     board?.querySelector(".story-guide")?.replaceChildren();
   }
-  function guide(delay = 700) {
+  function guide(delay = (!math() && q().route === "trail" ? 0 : 700)) {
     clearTimeout(guideTimer);
     clearTimeout(idleTimer);
     guideTimer = setTimeout(() => {

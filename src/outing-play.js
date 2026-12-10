@@ -77,6 +77,14 @@ function turn(q, d, p) {
 }
 export function beginOuting(q, d, h) {
   h.caughtBefore = d.outing.caught;
+  h.trailBefore = d.outing.progress;
+  if (q.route === "trail") {
+    const next = q.course.nodes[d.outing.progress + 1];
+    if (next && distance(h.start, next) <= 61) {
+      d.outing.progress++;
+      d.hit ||= d.outing.progress === q.course.nodes.length - 1;
+    }
+  }
   h.contacts = [];
   h.tracing =
     q.route === "trail" &&
@@ -108,7 +116,7 @@ export function finishOuting(q, d, h) {
     d.hit ||= d.outing.marks.every(Boolean);
     return true;
   }
-  return h.moved || (q.route === "catch" && d.outing.caught !== h.caughtBefore);
+  return (q.route === "trail" && d.outing.progress !== h.trailBefore) || h.moved || (q.route === "catch" && d.outing.caught !== h.caughtBefore);
 }
 export function fruitPosition(q, h) {
   const c = q.course,
@@ -222,12 +230,17 @@ export function outingScene(q, d, held, free) {
     const nodes = c.nodes;
     art += line(path(nodes), "#8ea6b2", 92) + line(path(nodes), "#e8d7a8", 65);
     art += line(path(nodes.slice(0, p.progress + 1)), "#efc377", 25);
+    if (nodes[p.progress + 1]) {
+      art += line(path([nodes[p.progress], nodes[p.progress + 1]]), "#fff7d2", 7, "7 13");
+    }
     art += nodes
       .map((k, i) =>
         at(
           k,
           dot(0, 0, 32, i <= p.progress ? "#ffe4a1" : "#f5eed8", "#9a8b7e") +
-            (i === p.progress ? star : dot(0, 0, 9, "#bca984")),
+            (i === p.progress + 1
+              ? `<g class="trail-next">${dot(0, 0, 43, "#ffdf80", "#a97432")}<g transform="scale(1.25)">${star}</g></g>`
+              : i <= p.progress ? `<g transform="scale(.7)" opacity=".65">${star}</g>` : dot(0, 0, 9, "#bca984")),
         ),
       )
       .join("");
@@ -264,14 +277,8 @@ export function outingGuide(q, d) {
     const h = fromAngle(p.angle, 121);
     return gestureHand(h.x, h.y, 60, -42);
   }
-  const from = c.nodes[p.progress],
-    to = c.nodes[p.progress + 1] ?? c.nodes[0];
-  return gestureHand(
-    from.x,
-    from.y,
-    (to.x - from.x) * 0.65,
-    (to.y - from.y) * 0.65,
-  );
+  const next = c.nodes[p.progress + 1];
+  return next ? gestureHand(next.x + 35, next.y + 35, 0, 0, "tap") : "";
 }
 export function outingCover(q) {
   return outingScene(q, { outing: outingDraft(q) }, null, true);

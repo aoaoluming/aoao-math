@@ -5458,3 +5458,7 @@ canvas:focus-visible {
 @media(max-height:730px){.companion-shell{padding:9px 20px;gap:8px;}.companion-park,.companion-dress,.companion-band{min-height:275px;}}
 @media(max-width:640px){.companion-shell{padding:8px;}.companion-dress{grid-template-columns:1fr 1.2fr;gap:8px;padding:10px;}.outfit-action{grid-column:1/-1;border-left:0;grid-template-columns:1fr 1fr;}.outfit-action p{grid-column:1/-1;}}
 @media(prefers-reduced-motion:reduce){.companion-rabbit[data-walker]{transition:none;}.companion-stop.visited,.companion-keys .beat{animation-duration:.01ms;}}
+
+.trail-next {transform-box: fill-box; transform-origin: center; animation: trail-next-pulse 1.4s ease-in-out infinite;}
+@keyframes trail-next-pulse {50% {transform: scale(1.12);}}
+@media (prefers-reduced-motion: reduce) {.trail-next {animation: none;}}

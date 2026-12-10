@@ -1,0 +1,139 @@
+只审查以下触摸代码摘录，最多列一个确定的阻碍；无阻碍请直说。无需读取其他文件，不运行工具、不委派。目标：点下一颗星立即预览，松手提交，取消退回，连续滑动兼容。h.outingPreview为结构化复制，pointerdown建立，pointerup finishOuting后才赋给实际存档；pointercancel只丢弃held并重画实际状态。确认微移及快速点按不会漏步。
+function trail(q, d, h, p) {
+  if (!h.tracing) return;
+  const nodes = q.course.nodes;
+  for (
+    let i = d.outing.progress + 1;
+    i < nodes.length && nearSegment(h.last, p, nodes[i], 61);
+    i++
+  )
+    d.outing.progress = i;
+  d.outing.cursor = p;
+  d.hit ||= d.outing.progress === nodes.length - 1;
+}
+const angleTo = (p) =>
+  (Math.atan2(p.y - turnCenter.y, p.x - turnCenter.x) * 180) / Math.PI;
+function turn(q, d, p) {
+  const old = d.outing.angle,
+    next = angleTo(p);
+  const delta = ((next - old + 540) % 360) - 180;
+  q.course.stops.forEach((goal, i) => {
+    const gap = ((goal - old + 540) % 360) - 180;
+    if (
+      Math.abs(((goal - next + 540) % 360) - 180) <= 22 ||
+      (Math.sign(gap) === Math.sign(delta) && Math.abs(gap) <= Math.abs(delta))
+    )
+      d.outing.marks[i] = 1;
+  });
+  d.outing.angle = next;
+  d.hit ||= d.outing.marks.every(Boolean);
+}
+export function beginOuting(q, d, h) {
+  h.caughtBefore = d.outing.caught;
+  h.trailBefore = d.outing.progress;
+  if (q.route === "trail") {
+    const next = q.course.nodes[d.outing.progress + 1];
+    if (next && distance(h.start, next) <= 61) {
+      d.outing.progress++;
+      d.hit ||= d.outing.progress === q.course.nodes.length - 1;
+    }
+  }
+  h.contacts = [];
+  h.tracing =
+    q.route === "trail" &&
+    distance(h.start, q.course.nodes[d.outing.progress]) <= 91;
+  if (q.route === "catch") {
+    d.outing.x = clamp(h.start.x, 151, 849);
+    h.drop = 0;
+    h.y = 80;
+    h.time = 0;
+  }
+}
+export function moveOuting(q, d, h, p) {
+  if (!h.moved || h.role === "outing-count") return;
+  if (q.route === "sweep") sweep(q, d, h, p);
+  if (q.route === "trail") trail(q, d, h, p);
+  if (
+    q.route === "turn" &&
+    h.role === "outing-wheel" &&
+    distance(p, turnCenter) > 48
+  )
+    turn(q, d, p);
+  if (q.route === "catch" && h.role === "outing-basket")
+    d.outing.x = clamp(p.x, 151, 849);
+}
+export function finishOuting(q, d, h) {
+  if (q.route === "turn" && h.role === "outing-target" && !h.moved) {
+    d.outing.angle = q.course.stops[h.index];
+    d.outing.marks[h.index] = 1;
+    d.hit ||= d.outing.marks.every(Boolean);
+    return true;
+  }
+  return (q.route === "trail" && d.outing.progress !== h.trailBefore) || h.moved || (q.route === "catch" && d.outing.caught !== h.caughtBefore);
+}
+
+  function up(e) {
+    if (held?.id !== e.pointerId) return;
+    move(e);
+    const h = held;
+    held = null;
+    if (board.hasPointerCapture(h.id)) board.releasePointerCapture(h.id);
+    if (math()) {
+      commitMath(h, h.point);
+      return;
+    }
+    const d = ad();
+    if (q().course) {
+      if (h.role === "outing-count") {
+        if (!h.moved) showMark(h.point);
+        return;
+      }
+      if (finishOuting(q(), h.outingPreview, h)) {
+        d.outing = h.outingPreview.outing;
+        d.hit = h.outingPreview.hit;
+        finishAction(h.role);
+      }
+      paint();
+      guide();
+      return;
+    }
+    d.bump = false;
+    if (h.role === "aim" && h.moved) {
+      d.shots++;
+      flight = {
+        kind: "launch",
+        time: 0,
+        last: { x: 220, y: 390 },
+        point: { x: 220, y: 390 },
+        aim: d.aim,
+      };
+      sound.effect("slide");
+    } else if (h.role === "cloud" && h.moved) {
+      flight = {
+        kind: "jump",
+        time: 0,
+        point: { x: 225, y: 390 },
+        to: d.jumpX,
+      };
+      sound.effect("slide");
+    } else {
+      if (h.role === "boat" && d.boat.x >= 770 && Math.abs(d.boat.y - 275) < 80)
+        d.hit = true;
+      finishAction(h.role);
+      paint();
+      guide();
+    }
+  }
+  function cancel(e) {
+    if (held?.id !== e.pointerId) return;
+    const h = held;
+    held = null;
+    if (math() && h.role === "align") md().rowOffset = h.rowOffset;
+    if (board?.hasPointerCapture(h.id)) board.releasePointerCapture(h.id);
+    if (!math()) {
+      ad().bump = false;
+      persist();
+    }
+    paint();
+    guide(700);
+  }

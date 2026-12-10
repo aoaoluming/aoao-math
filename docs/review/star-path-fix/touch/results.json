@@ -1,0 +1,36 @@
+{
+  "engine": "Chromium CDP touch",
+  "results": [
+    {
+      "level": 58,
+      "complete": true,
+      "attempts": 3,
+      "reward": 4
+    },
+    {
+      "level": 59,
+      "complete": true,
+      "attempts": 3,
+      "reward": 4
+    },
+    {
+      "level": 60,
+      "complete": true,
+      "attempts": 3,
+      "reward": 4
+    },
+    {
+      "level": 61,
+      "complete": true,
+      "attempts": 3,
+      "reward": 4
+    },
+    {
+      "level": 62,
+      "complete": true,
+      "attempts": 3,
+      "reward": 4
+    }
+  ],
+  "errors": []
+}

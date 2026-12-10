@@ -57,7 +57,15 @@ with sync_playwright() as pw:
    else:
     nodes=course['nodes']; end=2 if free else len(nodes)
     for i in range(1,end):
-     a,z=nodes[i-1:i+1];drag(xy(a['x'],a['y']),xy(z['x'],z['y']))
+     a,z=nodes[i-1:i+1]
+     if level >= 58 and (level % 2 == 0 or free):
+      before=ss()['actions'][f'{episode}-{"free" if free else "action"}']['outing']['progress']
+      target=xy(z['x'],z['y'])
+      touch('touchStart',target);touch('touchCancel')
+      assert ss()['actions'][f'{episode}-{"free" if free else "action"}']['outing']['progress']==before
+      touch('touchStart',target);touch('touchMove',(target[0]+12,target[1]+8));touch('touchEnd');pg.wait_for_timeout(100)
+      assert ss()['actions'][f'{episode}-{"free" if free else "action"}']['outing']['progress']==i
+     else:drag(xy(a['x'],a['y']),xy(z['x'],z['y']))
   elif route=='launch':
    # Full trajectory determined by direction, independent of the answer.
    angle=40 if level==35 and episode==1 else 30

@@ -1,0 +1,117 @@
+[
+  {
+    "status": "completed",
+    "started_at": "2026-12-10T08:52:49.731233+00:00",
+    "wall_seconds": 35.367,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math\\docs\\review\\star-path-fix",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "d026071c-86ad-4b49-862d-220d94279896",
+    "session_id": "d026071c-86ad-4b49-862d-220d94279896",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "701c6c97743a6ace95ede6d3cc4c4f4bbb296752e036284bd4c1bf89773abf83",
+    "result_subtype": "success",
+    "invalid_event_lines": 0
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-10T08:54:43.673355+00:00",
+    "wall_seconds": 39.818,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math\\docs\\review\\star-path-fix",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "d026071c-86ad-4b49-862d-220d94279896",
+    "session_id": "d026071c-86ad-4b49-862d-220d94279896",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "698c1ec98add1b25eb8428c73c458634d027f2db36d531be495fb1aa22e9e8d8",
+    "result_subtype": "success",
+    "invalid_event_lines": 0
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-10T08:56:15.630785+00:00",
+    "wall_seconds": 30.895,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math\\docs\\review\\star-path-fix",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "d026071c-86ad-4b49-862d-220d94279896",
+    "session_id": "d026071c-86ad-4b49-862d-220d94279896",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "f04dbd9012408d9d06c77a066d5db2582a2a52e905f149e75d9888e9bbeb8402",
+    "result_subtype": "success",
+    "invalid_event_lines": 0
+  },
+  {
+    "status": "timed_out",
+    "started_at": "2026-12-10T08:54:57.614266+00:00",
+    "wall_seconds": 300.282,
+    "exit_code": 1,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "85d76d01-96c4-4837-a5c2-aeeea323709f",
+    "session_id": "85d76d01-96c4-4837-a5c2-aeeea323709f",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "8422381c8fade8e6c31f43c9a14e390e0aa5f8ccfa42527da17c66333ad82c18",
+    "result_subtype": null,
+    "invalid_event_lines": 0
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-10T09:00:31.398923+00:00",
+    "wall_seconds": 38.55,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math\\docs\\review\\star-path-fix",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "d6acce6f-31d6-4426-bf21-f63dfd50d8a8",
+    "session_id": "d6acce6f-31d6-4426-bf21-f63dfd50d8a8",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "7ee3b6e0cdf8f11ebcf894587d24a3de8b8270975f02cacfec7482c17a4d6322",
+    "result_subtype": "success",
+    "invalid_event_lines": 0
+  }
+]
