@@ -111,8 +111,8 @@ export function effect(kind = "tap") {
       }
       return true;
     }
-    const notes =
-      kind === "sparkle"
+    const moonNote = {"moon-note-0":392,"moon-note-1":494,"moon-note-2":587}[kind];
+    const notes = moonNote ? [moonNote] : kind === "sparkle"
         ? [523, 659, 784]
         : kind === "horn"
           ? [220, 277]
@@ -140,7 +140,7 @@ export function effect(kind = "tap") {
       const t = at + i * 0.07;
       o.frequency.setValueAtTime(frequency, t);
       o.frequency.exponentialRampToValueAtTime(
-        frequency * (kind === "water" ? 0.45 : 1.2),
+        frequency * (moonNote ? 1 : kind === "water" ? 0.45 : 1.2),
         t + 0.12,
       );
       g.gain.setValueAtTime(0.045, t);

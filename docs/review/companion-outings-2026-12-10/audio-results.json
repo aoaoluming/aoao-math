@@ -1,0 +1,325 @@
+{
+  "tasks": [
+    {
+      "level": 43,
+      "episode": 0,
+      "prompt": "左边有五片树叶，右边有四片树叶。合起来有多少？用计数珠摆出来，再拉绳确认。",
+      "file": "9831c72ccd646b8c.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 43,
+      "episode": 1,
+      "prompt": "左边有四片树叶，右边有四片树叶。合起来有多少？用计数珠摆出来，再拉绳确认。",
+      "file": "f08753b165dd5644.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 44,
+      "episode": 0,
+      "prompt": "原来有八片树叶，四片树叶离开了，斜线划掉的是离开的。还剩多少？用计数珠摆出来，再拉绳确认。",
+      "file": "c19d6750f681725c.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 44,
+      "episode": 1,
+      "prompt": "原来有七片树叶，四片树叶离开了，斜线划掉的是离开的。还剩多少？用计数珠摆出来，再拉绳确认。",
+      "file": "ebae2ba6efdd461a.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 45,
+      "episode": 0,
+      "prompt": "已经有四片树叶，要准备六片树叶。还要添多少？用计数珠摆出来，再拉绳确认。",
+      "file": "59bc87a542e67027.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 45,
+      "episode": 1,
+      "prompt": "已经有三片树叶，要准备六片树叶。还要添多少？用计数珠摆出来，再拉绳确认。",
+      "file": "035c119162338b16.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 46,
+      "episode": 0,
+      "prompt": "上面有八片树叶，下面有四片树叶。拖把手对齐。上面多几个？摆好计数珠，再拉绳。",
+      "file": "b48abdf8dd541987.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 46,
+      "episode": 1,
+      "prompt": "上面有七片树叶，下面有四片树叶。拖把手对齐。上面多几个？摆好计数珠，再拉绳。",
+      "file": "507e471cf9b38dd6.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 47,
+      "episode": 0,
+      "prompt": "一共八片树叶，这一边有四片树叶。另一边有几个？摆好计数珠，再拉绳。",
+      "file": "212b9c5231b77287.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 47,
+      "episode": 1,
+      "prompt": "一共七片树叶，这一边有四片树叶。另一边有几个？摆好计数珠，再拉绳。",
+      "file": "9e11e0a80638bd4b.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 48,
+      "episode": 0,
+      "prompt": "左边有五颗果子，右边有四颗果子。合起来有多少？用计数珠摆出来，再拉绳确认。",
+      "file": "3da4448501137a15.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 48,
+      "episode": 1,
+      "prompt": "左边有四颗果子，右边有四颗果子。合起来有多少？用计数珠摆出来，再拉绳确认。",
+      "file": "7b38941dc936bd48.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 49,
+      "episode": 0,
+      "prompt": "原来有八颗果子，四颗果子离开了，斜线划掉的是离开的。还剩多少？用计数珠摆出来，再拉绳确认。",
+      "file": "725c91136b09bb34.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 49,
+      "episode": 1,
+      "prompt": "原来有七颗果子，四颗果子离开了，斜线划掉的是离开的。还剩多少？用计数珠摆出来，再拉绳确认。",
+      "file": "5d646cd29487741a.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 50,
+      "episode": 0,
+      "prompt": "已经有四颗果子，要准备六颗果子。还要添多少？用计数珠摆出来，再拉绳确认。",
+      "file": "bd66bc97ebf3cd6a.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 50,
+      "episode": 1,
+      "prompt": "已经有三颗果子，要准备六颗果子。还要添多少？用计数珠摆出来，再拉绳确认。",
+      "file": "8285f6aa3a40da6c.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 51,
+      "episode": 0,
+      "prompt": "上面有八颗果子，下面有四颗果子。拖把手对齐。上面多几个？摆好计数珠，再拉绳。",
+      "file": "d859370ef8967173.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 51,
+      "episode": 1,
+      "prompt": "上面有七颗果子，下面有四颗果子。拖把手对齐。上面多几个？摆好计数珠，再拉绳。",
+      "file": "146b2e5fd38b2eae.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 52,
+      "episode": 0,
+      "prompt": "一共八颗果子，这一边有四颗果子。另一边有几个？摆好计数珠，再拉绳。",
+      "file": "64cce65f680384b0.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 52,
+      "episode": 1,
+      "prompt": "一共七颗果子，这一边有四颗果子。另一边有几个？摆好计数珠，再拉绳。",
+      "file": "e2d8059b9945aa0c.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 53,
+      "episode": 0,
+      "prompt": "左边有五盏灯，右边有四盏灯。合起来有多少？用计数珠摆出来，再拉绳确认。",
+      "file": "6fd7b58543572022.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 53,
+      "episode": 1,
+      "prompt": "左边有四盏灯，右边有四盏灯。合起来有多少？用计数珠摆出来，再拉绳确认。",
+      "file": "4b51dd5d9efaaa4d.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 54,
+      "episode": 0,
+      "prompt": "原来有八盏灯，四盏灯离开了，斜线划掉的是离开的。还剩多少？用计数珠摆出来，再拉绳确认。",
+      "file": "dd443541e5ae4733.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 54,
+      "episode": 1,
+      "prompt": "原来有七盏灯，四盏灯离开了，斜线划掉的是离开的。还剩多少？用计数珠摆出来，再拉绳确认。",
+      "file": "025bc5c30ea3b383.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 55,
+      "episode": 0,
+      "prompt": "已经有四盏灯，要准备六盏灯。还要添多少？用计数珠摆出来，再拉绳确认。",
+      "file": "b80fb114b25772fd.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 55,
+      "episode": 1,
+      "prompt": "已经有三盏灯，要准备六盏灯。还要添多少？用计数珠摆出来，再拉绳确认。",
+      "file": "6d15449870f662a4.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 56,
+      "episode": 0,
+      "prompt": "上面有八盏灯，下面有四盏灯。拖把手对齐。上面多几个？摆好计数珠，再拉绳。",
+      "file": "a2a2a3b0a4502ee2.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 56,
+      "episode": 1,
+      "prompt": "上面有七盏灯，下面有四盏灯。拖把手对齐。上面多几个？摆好计数珠，再拉绳。",
+      "file": "442fec4001dfcfb8.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 57,
+      "episode": 0,
+      "prompt": "一共八盏灯，这一边有四盏灯。另一边有几个？摆好计数珠，再拉绳。",
+      "file": "05283dffb490bf18.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 57,
+      "episode": 1,
+      "prompt": "一共七盏灯，这一边有四盏灯。另一边有几个？摆好计数珠，再拉绳。",
+      "file": "be4ec3232ea9254a.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 58,
+      "episode": 0,
+      "prompt": "左边有五颗星星，右边有四颗星星。合起来有多少？用计数珠摆出来，再拉绳确认。",
+      "file": "304d0b6c29449337.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 58,
+      "episode": 1,
+      "prompt": "左边有四颗星星，右边有四颗星星。合起来有多少？用计数珠摆出来，再拉绳确认。",
+      "file": "818a47d39876c3d3.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 59,
+      "episode": 0,
+      "prompt": "原来有八颗星星，四颗星星离开了，斜线划掉的是离开的。还剩多少？用计数珠摆出来，再拉绳确认。",
+      "file": "5efe67c113d424be.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 59,
+      "episode": 1,
+      "prompt": "原来有七颗星星，四颗星星离开了，斜线划掉的是离开的。还剩多少？用计数珠摆出来，再拉绳确认。",
+      "file": "0f2fb5a750b2a71f.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 60,
+      "episode": 0,
+      "prompt": "已经有四颗星星，要准备六颗星星。还要添多少？用计数珠摆出来，再拉绳确认。",
+      "file": "5a3c24622df90407.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 60,
+      "episode": 1,
+      "prompt": "已经有三颗星星，要准备六颗星星。还要添多少？用计数珠摆出来，再拉绳确认。",
+      "file": "09c1f14ab909976f.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 61,
+      "episode": 0,
+      "prompt": "上面有八颗星星，下面有四颗星星。拖把手对齐。上面多几个？摆好计数珠，再拉绳。",
+      "file": "d6690f8b6c3e26e3.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 61,
+      "episode": 1,
+      "prompt": "上面有七颗星星，下面有四颗星星。拖把手对齐。上面多几个？摆好计数珠，再拉绳。",
+      "file": "34cba0d69df20cfe.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 62,
+      "episode": 0,
+      "prompt": "一共八颗星星，这一边有四颗星星。另一边有几个？摆好计数珠，再拉绳。",
+      "file": "c3b7042494fae7cb.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    },
+    {
+      "level": 62,
+      "episode": 1,
+      "prompt": "一共七颗星星，这一边有四颗星星。另一边有几个？摆好计数珠，再拉绳。",
+      "file": "ef4a9a34c267dfd9.mp3",
+      "autoRequest": true,
+      "repeatTextMatches": true
+    }
+  ],
+  "note": "Local Mandarin requests, not a claim about actual iPad sound playback."
+}

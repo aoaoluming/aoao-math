@@ -1,0 +1,16 @@
+[
+  {
+    "artifact": "dist",
+    "tapOuting": true,
+    "tapLastLevel": 62,
+    "twelvePageFits": true,
+    "errors": []
+  },
+  {
+    "artifact": "release",
+    "tapOuting": true,
+    "tapLastLevel": 62,
+    "twelvePageFits": true,
+    "errors": []
+  }
+]

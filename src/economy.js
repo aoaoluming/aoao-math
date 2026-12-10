@@ -47,6 +47,7 @@ export const ECONOMY = {
     40: { first: 4, repeat: 2 },
     41: { first: 4, repeat: 2 },
     42: { first: 4, repeat: 2 },
+    ...Object.fromEntries(Array.from({length:20},(_,i)=>[43+i,{first:4,repeat:2}])),
 
   },
   activities: {

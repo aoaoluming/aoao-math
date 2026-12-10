@@ -1,0 +1,139 @@
+[
+  {
+    "status": "completed",
+    "started_at": "2026-12-10T08:11:19.104297+00:00",
+    "wall_seconds": 90.413,
+    "session_id": "b0eec614-9e1f-486a-9ca1-e8571de95b60",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "input_sha256": "e86d725767e3d312c59881cd7d5dffb20c37856117fa129e042ba8b1a8b385da",
+    "result_subtype": "success",
+    "run": "20261210-161119-f631c60fb878",
+    "material": [
+      "design/rabbit.svg",
+      "design/adventures.svg"
+    ],
+    "report": "neon-20261210-161119.md"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-10T08:22:14.073324+00:00",
+    "wall_seconds": 115.041,
+    "session_id": "b0eec614-9e1f-486a-9ca1-e8571de95b60",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "input_sha256": "58deb213a1681df199b512749b09ff276cd951ff0096ffbe3653c801c1ce7966",
+    "result_subtype": "success",
+    "run": "20261210-162214-37073a199fd4",
+    "material": [
+      "design/actual/43-0-free.svg",
+      "design/actual/43-0-math.svg",
+      "design/actual/48-0-free.svg",
+      "design/actual/53-0-delivered.svg",
+      "design/actual/58-0-delivered.svg",
+      "design/actual/1024-outing.png",
+      "design/actual/1024-reserved.png",
+      "design/actual/1024-duet.png",
+      "design/actual/1180-wardrobe.png"
+    ],
+    "report": "neon-20261210-162214.md"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-10T08:30:18.851441+00:00",
+    "wall_seconds": 69.039,
+    "session_id": "b0eec614-9e1f-486a-9ca1-e8571de95b60",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "input_sha256": "5a23795db8b250669c81b377a0ff443455ea42c7213b1fb949a628b4c2e75a7f",
+    "result_subtype": "success",
+    "run": "20261210-163018-07f0a96c7561",
+    "material": [
+      "design/revised/1024-outing.png",
+      "design/revised/1024-reserved.png",
+      "design/revised/1024-duet.svg",
+      "design/revised/1180-wardrobe.png",
+      "design/revised/43-0-math.svg",
+      "design/revised/43-0-delivered.svg",
+      "design/revised/48-0-delivered.svg",
+      "design/revised/53-0-delivered.svg"
+    ],
+    "report": "neon-20261210-163018.md"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-10T08:34:04.566244+00:00",
+    "wall_seconds": 35.433,
+    "session_id": "b0eec614-9e1f-486a-9ca1-e8571de95b60",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "input_sha256": "e9f5ae79396c834e8532ba9d274b5ca459488c9267e0a0b2e79d6938bcc6a2cd",
+    "result_subtype": "success",
+    "run": "20261210-163404-6e83c9a82533",
+    "material": [
+      "design/final/1024-outing.png",
+      "design/final/1024-reserved.png",
+      "design/final/1180-wardrobe.png",
+      "design/final/43-0-delivered.svg",
+      "design/final/48-0-delivered.svg"
+    ],
+    "report": "neon-20261210-163404.md"
+  },
+  {
+    "status": "timed_out",
+    "started_at": "2026-12-10T08:19:13.706748+00:00",
+    "wall_seconds": 210.371,
+    "session_id": "60aaffd6-860a-4527-904b-f4cb4cbdaeb3",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "input_sha256": "c6b278cecd9759cbd50c09e8d468da1d053730a67e119537a712e37982bb8cd0",
+    "result_subtype": null,
+    "run": "20261210-161913-3237b0dba2d3",
+    "material": [
+      "technical/src/story-math-model.js",
+      "technical/src/story-math.js",
+      "technical/src/outing-courses.js",
+      "technical/src/outing-play.js",
+      "technical/src/pet-companion.js",
+      "technical/src/economy.js",
+      "technical/src/story-math-art.js",
+      "technical/src/store.js",
+      "technical/src/direct-drag.js",
+      "technical/src/model.js",
+      "technical/src/app.js"
+    ]
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-10T08:24:06.456049+00:00",
+    "wall_seconds": 92.849,
+    "session_id": "040f2884-df14-4ab9-8c4a-d0de1218c375",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "input_sha256": "3da7c1362aa258ae930da18743d9aee0f402c262133e9e8d3f8116e0a38fa232",
+    "result_subtype": "success",
+    "run": "20261210-162406-a1b0ff780391",
+    "material": [
+      "check-two/outing-play.js",
+      "check-two/pet-companion.js",
+      "check-two/story-math.js"
+    ],
+    "report": "claude-20261210-162406.md"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-10T08:33:28.705196+00:00",
+    "wall_seconds": 148.221,
+    "session_id": "6251835c-c8d9-4766-9644-11454f1b6972",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "input_sha256": "f0e23fb4d803592d91ec2d273689d43dbd531271fdf0b5c09a2c929273cfb29e",
+    "result_subtype": "success",
+    "run": "20261210-163328-111f5cea7636",
+    "material": [
+      "check-final/pet-companion.js",
+      "check-final/app.js"
+    ],
+    "report": "claude-20261210-163328.md"
+  }
+]

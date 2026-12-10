@@ -33,7 +33,32 @@ with sync_playwright() as pw:
  def seed(level):
   pg.evaluate('''async level=>{const m=await import('./src/model.js'),am=await import('./src/adventure-model.js'),st=await import('./src/store.js');await st.openStore();let s=m.initial();s.muted=true;const r={id:m.uid(),level,step:0,questions:am.adventureQuestions(level,[],()=>.1),startedAt:new Date().toISOString(),settled:false,adventure:am.newAdventure(level)};s.runs[r.id]=r;s.active=r.id;await st.write(s)}''',level);resume(level)
  def play(level,route,episode,free=False):
-  if route=='launch':
+  if route in ('sweep','catch','turn','trail'):
+   course=run()['questions'][episode]['course']
+   if route=='sweep':
+    for pt in course['patches'][:1] if free else course['patches']:
+     for _ in range(course['strokes']):drag(xy(pt['x']-95,pt['y']),xy(pt['x']+95,pt['y']))
+   elif route=='catch':
+    a=xy(490,403);touch('touchStart',a)
+    for i in range(1 if free else course['count']):
+     z=xy(course['lanes'][i%len(course['lanes'])],403);move(a,z,4);a=z
+     pg.wait_for_timeout(274000/course['speed'] + (130 if i==0 else 0))
+    touch('touchEnd');pg.wait_for_timeout(180)
+   elif route=='turn':
+    if free:
+     a=course['start'];goal=course['stops'][0];delta=(goal-a+540)%360-180
+     def wheel(angle):return xy(500+121*math.cos(math.radians(angle)),266+121*math.sin(math.radians(angle)))
+     touch('touchStart',wheel(a))
+     for i in range(1,10):touch('touchMove',wheel(a+delta*i/9))
+     touch('touchEnd');pg.wait_for_timeout(170)
+     assert ss()['actions'][f'{episode}-free']['outing']['marks'][0]==1
+    else:
+     for i in range(len(course['stops'])):tap(f'[data-story="outing-target"][data-index="{i}"]')
+   else:
+    nodes=course['nodes']; end=2 if free else len(nodes)
+    for i in range(1,end):
+     a,z=nodes[i-1:i+1];drag(xy(a['x'],a['y']),xy(z['x'],z['y']))
+  elif route=='launch':
    # Full trajectory determined by direction, independent of the answer.
    angle=40 if level==35 and episode==1 else 30
    a=xy(220,390);z=xy(220,390+(30-angle)/.22+2)
@@ -71,6 +96,14 @@ with sync_playwright() as pw:
     (OUT/f'42-{episode}-choose.svg').write_text(vector,encoding='utf8')
     tap(f'[data-story-route="{"launch" if episode==0 else "spray"}"]')
    route=run()['questions'][episode]['route'];snap(f'{level}-{episode}-free')
+   if level in [43,48,53,58] and episode==0:
+    before=ss()['actions']['0-free']['outing'];q=run()['questions'][episode]['course']
+    if route=='sweep':a=q['patches'][0];start=xy(a['x']-73,a['y']);end=xy(a['x']+76,a['y'])
+    elif route=='catch':start=xy(490,398);end=xy(700,397)
+    elif route=='turn':start=center('[data-story="outing-wheel"]');end=xy(615,224)
+    else:a,z=q['nodes'][:2];start=xy(a['x'],a['y']);end=xy(z['x'],z['y'])
+    drag(start,end,cancel=True,extra=True)
+    assert ss()['actions']['0-free']['outing']==before
    play(level,route,episode,True);tap('[data-story-next]');assert ss()['phase']=='math',(level,ss())
    snap(f'{level}-{episode}-math')
    if episode==0:

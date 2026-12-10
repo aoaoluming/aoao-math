@@ -1,13 +1,24 @@
 import { dog, rabbit } from "./art.js";
 import { gestureHand } from "./interaction-art.js";
-import { flightPoint, launchTarget } from "./story-math-model.js";
+import {
+  flightPoint,
+  launchTarget,
+  storyMathVariants,
+} from "./story-math-model.js";
+import {
+  outingCover,
+  outingGuide,
+  outingItem,
+  outingScene,
+} from "./outing-play.js";
 export const atStory = (x, y, body) =>
   `<g transform="translate(${x} ${y})">${body}</g>`;
 const hit = (role, x, y, w, h, body, index = "") =>
   `<g data-story="${role}" ${index !== "" ? `data-index="${index}"` : ""}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="transparent"/>${body}</g>`;
 export function storyItem(kind, x, y, scale = 1, dim = false) {
   const body =
-    kind === "滴水"
+    outingItem[kind] ??
+    (kind === "滴水"
       ? '<path d="M0-26Q-28 3-16 18Q0 32 16 18Q28 3 0-26" fill="#8abecd" stroke="#5f879d" stroke-width="3"/>'
       : kind === "颗星星"
         ? '<path d="M0-27L9-9L29-5L14 9L17 29L0 19L-17 29L-14 9L-29-5L-9-9Z" fill="#efc36c" stroke="#a98758" stroke-width="3"/>'
@@ -19,7 +30,7 @@ export function storyItem(kind, x, y, scale = 1, dim = false) {
               ? '<circle r="24" fill="#df8b7e" stroke="#aa726b" stroke-width="3"/><path d="M0-21L3-34" stroke="#8b765a" stroke-width="4"/><ellipse cx="13" cy="-28" rx="12" ry="6" fill="#8fa674"/>'
               : kind === "份点心"
                 ? '<circle r="24" fill="#dcb37a" stroke="#9d795c" stroke-width="3"/><path d="M-9-10L-4-5M8-4L12 1M-6 10L0 13" stroke="#987256" stroke-width="5" stroke-linecap="round"/>'
-                : '<path d="M-16-15Q0-22 17-12Q12 12-8 30Q-17 7-16-15" fill="#e9aa64" stroke="#a77951" stroke-width="3"/><path d="M-1-16Q-17-37-7-35Q3-32 3-18Q11-39 20-31Q23-24 5-15" fill="#83aa77"/><path d="M-13-1L-1 4M0 13L8 16" stroke="#c58e54" stroke-width="3"/>';
+                : '<path d="M-16-15Q0-22 17-12Q12 12-8 30Q-17 7-16-15" fill="#e9aa64" stroke="#a77951" stroke-width="3"/><path d="M-1-16Q-17-37-7-35Q3-32 3-18Q11-39 20-31Q23-24 5-15" fill="#83aa77"/><path d="M-13-1L-1 4M0 13L8 16" stroke="#c58e54" stroke-width="3"/>');
   return `<g data-story="count" transform="translate(${x} ${y}) scale(${scale})" opacity="${dim ? 0.4 : 1}"><rect x="-30" y="-37" width="60" height="70" fill="transparent"/>${body}</g>`;
 }
 const tray = (x, y, w, h, color = "#ecd1af") =>
@@ -43,6 +54,11 @@ export const snackPoint = (d, i) => {
 };
 export function mathScene(q, d, held, mark) {
   let out = "";
+  const answerItem = (x, y) =>
+    bead(x, y) +
+    (q.course
+      ? `<g pointer-events="none">${storyItem(q.material, x, y, 0.66)}</g>`
+      : "");
   if (q.type === "equal") {
     out =
       tray(45, 63, 160, 260) +
@@ -96,14 +112,14 @@ export function mathScene(q, d, held, mark) {
     } else if (q.type === "difference") {
       out = tray(65, 58, 775, 210);
       out += Array.from({ length: q.left }, (_, i) =>
-        storyItem("颗星星", 115 + i * 75, 115, 0.85),
+        storyItem(q.material, 115 + i * 75, 115, 0.85),
       ).join("");
       const offset = d.rowOffset ?? 95,
         first = 115 + offset,
         last = first + (q.right - 1) * 75,
         handle = last + 65;
       const stars = Array.from({ length: q.right }, (_, i) =>
-        storyItem("颗星星", first + i * 75, 211, 0.85),
+        storyItem(q.material, first + i * 75, 211, 0.85),
       ).join("");
       out += hit(
         "align",
@@ -143,7 +159,7 @@ export function mathScene(q, d, held, mark) {
         323,
         150,
         150,
-        bead(140, 383) +
+        answerItem(140, 383) +
           '<path d="M100 444h80" stroke="#9f879f" stroke-width="5"/>',
       );
     out +=
@@ -151,12 +167,16 @@ export function mathScene(q, d, held, mark) {
       Array.from({ length: d.beads }, (_, i) => {
         if (held?.role === "bead" && held.index === i && held.moved) return "";
         const p = beadPoint(i);
-        return atStory(p.x, p.y, hit("bead", -36, -36, 72, 72, bead(0, 0), i));
+        return atStory(
+          p.x,
+          p.y,
+          hit("bead", -36, -36, 72, 72, answerItem(0, 0), i),
+        );
       }).join("");
     out += `<path d="M228 390h32m-12-12l12 12-12 12" fill="none" stroke="#b19ba9" stroke-width="5"/><text x="836" y="416" class="story-number">${d.beads}</text>`;
   }
   out +=
-    `<g opacity="${d.operations ? 1 : 0.7}">` +
+    `<g opacity="${q.course ? (d.beads ? 1 : 0.48) : d.operations ? 1 : 0.7}">` +
     atStory(
       925,
       330,
@@ -166,7 +186,9 @@ export function mathScene(q, d, held, mark) {
         -42,
         98,
         170,
-        '<path d="M0-40V63" stroke="#aa8e74" stroke-width="8"/><circle cy="86" r="27" fill="#f8e2aa" stroke="#a88c6c" stroke-width="7"/><path d="M-12 131L0 146L12 131" fill="none" stroke="#a88c6c" stroke-width="5"/>',
+        q.course
+          ? '<path d="M0 9V70" stroke="#789279" stroke-width="8"/><rect x="-35" y="60" width="70" height="54" rx="18" fill="#c5e2a9" stroke="#789279" stroke-width="5"/><path d="M-16 85h32m-26 46l10 13 10-13" fill="none" stroke="#587865" stroke-width="6" stroke-linecap="round"/>'
+          : '<path d="M0-40V63" stroke="#aa8e74" stroke-width="8"/><circle cy="86" r="27" fill="#f8e2aa" stroke="#a88c6c" stroke-width="7"/><path d="M-12 131L0 146L12 131" fill="none" stroke="#a88c6c" stroke-width="5"/>',
       ),
     ) +
     "</g>";
@@ -175,7 +197,7 @@ export function mathScene(q, d, held, mark) {
   if (mark)
     out += `<circle cx="${mark.x}" cy="${mark.y}" r="35" fill="none" stroke="#fff5ac" stroke-width="6" pointer-events="none"/>`;
   if (held?.moved && ["stock", "bead", "snack"].includes(held.role))
-    out += `<g pointer-events="none">${held.role === "snack" ? storyItem("份点心", held.point.x, held.point.y - 24) : bead(held.point.x, held.point.y - 24)}</g>`;
+    out += `<g pointer-events="none">${held.role === "snack" ? storyItem("份点心", held.point.x, held.point.y - 24) : answerItem(held.point.x, held.point.y - 24)}</g>`;
   return out;
 }
 export function storyBackground(route) {
@@ -213,6 +235,7 @@ export function actionScene(
   d,
   { held, flight, free = false } = {},
 ) {
+  if (q.course) return outingScene(q, d, held, free);
   const r = q.route;
   let body = "";
   if (r === "launch") {
@@ -398,6 +421,10 @@ export function actionScene(
   return body;
 }
 export function storyMathCover(level) {
+  if (level >= 43) {
+    const q = storyMathVariants(level)[0][0];
+    return `<svg viewBox="50 48 900 450" aria-hidden="true">${outingCover(q)}</svg>`;
+  }
   const route = {
     33: "launch",
     34: "launch",
@@ -442,6 +469,7 @@ export function storyGuide(phase, q, d) {
         ? gestureHand(925, 416, 0, 36)
         : gestureHand(140, 383, 180, -5);
   if (d.hit && phase === "action") return "";
+  if (q.course) return outingGuide(q, d);
   const cues = {
     launch: [220, 390, 0, -100],
     spray: [190, 395, 370, -160],

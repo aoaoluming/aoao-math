@@ -1,0 +1,966 @@
+{
+  "engine": "chromium",
+  "checks": [
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 43,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 43,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 43,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 47,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 47,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 47,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 48,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 48,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 48,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 52,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 52,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 52,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 53,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 53,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 53,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 57,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 57,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 57,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 58,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 58,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 58,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 62,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 62,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "level": 62,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 43,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 43,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 43,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 47,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 47,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 47,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 48,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 48,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 48,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 52,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 52,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 52,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 53,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 53,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 53,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 57,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 57,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 57,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 58,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 58,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 58,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 62,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 62,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "level": 62,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 43,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 43,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 43,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 47,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 47,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 47,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 48,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 48,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 48,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 52,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 52,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 52,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 53,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 53,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 53,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 57,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 57,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 57,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 58,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 58,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 58,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 62,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 62,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "level": 62,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 43,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 43,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 43,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 47,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 47,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 47,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 48,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 48,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 48,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 52,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 52,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 52,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 53,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 53,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 53,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 57,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 57,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 57,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 58,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 58,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 58,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 62,
+      "phase": "free",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 62,
+      "phase": "math",
+      "buttonsInside": true,
+      "noOverflow": true
+    },
+    {
+      "viewport": [
+        1366,
+        1024
+      ],
+      "level": 62,
+      "phase": "action",
+      "buttonsInside": true,
+      "noOverflow": true
+    }
+  ],
+  "note": "Touch taps/layout. Moving gestures validated by isolated Chromium CDP; real iPad sound and grip pending."
+}

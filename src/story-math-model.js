@@ -1,3 +1,6 @@
+import { newStoryCards, outingCourse, outingLines } from "./outing-courses.js";
+import { companionLines } from "./companion-lines.js";
+
 const cards = [
   ["菜园萝卜保卫战", "看图合并 · 亲手投萝卜弹", "launch"],
   ["大灰狼的飞帽子", "划掉拿走的 · 越障投掷", "launch"],
@@ -9,6 +12,7 @@ const cards = [
   ["草地风筝分果袋", "分出另一袋 · 拉线触铃", "kite"],
   ["野餐小缆车", "实物平分 · 手控运输", "cable"],
   ["月亮游园会", "自己选玩法 · 图片算术", "choose"],
+  ...newStoryCards,
 ];
 export const storyMathStories = Object.fromEntries(
   cards.map(([title, subtitle, route], i) => [
@@ -36,6 +40,7 @@ export const mathWords = [
   "十",
 ];
 export const storyMathLines = {
+  ...outingLines,
   launch:
     "抓住布鲁伊旁边的大圆环，上下拖，看虚线往哪里飞。松手就投，没投中还可以再投！",
   spray:
@@ -63,8 +68,10 @@ function makeQuestion(level, v, index, route) {
   const i = (v + index * 3) % 8,
     a = 3 + (i % 4),
     b = 2 + (i % 3);
-  const type =
-    level === 42
+  const fresh = level >= 43;
+  const type = fresh
+    ? ["add", "sub", "missing", "difference", "partition"][(level - 43) % 5]
+    : level === 42
       ? { launch: "add", spray: "sub", jump: "missing" }[route]
       : {
           33: "add",
@@ -99,8 +106,9 @@ function makeQuestion(level, v, index, route) {
         : type === "equal"
           ? left / 2
           : left - right;
-  const material =
-    route === "spray"
+  const material = fresh
+    ? { sweep: "片树叶", catch: "颗果子", turn: "盏灯", trail: "颗星星" }[route]
+    : route === "spray"
       ? "滴水"
       : route === "ferry"
         ? "位乘客"
@@ -122,9 +130,13 @@ function makeQuestion(level, v, index, route) {
         : type === "missing"
           ? `已经有${n[left]}${material}，要准备${n[right]}${material}。还要添多少？用计数珠摆出来，再拉绳确认。`
           : type === "difference"
-            ? `上面有${n[left]}颗星星，下面有${n[right]}颗。可以拖大把手把两排对齐。上面比下面多几颗？用计数珠摆出来，再拉绳确认。`
+            ? fresh
+              ? `上面有${n[left]}${material}，下面有${n[right]}${material}。拖把手对齐。上面多几个？摆好计数珠，再拉绳。`
+              : `上面有${n[left]}颗星星，下面有${n[right]}颗。可以拖大把手把两排对齐。上面比下面多几颗？用计数珠摆出来，再拉绳确认。`
             : type === "partition"
-              ? `一共${n[left]}颗果子，一袋放了${n[right]}颗。另一袋有几颗？用计数珠摆出来，再拉绳确认。`
+              ? fresh
+                ? `一共${n[left]}${material}，这一边有${n[right]}${material}。另一边有几个？摆好计数珠，再拉绳。`
+                : `一共${n[left]}颗果子，一袋放了${n[right]}颗。另一袋有几颗？用计数珠摆出来，再拉绳确认。`
               : `这里有${n[left]}份点心。分进两个车厢，让两边一样多。摆好后，拉绳确认。`;
   return {
     id: `S${level}-Q${index + 1}`,
@@ -138,6 +150,7 @@ function makeQuestion(level, v, index, route) {
     answer,
     material,
     route,
+    ...(fresh ? { course: outingCourse(route, level, v, index) } : {}),
     title: storyMathStories[level].title,
     tag: {
       add: "合并加法",
@@ -228,6 +241,7 @@ export function allStoryMathLines() {
   return [
     ...new Set([
       ...Object.values(storyMathLines),
+      ...Object.values(companionLines),
       ...Object.values(storyMathStories).map((s) => s.ending),
       ...Object.keys(storyMathStories).flatMap((level) =>
         storyMathVariants(+level).flatMap((pair) =>

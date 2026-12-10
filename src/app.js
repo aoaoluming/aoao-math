@@ -1,4 +1,5 @@
 import { storyMathStories } from "./story-math-model.js";
+import { companionEntries, companionView, dressRabbit, mountCompanion } from "./pet-companion.js";
 import { mountStoryMath } from "./story-math.js";
 import { homeCover } from "./home-art.js";
 import { actionArt } from "./interaction-art.js";
@@ -33,6 +34,9 @@ import { mountPartyPlay } from "./party-play.js";
 import { mountPet } from "./pet-life.js";
 import { bindTap } from "./direct-drag.js";
 let petLife;
+let companionMode = "walk";
+let destroyCompanion = () => {};
+let savingCompanionPurchase = false;
 let storageFailed = false;
 let destroyParty = () => {};
 let destroyAdventure = () => {};
@@ -102,6 +106,16 @@ async function persist() {
     return false;
   }
 }
+async function persistCompanionPurchase() {
+  savingCompanionPurchase = true;
+  busy = true;
+  try {
+    return await persist();
+  } finally {
+    savingCompanionPurchase = false;
+    busy = storageFailed;
+  }
+}
 function event(type, data = {}) {
   state.events.push({
     id: uid(),
@@ -135,6 +149,8 @@ function saveQuestionDraft() {
   }
 }
 function transition(v) {
+  destroyCompanion();
+  destroyCompanion = () => {};
   destroyAdventure();
   destroyAdventure = () => {};
   petLife?.destroy();
@@ -146,6 +162,8 @@ function transition(v) {
   render();
 }
 function render() {
+  destroyCompanion();
+  destroyCompanion = () => {};
   destroyParty();
   destroyParty = () => {};
   if (view === "adventure") return;
@@ -162,13 +180,16 @@ function render() {
             ? finishView()
             : view === "party"
               ? partyView()
-              : parent();
+              : view === "companion" ? companionView(companionMode,state) : parent();
   bind();
   if (view === "party") {
     if (!state.party.version) bindPartyExtras();
     else destroyParty = mountPartyPlay(app.querySelector(".party-play-host"), { state, save: persist, log: event, canPlay: () => !busy });
   }
-  if (view === "home")
+  if (view === "companion")
+    destroyCompanion = mountCompanion(app, companionMode, state, {save:persist,savePurchase:persistCompanionPurchase,log:event});
+  if (view === "home") {
+    dressRabbit(app.querySelector(".rabbit-button svg"), state.pet.outfit);
     petLife = mountPet(app.querySelector(".pet-stage"), {
       onFeed: () => act("feed"),
       canFeed: () => !busy,
@@ -178,11 +199,12 @@ function render() {
         persist();
       },
     });
+  }
 }
 function home() {
   rollDay(state);
   const p = state.pet;
-  return `<section class="home animate-in"><div class="stars"></div><header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button><button class="pill" data-act="parent-gate">家长</button></div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage"><div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button><span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><button class="party-link" data-act="party-menu">${actionArt("home")} ${state.party && (!state.party.finished || (state.party.play && state.party.play.phase !== "done")) ? "继续兔子聚会" : "兔子朋友来做客"}</button></div></section><section class="adventure"><div class="section-label"><h2>今天，去哪儿玩？</h2>${adventurePager()}</div>${levels.filter((l) => adventurePage(l.id) === homePage).map((l) => `<button class="level-card ${l.color}" data-level="${l.id}"><div><span class="level-no">小冒险 ${String(l.id).padStart(2,"0")}</span><span class="level-title">${l.title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span><span class="level-subtitle">${state.active && run()?.level === l.id && !run().settled ? "继续上次的小冒险" : l.subtitle}</span></div><span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span><div class="level-art">${homeCover(l.id)}</div></button>`).join("")}</section></div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
+  return `<section class="home animate-in"><div class="stars"></div><header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button><button class="pill" data-act="parent-gate">家长</button></div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage"><div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button><span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><button class="party-link" data-act="party-menu">${actionArt("home")} ${state.party && (!state.party.finished || (state.party.play && state.party.play.phase !== "done")) ? "继续兔子聚会" : "兔子朋友来做客"}</button>${companionEntries()}</div></section><section class="adventure"><div class="section-label"><h2>今天，去哪儿玩？</h2>${adventurePager()}</div>${levels.filter((l) => adventurePage(l.id) === homePage).map((l) => `<button class="level-card ${l.color}" data-level="${l.id}"><div><span class="level-no">小冒险 ${String(l.id).padStart(2,"0")}</span><span class="level-title">${l.title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span><span class="level-subtitle">${state.active && run()?.level === l.id && !run().settled ? "继续上次的小冒险" : l.subtitle}</span></div><span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span><div class="level-art">${homeCover(l.id)}</div></button>`).join("")}</section></div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
 }
 function top() {
   return `<header class="game-top"><button class="back" data-act="home" aria-label="保存并返回月亮">⌂</button><div class="game-name">${level().title}<small>布鲁伊家的周末 · 第 ${level().id} 个故事</small></div><div class="game-tools"><button class="icon-btn" data-act="repeat" aria-label="再听一遍">🔊</button><span class="pill" style="color:#997340">🥕 ${state.balance}</span></div></header>`;
@@ -523,7 +545,7 @@ function exportCsv() {
   );
 }
 const analysisPrompt = `你是一位幼儿数学学习观察者。分析随附的 aoao-math JSON，孩子4岁，能数到100、理解1000和10000、会简单加减。\n只依据事件中的题目、答案、提示、重复练习和家长标记提出假设，不作心理或医学诊断。\n1. 按知识点统计无提示首次答对、独立重试答对、提示后答对、演示后完成，列出样本数。重复相同题目不可视为全新独立证据。\n2. 每项可能的理解偏差引用具体 event id / runId / question.id 和答案序列，至少提出一种其他解释（误触、题意、注意力）。\n3. activeMs 是本题累计前台时长，不是每次尝试的纯思考时间。不能据此断言能力不足。\n4. 提出2到3道用于验证每项假设的新题，保留同一数学关系，改变物品或题目表述。\n5. 推荐下一关故事、教学目标、数值范围、提示路径、答案与干扰项的数学依据。题目应可用实物操作完成，不依赖识字。\n6. 输出：观察事实、可能解释、不确定性、验证题、下一关建议。样本不足明确说明。`;
-const adventurePages = [1, 9, 16, 21, 24, 30, 33, 38];
+const adventurePages = [1, 9, 16, 21, 24, 30, 33, 38, 43, 48, 53, 58];
 const lastAdventurePage = adventurePages.length - 1;
 const adventurePage = (level) => adventurePages.findLastIndex((first) => level >= first);
 
@@ -586,6 +608,10 @@ async function act(a) {
   sound.unlock();
   if (busy) return;
   if (a === "home") return goHome();
+  if (["pet-walk", "pet-clothes", "pet-music"].includes(a)) {
+    companionMode = a.slice(4);
+    return transition("companion");
+  }
   if (a === "parent-gate") return gate();
   if (a === "pet") {
     const b = app.querySelector(".rabbit-button");
@@ -757,7 +783,7 @@ document.addEventListener("visibilitychange", () => {
     stopTimer();
     saveQuestionDraft();
     event("page_hidden");
-    persist();
+    if (!savingCompanionPurchase) persist();
     clearTimeout(storyTimer);
     storyGeneration++;
     sound.stop();
@@ -765,12 +791,12 @@ document.addEventListener("visibilitychange", () => {
     rollDay(state);
     if (view === "game" && !solved) tickStart = performance.now();
     event("page_visible");
-    persist();
+    if (!savingCompanionPurchase) persist();
     if (view === "home") render();
   }
 });
 window.addEventListener("pagehide", () => {
-  if (state && !storageFailed) {
+  if (state && !storageFailed && !savingCompanionPurchase) {
     saveQuestionDraft();
     write(state);
   }

@@ -1,0 +1,9 @@
+{
+  "engine": "webkit",
+  "tapModes": [
+    "walk",
+    "clothes",
+    "music"
+  ],
+  "errors": []
+}

@@ -4,12 +4,13 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 engine=sys.argv[1] if len(sys.argv)>1 else 'chromium'
 if engine=='webkit':os.environ['PLAYWRIGHT_BROWSERS_PATH']=str(Path('.tools/pw-browsers').resolve())
-out=Path('docs/review/story-math-2026-12-09/layout')/engine;out.mkdir(parents=True,exist_ok=True);checks=[]
+out=Path(sys.argv[2]) if len(sys.argv)>2 else Path('docs/review/story-math-2026-12-09/layout')/engine;out.mkdir(parents=True,exist_ok=True);checks=[]
+levels=[int(n) for n in sys.argv[3:]] or range(33,43)
 with sync_playwright() as pw:
  b=getattr(pw,engine).launch()
  for width,height in [(1024,650),(1024,768),(1180,820),(1366,1024)]:
   c=b.new_context(viewport={'width':width,'height':height},has_touch=True,is_mobile=True);p=c.new_page();p.set_default_timeout(7000);errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.goto('http://127.0.0.1:4174');p.locator('#welcome-start').tap()
-  for level in range(33,43):
+  for level in levels:
    for phase in (['choose','math','action'] if level==42 else ['free','math','action']):
     p.evaluate('''async ({level,phase})=>{const m=await import('./src/model.js'),am=await import('./src/adventure-model.js'),sm=await import('./src/story-math-model.js'),st=await import('./src/store.js');await st.openStore();let s=m.initial();s.muted=true;const r={id:m.uid(),level,step:0,questions:am.adventureQuestions(level,[],()=>.4),startedAt:new Date().toISOString(),settled:false,adventure:am.newAdventure(level)};r.adventure.storyMath={version:1,episode:0,phase,math:{0:sm.storyMathDraft(r.questions[0])},actions:{},routes:[]};s.runs[r.id]=r;s.active=r.id;await st.write(s)}''',{'level':level,'phase':phase})
     p.reload();p.locator('#welcome-start').tap();p.locator(f'[data-level="{level}"]').tap();p.locator('.story-math-shell').wait_for()

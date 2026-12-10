@@ -1,6 +1,8 @@
 import * as sound from "./audio.js";
 import { bindTap } from "./direct-drag.js";
 import { actionArt, carrotArt } from "./interaction-art.js";
+import { outingDraft } from "./outing-courses.js";
+import { beginOuting, finishOuting, moveOuting, tickOuting } from "./outing-play.js";
 import {
   storyMathStories,
   storyMathLines as lines,
@@ -51,7 +53,11 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
     clock = 0;
   const q = () => run.questions[s.episode];
   const md = () => (s.math[s.episode] ??= storyMathDraft(q()));
-  const ad = () => (s.actions[`${s.episode}-${s.phase}`] ??= actionDraft());
+  const ad = () => {
+    const draft = (s.actions[`${s.episode}-${s.phase}`] ??= actionDraft());
+    if (q()?.course) draft.outing ??= outingDraft(q());
+    return draft;
+  };
   const math = () => s.phase === "math";
   const active = () => !dead && !locked && !failed;
   const record = (type, data = {}) =>
@@ -139,11 +145,12 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
     if (!board || dead) return;
     board.querySelector(".story-objects").innerHTML = math()
       ? mathScene(q(), md(), held, mark)
-      : actionScene(run.level, s.episode, q(), ad(), {
+      : actionScene(run.level, s.episode, q(), held?.outingPreview ?? ad(), {
           held,
           flight,
           free: s.phase === "free",
-        }) + (packing ? packingScene(q()) : "");
+        }) + (packing ? packingScene(q()) : "") +
+        (q().course && mark ? `<circle cx="${mark.x}" cy="${mark.y}" r="30" fill="none" stroke="#fff6bb" stroke-width="5" pointer-events="none"/>` : "");
     footer();
   }
   async function next() {
@@ -310,7 +317,7 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
       ? e.target.closest('[data-story="snack"], [data-story="align"]') ||
         e.target.closest("[data-story]")
       : e.target.closest(
-          '[data-story="aim"], [data-story="nozzle"], [data-story="boat"], [data-story="cloud"], [data-story="pump"], [data-story="reel"], [data-story="lever"]',
+          '[data-story="aim"], [data-story="nozzle"], [data-story="boat"], [data-story="cloud"], [data-story="pump"], [data-story="reel"], [data-story="lever"], [data-story^="outing-"]',
         );
     if (!target) return;
     e.preventDefault();
@@ -334,7 +341,12 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
       boatY: d.boat?.y,
       pumpTravel: 0,
     };
+    if (!math() && q().course) {
+      held.outingPreview = { ...d, outing: structuredClone(d.outing) };
+      beginOuting(q(), held.outingPreview, held);
+    }
     board.setPointerCapture(e.pointerId);
+    if (held.outingPreview) paint();
   }
   function move(e) {
     if (held?.id !== e.pointerId) return;
@@ -343,6 +355,7 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
     h.moved ||= Math.hypot(p.x - h.start.x, p.y - h.start.y) > 10;
     if (!math()) {
       const d = ad();
+      if (q().course) moveOuting(q(), h.outingPreview, h, p);
       if (h.role === "aim")
         d.aim = clamp(h.aim - (p.y - h.start.y) * 0.22, 15, 70);
       if (h.role === "boat") {
@@ -394,6 +407,7 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
         kiteY: d.kiteY,
         cable: d.cable,
         clear: [...d.clear],
+        ...(d.outing ? { outing: structuredClone(d.outing) } : {}),
       },
     });
     if (d.hit) sound.effect("sparkle");
@@ -414,6 +428,20 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
       return;
     }
     const d = ad();
+    if (q().course) {
+      if (h.role === "outing-count") {
+        if (!h.moved) showMark(h.point);
+        return;
+      }
+      if (finishOuting(q(), h.outingPreview, h)) {
+        d.outing = h.outingPreview.outing;
+        d.hit = h.outingPreview.hit;
+        finishAction(h.role);
+      }
+      paint();
+      guide();
+      return;
+    }
     d.bump = false;
     if (h.role === "aim" && h.moved) {
       d.shots++;
@@ -461,6 +489,17 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
     if (board && !document.hidden && active() && !math()) {
       const d = ad();
       let dirty = false;
+      if (
+        q()?.course &&
+        held &&
+        tickOuting(q(), held.outingPreview, held, dt)
+      ) {
+        dirty = true;
+        if (held.newCatch) {
+          held.newCatch = false;
+          sound.effect("place");
+        }
+      }
       if (flight) {
         flight.time += dt;
         dirty = true;

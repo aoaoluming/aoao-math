@@ -1,9 +1,9 @@
 """Generate this release's finite local Mandarin lines; preserve old manifest."""
-import asyncio,hashlib,json,pathlib,sys
+import asyncio,hashlib,json,pathlib,subprocess,sys
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'.tools'))
 import edge_tts
 async def main():
- folder=ROOT/'assets/audio';manifest=json.loads((folder/'manifest.json').read_text(encoding='utf8'));lines=json.loads((folder/'lines.json').read_text(encoding='utf8'));new=json.loads((ROOT/'docs/review/story-math-2026-12-09/audio-lines.json').read_text(encoding='utf8'));sem=asyncio.Semaphore(2)
+ folder=ROOT/'assets/audio';manifest=json.loads((folder/'manifest.json').read_text(encoding='utf8'));lines=json.loads((folder/'lines.json').read_text(encoding='utf8'));new=json.loads(subprocess.check_output(['node','--input-type=module','-e','import {allStoryMathLines} from "./src/story-math-model.js"; console.log(JSON.stringify(allStoryMathLines()))'],cwd=ROOT,encoding='utf8'));sem=asyncio.Semaphore(4)
  async def make(line):
   name=hashlib.sha256(line.encode()).hexdigest()[:16]+'.mp3';path=folder/name
   async with sem:
