@@ -165,7 +165,7 @@ export function outingScene(q, d, held, free) {
     art += at(
       { x: pos.x, y: clamp(pos.y - 26, 84, 436) },
       line("M0 11l34-50", "#9b755d", 10) +
-        rect(-26, 0, 62, 31, "#b898c1", "#887393"),
+        rect(-26, 0, 62, 31, "#e7bf77", "#aa8652") + line("M-18 12v19m10-19v19m10-19v19m10-19v19m10-19v19", "#aa8652", 3),
     );
     art = hit("outing-sweep", rect(65, 65, 870, 373, "transparent") + `<g pointer-events="none">${art}</g>`);
   } else if (q.route === "catch") {
@@ -195,7 +195,7 @@ export function outingScene(q, d, held, free) {
       dot(turnCenter.x, turnCenter.y, 25, "#e3c294", "#8e7b78");
     const end = fromAngle(p.angle, 121);
     art +=
-      line(path([turnCenter, end]), "#fff0ae", 16) +
+      `<path d="${path([turnCenter, fromAngle(p.angle - 9, 245), fromAngle(p.angle + 9, 245)])}Z" fill="#fff0ae" opacity=".65" pointer-events="none"/>` + line(path([turnCenter, end]), "#fff0ae", 16) +
       hit(
         "outing-wheel",
         at(

@@ -187,7 +187,7 @@ export function mathScene(q, d, held, mark) {
         98,
         170,
         q.course
-          ? '<path d="M0 9V70" stroke="#789279" stroke-width="8"/><rect x="-35" y="60" width="70" height="54" rx="18" fill="#c5e2a9" stroke="#789279" stroke-width="5"/><path d="M-16 85h32m-26 46l10 13 10-13" fill="none" stroke="#587865" stroke-width="6" stroke-linecap="round"/>'
+          ? '<path d="M0 9V70" stroke="#789279" stroke-width="8"/><circle cx="0" cy="87" r="29" fill="#fff9df" stroke="#789279" stroke-width="9"/><path d="M-12 86l9 9 17-20m-24 56l10 13 10-13" fill="none" stroke="#587865" stroke-width="6" stroke-linecap="round"/>'
           : '<path d="M0-40V63" stroke="#aa8e74" stroke-width="8"/><circle cy="86" r="27" fill="#f8e2aa" stroke="#a88c6c" stroke-width="7"/><path d="M-12 131L0 146L12 131" fill="none" stroke="#a88c6c" stroke-width="5"/>',
       ),
     ) +
