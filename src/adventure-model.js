@@ -31,10 +31,22 @@ export function adventureQuestionVariants(level) {
   });
 }
 export function adventureQuestions(level, previous = [], random = Math.random) {
-  const signature=qs=>qs.map(q=>[q.type,q.initial,q.answer,q.bowls,q.layoutKey].join(':')).join('|');
-  const candidates=adventureQuestionVariants(level).filter(qs=>storyMathStories[level] ? qs[0].variant!==previous[0]?.variant : signature(qs)!==signature(previous));
-  return candidates[Math.min(candidates.length-1,Math.floor(random()*candidates.length))];
+  const all = adventureQuestionVariants(level);
+  const differentVariant = all.filter((qs) => qs[0].variant !== previous[0]?.variant);
+  const variants = differentVariant.length ? differentVariant : all;
+  // Prefer a visibly different mathematical question over a new variant number.
+  const prompts = (qs) => JSON.stringify(qs.map((q) => q.prompt));
+  const content = (qs) => JSON.stringify(qs, (key, value) =>
+    ["id", "version", "variant", "layoutKey", "course"].includes(key) ? undefined : value);
+  const changedPrompts = variants.filter((qs) => prompts(qs) !== prompts(previous));
+  const changedContent = variants.filter((qs) => content(qs) !== content(previous));
+  const candidates = changedPrompts.length ? changedPrompts
+    : changedContent.length ? changedContent
+    : variants.filter((qs) => qs[0].variant !== previous[0]?.variant);
+  const available = candidates.length ? candidates : variants;
+  return available[Math.min(available.length - 1, Math.floor(random() * available.length))];
 }
+
 export function newAdventure(level) {
   return {
     version: 2,

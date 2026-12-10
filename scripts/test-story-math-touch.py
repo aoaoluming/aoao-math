@@ -31,7 +31,7 @@ with sync_playwright() as pw:
  def resume(level):
   pg.reload();tap('#welcome-start');tap(f'[data-level="{level}"]');pg.locator('.story-math-shell').wait_for()
  def seed(level):
-  pg.evaluate('''async level=>{const m=await import('./src/model.js'),am=await import('./src/adventure-model.js'),st=await import('./src/store.js');await st.openStore();let s=m.initial();s.muted=true;const r={id:m.uid(),level,step:0,questions:am.adventureQuestions(level,[],()=>.1),startedAt:new Date().toISOString(),settled:false,adventure:am.newAdventure(level)};s.runs[r.id]=r;s.active=r.id;await st.write(s)}''',level);resume(level)
+  pg.evaluate('''async level=>{const m=await import('./src/model.js'),am=await import('./src/adventure-model.js'),st=await import('./src/store.js');await st.openStore();let s=m.initial();s.muted=true;const r={id:m.uid(),level,step:0,questions:am.adventureQuestions(level,[],()=>level===41?.4:.1),startedAt:new Date().toISOString(),settled:false,adventure:am.newAdventure(level)};s.runs[r.id]=r;s.active=r.id;await st.write(s)}''',level);resume(level)
  def play(level,route,episode,free=False):
   if route in ('sweep','catch','turn','trail'):
    course=run()['questions'][episode]['course']

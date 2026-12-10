@@ -1,0 +1,374 @@
+[
+  {
+    "level": 1,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 2,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 3,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 4,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 5,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 6,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 7,
+    "variants": 8,
+    "distinctPromptSets": 3,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 8,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 9,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 10,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 11,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 12,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 13,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 14,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 15,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 16,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 17,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 18,
+    "variants": 4,
+    "distinctPromptSets": 2,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 19,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 20,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 21,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 22,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 23,
+    "variants": 4,
+    "distinctPromptSets": 1,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 24,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 25,
+    "variants": 4,
+    "distinctPromptSets": 1,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 26,
+    "variants": 4,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 27,
+    "variants": 4,
+    "distinctPromptSets": 3,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 28,
+    "variants": 4,
+    "distinctPromptSets": 3,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 29,
+    "variants": 4,
+    "distinctPromptSets": 3,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 30,
+    "variants": 4,
+    "distinctPromptSets": 1,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 31,
+    "variants": 4,
+    "distinctPromptSets": 1,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 32,
+    "variants": 4,
+    "distinctPromptSets": 1,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 33,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 34,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 35,
+    "variants": 8,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 36,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 37,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 38,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 39,
+    "variants": 8,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 40,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 41,
+    "variants": 8,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 42,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 43,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 44,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 45,
+    "variants": 8,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 46,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 47,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 48,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 49,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 50,
+    "variants": 8,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 51,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 52,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 53,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 54,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 55,
+    "variants": 8,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 56,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 57,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 58,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 59,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 60,
+    "variants": 8,
+    "distinctPromptSets": 4,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 61,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  },
+  {
+    "level": 62,
+    "variants": 8,
+    "distinctPromptSets": 8,
+    "avoidableRepeats": 0
+  }
+]

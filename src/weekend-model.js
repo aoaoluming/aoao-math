@@ -56,7 +56,7 @@ export function weekendVariants(level) {
       if (level === 7) {
         kind = "press";
         bowls = index ? 3 : 2;
-        answer = 2 + (variant % 2);
+        answer = 1 + ((variant + index) % 3);
         initial = bowls * answer;
         prompt = `${word(initial)}份面团，做饼干分给${word(bowls)}个盘子，每盘一样多。`;
       }

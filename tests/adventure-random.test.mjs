@@ -18,3 +18,23 @@ test('every randomized story preserves quantities and excludes the previous exac
   }
  }
 });
+
+
+test("new runs change the displayed questions when alternatives exist across all levels", () => {
+  const prompts = qs => JSON.stringify(qs.map(q => q.prompt));
+  for (let level = 1; level <= 62; level++) {
+    const variants = adventureQuestionVariants(level);
+    for (const previous of variants) {
+      const frozen = JSON.stringify(previous);
+      for (const random of [0, .2, .5, .999]) {
+        const next = adventureQuestions(level, previous, () => random);
+        if (variants.some(qs => prompts(qs) !== prompts(previous))) {
+          assert.notEqual(prompts(next), prompts(previous), `level ${level}`);
+        } else {
+          assert.notDeepEqual(next, previous, `level ${level}`);
+        }
+      }
+      assert.equal(JSON.stringify(previous), frozen, "existing saved questions stay intact");
+    }
+  }
+});

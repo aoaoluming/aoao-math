@@ -1,0 +1,86 @@
+[
+  {
+    "level": 1,
+    "newVariant": 1,
+    "previousVariant": 0,
+    "sameRunPreserved": true,
+    "promptsChanged": true
+  },
+  {
+    "level": 2,
+    "newVariant": 1,
+    "previousVariant": 0,
+    "sameRunPreserved": true,
+    "promptsChanged": true
+  },
+  {
+    "level": 3,
+    "newVariant": 5,
+    "previousVariant": 0,
+    "sameRunPreserved": true,
+    "promptsChanged": true
+  },
+  {
+    "level": 7,
+    "newVariant": 2,
+    "previousVariant": 0,
+    "sameRunPreserved": true,
+    "promptsChanged": true
+  },
+  {
+    "level": 18,
+    "newVariant": 3,
+    "previousVariant": 0,
+    "sameRunPreserved": true,
+    "promptsChanged": true
+  },
+  {
+    "level": 23,
+    "newVariant": 3,
+    "previousVariant": 0,
+    "sameRunPreserved": true,
+    "promptsChanged": false
+  },
+  {
+    "level": 25,
+    "newVariant": 2,
+    "previousVariant": 0,
+    "sameRunPreserved": true,
+    "promptsChanged": false
+  },
+  {
+    "level": 35,
+    "newVariant": 5,
+    "previousVariant": 0,
+    "sameRunPreserved": true,
+    "promptsChanged": true
+  },
+  {
+    "level": 41,
+    "newVariant": 5,
+    "previousVariant": 0,
+    "sameRunPreserved": true,
+    "promptsChanged": true
+  },
+  {
+    "level": 42,
+    "newVariant": 5,
+    "previousVariant": 0,
+    "sameRunPreserved": true,
+    "promptsChanged": true
+  },
+  {
+    "level": 58,
+    "newVariant": 6,
+    "previousVariant": 0,
+    "sameRunPreserved": true,
+    "promptsChanged": true
+  },
+  {
+    "level": 62,
+    "newVariant": 1,
+    "previousVariant": 0,
+    "sameRunPreserved": true,
+    "promptsChanged": true
+  }
+]

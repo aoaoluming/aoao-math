@@ -798,11 +798,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
                 });
                 actions(button("给朋友分点心 →", "next"));
                 bind("next", next);
-                setLine(
-                  r.questions[0].initial + r.questions[0].answer === 9
-                    ? "藏起来的也算在里面！现在把这九块点心，给大家一样多地分一分。"
-                    : "藏起来的也算在里面！再准备九块点心，给大家一样多地分一分。",
-                );
+                setLine("藏起来的也算在里面！现在把这些点心，给大家一样多地分一分。");
               },
               () => task(1),
               ending,

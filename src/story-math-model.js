@@ -95,7 +95,7 @@ function makeQuestion(level, v, index, route) {
     right = left + 2 + (i % 2);
   }
   if (type === "equal") {
-    left = 6 + (i % 2) * 2;
+    left = 4 + (i % 4) * 2;
     right = 2;
   }
   const answer =

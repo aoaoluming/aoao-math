@@ -1,0 +1,58 @@
+[
+  {
+    "level": 2,
+    "variant": 0,
+    "index": 1,
+    "drift": 0,
+    "answer": 4,
+    "correct": true
+  },
+  {
+    "level": 2,
+    "variant": 1,
+    "index": 1,
+    "drift": 0,
+    "answer": 4,
+    "correct": true
+  },
+  {
+    "level": 2,
+    "variant": 4,
+    "index": 1,
+    "drift": 0,
+    "answer": 4,
+    "correct": true
+  },
+  {
+    "level": 2,
+    "variant": 6,
+    "index": 0,
+    "drift": 0,
+    "answer": 4,
+    "correct": true
+  },
+  {
+    "level": 2,
+    "variant": 7,
+    "index": 1,
+    "drift": 0,
+    "answer": 4,
+    "correct": true
+  },
+  {
+    "level": 3,
+    "variant": 0,
+    "index": 0,
+    "drift": 0,
+    "answer": 4,
+    "correct": true
+  },
+  {
+    "level": 3,
+    "variant": 5,
+    "index": 0,
+    "drift": 0,
+    "answer": 4,
+    "correct": true
+  }
+]

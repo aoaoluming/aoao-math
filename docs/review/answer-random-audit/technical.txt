@@ -1,0 +1,1 @@
+请只读 src/adventure-model.js 的 adventureQuestions、src/weekend-model.js 的 press题数量、src/story-math-model.js 的 equal题数量、src/adventure.js 第3关点心过渡文本。核查本轮随机筛选新局优先换题面、固定指令换实物内容、42已选路线续玩、新增1～3块每盘及缆车4/6/8/10总数是否与现有UI和判题相容。不得读真实存档或修改文件、委派。最多2个可复现阻碍；若无阻碍明确给出范围。用户选4判错尚未复现，不要声称修复了此投诉。
