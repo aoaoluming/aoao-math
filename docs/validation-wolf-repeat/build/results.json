@@ -1,0 +1,16 @@
+[
+  {
+    "artifact": "dist",
+    "twoFormalHits": true,
+    "twoBooms": true,
+    "aimRemains": true,
+    "errors": []
+  },
+  {
+    "artifact": "release",
+    "twoFormalHits": true,
+    "twoBooms": true,
+    "aimRemains": true,
+    "errors": []
+  }
+]

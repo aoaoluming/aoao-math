@@ -233,13 +233,14 @@ export function actionScene(
   const r = q.route;
   let body = "";
   if (r === "launch") {
-    const target = launchTarget(level, episode, q);
+    const target = launchTarget(level, episode, q),
+      finishedDelivery = d.hit && !free && level === 35;
     const path = Array.from({ length: 35 }, (_, i) =>
       flightPoint(d.aim, i * 0.055),
     ).filter((p) => p.x < 980 && p.y < 475);
     body +=
       bluey() +
-      `<path opacity="${d.hit && !free ? 0 : 1}" d="${path.map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ")}" fill="none" stroke="#fff7d8" stroke-width="5" stroke-dasharray="9 9" pointer-events="none"/>`;
+      `<path opacity="${finishedDelivery ? 0 : 1}" d="${path.map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ")}" fill="none" stroke="#fff7d8" stroke-width="5" stroke-dasharray="9 9" pointer-events="none"/>`;
     if (level === 34)
       body += `<rect x="${WOLF_CRATE.x}" y="${WOLF_CRATE.y}" width="${WOLF_CRATE.w}" height="${WOLF_CRATE.h}" rx="10" fill="#be9c7a" stroke="#96795f" stroke-width="5"/><path d="M520 345L571 445M571 345L520 445" stroke="#e0c29b" stroke-width="7"/>`;
     body +=
@@ -249,11 +250,11 @@ export function actionScene(
           wolfArt(
             wolfPose || { ...target, step: 0, lean: 0 },
             impact?.age ?? -1,
-            d.hit && !free,
+            false,
           );
     const p = flight?.point || { x: 220, y: 390 };
-    if (!flight && (!d.hit || free)) body += ring("aim", 220, 390);
-    body += `<g pointer-events="none" opacity="${d.hit && !free ? 0 : 1}">${!free ? `<ellipse cx="${p.x}" cy="${p.y + 4}" rx="35" ry="39" fill="#e4c298" stroke="#ac8b6c" stroke-width="4"/>` : ""}${storyItem("根胡萝卜", p.x, p.y, free ? 0.65 : 1.2)}${!free ? `<circle cx="${p.x + 19}" cy="${p.y + 18}" r="15" fill="#f8e2aa"/><text x="${p.x + 19}" y="${p.y + 25}" text-anchor="middle" font-size="20" fill="#816247">${q.type === "missing" ? q.right : q.answer}</text>` : ""}</g>`;
+    if (!flight && !finishedDelivery) body += ring("aim", 220, 390);
+    body += `<g pointer-events="none" opacity="${finishedDelivery ? 0 : 1}">${!free ? `<ellipse cx="${p.x}" cy="${p.y + 4}" rx="35" ry="39" fill="#e4c298" stroke="#ac8b6c" stroke-width="4"/>` : ""}${storyItem("根胡萝卜", p.x, p.y, free ? 0.65 : 1.2)}${!free ? `<circle cx="${p.x + 19}" cy="${p.y + 18}" r="15" fill="#f8e2aa"/><text x="${p.x + 19}" y="${p.y + 25}" text-anchor="middle" font-size="20" fill="#816247">${q.type === "missing" ? q.right : q.answer}</text>` : ""}</g>`;
   } else if (r === "spray") {
     body +=
       bluey(35, 285, 130) +

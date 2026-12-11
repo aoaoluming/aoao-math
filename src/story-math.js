@@ -169,7 +169,7 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
     return { ...p, x: p.x + (impact ? 0 : wolfOffset) };
   };
   const wolfTarget = () => wolfCollisionPose(wolfBase(), impact?.age ?? -1);
-  function impactFeedback(action) {
+  function impactFeedback(action, firstHit) {
     clearTimeout(afterImpactTimer);
     // say() stops effects. Leave the actual boom intact before the next line.
     sound.stopSpeech();
@@ -186,7 +186,7 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
         flight
       )
         return;
-      if (s.phase === "action" && ad().hit) speak(lines.actionDone);
+      if (s.phase === "action" && firstHit) speak(lines.actionDone);
       else if (s.phase === "free" && ad().operations === 1)
         speak(lines.freeNext);
     }, 750);
@@ -447,7 +447,7 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
     h.last = p;
     if (h.moved) paint();
   }
-  function finishAction(action) {
+  function finishAction(action, { firstHit = false } = {}) {
     const d = ad();
     d.operations++;
     operation(action, {
@@ -469,7 +469,7 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
       isWolfLaunch(run.level, q()) &&
       ["throw_hit", "throw_retry"].includes(action)
     ) {
-      impactFeedback(action);
+      impactFeedback(action, firstHit);
       if (d.hit && s.phase === "action") hideGuide();
       footer();
       return;
@@ -572,7 +572,7 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
             impact = null;
             dodge = 0;
           }
-        } else if (!d.hit || s.phase === "free") {
+        } else {
           if (missPause > 0) missPause -= dt;
           else wolfTime += dt;
           wolfOffset *= Math.exp(-dt * 5);
@@ -627,7 +627,8 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
           flight.point = p;
           flight.last = p;
           if (hit || blocked || p.y > 470 || p.x > 980) {
-            const landed = hit && !blocked;
+            const landed = hit && !blocked,
+              firstHit = landed && !d.hit;
             if (landed) {
               d.hit = true;
               if (oldWolfTarget) {
@@ -653,7 +654,7 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
               if (!landed) missPause = 0.65;
             }
             flight = null;
-            finishAction(landed ? "throw_hit" : "throw_retry");
+            finishAction(landed ? "throw_hit" : "throw_retry", { firstHit });
             guide();
           }
         } else {

@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "level": 33,
+      "threeHitsWithoutLeaving": true,
+      "wolfKeepsMoving": true,
+      "aimAndAmmoRemain": true,
+      "refreshCanThrowAgain": true,
+      "onlyManualNextAdvances": true,
+      "sameQuestionsNoAttemptNoExtraRewardOrSpend": true
+    },
+    {
+      "level": 34,
+      "threeHitsWithoutLeaving": true,
+      "wolfKeepsMoving": true,
+      "aimAndAmmoRemain": true,
+      "refreshCanThrowAgain": true,
+      "onlyManualNextAdvances": true,
+      "sameQuestionsNoAttemptNoExtraRewardOrSpend": true
+    },
+    {
+      "level": 42,
+      "threeHitsWithoutLeaving": true,
+      "wolfKeepsMoving": true,
+      "aimAndAmmoRemain": true,
+      "refreshCanThrowAgain": true,
+      "onlyManualNextAdvances": true,
+      "sameQuestionsNoAttemptNoExtraRewardOrSpend": true
+    }
+  ],
+  "errors": []
+}
