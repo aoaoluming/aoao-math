@@ -1,0 +1,1 @@
+只读技术审查，不修改不委派。审查D:/work/aoao-math/src/family-games*.js、family-games-more*.js及app/adventure-model/content/economy接入。新增64..73十关，既有稳定存档ID不迁移。重点：两段free/math/action、真实触摸坐标与50偏置、取消多指、保存失败/背景闸、题目恢复、明确提交才attempt、奖励幂等与每日8、真实对象数对应数学。可读tests/family-games.test.mjs和docs/validation-family-ten/production-round2/results.json，但不能以测试通过代替审查。最多5个可复现高风险问题，指出源位置/触发/修法。无阻碍说明限制。

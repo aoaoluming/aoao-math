@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" width="1180" height="820">
+<rect width="1180" height="820" fill="#f7efdd"/>
+<rect x="0" y="0" width="1180" height="820" rx="0" fill="rgb(244, 229, 207)" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="35.390625" y="14" width="60" height="60" rx="20" fill="rgb(255, 243, 216)" stroke="none" stroke-width="0" opacity="1"/>
+<svg viewBox="0 0 90 85" aria-hidden="true" x="45.390625" y="24" width="39.984375" height="37.765625" style="opacity: 1;">
+<path d="M10 42L33 21L55 42V72H14V42" fill="#e7bc82" stroke="#577c76" stroke-width="4"/>
+<path d="M24 72V52H39V72" fill="#fff3d9"/>
+<path d="M60 43Q43 5 54 6Q64 9 65 35Q66 3 77 8Q84 17 73 43" fill="#fff3d9" stroke="#8c8394" stroke-width="3"/>
+<ellipse cx="66" cy="55" rx="20" ry="23" fill="#fff3d9" stroke="#8c8394" stroke-width="3"/>
+<circle cx="60" cy="52" r="2.5" fill="#575773"/>
+<circle cx="73" cy="52" r="2.5" fill="#575773"/>
+<path d="M62 63Q67 67 72 62" fill="none" stroke="#a57f86" stroke-width="2"/>
+</svg>
+<text x="115.390625" y="49.879999999999995" font-size="32px" font-family="sans-serif" font-weight="700" fill="rgb(49, 53, 86)" opacity="1">旋旋果汁机</text>
+<svg viewBox="0 0 1000 540" x="35.390625" y="74" width="1109.21875" height="730" style="opacity: 1;">
+<rect width="1000" height="540" rx="25" fill="#f2deca"/>
+<path d="M0 350H1000V540H0Z" fill="#dfc9ad"/>
+<path d="M275 90H980M275 170H980M275 250H980M350 70V320M500 70V320M650 70V320M800 70V320M950 70V320" stroke="#e2cbb9" stroke-width="3"/>
+<rect x="275" y="410" width="705" height="110" rx="14" fill="#cbb28f"/>
+<path d="M280 410H980" stroke="#a58d72" stroke-width="8"/>
+<svg x="15" y="310" width="90" height="115" viewBox="0 0 180 230" role="img" aria-label="布鲁伊">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#78B8D8"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#78B8D8"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#78B8D8"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#78B8D8"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#78B8D8"/>
+<path d="M43 91 Q39 131 43 178 Q88 199 138 177 L137 88Z" fill="#78B8D8"/>
+<path d="M57 140 Q92 116 121 143 L125 180 Q88 192 54 179Z" fill="#C2E4ED" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#78B8D8"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#78B8D8"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#C2E4ED" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<svg x="300" y="235" width="145" height="185.27777777777777" viewBox="0 0 180 230" role="img" aria-label="爸爸">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#527A97"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#527A97"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#527A97"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#527A97"/>
+<path d="M132 113 Q140 89 156 78 Q173 82 161 99 L143 127" fill="#527A97"/>
+<path d="M39 91 Q27 145 38 183 Q90 208 145 183 Q155 135 141 88Z" fill="#527A97"/>
+<path d="M51 140 Q92 117 128 143 L136 184 Q90 201 47 183Z" fill="#A9C7D5" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#527A97"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#527A97"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<path d="M55 57Q70 48 84 56M96 56Q112 48 126 57" fill="none" stroke="#29485C" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#A9C7D5" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M67 118 Q91 147 116 118" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<rect x="500" y="130" width="265" height="290" rx="38" fill="#d6b98f" stroke="#a28a70" stroke-width="6"/>
+<path d="M545 112h175v56H545Z" fill="#f3debb" stroke="#a28a70" stroke-width="5"/>
+<path d="M800 280h145l-12 180H813Z" fill="#e7efdc" stroke="#99a9a4" stroke-width="5"/>
+<path d="M762 294h60v30" fill="none" stroke="#a58c73" stroke-width="18" stroke-linecap="round"/>
+<ellipse cx="872" cy="282" rx="73" ry="16" fill="#eef2df" stroke="#99a9a4" stroke-width="4"/>
+<path d="M914 274l22-46 22 7" fill="none" stroke="#cda1b7" stroke-width="7"/>
+<path d="M815 420H931L930 450H816Z" fill="#efc16f"/>
+<circle cx="650" cy="245" r="79" fill="#bed2cf" stroke="#7d999b" stroke-width="6"/>
+<path d="M650 245L740 244.99999999999474" stroke="#a28a70" stroke-width="18" stroke-linecap="round"/>
+<g transform="translate(740 244.99999999999474)">
+<g data-family-role="crank">
+<circle r="44" fill="#fff1be" stroke="#b39a77" stroke-width="5"/>
+<circle r="20" fill="#cbaac9" stroke="#927f99" stroke-width="4"/>
+</g>
+</g>
+<g opacity="0.8">
+<g transform="translate(560 117.6)">
+<g transform="scale(0.48400000000000004)">
+<circle r="28" fill="#e9ba78" stroke="#af8c60" stroke-width="4"/>
+<path d="M0-26Q8-45 26-36Q26-19 0-26" fill="#9eb88b" stroke="#7a9b78" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g opacity="0.8">
+<g transform="translate(604 117.6)">
+<g transform="scale(0.48400000000000004)">
+<circle r="28" fill="#e9ba78" stroke="#af8c60" stroke-width="4"/>
+<path d="M0-26Q8-45 26-36Q26-19 0-26" fill="#9eb88b" stroke="#7a9b78" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g opacity="0.8">
+<g transform="translate(648 117.6)">
+<g transform="scale(0.48400000000000004)">
+<circle r="28" fill="#e9ba78" stroke="#af8c60" stroke-width="4"/>
+<path d="M0-26Q8-45 26-36Q26-19 0-26" fill="#9eb88b" stroke="#7a9b78" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g opacity="0.8">
+<g transform="translate(692 117.6)">
+<g transform="scale(0.48400000000000004)">
+<circle r="28" fill="#e9ba78" stroke="#af8c60" stroke-width="4"/>
+<path d="M0-26Q8-45 26-36Q26-19 0-26" fill="#9eb88b" stroke="#7a9b78" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g opacity="0.8">
+<g transform="translate(560 150.6)">
+<g transform="scale(0.48400000000000004)">
+<circle r="28" fill="#e9ba78" stroke="#af8c60" stroke-width="4"/>
+<path d="M0-26Q8-45 26-36Q26-19 0-26" fill="#9eb88b" stroke="#7a9b78" stroke-width="3"/>
+</g>
+</g>
+</g>
+<path d="M570 190A98 98 0 0 1 727 176m-7-18l7 18-20-1M730 315A98 98 0 0 1 573 319m8 17l-8-17 20 1" fill="none" stroke="#ae97ac" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<svg x="61.44142150878906" y="488.3602294921875" width="77.10655212402344" height="117.33453369140625" viewBox="0 0 180 230" role="img" aria-label="布鲁伊" style="opacity: 1;">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#78B8D8"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#78B8D8"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#78B8D8"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#78B8D8"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#78B8D8"/>
+<path d="M43 91 Q39 131 43 178 Q88 199 138 177 L137 88Z" fill="#78B8D8"/>
+<path d="M57 140 Q92 116 121 143 L125 180 Q88 192 54 179Z" fill="#C2E4ED" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#78B8D8"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#78B8D8"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#C2E4ED" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<svg x="383.3208312988281" y="408.21917724609375" width="133.13180541992188" height="189.03900146484375" viewBox="0 0 180 230" role="img" aria-label="爸爸" style="opacity: 1;">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#527A97"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#527A97"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#527A97"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#527A97"/>
+<path d="M132 113 Q140 89 156 78 Q173 82 161 99 L143 127" fill="#527A97"/>
+<path d="M39 91 Q27 145 38 183 Q90 208 145 183 Q155 135 141 88Z" fill="#527A97"/>
+<path d="M51 140 Q92 117 128 143 L136 184 Q90 201 47 183Z" fill="#A9C7D5" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#527A97"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#527A97"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<path d="M55 57Q70 48 84 56M96 56Q112 48 126 57" fill="none" stroke="#29485C" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#A9C7D5" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M67 118 Q91 147 116 118" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<rect x="354" y="205" width="472" height="263" rx="25" fill="rgba(255, 241, 214, 0.94)" stroke="rgb(198, 169, 127)" stroke-width="5" opacity="1"/>
+<text x="482" y="248.16" font-size="24px" font-family="sans-serif" font-weight="400" fill="rgb(96, 115, 132)" opacity="1">和家人一起做好啦！</text>
+<svg viewBox="0 0 400 85" aria-label="奖励4根胡萝卜" x="377" y="259" width="426" height="70" style="opacity: 1;">
+<g data-story="count" transform="translate(102.5 43) scale(0.8)" opacity="1">
+<rect x="-30" y="-37" width="60" height="70" fill="transparent"/>
+<path d="M-16-15Q0-22 17-12Q12 12-8 30Q-17 7-16-15" fill="#e9aa64" stroke="#a77951" stroke-width="3"/>
+<path d="M-1-16Q-17-37-7-35Q3-32 3-18Q11-39 20-31Q23-24 5-15" fill="#83aa77"/>
+<path d="M-13-1L-1 4M0 13L8 16" stroke="#c58e54" stroke-width="3"/>
+</g>
+<g data-story="count" transform="translate(167.5 43) scale(0.8)" opacity="1">
+<rect x="-30" y="-37" width="60" height="70" fill="transparent"/>
+<path d="M-16-15Q0-22 17-12Q12 12-8 30Q-17 7-16-15" fill="#e9aa64" stroke="#a77951" stroke-width="3"/>
+<path d="M-1-16Q-17-37-7-35Q3-32 3-18Q11-39 20-31Q23-24 5-15" fill="#83aa77"/>
+<path d="M-13-1L-1 4M0 13L8 16" stroke="#c58e54" stroke-width="3"/>
+</g>
+<g data-story="count" transform="translate(232.5 43) scale(0.8)" opacity="1">
+<rect x="-30" y="-37" width="60" height="70" fill="transparent"/>
+<path d="M-16-15Q0-22 17-12Q12 12-8 30Q-17 7-16-15" fill="#e9aa64" stroke="#a77951" stroke-width="3"/>
+<path d="M-1-16Q-17-37-7-35Q3-32 3-18Q11-39 20-31Q23-24 5-15" fill="#83aa77"/>
+<path d="M-13-1L-1 4M0 13L8 16" stroke="#c58e54" stroke-width="3"/>
+</g>
+<g data-story="count" transform="translate(297.5 43) scale(0.8)" opacity="1">
+<rect x="-30" y="-37" width="60" height="70" fill="transparent"/>
+<path d="M-16-15Q0-22 17-12Q12 12-8 30Q-17 7-16-15" fill="#e9aa64" stroke="#a77951" stroke-width="3"/>
+<path d="M-1-16Q-17-37-7-35Q3-32 3-18Q11-39 20-31Q23-24 5-15" fill="#83aa77"/>
+<path d="M-13-1L-1 4M0 13L8 16" stroke="#c58e54" stroke-width="3"/>
+</g>
+</svg>
+<text x="554.03125" y="356.16" font-size="24px" font-family="sans-serif" font-weight="400" fill="rgb(96, 115, 132)" opacity="1">🥕 +4</text>
+<rect x="490" y="367" width="88" height="78" rx="22" fill="rgb(238, 211, 142)" stroke="rgb(178, 156, 126)" stroke-width="4" opacity="1"/>
+<svg viewBox="0 0 90 85" aria-hidden="true" x="500" y="372" width="68" height="68" style="opacity: 1;">
+<path d="M10 42L33 21L55 42V72H14V42" fill="#e7bc82" stroke="#577c76" stroke-width="4"/>
+<path d="M24 72V52H39V72" fill="#fff3d9"/>
+<path d="M60 43Q43 5 54 6Q64 9 65 35Q66 3 77 8Q84 17 73 43" fill="#fff3d9" stroke="#8c8394" stroke-width="3"/>
+<ellipse cx="66" cy="55" rx="20" ry="23" fill="#fff3d9" stroke="#8c8394" stroke-width="3"/>
+<circle cx="60" cy="52" r="2.5" fill="#575773"/>
+<circle cx="73" cy="52" r="2.5" fill="#575773"/>
+<path d="M62 63Q67 67 72 62" fill="none" stroke="#a57f86" stroke-width="2"/>
+</svg>
+<rect x="602" y="367" width="88" height="78" rx="22" fill="rgb(238, 211, 142)" stroke="rgb(178, 156, 126)" stroke-width="4" opacity="1"/>
+<svg viewBox="0 0 80 80" aria-hidden="true" x="612" y="372" width="68" height="68" style="opacity: 1;">
+<path d="M58 22A26 26 0 1 0 64 48M58 8v18H40" fill="none" stroke="#5d7d7a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</svg>

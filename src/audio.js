@@ -118,6 +118,7 @@ export function effect(kind = "tap") {
       "moon-note-0": 392,
       "moon-note-1": 494,
       "moon-note-2": 587,
+      "family-note-0":262,"family-note-1":294,"family-note-2":330,"family-note-3":392,"family-note-4":440,"family-note-5":523,
     }[kind];
     const notes = moonNote
       ? [moonNote]

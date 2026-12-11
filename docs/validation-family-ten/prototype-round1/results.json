@@ -1,0 +1,27 @@
+{
+  "results": [
+    {
+      "level": 68,
+      "realTouch": true,
+      "cancelRollback": true,
+      "continuousControl": true,
+      "mathThenSceneChanges": true
+    },
+    {
+      "level": 70,
+      "realTouch": true,
+      "cancelRollback": true,
+      "continuousControl": true,
+      "mathThenSceneChanges": true
+    },
+    {
+      "level": 64,
+      "realTouch": true,
+      "cancelRollback": true,
+      "continuousControl": true,
+      "mathThenSceneChanges": true
+    }
+  ],
+  "errors": [],
+  "scope": "isolated synthetic in-memory prototypes; no real iPad or listening approval"
+}

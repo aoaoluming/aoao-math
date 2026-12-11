@@ -9,3 +9,6 @@
 - interaction：旧直接触摸与宠物扣费回归。
 
 波形检查不等于真人实听或真实iPad验收。复跑：python scripts/test-action-audio.py；WebKit须使用项目.tools/pw-browsers路径。试听和实际游戏来自同一代码，但不同随机气息细节可能略有差别。
+
+
+2026-12-11：64～73新十关新增91条本地普通话，总映射820；六键木琴各有不同合成基频。文件存在/打包与交互验证见../validation-family-ten/README.md，尚无真人实听验收，不把静态Neon意见当声音评价。Windows WebKit仍无Web Audio，未声称音效通过。

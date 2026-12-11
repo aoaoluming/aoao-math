@@ -1,0 +1,66 @@
+{
+  "results": [
+    {
+      "level": 64,
+      "touchTwoEpisodes": true,
+      "explicitWrongThenCorrect": true,
+      "completed": true
+    },
+    {
+      "level": 65,
+      "touchTwoEpisodes": true,
+      "explicitWrongThenCorrect": true,
+      "completed": true
+    },
+    {
+      "level": 66,
+      "touchTwoEpisodes": true,
+      "explicitWrongThenCorrect": true,
+      "completed": true
+    },
+    {
+      "level": 67,
+      "touchTwoEpisodes": true,
+      "explicitWrongThenCorrect": true,
+      "completed": true
+    },
+    {
+      "level": 68,
+      "touchTwoEpisodes": true,
+      "explicitWrongThenCorrect": true,
+      "completed": true
+    },
+    {
+      "level": 69,
+      "touchTwoEpisodes": true,
+      "explicitWrongThenCorrect": true,
+      "completed": true
+    },
+    {
+      "level": 70,
+      "touchTwoEpisodes": true,
+      "explicitWrongThenCorrect": true,
+      "completed": true
+    },
+    {
+      "level": 71,
+      "touchTwoEpisodes": true,
+      "explicitWrongThenCorrect": true,
+      "completed": true
+    },
+    {
+      "level": 72,
+      "touchTwoEpisodes": true,
+      "explicitWrongThenCorrect": true,
+      "completed": true
+    },
+    {
+      "level": 73,
+      "touchTwoEpisodes": true,
+      "explicitWrongThenCorrect": true,
+      "completed": true
+    }
+  ],
+  "errors": [],
+  "scope": "production isolated IndexedDB touch all ten, normal reward; real iPad/listening pending"
+}

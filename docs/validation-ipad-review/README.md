@@ -17,3 +17,6 @@
 可复跑脚本：`scripts/capture-ipad-review.py <轮次目录>`、`scripts/test-ipad-direct-undo.py`、`scripts/test-ipad-visual-details.py`。既有回归脚本为test-weekend-touch/safety/layout/parent/build、test-child-interaction、test-adventures；本轮临时副本仅将输出根目录替换为本目录以保留历史证据。Chromium使用默认浏览器路径；WebKit需设PLAYWRIGHT_BROWSERS_PATH=D:/work/aoao-math/.tools/pw-browsers。
 
 18项Node逻辑测试通过；254条本地语音打包。音频请求核验不是实听。没有真实iPad或真实儿童试玩；手感、遮挡、声音和反复玩意愿必须另行观察。
+
+
+2026-12-11现行73关，64～73十个家庭新游戏的最新触摸、四横屏、恢复/记录/奖励、构建及Neon材料位于[validation-family-ten](../validation-family-ten/README.md)。本目录保留历史八关证据，不能拿旧报告充当新关评审或真实iPad验收。

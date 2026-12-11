@@ -1,0 +1,646 @@
+{
+  "cases": [
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 64,
+      "phase": "free",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 64,
+      "phase": "math",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 65,
+      "phase": "free",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 65,
+      "phase": "math",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 66,
+      "phase": "free",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 66,
+      "phase": "math",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 67,
+      "phase": "free",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 67,
+      "phase": "math",
+      "min": 52.84442138671875,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 68,
+      "phase": "free",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 68,
+      "phase": "math",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 69,
+      "phase": "free",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 69,
+      "phase": "math",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 70,
+      "phase": "free",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 70,
+      "phase": "math",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 71,
+      "phase": "free",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 71,
+      "phase": "math",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 72,
+      "phase": "free",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 72,
+      "phase": "math",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 73,
+      "phase": "free",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 73,
+      "phase": "math",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 64,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 64,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 65,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 65,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 66,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 66,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 67,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 67,
+      "phase": "math",
+      "min": 55.82861328125,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 68,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 68,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 69,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 69,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 70,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 70,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 71,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 71,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 72,
+      "phase": "free",
+      "min": 59.67889404296875,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 72,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 73,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 73,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 64,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 64,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 65,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 65,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 66,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 66,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 67,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 67,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 68,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 68,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 69,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 69,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 70,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 70,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 71,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 71,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 72,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 72,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 73,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 73,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 64,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 64,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 65,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 65,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 66,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 66,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 67,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 67,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 68,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 68,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 69,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 69,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 70,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 70,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 71,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 71,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 72,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 72,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 73,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 73,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    }
+  ],
+  "errors": [],
+  "audio": "WebKit Windows has no WebAudio; no listening approval"
+}

@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {
+      "level": 66,
+      "newVisualsAndNativeTouch": true
+    },
+    {
+      "level": 67,
+      "newVisualsAndNativeTouch": true
+    },
+    {
+      "level": 69,
+      "newVisualsAndNativeTouch": true
+    }
+  ],
+  "errors": []
+}

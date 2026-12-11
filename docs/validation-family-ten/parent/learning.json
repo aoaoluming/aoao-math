@@ -1,0 +1,663 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-11T13:34:11.169Z",
+  "profileId": "26826d54-7edc-4719-98c8-5de463d0590e",
+  "levelCatalog": [
+    {
+      "id": 1,
+      "displayLevel": 1,
+      "title": "公园里的小鱼"
+    },
+    {
+      "id": 2,
+      "displayLevel": 2,
+      "title": "宾果的巴士旅行"
+    },
+    {
+      "id": 3,
+      "displayLevel": 3,
+      "title": "花园里的生日会"
+    },
+    {
+      "id": 4,
+      "displayLevel": 4,
+      "title": "苹果雨野餐"
+    },
+    {
+      "id": 5,
+      "displayLevel": 5,
+      "title": "玩具洗澡日"
+    },
+    {
+      "id": 6,
+      "displayLevel": 6,
+      "title": "后院小工程"
+    },
+    {
+      "id": 7,
+      "displayLevel": 7,
+      "title": "饼干分享工坊"
+    },
+    {
+      "id": 8,
+      "displayLevel": 8,
+      "title": "阳台绳子剧场"
+    },
+    {
+      "id": 9,
+      "displayLevel": 9,
+      "title": "巴士加油站"
+    },
+    {
+      "id": 10,
+      "displayLevel": 10,
+      "title": "水果坡道"
+    },
+    {
+      "id": 11,
+      "displayLevel": 11,
+      "title": "花盆水渠"
+    },
+    {
+      "id": 12,
+      "displayLevel": 12,
+      "title": "小车送货"
+    },
+    {
+      "id": 13,
+      "displayLevel": 13,
+      "title": "滚印饼干"
+    },
+    {
+      "id": 14,
+      "displayLevel": 14,
+      "title": "玩具升降台"
+    },
+    {
+      "id": 15,
+      "displayLevel": 15,
+      "title": "后院磁钓鱼"
+    },
+    {
+      "id": 16,
+      "displayLevel": 16,
+      "title": "后院软滚球"
+    },
+    {
+      "id": 17,
+      "displayLevel": 17,
+      "title": "爸爸和宾果的鼓"
+    },
+    {
+      "id": 18,
+      "displayLevel": 18,
+      "title": "雨后搭木桥"
+    },
+    {
+      "id": 19,
+      "displayLevel": 19,
+      "title": "手影小剧场"
+    },
+    {
+      "id": 20,
+      "displayLevel": 20,
+      "title": "玩具萝卜天平"
+    },
+    {
+      "id": 21,
+      "displayLevel": 21,
+      "title": "野餐布下的点心"
+    },
+    {
+      "id": 22,
+      "displayLevel": 22,
+      "title": "滚球小实验"
+    },
+    {
+      "id": 23,
+      "displayLevel": 23,
+      "title": "会亮的彩灯串"
+    },
+    {
+      "id": 24,
+      "displayLevel": 24,
+      "title": "捏紧又拉开的珠子"
+    },
+    {
+      "id": 25,
+      "displayLevel": 25,
+      "title": "哪串珠子多"
+    },
+    {
+      "id": 26,
+      "displayLevel": 26,
+      "title": "给珠串添伙伴"
+    },
+    {
+      "id": 27,
+      "displayLevel": 27,
+      "title": "帮家人配双鞋"
+    },
+    {
+      "id": 28,
+      "displayLevel": 28,
+      "title": "鞋篮里的单只鞋"
+    },
+    {
+      "id": 29,
+      "displayLevel": 29,
+      "title": "给单鞋找同伴"
+    },
+    {
+      "id": 30,
+      "displayLevel": 30,
+      "title": "用积木量脚垫"
+    },
+    {
+      "id": 31,
+      "displayLevel": 31,
+      "title": "哪块脚垫长"
+    },
+    {
+      "id": 32,
+      "displayLevel": 32,
+      "title": "给同一块垫换把尺"
+    },
+    {
+      "id": 33,
+      "displayLevel": 33,
+      "title": "菜园萝卜保卫战"
+    },
+    {
+      "id": 34,
+      "displayLevel": 34,
+      "title": "大灰狼的飞帽子"
+    },
+    {
+      "id": 63,
+      "displayLevel": 35,
+      "title": "算术守菜园"
+    },
+    {
+      "id": 35,
+      "displayLevel": 36,
+      "title": "给伙伴送补给"
+    },
+    {
+      "id": 36,
+      "displayLevel": 37,
+      "title": "果园喷水队"
+    },
+    {
+      "id": 37,
+      "displayLevel": 38,
+      "title": "小河慢慢渡"
+    },
+    {
+      "id": 38,
+      "displayLevel": 39,
+      "title": "云朵跳跳台"
+    },
+    {
+      "id": 39,
+      "displayLevel": 40,
+      "title": "彩虹充气热气球"
+    },
+    {
+      "id": 40,
+      "displayLevel": 41,
+      "title": "草地风筝分果袋"
+    },
+    {
+      "id": 41,
+      "displayLevel": 42,
+      "title": "野餐小缆车"
+    },
+    {
+      "id": 42,
+      "displayLevel": 43,
+      "title": "月亮游园会"
+    },
+    {
+      "id": 43,
+      "displayLevel": 44,
+      "title": "院子里的落叶路"
+    },
+    {
+      "id": 44,
+      "displayLevel": 45,
+      "title": "帮宾果找回花砖"
+    },
+    {
+      "id": 45,
+      "displayLevel": 46,
+      "title": "风吹树叶堆"
+    },
+    {
+      "id": 46,
+      "displayLevel": 47,
+      "title": "找齐两排脚印"
+    },
+    {
+      "id": 47,
+      "displayLevel": 48,
+      "title": "花园的两条小路"
+    },
+    {
+      "id": 48,
+      "displayLevel": 49,
+      "title": "果园接小果"
+    },
+    {
+      "id": 49,
+      "displayLevel": 50,
+      "title": "帽子里的红果"
+    },
+    {
+      "id": 50,
+      "displayLevel": 51,
+      "title": "给野餐篮添果"
+    },
+    {
+      "id": 51,
+      "displayLevel": 52,
+      "title": "给两个果篮比一比"
+    },
+    {
+      "id": 52,
+      "displayLevel": 53,
+      "title": "果园分两袋"
+    },
+    {
+      "id": 53,
+      "displayLevel": 54,
+      "title": "转灯照花坛"
+    },
+    {
+      "id": 54,
+      "displayLevel": 55,
+      "title": "给小路留几盏灯"
+    },
+    {
+      "id": 55,
+      "displayLevel": 56,
+      "title": "帮走廊补灯"
+    },
+    {
+      "id": 56,
+      "displayLevel": 57,
+      "title": "长短花灯架"
+    },
+    {
+      "id": 57,
+      "displayLevel": 58,
+      "title": "门前两串灯"
+    },
+    {
+      "id": 58,
+      "displayLevel": 59,
+      "title": "踩星星去看湖"
+    },
+    {
+      "id": 59,
+      "displayLevel": 60,
+      "title": "河边的星星石"
+    },
+    {
+      "id": 60,
+      "displayLevel": 61,
+      "title": "把小径星光补齐"
+    },
+    {
+      "id": 61,
+      "displayLevel": 62,
+      "title": "对一对两条星路"
+    },
+    {
+      "id": 62,
+      "displayLevel": 63,
+      "title": "月亮湖畔星图"
+    },
+    {
+      "id": 64,
+      "displayLevel": 64,
+      "title": "小池塘钓鱼"
+    },
+    {
+      "id": 65,
+      "displayLevel": 65,
+      "title": "草地手推球"
+    },
+    {
+      "id": 66,
+      "displayLevel": 66,
+      "title": "纸飞机邮局"
+    },
+    {
+      "id": 67,
+      "displayLevel": 67,
+      "title": "早餐翻煎饼"
+    },
+    {
+      "id": 68,
+      "displayLevel": 68,
+      "title": "弹珠斜坡"
+    },
+    {
+      "id": 69,
+      "displayLevel": 69,
+      "title": "月光手电筒"
+    },
+    {
+      "id": 70,
+      "displayLevel": 70,
+      "title": "旋旋果汁机"
+    },
+    {
+      "id": 71,
+      "displayLevel": 71,
+      "title": "串珠小手链"
+    },
+    {
+      "id": 72,
+      "displayLevel": 72,
+      "title": "积木小高塔"
+    },
+    {
+      "id": 73,
+      "displayLevel": 73,
+      "title": "雨天音乐屋"
+    }
+  ],
+  "runs": {},
+  "events": [
+    {
+      "id": "a52b2539-b7cd-4756-bae7-978b96e19d04",
+      "type": "attempt",
+      "at": "2026-12-11T13:34:10.383Z",
+      "run": "synthetic",
+      "level": 35,
+      "question": {
+        "prompt": "旧35保留",
+        "answer": 2,
+        "tag": "旧数据"
+      },
+      "answer": 2,
+      "correct": false,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1500,
+      "outcome": "继续尝试"
+    },
+    {
+      "id": "85c3df05-b11c-451d-b459-1e8bce3531eb",
+      "type": "attempt",
+      "at": "2026-12-11T13:34:10.383Z",
+      "run": "synthetic",
+      "level": 64,
+      "question": {
+        "id": "F64-0-0",
+        "version": 1,
+        "variant": 0,
+        "episode": 0,
+        "route": "fish",
+        "type": "add",
+        "a": 1,
+        "b": 1,
+        "answer": 2,
+        "material": "条小鱼",
+        "tag": "实物合并加法",
+        "prompt": "这边一条小鱼，那边一条小鱼，一共有几条？"
+      },
+      "answer": 2,
+      "correct": false,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1500,
+      "outcome": "继续尝试"
+    },
+    {
+      "id": "dd3afd17-7890-4872-95e6-48b0a9adea59",
+      "type": "attempt",
+      "at": "2026-12-11T13:34:10.383Z",
+      "run": "synthetic",
+      "level": 65,
+      "question": {
+        "id": "F65-0-0",
+        "version": 1,
+        "variant": 0,
+        "episode": 0,
+        "route": "bowl",
+        "type": "subtract",
+        "a": 5,
+        "b": 1,
+        "answer": 4,
+        "material": "个球瓶",
+        "tag": "倒下与剩下的减法",
+        "prompt": "原来有五个球瓶，倒下一个，还站着几个？"
+      },
+      "answer": 2,
+      "correct": false,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1500,
+      "outcome": "继续尝试"
+    },
+    {
+      "id": "096df4b7-52dd-4e92-9ffd-2d1867493d8e",
+      "type": "attempt",
+      "at": "2026-12-11T13:34:10.383Z",
+      "run": "synthetic",
+      "level": 66,
+      "question": {
+        "id": "F66-0-0",
+        "version": 1,
+        "variant": 0,
+        "episode": 0,
+        "route": "plane",
+        "type": "missing",
+        "a": 1,
+        "b": 5,
+        "answer": 4,
+        "material": "封信",
+        "tag": "补足与部分整体",
+        "prompt": "一共需要五封信，已经有一封信，还要放几封？"
+      },
+      "answer": 2,
+      "correct": false,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1500,
+      "outcome": "继续尝试"
+    },
+    {
+      "id": "6de46a50-34b4-4eb9-86e6-15e0509eb333",
+      "type": "attempt",
+      "at": "2026-12-11T13:34:10.383Z",
+      "run": "synthetic",
+      "level": 67,
+      "question": {
+        "id": "F67-0-0",
+        "version": 1,
+        "variant": 0,
+        "episode": 0,
+        "route": "pan",
+        "type": "equal",
+        "a": 4,
+        "b": 2,
+        "answer": 2,
+        "material": "块煎饼",
+        "tag": "两人等量分配",
+        "prompt": "四块煎饼，分到爸爸和孩子的两个盘子里，每人一样多。"
+      },
+      "answer": 2,
+      "correct": false,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1500,
+      "outcome": "继续尝试"
+    },
+    {
+      "id": "01b643f0-bb6c-44e5-9c84-b36686a98ef1",
+      "type": "attempt",
+      "at": "2026-12-11T13:34:10.383Z",
+      "run": "synthetic",
+      "level": 68,
+      "question": {
+        "id": "F68-0-0",
+        "version": 1,
+        "variant": 0,
+        "episode": 0,
+        "route": "ramp",
+        "type": "add",
+        "a": 1,
+        "b": 1,
+        "answer": 2,
+        "material": "颗弹珠",
+        "tag": "实物合并加法",
+        "prompt": "这边一颗弹珠，那边一颗弹珠，一共有几颗？"
+      },
+      "answer": 2,
+      "correct": false,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1500,
+      "outcome": "继续尝试"
+    },
+    {
+      "id": "cbb56a6a-67cc-4694-9983-763de086d4fc",
+      "type": "attempt",
+      "at": "2026-12-11T13:34:10.383Z",
+      "run": "synthetic",
+      "level": 69,
+      "question": {
+        "id": "F69-0-0",
+        "version": 1,
+        "variant": 0,
+        "episode": 0,
+        "route": "light",
+        "type": "difference",
+        "a": 4,
+        "b": 1,
+        "answer": 3,
+        "material": "只小动物",
+        "tag": "一一对应比较差值",
+        "prompt": "上面四只小猫，下面一只小兔。小猫比小兔多几只？"
+      },
+      "answer": 2,
+      "correct": false,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1500,
+      "outcome": "继续尝试"
+    },
+    {
+      "id": "82e783c8-a069-46af-b39e-a6131c878530",
+      "type": "attempt",
+      "at": "2026-12-11T13:34:10.383Z",
+      "run": "synthetic",
+      "level": 70,
+      "question": {
+        "id": "F70-0-0",
+        "version": 1,
+        "variant": 0,
+        "episode": 0,
+        "route": "crank",
+        "type": "missing",
+        "a": 1,
+        "b": 5,
+        "answer": 4,
+        "material": "颗水果",
+        "tag": "补足与部分整体",
+        "prompt": "一共需要五颗水果，已经有一颗水果，还要放几颗？"
+      },
+      "answer": 2,
+      "correct": false,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1500,
+      "outcome": "继续尝试"
+    },
+    {
+      "id": "283ae08f-5d53-4c49-8dc8-d8ba78ae4e48",
+      "type": "attempt",
+      "at": "2026-12-11T13:34:10.383Z",
+      "run": "synthetic",
+      "level": 71,
+      "question": {
+        "id": "F71-0-0",
+        "version": 1,
+        "variant": 0,
+        "episode": 0,
+        "route": "bead",
+        "type": "partition",
+        "a": 5,
+        "b": 1,
+        "answer": 4,
+        "material": "颗珠子",
+        "tag": "颜色部分与整体",
+        "prompt": "手链一共五颗珠子，粉色有一颗，蓝色有几颗？"
+      },
+      "answer": 2,
+      "correct": false,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1500,
+      "outcome": "继续尝试"
+    },
+    {
+      "id": "71835336-fc1e-4401-89e0-6db1f9606a0b",
+      "type": "attempt",
+      "at": "2026-12-11T13:34:10.383Z",
+      "run": "synthetic",
+      "level": 72,
+      "question": {
+        "id": "F72-0-0",
+        "version": 1,
+        "variant": 0,
+        "episode": 0,
+        "route": "tower",
+        "type": "add",
+        "a": 1,
+        "b": 1,
+        "answer": 2,
+        "material": "块积木",
+        "tag": "实物合并加法",
+        "prompt": "这边一块积木，那边一块积木，一共有几块？"
+      },
+      "answer": 2,
+      "correct": false,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1500,
+      "outcome": "继续尝试"
+    },
+    {
+      "id": "c16a666e-87b4-40bb-a346-916144f8e53b",
+      "type": "attempt",
+      "at": "2026-12-11T13:34:10.384Z",
+      "run": "synthetic",
+      "level": 73,
+      "question": {
+        "id": "F73-0-0",
+        "version": 1,
+        "variant": 0,
+        "episode": 0,
+        "route": "music",
+        "type": "add",
+        "a": 1,
+        "b": 1,
+        "answer": 2,
+        "material": "块音块",
+        "tag": "实物合并加法",
+        "prompt": "这边一块音块，那边一块音块，一共有几块？"
+      },
+      "answer": 2,
+      "correct": false,
+      "attemptNumber": 1,
+      "hintLevel": 0,
+      "activeMs": 1500,
+      "outcome": "继续尝试"
+    }
+  ]
+}

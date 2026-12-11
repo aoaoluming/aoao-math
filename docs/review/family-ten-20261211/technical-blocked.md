@@ -1,0 +1,1 @@
+Failed to authenticate. API Error: 403 No permission to use model 'claude-opus-5', user laiyangjun not authorized, please contact administrator

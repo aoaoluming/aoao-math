@@ -1,0 +1,38 @@
+[
+  {
+    "artifact": "dist",
+    "level": 66,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "dist",
+    "level": 67,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "dist",
+    "level": 69,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "release",
+    "level": 66,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "release",
+    "level": 67,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "release",
+    "level": 69,
+    "touchMathToAction": true,
+    "returnHome": true
+  }
+]

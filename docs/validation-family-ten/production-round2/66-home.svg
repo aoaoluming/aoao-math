@@ -1,0 +1,828 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" width="1180" height="820">
+<rect width="1180" height="820" fill="#f7efdd"/>
+<rect x="0" y="4.9358959586243145e-8" width="1180" height="820" rx="0" fill="rgb(83, 101, 155)" stroke="none" stroke-width="0" opacity="1"/>
+<text x="47.1875" y="43.480000000000004" font-size="22px" font-family="sans-serif" font-weight="800" fill="rgb(255, 248, 238)" opacity="1">☾ 月团团</text>
+<text x="47.1875" y="68.24" font-size="11px" font-family="sans-serif" font-weight="400" fill="rgb(225, 230, 239)" opacity="1">和布鲁伊一起 · 数学小冒险</text>
+<rect x="874.9375" y="20" width="103.90625" height="58" rx="30" fill="rgb(82, 98, 143)" stroke="rgb(134, 148, 186)" stroke-width="2" opacity="1"/>
+<text x="894.9375" y="53.480000000000004" font-size="22px" font-family="sans-serif" font-weight="800" fill="rgb(255, 224, 161)" opacity="1">🥕 40</text>
+<rect x="988.84375" y="24.5" width="61.96875" height="49" rx="30" fill="rgb(82, 98, 143)" stroke="rgb(134, 148, 186)" stroke-width="2" opacity="1"/>
+<text x="1008.84375" y="51.94" font-size="16px" font-family="sans-serif" font-weight="400" fill="rgb(255, 248, 238)" opacity="1">🔇</text>
+<rect x="1060.8125" y="24.5" width="72" height="49" rx="30" fill="rgb(82, 98, 143)" stroke="rgb(134, 148, 186)" stroke-width="2" opacity="1"/>
+<text x="1080.8125" y="51.94" font-size="16px" font-family="sans-serif" font-weight="400" fill="rgb(255, 248, 238)" opacity="1">家长</text>
+<text x="198.40625" y="104.08" font-size="12px" font-family="sans-serif" font-weight="400" fill="rgb(224, 229, 238)" opacity="1">我的月亮小伙伴</text>
+<text x="128.40625" y="150.56" font-size="34px" font-family="sans-serif" font-weight="700" fill="rgb(255, 248, 238)" opacity="1">月团团在等你呀</text>
+<text x="171.90625" y="189.6" font-size="15px" font-family="sans-serif" font-weight="400" fill="rgb(224, 229, 238)" opacity="1">今天也一起收集胡萝卜吧</text>
+<rect x="373.30047607421875" y="233.67547607421875" width="66.6490478515625" height="66.6490478515625" rx="35" fill="rgb(113, 155, 200)" stroke="none" stroke-width="0" opacity="1"/>
+<text x="109.34375" y="286" font-size="25px" font-family="sans-serif" font-weight="400" fill="rgb(255, 220, 145)" opacity="1">✦</text>
+<text x="407.125" y="342.44" font-size="16px" font-family="sans-serif" font-weight="400" fill="rgb(255, 220, 145)" opacity="1">✧</text>
+<rect x="57.546875" y="354" width="393.703125" height="125" rx="35" fill="rgb(181, 188, 216)" stroke="rgb(138, 151, 191)" stroke-width="4" opacity="1"/>
+<rect x="119.390625" y="415" width="70" height="20" rx="35" fill="rgb(145, 157, 195)" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="332.828125" y="440" width="45" height="15" rx="35" fill="rgb(145, 157, 195)" stroke="none" stroke-width="0" opacity="1"/>
+<svg viewBox="0 0 260 290" role="img" aria-label="月团团" x="124.40625" y="214" width="260" height="260" style="opacity: 1;">
+<ellipse cx="128" cy="271" rx="72" ry="12" fill="#51577b" opacity="0.16"/>
+<g stroke="#857b91" stroke-width="3.5" stroke-linejoin="round">
+  <ellipse cx="198" cy="220" rx="22" ry="23" fill="#fff5df"/>
+<g data-pet-part="belly">
+<path d="M72 176Q48 225 78 259Q126 277 179 256Q205 222 178 177Z" fill="#fff2d8"/>
+<ellipse cx="128" cy="225" rx="41" ry="36" fill="#ffe9ca" stroke="none"/>
+</g>
+  <g>
+<ellipse cx="85" cy="264" rx="29" ry="14" fill="#fff5df"/>
+</g>
+<g>
+<ellipse cx="171" cy="264" rx="29" ry="14" fill="#fff5df"/>
+</g>
+  <g data-pet-part="face">
+<g data-pet-part="ear">
+<path d="M83 116Q48 58 66 20Q77 2 91 24Q111 60 108 111Z" fill="#fff5df"/>
+<path d="M87 92Q69 48 77 30Q91 47 95 96" fill="#e5aeb0" stroke="none"/>
+</g>
+<g data-pet-part="ear">
+<path d="M142 110Q137 38 160 17Q177 5 185 29Q194 66 168 112Z" fill="#fff5df"/>
+<path d="M153 95Q153 43 166 30Q179 54 162 97" fill="#e5aeb0" stroke="none"/>
+</g>
+  <path d="M52 134Q51 95 100 93Q127 86 157 94Q206 100 206 143L203 167Q191 200 129 199Q67 200 53 168Z" fill="#fff5df"/>
+  <path d="M126 103A12 12 0 1 0 139 119A12 12 0 0 1 126 103" fill="#e8bf68" stroke="none"/>
+  <g>
+<ellipse cx="93" cy="147" rx="8" ry="12" fill="#54546e" stroke="none"/>
+<ellipse cx="166" cy="147" rx="8" ry="12" fill="#54546e" stroke="none"/>
+<ellipse cx="95" cy="143" rx="2.2" ry="3" fill="#fff" stroke="none"/>
+<ellipse cx="168" cy="143" rx="2.2" ry="3" fill="#fff" stroke="none"/>
+</g>
+  <g fill="none" stroke="#54546e" stroke-width="4" stroke-linecap="round" display="none">
+<path d="M84 146Q93 137 102 146M157 146Q166 137 175 146"/>
+</g>
+  <g fill="#e9b6ae" stroke="none">
+<ellipse cx="75" cy="164" rx="15" ry="9"/>
+<ellipse cx="184" cy="164" rx="15" ry="9"/>
+</g>
+  <path d="M124 159Q130 155 136 159L130 166Z" fill="#bd8d90" stroke="none"/>
+<path d="M118 173Q124 181 130 172Q136 181 142 173" fill="none" stroke-width="2.5"/>
+<ellipse cx="130" cy="176" rx="9" ry="10" fill="#ac7c81" stroke="none" display="none"/>
+  <g stroke="none" fill="#efd38a" pointer-events="none" display="none">
+<path d="M42 133l3 6 6 3-6 3-3 6-3-6-6-3 6-3zM217 118l3 5 5 3-5 2-3 5-2-5-5-2 5-3z"/>
+</g>
+  </g>
+<g>
+<path d="M73 197Q59 204 73 231Q89 239 94 222L88 200" fill="#fff5df"/>
+</g>
+<g>
+<path d="M179 197Q196 204 183 231Q168 239 163 222L167 200" fill="#fff5df"/>
+</g>
+  <g stroke="none" display="none">
+<g fill="#88a573">
+<path d="M132 222Q110 207 121 199Q136 207 137 220Q132 193 145 196Q150 209 139 224Q156 204 163 214Q158 225 138 230Z"/>
+</g>
+<path d="M126 220Q145 215 150 231L130 264Q121 274 121 260Z" fill="#dc965b"/>
+<path d="M128 234L139 238M125 245L132 248" stroke="#be7a48" stroke-width="3"/>
+</g>
+  </g>
+</svg>
+<rect x="187.40625" y="461" width="134" height="22" rx="12" fill="rgb(229, 228, 220)" stroke="none" stroke-width="0" opacity="1"/>
+<text x="197.40625" y="474.08" font-size="12px" font-family="sans-serif" font-weight="400" fill="rgb(78, 96, 136)" opacity="1">月团团 · 月亮居民</text>
+<rect x="171.21875" y="215.96875" width="168.4375" height="7" rx="8" fill="rgb(152, 122, 131)" stroke="none" stroke-width="0" opacity="1"/>
+<svg viewBox="0 0 48 48" aria-hidden="true" x="346.65625" y="219.96875" width="46" height="46" style="opacity: 1;">
+<path d="M24 2v10" stroke="#917487" stroke-width="5" stroke-linecap="round"/>
+<circle cx="24" cy="27" r="13" fill="none" stroke="#916f62" stroke-width="7"/>
+<circle cx="24" cy="27" r="13" fill="none" stroke="#edc785" stroke-width="4"/>
+</svg>
+<svg viewBox="0 0 76 101" aria-hidden="true" x="72.046875" y="302.90625" width="66" height="87" style="opacity: 1;">
+<path d="M38 46v49" fill="none" stroke="#99869b" stroke-width="6" stroke-linecap="round"/>
+<g>
+<path d="M38 41Q16 26 27 9Q50 12 42 37Z" fill="#e8af68"/>
+<path d="M38 41Q53 19 70 30Q67 53 42 45Z" fill="#f4cd78"/>
+<path d="M38 41Q60 56 49 73Q26 70 34 45Z" fill="#e3a782"/>
+<path d="M38 41Q23 63 6 52Q9 29 34 37Z" fill="#edd3a0"/>
+<circle cx="38" cy="41" r="7" fill="#fff1c9" stroke="#967657" stroke-width="3"/>
+</g>
+</svg>
+<svg viewBox="0 0 64 64" aria-hidden="true" style="transform: rotate(0deg); opacity: 1;" x="86.140625" y="419" width="46" height="46">
+<circle cx="32" cy="32" r="25" fill="#bdaed0" stroke="#78698e" stroke-width="4"/>
+<path d="M11 36Q30 20 54 25M17 46Q31 33 51 34M20 16Q33 12 44 22" fill="none" stroke="#f4e7ec" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<rect x="67.90625" y="230.59375" width="64" height="80" rx="24" fill="rgba(255, 243, 223, 0.85)" stroke="rgb(197, 178, 207)" stroke-width="3" opacity="1"/>
+<svg viewBox="0 0 80 100" aria-hidden="true" x="72.90625" y="235.59375" width="54" height="70" style="opacity: 1;">
+<path d="M25 92L44 46" stroke="#ac839f" stroke-width="10" stroke-linecap="round"/>
+<circle cx="47" cy="28" r="22" fill="#d6ebee99" stroke="#ac839f" stroke-width="7"/>
+<path d="M34 24Q36 12 48 13" fill="none" stroke="#fff5ea" stroke-width="4"/>
+<path d="M9 75H38L34 99H13Z" fill="#a7bbc9"/>
+</svg>
+<rect x="344.203125" y="358.90625" width="105" height="112" rx="24" fill="none" stroke="rgba(0, 0, 0, 0)" stroke-width="3" opacity="1"/>
+<svg viewBox="0 0 100 110" aria-hidden="true" x="340.82366943359375" y="356.3309631347656" width="111.7589111328125" height="117.15054321289062" style="opacity: 1;">
+<path d="M42 35Q18 10 26 8Q47 7 51 31Q54 4 68 10Q75 17 58 37" fill="#82ae72" stroke="#507d64" stroke-width="4"/>
+<path d="M30 36Q52 22 72 42Q65 72 35 95Q27 66 30 36" fill="#ecaa65" stroke="#a87343" stroke-width="4"/>
+<path d="M33 51L48 57M51 70L61 72" stroke="#c7894d" stroke-width="4"/>
+<path d="M12 80H88L80 106H20Z" fill="#cba476" stroke="#8b7259" stroke-width="4"/>
+</svg>
+<svg viewBox="0 0 180 90" x="283.40625" y="338.59375" width="124.328125" height="86.390625" style="opacity: 1;">
+<path d="M170 80Q100 90 25 15M25 15L30 37M25 15L48 17" fill="none" stroke="#fff2cc" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round"/>
+</svg>
+<text x="156.203125" y="497.26" font-size="14px" font-family="sans-serif" font-weight="400" fill="rgb(224, 229, 238)" opacity="1">今天的小肚子</text>
+<rect x="250.203125" y="479" width="32" height="32" rx="35" fill="rgba(255, 255, 255, 0.082)" stroke="rgba(255, 255, 255, 0.145)" stroke-width="1" opacity="0.5"/>
+<text x="256.578125" y="497.26" font-size="14px" font-family="sans-serif" font-weight="400" fill="rgb(224, 229, 238)" opacity="0.5">🥕</text>
+<rect x="288.203125" y="479" width="32" height="32" rx="35" fill="rgba(255, 255, 255, 0.082)" stroke="rgba(255, 255, 255, 0.145)" stroke-width="1" opacity="0.5"/>
+<text x="294.578125" y="497.26" font-size="14px" font-family="sans-serif" font-weight="400" fill="rgb(224, 229, 238)" opacity="0.5">🥕</text>
+<text x="330.203125" y="497.26" font-size="14px" font-family="sans-serif" font-weight="400" fill="rgb(224, 229, 238)" opacity="1">0/2</text>
+<rect x="69.40625" y="527" width="181" height="69" rx="19" fill="rgb(241, 210, 198)" stroke="rgb(213, 167, 189)" stroke-width="2" opacity="1"/>
+<svg viewBox="0 0 110 85" aria-hidden="true" x="96.90625" y="534.5" width="68" height="54" style="opacity: 1;">
+<ellipse cx="55" cy="72" rx="47" ry="9" fill="#ddbc91"/>
+<path d="M14 45V65Q55 83 96 65V45" fill="#dba68e" stroke="#9a7d8b" stroke-width="3"/>
+<ellipse cx="55" cy="45" rx="41" ry="15" fill="#fff2d6" stroke="#9a7d8b" stroke-width="3"/>
+<path d="M34 40V23M55 40V18M76 40V23" stroke="#a4b9ce" stroke-width="7"/>
+<path d="M34 20Q23 9 34 1Q45 9 34 20M55 16Q45 6 55 0Q65 6 55 16M76 20Q65 9 76 1Q87 9 76 20" fill="#eebf62"/>
+</svg>
+<text x="171.90625" y="564.78" font-size="17px" font-family="sans-serif" font-weight="400" fill="rgb(102, 85, 117)" opacity="1">生日会</text>
+<rect x="258.40625" y="527" width="181" height="69" rx="19" fill="rgb(232, 218, 201)" stroke="rgb(198, 165, 188)" stroke-width="2" opacity="1"/>
+<svg viewBox="0 0 110 85" aria-hidden="true" x="277.40625" y="534.5" width="68" height="54" style="opacity: 1;">
+<ellipse cx="55" cy="60" rx="43" ry="19" fill="#bf937d" stroke="#947783" stroke-width="3"/>
+<ellipse cx="55" cy="51" rx="43" ry="16" fill="#f1d499" stroke="#947783" stroke-width="3"/>
+<ellipse cx="41" cy="49" rx="11" ry="5" fill="#92ae80"/>
+<path d="M48 30Q36 18 48 6M70 30Q58 18 70 6" stroke="#fff0d7" stroke-width="5" fill="none"/>
+<path d="M78 44L93 17" stroke="#917c81" stroke-width="6"/>
+</svg>
+<text x="352.40625" y="564.78" font-size="17px" font-family="sans-serif" font-weight="400" fill="rgb(102, 85, 117)" opacity="1">兔子聚会</text>
+<rect x="47.1875" y="610" width="97.609375" height="46" rx="15" fill="rgb(242, 233, 213)" stroke="rgb(169, 158, 192)" stroke-width="1" opacity="1"/>
+<text x="93.046875" y="638.44" font-size="16px" font-family="sans-serif" font-weight="400" fill="rgb(84, 83, 114)" opacity="1">散步</text>
+<text x="62.203125" y="637.64" font-size="21px" font-family="sans-serif" font-weight="400" fill="rgb(84, 83, 114)" opacity="1">👣</text>
+<rect x="152.796875" y="610" width="97.609375" height="46" rx="15" fill="rgb(242, 233, 213)" stroke="rgb(169, 158, 192)" stroke-width="1" opacity="1"/>
+<text x="198.65625" y="638.44" font-size="16px" font-family="sans-serif" font-weight="400" fill="rgb(84, 83, 114)" opacity="1">试衣</text>
+<text x="167.8125" y="637.64" font-size="21px" font-family="sans-serif" font-weight="400" fill="rgb(84, 83, 114)" opacity="1">🧣</text>
+<rect x="258.40625" y="610" width="97.609375" height="46" rx="15" fill="rgb(242, 233, 213)" stroke="rgb(169, 158, 192)" stroke-width="1" opacity="1"/>
+<text x="296.1875" y="637.94" font-size="16px" font-family="sans-serif" font-weight="400" fill="rgb(84, 83, 114)" opacity="1">泡泡</text>
+<text x="281.5" y="637.14" font-size="21px" font-family="sans-serif" font-weight="400" fill="rgb(84, 83, 114)" opacity="1">○</text>
+<rect x="364.015625" y="610" width="97.609375" height="46" rx="15" fill="rgb(242, 233, 213)" stroke="rgb(169, 158, 192)" stroke-width="1" opacity="1"/>
+<text x="401.03125" y="638.44" font-size="16px" font-family="sans-serif" font-weight="400" fill="rgb(84, 83, 114)" opacity="1">合奏</text>
+<text x="387.875" y="637.64" font-size="21px" font-family="sans-serif" font-weight="400" fill="rgb(84, 83, 114)" opacity="1">♪</text>
+<text x="489.21875" y="122.32" font-size="23px" font-family="sans-serif" font-weight="700" fill="rgb(255, 248, 238)" opacity="1">今天，去哪儿玩？</text>
+<rect x="739.8125" y="95" width="48" height="46" rx="17" fill="rgb(234, 195, 127)" stroke="rgb(255, 240, 191)" stroke-width="2" opacity="1"/>
+<svg viewBox="0 0 52 38" aria-hidden="true" x="747.8125" y="102" width="40" height="32" style="opacity: 1;">
+<path d="M31 9L17 19L31 29" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<rect x="795.8125" y="95" width="319" height="46" rx="17" fill="rgb(234, 195, 127)" stroke="rgb(255, 240, 191)" stroke-width="2" opacity="1"/>
+<svg viewBox="0 0 52 38" aria-hidden="true" x="805.8125" y="102.5" width="38" height="31" style="opacity: 1;">
+<path d="M19 9L33 19L19 29" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<rect x="847.8125" y="113" width="10" height="10" rx="35" fill="none" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="864.8125" y="113" width="10" height="10" rx="35" fill="none" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="881.8125" y="113" width="10" height="10" rx="35" fill="none" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="898.8125" y="113" width="10" height="10" rx="35" fill="none" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="915.8125" y="113" width="10" height="10" rx="35" fill="none" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="932.8125" y="113" width="10" height="10" rx="35" fill="none" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="949.8125" y="113" width="10" height="10" rx="35" fill="none" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="966.8125" y="113" width="10" height="10" rx="35" fill="none" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="983.8125" y="113" width="10" height="10" rx="35" fill="none" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="1000.8125" y="113" width="10" height="10" rx="35" fill="none" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="1017.8125" y="113" width="10" height="10" rx="35" fill="none" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="1034.8125" y="113" width="10" height="10" rx="35" fill="none" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="1051.8125" y="113" width="10" height="10" rx="35" fill="rgb(224, 229, 238)" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="1068.8125" y="113" width="10" height="10" rx="35" fill="none" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="1085.8125" y="113" width="10" height="10" rx="35" fill="none" stroke="rgb(224, 229, 238)" stroke-width="2" opacity="1"/>
+<rect x="489.21875" y="151" width="309.296875" height="111.5" rx="20" fill="rgb(187, 205, 232)" stroke="rgb(63, 83, 127)" stroke-width="3" opacity="1"/>
+<text x="607.21875" y="176.15" font-size="10px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="0.65">小冒险 63</text>
+<text x="607.21875" y="199.19" font-size="16px" font-family="sans-serif" font-weight="800" fill="rgb(58, 56, 81)" opacity="1">月亮湖畔星图</text>
+<text x="607.21875" y="222.15" font-size="10px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="0.65">点下一颗星 · 随时续走</text>
+<rect x="608.21875" y="227.5" width="177.296875" height="25" rx="12" fill="rgba(255, 255, 255, 0.46)" stroke="none" stroke-width="0" opacity="1"/>
+<text x="617.21875" y="241.74" font-size="11px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="1">🥕 4 根 · 首通</text>
+<svg viewBox="50 48 900 450" aria-hidden="true" x="496.21875" y="159" width="108" height="88" style="opacity: 0.9;">
+<g data-story="outing-trail" data-index="">
+<rect x="65" y="65" width="870" height="373" rx="15" fill="transparent" stroke="none" stroke-width="4"/>
+<g pointer-events="none">
+<rect x="55" y="57" width="890" height="425" rx="15" fill="#bed3dc" stroke="#9fb49a" stroke-width="4"/>
+<path d="M170 390 L295 210 L490 302 L670 190 L790 320 L860 191" fill="none" stroke="#8ea6b2" stroke-width="92" stroke-dasharray="" stroke-linecap="round"/>
+<path d="M170 390 L295 210 L490 302 L670 190 L790 320 L860 191" fill="none" stroke="#e8d7a8" stroke-width="65" stroke-dasharray="" stroke-linecap="round"/>
+<path d="M170 390" fill="none" stroke="#efc377" stroke-width="25" stroke-dasharray="" stroke-linecap="round"/>
+<path d="M170 390 L295 210" fill="none" stroke="#fff7d2" stroke-width="7" stroke-dasharray="7 13" stroke-linecap="round"/>
+<g transform="translate(170 390)">
+<circle cx="0" cy="0" r="32" fill="#ffe4a1" stroke="#9a8b7e" stroke-width="4"/>
+<g transform="scale(.7)" opacity="0.65">
+<path d="M0-25l8 15 17 4-13 11 3 18L0 14l-15 9 3-18-13-11 17-4Z" fill="#efc774" stroke="#a78656" stroke-width="3"/>
+</g>
+</g>
+<g transform="translate(295 210)">
+<circle cx="0" cy="0" r="32" fill="#f5eed8" stroke="#9a8b7e" stroke-width="4"/>
+<g>
+<circle cx="0" cy="0" r="43" fill="#ffdf80" stroke="#a97432" stroke-width="4"/>
+<g transform="scale(1.25)">
+<path d="M0-25l8 15 17 4-13 11 3 18L0 14l-15 9 3-18-13-11 17-4Z" fill="#efc774" stroke="#a78656" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g transform="translate(490 302)">
+<circle cx="0" cy="0" r="32" fill="#f5eed8" stroke="#9a8b7e" stroke-width="4"/>
+<circle cx="0" cy="0" r="9" fill="#bca984" stroke="none" stroke-width="4"/>
+</g>
+<g transform="translate(670 190)">
+<circle cx="0" cy="0" r="32" fill="#f5eed8" stroke="#9a8b7e" stroke-width="4"/>
+<circle cx="0" cy="0" r="9" fill="#bca984" stroke="none" stroke-width="4"/>
+</g>
+<g transform="translate(790 320)">
+<circle cx="0" cy="0" r="32" fill="#f5eed8" stroke="#9a8b7e" stroke-width="4"/>
+<circle cx="0" cy="0" r="9" fill="#bca984" stroke="none" stroke-width="4"/>
+</g>
+<g transform="translate(860 191)">
+<circle cx="0" cy="0" r="32" fill="#f5eed8" stroke="#9a8b7e" stroke-width="4"/>
+<circle cx="0" cy="0" r="9" fill="#bca984" stroke="none" stroke-width="4"/>
+</g>
+<svg x="139" y="299" width="62" height="75" viewBox="0 0 180 230" role="img" aria-label="布鲁伊">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#78B8D8"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#78B8D8"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#78B8D8"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#78B8D8"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#78B8D8"/>
+<path d="M43 91 Q39 131 43 178 Q88 199 138 177 L137 88Z" fill="#78B8D8"/>
+<path d="M57 140 Q92 116 121 143 L125 180 Q88 192 54 179Z" fill="#C2E4ED" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#78B8D8"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#78B8D8"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#C2E4ED" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+</g>
+</g>
+</svg>
+<svg x="507.7611083984375" y="206.47216796875" width="5.44024658203125" height="8.278533935546875" viewBox="0 0 180 230" role="img" aria-label="布鲁伊" style="opacity: 0.9;">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#78B8D8"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#78B8D8"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#78B8D8"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#78B8D8"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#78B8D8"/>
+<path d="M43 91 Q39 131 43 178 Q88 199 138 177 L137 88Z" fill="#78B8D8"/>
+<path d="M57 140 Q92 116 121 143 L125 180 Q88 192 54 179Z" fill="#C2E4ED" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#78B8D8"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#78B8D8"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#C2E4ED" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<rect x="811.515625" y="151" width="309.296875" height="111.5" rx="20" fill="rgb(238, 195, 143)" stroke="rgb(63, 83, 127)" stroke-width="3" opacity="1"/>
+<text x="929.515625" y="176.15" font-size="10px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="0.65">小冒险 64</text>
+<text x="929.515625" y="199.19" font-size="16px" font-family="sans-serif" font-weight="800" fill="rgb(58, 56, 81)" opacity="1">小池塘钓鱼</text>
+<text x="929.515625" y="222.15" font-size="10px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="0.65">跟鱼提钩 · 数数渔获</text>
+<rect x="930.515625" y="227.5" width="177.296875" height="25" rx="12" fill="rgba(255, 255, 255, 0.46)" stroke="none" stroke-width="0" opacity="1"/>
+<text x="939.515625" y="241.74" font-size="11px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="1">🥕 4 根 · 首通</text>
+<svg viewBox="0 0 1000 540" aria-hidden="true" x="818.515625" y="159" width="108" height="88" style="opacity: 0.9;">
+<rect width="1000" height="540" rx="25" fill="#dce6d5"/>
+<path d="M0 330Q350 270 1000 340V540H0Z" fill="#b9cea0"/>
+<path d="M20 460H980" stroke="#a9b78e" stroke-width="5"/>
+<svg x="15" y="310" width="90" height="115" viewBox="0 0 180 230" role="img" aria-label="布鲁伊">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#78B8D8"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#78B8D8"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#78B8D8"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#78B8D8"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#78B8D8"/>
+<path d="M43 91 Q39 131 43 178 Q88 199 138 177 L137 88Z" fill="#78B8D8"/>
+<path d="M57 140 Q92 116 121 143 L125 180 Q88 192 54 179Z" fill="#C2E4ED" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#78B8D8"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#78B8D8"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#C2E4ED" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<svg x="833" y="165" width="130" height="166.11111111111111" viewBox="0 0 180 230" role="img" aria-label="爸爸">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#527A97"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#527A97"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#527A97"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#527A97"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#527A97"/>
+<path d="M39 91 Q27 145 38 183 Q90 208 145 183 Q155 135 141 88Z" fill="#527A97"/>
+<path d="M51 140 Q92 117 128 143 L136 184 Q90 201 47 183Z" fill="#A9C7D5" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#527A97"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#527A97"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<path d="M55 57Q70 48 84 56M96 56Q112 48 126 57" fill="none" stroke="#29485C" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#A9C7D5" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<ellipse cx="575" cy="375" rx="270" ry="114" fill="#9cc8d2" stroke="#8aafb2" stroke-width="5"/>
+<path d="M820 310H958L941 447H839Z" fill="#d1b080" stroke="#a18a6d" stroke-width="5"/>
+<path d="M830 337Q806 246 885 243Q967 246 948 339" fill="none" stroke="#a18a6d" stroke-width="6"/>
+<ellipse cx="889" cy="310" rx="69" ry="20" fill="#729da7" stroke="#a18a6d" stroke-width="5"/>
+<path d="M850 309q35-14 70 1" fill="none" stroke="#dce8dc" stroke-width="5"/>
+<path d="M350 417q35-27 60-5l-28 8z" fill="#9ab88c" stroke="#7f9d7c" stroke-width="3"/>
+<g data-family-fish="0" data-x="425" data-y="340">
+<g transform="translate(425 340)">
+<g transform="scale(0.65)">
+<path d="M-30 0L-53-22V22Z" fill="#96bdc9" stroke="#8d8378" stroke-width="3"/>
+<ellipse rx="37" ry="24" fill="#96bdc9" stroke="#8d8378" stroke-width="3"/>
+<circle cx="-17" cy="-8" r="4" fill="#f5e9c9"/>
+<circle cx="-6" cy="11" r="4" fill="#f5e9c9"/>
+<circle cx="20" cy="-6" r="4" fill="#526371"/>
+<path d="M4 12q10 6 20-2" fill="none" stroke="#526371" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g data-family-fish="1" data-x="576.7999554508592" data-y="347.57323886327106">
+<g transform="translate(576.7999554508592 347.57323886327106)">
+<g transform="scale(0.65)">
+<path d="M-30 0L-53-22V22Z" fill="#e3afb9" stroke="#8d8378" stroke-width="3"/>
+<ellipse rx="37" ry="24" fill="#e3afb9" stroke="#8d8378" stroke-width="3"/>
+<path d="M-20-12l5 25m8-30l5 31" fill="none" stroke="#f5e9c9" stroke-width="4"/>
+<circle cx="20" cy="-6" r="4" fill="#526371"/>
+<path d="M4 12q10 6 20-2" fill="none" stroke="#526371" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g data-family-fish="2" data-x="674.8670135513561" data-y="348.1836768414311">
+<g transform="translate(674.8670135513561 348.1836768414311)">
+<g transform="scale(0.65)">
+<path d="M-30 0L-53-22V22Z" fill="#c1acd0" stroke="#8d8378" stroke-width="3"/>
+<ellipse rx="37" ry="24" fill="#c1acd0" stroke="#8d8378" stroke-width="3"/>
+<circle cx="-17" cy="-8" r="4" fill="#f5e9c9"/>
+<circle cx="-6" cy="11" r="4" fill="#f5e9c9"/>
+<circle cx="20" cy="-6" r="4" fill="#526371"/>
+<path d="M4 12q10 6 20-2" fill="none" stroke="#526371" stroke-width="3"/>
+</g>
+</g>
+</g>
+<path d="M450 185v105q-12 24-24 4" fill="none" stroke="#8e8d82" stroke-width="5"/>
+<g transform="translate(450 185)">
+<g data-family-role="fish">
+<circle r="44" fill="#fff1be" stroke="#b39a77" stroke-width="5"/>
+<ellipse rx="16" ry="29" fill="#fff4df" stroke="#a78e77" stroke-width="3"/>
+<path d="M-16 0Q0 8 16 0V14Q0 37-16 14Z" fill="#dca2a2"/>
+<path d="M0-29v-10" stroke="#a78e77" stroke-width="4"/>
+</g>
+</g>
+<path d="M515 195v64m-10-12l10 12 10-12" fill="none" stroke="#b89eb2" stroke-width="5" stroke-dasharray="7 6" stroke-linecap="round"/>
+</svg>
+<svg x="821.0520629882812" y="207.80599975585938" width="7.507568359375" height="11.42437744140625" viewBox="0 0 180 230" role="img" aria-label="布鲁伊" style="opacity: 0.9;">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#78B8D8"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#78B8D8"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#78B8D8"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#78B8D8"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#78B8D8"/>
+<path d="M43 91 Q39 131 43 178 Q88 199 138 177 L137 88Z" fill="#78B8D8"/>
+<path d="M57 140 Q92 116 121 143 L125 180 Q88 192 54 179Z" fill="#C2E4ED" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#78B8D8"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#78B8D8"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#C2E4ED" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<svg x="909.8034057617188" y="192.36199951171875" width="10.84423828125" height="16.501876831054688" viewBox="0 0 180 230" role="img" aria-label="爸爸" style="opacity: 0.9;">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#527A97"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#527A97"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#527A97"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#527A97"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#527A97"/>
+<path d="M39 91 Q27 145 38 183 Q90 208 145 183 Q155 135 141 88Z" fill="#527A97"/>
+<path d="M51 140 Q92 117 128 143 L136 184 Q90 201 47 183Z" fill="#A9C7D5" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#527A97"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#527A97"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<path d="M55 57Q70 48 84 56M96 56Q112 48 126 57" fill="none" stroke="#29485C" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#A9C7D5" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<rect x="489.21875" y="275.5" width="309.296875" height="111.5" rx="20" fill="rgb(187, 213, 174)" stroke="rgb(63, 83, 127)" stroke-width="3" opacity="1"/>
+<text x="607.21875" y="300.65" font-size="10px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="0.65">小冒险 65</text>
+<text x="607.21875" y="323.69" font-size="16px" font-family="sans-serif" font-weight="800" fill="rgb(58, 56, 81)" opacity="1">草地手推球</text>
+<text x="607.21875" y="346.65" font-size="10px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="0.65">持续推球 · 撞瓶数剩下</text>
+<rect x="608.21875" y="352" width="177.296875" height="25" rx="12" fill="rgba(255, 255, 255, 0.46)" stroke="none" stroke-width="0" opacity="1"/>
+<text x="617.21875" y="366.24" font-size="11px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="1">🥕 4 根 · 首通</text>
+<svg viewBox="0 0 1000 540" aria-hidden="true" x="496.21875" y="283.5" width="108" height="88" style="opacity: 0.9;">
+<rect width="1000" height="540" rx="25" fill="#dce6d5"/>
+<path d="M0 330Q350 270 1000 340V540H0Z" fill="#b9cea0"/>
+<path d="M20 460H980" stroke="#a9b78e" stroke-width="5"/>
+<svg x="15" y="310" width="90" height="115" viewBox="0 0 180 230" role="img" aria-label="布鲁伊">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#78B8D8"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#78B8D8"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#78B8D8"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#78B8D8"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#78B8D8"/>
+<path d="M43 91 Q39 131 43 178 Q88 199 138 177 L137 88Z" fill="#78B8D8"/>
+<path d="M57 140 Q92 116 121 143 L125 180 Q88 192 54 179Z" fill="#C2E4ED" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#78B8D8"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#78B8D8"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#C2E4ED" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<svg x="110" y="235" width="145" height="185.27777777777777" viewBox="0 0 180 230" role="img" aria-label="爸爸">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#527A97"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#527A97"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#527A97"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#527A97"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#527A97"/>
+<path d="M39 91 Q27 145 38 183 Q90 208 145 183 Q155 135 141 88Z" fill="#527A97"/>
+<path d="M51 140 Q92 117 128 143 L136 184 Q90 201 47 183Z" fill="#A9C7D5" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#527A97"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#527A97"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<path d="M55 57Q70 48 84 56M96 56Q112 48 126 57" fill="none" stroke="#29485C" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#A9C7D5" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<rect x="310" y="95" width="650" height="400" rx="70" fill="#ded6b3" stroke="#adb58b" stroke-width="5"/>
+<path d="M370 130V450M900 130V450" stroke="#b9c29b" stroke-width="6" stroke-dasharray="14 18"/>
+<g data-family-role="count" data-index="0" transform="translate(640 170) rotate(0 0 32)">
+<g transform="translate(0 0)">
+<g transform="scale(0.95)">
+<path d="M-20 35Q-36 15-16-9L-12-30Q0-43 12-30L16-9Q36 15 20 35Z" fill="#fff4d8" stroke="#a68f76" stroke-width="4"/>
+<path d="M-15-8h30m-28 8h26" stroke="#cf959b" stroke-width="5"/>
+</g>
+</g>
+</g>
+<g data-family-role="count" data-index="1" transform="translate(580 235) rotate(0 0 32)">
+<g transform="translate(0 0)">
+<g transform="scale(0.95)">
+<path d="M-20 35Q-36 15-16-9L-12-30Q0-43 12-30L16-9Q36 15 20 35Z" fill="#fff4d8" stroke="#a68f76" stroke-width="4"/>
+<path d="M-15-8h30m-28 8h26" stroke="#cf959b" stroke-width="5"/>
+</g>
+</g>
+</g>
+<g data-family-role="count" data-index="2" transform="translate(700 235) rotate(0 0 32)">
+<g transform="translate(0 0)">
+<g transform="scale(0.95)">
+<path d="M-20 35Q-36 15-16-9L-12-30Q0-43 12-30L16-9Q36 15 20 35Z" fill="#fff4d8" stroke="#a68f76" stroke-width="4"/>
+<path d="M-15-8h30m-28 8h26" stroke="#cf959b" stroke-width="5"/>
+</g>
+</g>
+</g>
+<g transform="translate(600 445)">
+<g data-family-role="bowl">
+<circle r="55" fill="#fff0bf55" stroke="#c4ac82" stroke-width="3"/>
+<circle r="43" fill="#b597bf" stroke="#8b7796" stroke-width="5"/>
+<circle cx="-11" cy="-12" r="6" fill="#7c6987"/>
+<circle cx="5" cy="-20" r="6" fill="#7c6987"/>
+<circle cx="11" cy="-3" r="6" fill="#7c6987"/>
+<path d="M-29 18q23 24 51-1" fill="none" stroke="#d4bfda" stroke-width="5"/>
+</g>
+</g>
+<g transform="translate(930 450)">
+<g data-family-role="bowl-reset">
+<circle r="44" fill="#fff1be" stroke="#b39a77" stroke-width="5"/>
+<path d="M14-15A22 22 0 1 0 21 5M15-28v18H-2" fill="none" stroke="#7e9a8d" stroke-width="5" stroke-linecap="round"/>
+</g>
+</g>
+</svg>
+<svg x="498.7552185058594" y="332.3059997558594" width="7.507537841796875" height="11.42437744140625" viewBox="0 0 180 230" role="img" aria-label="布鲁伊" style="opacity: 0.9;">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#78B8D8"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#78B8D8"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#78B8D8"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#78B8D8"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#78B8D8"/>
+<path d="M43 91 Q39 131 43 178 Q88 199 138 177 L137 88Z" fill="#78B8D8"/>
+<path d="M57 140 Q92 116 121 143 L125 180 Q88 192 54 179Z" fill="#C2E4ED" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#78B8D8"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#78B8D8"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#C2E4ED" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<svg x="509.57525634765625" y="324.50299072265625" width="12.09552001953125" height="18.40594482421875" viewBox="0 0 180 230" role="img" aria-label="爸爸" style="opacity: 0.9;">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#527A97"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#527A97"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#527A97"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#527A97"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#527A97"/>
+<path d="M39 91 Q27 145 38 183 Q90 208 145 183 Q155 135 141 88Z" fill="#527A97"/>
+<path d="M51 140 Q92 117 128 143 L136 184 Q90 201 47 183Z" fill="#A9C7D5" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#527A97"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#527A97"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<path d="M55 57Q70 48 84 56M96 56Q112 48 126 57" fill="none" stroke="#29485C" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#A9C7D5" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<rect x="811.515625" y="275.5" width="309.296875" height="111.5" rx="20" fill="rgb(187, 205, 232)" stroke="rgb(63, 83, 127)" stroke-width="3" opacity="1"/>
+<text x="929.515625" y="300.65" font-size="10px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="0.65">小冒险 66</text>
+<text x="929.515625" y="323.69" font-size="16px" font-family="sans-serif" font-weight="800" fill="rgb(58, 56, 81)" opacity="1">纸飞机邮局</text>
+<text x="929.515625" y="346.65" font-size="10px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="0.65">继续上次的小冒险</text>
+<rect x="930.515625" y="352" width="177.296875" height="25" rx="12" fill="rgba(255, 255, 255, 0.46)" stroke="none" stroke-width="0" opacity="1"/>
+<text x="939.515625" y="366.24" font-size="11px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="1">🥕 4 根 · 首通</text>
+<svg viewBox="0 0 1000 540" aria-hidden="true" x="818.515625" y="283.5" width="108" height="88" style="opacity: 0.9;">
+<rect width="1000" height="540" rx="25" fill="#dce6d5"/>
+<path d="M0 330Q350 270 1000 340V540H0Z" fill="#b9cea0"/>
+<path d="M20 460H980" stroke="#a9b78e" stroke-width="5"/>
+<svg x="15" y="310" width="90" height="115" viewBox="0 0 180 230" role="img" aria-label="布鲁伊">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#78B8D8"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#78B8D8"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#78B8D8"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#78B8D8"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#78B8D8"/>
+<path d="M43 91 Q39 131 43 178 Q88 199 138 177 L137 88Z" fill="#78B8D8"/>
+<path d="M57 140 Q92 116 121 143 L125 180 Q88 192 54 179Z" fill="#C2E4ED" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#78B8D8"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#78B8D8"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#C2E4ED" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<svg x="650" y="185" width="140" height="178.88888888888889" viewBox="0 0 180 230" role="img" aria-label="爸爸">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#527A97"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#527A97"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#527A97"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#527A97"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#527A97"/>
+<path d="M39 91 Q27 145 38 183 Q90 208 145 183 Q155 135 141 88Z" fill="#527A97"/>
+<path d="M51 140 Q92 117 128 143 L136 184 Q90 201 47 183Z" fill="#A9C7D5" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#527A97"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#527A97"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<path d="M55 57Q70 48 84 56M96 56Q112 48 126 57" fill="none" stroke="#29485C" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#A9C7D5" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<path d="M430 135q35-50 68 0q55-20 66 22H417Z" fill="#f2f0df"/>
+<path d="M650 340q35-50 68 0q55-20 66 22H637Z" fill="#f2f0df"/>
+<path d="M880 255V470" stroke="#ad9273" stroke-width="17"/>
+<rect x="815" y="157" width="130" height="92" rx="28" fill="#dfb58a" stroke="#a88b70" stroke-width="5"/>
+<rect x="840" y="190" width="80" height="15" rx="7" fill="#8b8174"/>
+<path d="M920 157v-35h28v23h-28" fill="#d69cae" stroke="#9a818a" stroke-width="4"/>
+<path d="M235 365Q200 405 285 337" fill="none" stroke="#e5cda3" stroke-width="12" stroke-linecap="round"/>
+<g transform="translate(310 325)">
+<path d="M-56-5L63-40 15 37-6 6Z" fill="#c4dce2" stroke="#79959a" stroke-width="4"/>
+<path d="M-6 6L63-40" stroke="#79959a" stroke-width="3"/>
+</g>
+<g transform="translate(275 362)">
+<g transform="scale(0.25)">
+<rect x="-29" y="-22" width="58" height="44" rx="7" fill="#fff0cb" stroke="#a98f72" stroke-width="4"/>
+<path d="M-28-18L0 3L28-18" fill="none" stroke="#a98f72" stroke-width="3"/>
+</g>
+</g>
+<g transform="translate(288 362)">
+<g transform="scale(0.25)">
+<rect x="-29" y="-22" width="58" height="44" rx="7" fill="#fff0cb" stroke="#a98f72" stroke-width="4"/>
+<path d="M-28-18L0 3L28-18" fill="none" stroke="#a98f72" stroke-width="3"/>
+</g>
+</g>
+<g transform="translate(301 362)">
+<g transform="scale(0.25)">
+<rect x="-29" y="-22" width="58" height="44" rx="7" fill="#fff0cb" stroke="#a98f72" stroke-width="4"/>
+<path d="M-28-18L0 3L28-18" fill="none" stroke="#a98f72" stroke-width="3"/>
+</g>
+</g>
+<g transform="translate(235 365)">
+<g data-family-role="plane">
+<circle r="44" fill="#fff1be" stroke="#b39a77" stroke-width="5"/>
+<path d="M-20 6q18-25 40-8M-18-8q18-25 38-8" fill="none" stroke="#91adb4" stroke-width="5" stroke-linecap="round"/>
+</g>
+</g>
+</svg>
+<svg x="821.0520629882812" y="332.3059997558594" width="7.507568359375" height="11.42437744140625" viewBox="0 0 180 230" role="img" aria-label="布鲁伊" style="opacity: 0.9;">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#78B8D8"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#78B8D8"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#78B8D8"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#78B8D8"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#78B8D8"/>
+<path d="M43 91 Q39 131 43 178 Q88 199 138 177 L137 88Z" fill="#78B8D8"/>
+<path d="M57 140 Q92 116 121 143 L125 180 Q88 192 54 179Z" fill="#C2E4ED" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#78B8D8"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#78B8D8"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#C2E4ED" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<svg x="890.1412353515625" y="319.07598876953125" width="11.67840576171875" height="17.771270751953125" viewBox="0 0 180 230" role="img" aria-label="爸爸" style="opacity: 0.9;">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#527A97"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#527A97"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#527A97"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#527A97"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#527A97"/>
+<path d="M39 91 Q27 145 38 183 Q90 208 145 183 Q155 135 141 88Z" fill="#527A97"/>
+<path d="M51 140 Q92 117 128 143 L136 184 Q90 201 47 183Z" fill="#A9C7D5" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#527A97"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#527A97"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<path d="M55 57Q70 48 84 56M96 56Q112 48 126 57" fill="none" stroke="#29485C" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#A9C7D5" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<rect x="493.58319091796875" y="401.5733642578125" width="300.5679931640625" height="108.35330200195312" rx="20" fill="rgb(238, 195, 143)" stroke="rgb(63, 83, 127)" stroke-width="3" opacity="1"/>
+<text x="608.2530517578125" y="426.2506469726562" font-size="10px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="0.65">小冒险 67</text>
+<text x="608.2530517578125" y="448.7826513671875" font-size="16px" font-family="sans-serif" font-weight="800" fill="rgb(58, 56, 81)" opacity="1">早餐翻煎饼</text>
+<text x="608.2530517578125" y="470.95245971679685" font-size="10px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="0.65">锅铲翻面 · 两人一样多</text>
+<rect x="609.2247924804688" y="475.9144287109375" width="172.29327392578125" height="24.29443359375" rx="12" fill="rgba(255, 255, 255, 0.46)" stroke="none" stroke-width="0" opacity="1"/>
+<text x="617.9708251953125" y="490.0133154296875" font-size="11px" font-family="sans-serif" font-weight="400" fill="rgb(58, 56, 81)" opacity="1">🥕 4 根 · 首通</text>
+<svg viewBox="0 0 1000 540" aria-hidden="true" x="500.3856201171875" y="409.34759521484375" width="104.95208740234375" height="85.51651000976562" style="opacity: 0.9;">
+<rect width="1000" height="540" rx="25" fill="#f2deca"/>
+<path d="M0 350H1000V540H0Z" fill="#dfc9ad"/>
+<path d="M275 90H980M275 170H980M275 250H980M350 70V320M500 70V320M650 70V320M800 70V320M950 70V320" stroke="#e2cbb9" stroke-width="3"/>
+<rect x="275" y="410" width="705" height="110" rx="14" fill="#cbb28f"/>
+<path d="M280 410H980" stroke="#a58d72" stroke-width="8"/>
+<svg x="840" y="270" width="90" height="115" viewBox="0 0 180 230" role="img" aria-label="布鲁伊">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#78B8D8"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#78B8D8"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#78B8D8"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#78B8D8"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#78B8D8"/>
+<path d="M43 91 Q39 131 43 178 Q88 199 138 177 L137 88Z" fill="#78B8D8"/>
+<path d="M57 140 Q92 116 121 143 L125 180 Q88 192 54 179Z" fill="#C2E4ED" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#78B8D8"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#78B8D8"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#C2E4ED" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<svg x="255" y="235" width="145" height="185.27777777777777" viewBox="0 0 180 230" role="img" aria-label="爸爸">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#527A97"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#527A97"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#527A97"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#527A97"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#527A97"/>
+<path d="M39 91 Q27 145 38 183 Q90 208 145 183 Q155 135 141 88Z" fill="#527A97"/>
+<path d="M51 140 Q92 117 128 143 L136 184 Q90 201 47 183Z" fill="#A9C7D5" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#527A97"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#527A97"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<path d="M55 57Q70 48 84 56M96 56Q112 48 126 57" fill="none" stroke="#29485C" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#A9C7D5" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<rect x="520" y="256" width="270" height="160" rx="32" fill="#c4b5a1" stroke="#a08c75" stroke-width="5"/>
+<ellipse cx="650" cy="335" rx="117" ry="48" fill="#7c8f93" stroke="#627b82" stroke-width="7"/>
+<path d="M540 345L470 395" stroke="#9b8570" stroke-width="20" stroke-linecap="round"/>
+<ellipse cx="430" cy="415" rx="114" ry="66" fill="#ddcfe2" stroke="#ac91af" stroke-width="5"/>
+<ellipse cx="850" cy="415" rx="101" ry="63" fill="#d6dfc9" stroke="#9eae8c" stroke-width="5"/>
+<g transform="translate(650 319)">
+<g transform="scale(1 1)">
+<ellipse rx="78" ry="30" fill="#f0d8aa" stroke="#ad8c63" stroke-width="4"/>
+<circle cx="-20" cy="-5" r="6" fill="#e2c795"/>
+<circle cx="20" cy="5" r="5" fill="#e2c795"/>
+</g>
+</g>
+<path d="M410 445L520 345" stroke="#a0896f" stroke-width="19" stroke-linecap="round"/>
+<rect x="488" y="325" width="64" height="42" rx="12" fill="#e9d2ac" stroke="#aa9274" stroke-width="4"/>
+<g transform="translate(410 445)">
+<g data-family-role="pan">
+<circle r="44" fill="#fff1be" stroke="#b39a77" stroke-width="5"/>
+<path d="M-13 14L13-14" stroke="#b19a7d" stroke-width="10" stroke-linecap="round"/>
+</g>
+</g>
+</svg>
+<svg x="589.4359741210938" y="452.578125" width="7.295654296875" height="11.101959228515625" viewBox="0 0 180 230" role="img" aria-label="布鲁伊" style="opacity: 0.9;">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#78B8D8"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#78B8D8"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#78B8D8"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#78B8D8"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#78B8D8"/>
+<path d="M43 91 Q39 131 43 178 Q88 199 138 177 L137 88Z" fill="#78B8D8"/>
+<path d="M57 140 Q92 116 121 143 L125 180 Q88 192 54 179Z" fill="#C2E4ED" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#78B8D8"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#78B8D8"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#C2E4ED" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<svg x="528.583251953125" y="449.19342041015625" width="11.754150390625" height="17.886505126953125" viewBox="0 0 180 230" role="img" aria-label="爸爸" style="opacity: 0.9;">
+<g stroke="#355E7A" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#527A97"/>
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#527A97"/>
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#527A97"/>
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#527A97"/>
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#527A97"/>
+<path d="M39 91 Q27 145 38 183 Q90 208 145 183 Q155 135 141 88Z" fill="#527A97"/>
+<path d="M51 140 Q92 117 128 143 L136 184 Q90 201 47 183Z" fill="#A9C7D5" stroke="none"/>
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#527A97"/>
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#355E7A" stroke="none"/>
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#527A97"/>
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#355E7A" stroke="none"/>
+<path d="M55 57Q70 48 84 56M96 56Q112 48 126 57" fill="none" stroke="#29485C" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white"/>
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none"/>
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#A9C7D5" stroke="none"/>
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48"/>
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2"/>
+</g>
+</svg>
+<text x="466.5" y="676.92" font-size="13px" font-family="sans-serif" font-weight="400" fill="rgb(224, 229, 238)" opacity="1">不着急，慢慢想。每一次尝试，都在长大。</text>
+</svg>

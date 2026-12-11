@@ -1,0 +1,198 @@
+{
+  "cases": [
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 66,
+      "phase": "free",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 66,
+      "phase": "math",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 67,
+      "phase": "free",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 67,
+      "phase": "math",
+      "min": 52.84442138671875,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 69,
+      "phase": "free",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "level": 69,
+      "phase": "math",
+      "min": 54,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 66,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 66,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 67,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 67,
+      "phase": "math",
+      "min": 55.82861328125,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 69,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "level": 69,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 66,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 66,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 67,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 67,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 69,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "level": 69,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 66,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 66,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 67,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 67,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 69,
+      "phase": "free",
+      "min": 61,
+      "nativeTouch": true
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "level": 69,
+      "phase": "math",
+      "min": 61,
+      "nativeTouch": true
+    }
+  ],
+  "errors": [],
+  "audio": "WebKit Windows has no WebAudio; no listening approval"
+}

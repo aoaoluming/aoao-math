@@ -1,0 +1,122 @@
+[
+  {
+    "artifact": "dist",
+    "level": 64,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "dist",
+    "level": 65,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "dist",
+    "level": 66,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "dist",
+    "level": 67,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "dist",
+    "level": 68,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "dist",
+    "level": 69,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "dist",
+    "level": 70,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "dist",
+    "level": 71,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "dist",
+    "level": 72,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "dist",
+    "level": 73,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "release",
+    "level": 64,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "release",
+    "level": 65,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "release",
+    "level": 66,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "release",
+    "level": 67,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "release",
+    "level": 68,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "release",
+    "level": 69,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "release",
+    "level": 70,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "release",
+    "level": 71,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "release",
+    "level": 72,
+    "touchMathToAction": true,
+    "returnHome": true
+  },
+  {
+    "artifact": "release",
+    "level": 73,
+    "touchMathToAction": true,
+    "returnHome": true
+  }
+]

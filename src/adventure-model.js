@@ -1,3 +1,4 @@
+import { familyStories, familyVariants, newFamilyState } from './family-games-model.js';
 import { gardenVariants, newGardenState } from "./garden-challenge-model.js";
 import { storyMathStories, storyMathVariants } from "./story-math-model.js";
 import { bonusStories, bonusVariants } from "./bonus-model.js";
@@ -10,6 +11,7 @@ export const adventureTitles = [
 ];
 const numberWord = n => ['零','一','二','三','四','五','六','七','八','九','十','十一','十二'][n];
 export function adventureQuestionVariants(level) {
+  if(familyStories[level])return familyVariants(level);
   if(level===63)return gardenVariants();
   if(storyMathStories[level]) return storyMathVariants(level);
   if(bonusStories[level])return bonusVariants(level);
@@ -52,6 +54,7 @@ export function adventureQuestions(level, previous = [], random = Math.random) {
 export function newAdventure(level) {
   return {
     version: 2,
+    ...(familyStories[level]?{family:newFamilyState()}:{}),
     ...(level===63?{garden:newGardenState()}:{}),
     flowVersion: 3,
     beat: 0,
