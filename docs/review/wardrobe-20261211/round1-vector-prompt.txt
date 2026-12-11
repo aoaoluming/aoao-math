@@ -1,0 +1,12 @@
+接上轮读图问题，PNG网关不可见不计视觉评审。此次请读取本轮刚由隔离触摸实际界面导出的SVG画面（按实屏坐标，真实绘制的兔子和装扮；是画面快照，不是源代码或CSS）。只读这些图像文件；不要读取程序文件：
+D:/work/aoao-math/docs/validation-wardrobe/catalog1/clothes.svg
+D:/work/aoao-math/docs/validation-wardrobe/catalog1/jewelry.svg
+D:/work/aoao-math/docs/validation-wardrobe/catalog1/shoes.svg
+D:/work/aoao-math/docs/validation-wardrobe/round1-vector/1024-entry.svg
+D:/work/aoao-math/docs/validation-wardrobe/round1-vector/1024-mixed-owned.svg
+D:/work/aoao-math/docs/validation-wardrobe/round1-vector/1024-heart-wave.svg
+D:/work/aoao-math/docs/validation-wardrobe/round1-vector/1024-home-dressed.svg
+D:/work/aoao-math/docs/validation-wardrobe/round1-vector/1024-save-error.svg
+SVG导出省略CSS阴影和渐变，不要把缺渐变当产品缺陷。款式表是本轮实际兔身穿戴图，20+20+20。
+操作说明：单件免费预览，一次只买确认键上同一件；已买的衣鞋以及头耳颈胸手分别混搭，小槽×可脱下。圆泡泡原本免费继续保留，花式棒2根永久收藏，可先免费试挥心/花/星，玩具不会逐次收费。
+请先确认你实际看到了图像内容或可读取画面元素，引用两个确实存在的颜色/物件位置以校验。然后从四岁不识字iPad孩子视角最多5个问题，优先实际外形美观/轮廓区别/兔身贴合/货架和身上是否一致/无字操作。每项优先级、具体画面、孩子吐槽、修改及验证方法。声/手感/兴趣待观察。不能看见请直说，不能编造。本轮作为新的有效首评；之前PNG失败不算。

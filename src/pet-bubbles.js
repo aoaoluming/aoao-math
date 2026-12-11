@@ -43,7 +43,7 @@ export function mountPetBubbles(stage, { log, canPlay, prepare }) {
     overlay = document.createElement("section");
     overlay.className = "pet-bubble-room";
     overlay.setAttribute("data-play-surface", "");
-    overlay.innerHTML = `<header><button class="secondary" data-bubble-close aria-label="回月亮小家">⌂</button><span>和月团团玩泡泡</span><button class="secondary" data-bubble-guide aria-label="重听和重看摇泡泡棒">☝ 🔊</button></header><div class="bubble-sky"><div class="bubble-rabbit">${rabbit()}</div><div class="bubble-layer"></div><div class="bubble-bottle"><button data-bubble-wand aria-label="点一下或拖动泡泡棒">${wandArt}</button></div><svg class="bubble-trail" viewBox="0 0 60 70" aria-hidden="true"><path d="M10 35V10Q10 0 20 6L23 28Q32 20 36 29Q49 22 50 39L48 56Q24 72 10 35Z" fill="#fff1df" stroke="#9b7b8e" stroke-width="3"/></svg></div>`;
+    overlay.innerHTML = `<header><button class="secondary" data-bubble-close aria-label="回月亮小家">⌂</button><span>和月团团玩泡泡</span><button class="secondary" data-bubble-guide aria-label="重听和重看摇泡泡棒">☝ 🔊</button></header><div class="bubble-sky"><div class="bubble-rabbit">${stage.querySelector(".rabbit-button svg")?.outerHTML || rabbit()}</div><div class="bubble-layer"></div><div class="bubble-bottle"><button data-bubble-wand aria-label="点一下或拖动泡泡棒">${wandArt}</button></div><svg class="bubble-trail" viewBox="0 0 60 70" aria-hidden="true"><path d="M10 35V10Q10 0 20 6L23 28Q32 20 36 29Q49 22 50 39L48 56Q24 72 10 35Z" fill="#fff1df" stroke="#9b7b8e" stroke-width="3"/></svg></div>`;
     document.querySelector("#app").append(overlay);
     bindTap(overlay.querySelector("[data-bubble-close]"), close);
     bindTap(overlay.querySelector("[data-bubble-guide]"), () => {

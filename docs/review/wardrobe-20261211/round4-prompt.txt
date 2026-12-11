@@ -1,0 +1,4 @@
+上一轮两处P3细节已修改，本次仅定点核验两份新画面，不读源码/CSS/测试/其他报告：
+D:/work/aoao-math/docs/validation-wardrobe/catalog4/shoes.svg
+D:/work/aoao-math/docs/validation-wardrobe/round4/reserved.svg
+请确认蜜蜂鞋条纹限制在鞋面轮廓内、鞋底沿底部弧线，不再越口或横切；以及3根库存/饭碗2根/零花1根/试穿2根蓝围巾状态，购买键右上锁图标明确且不遮挡物品价格。只报确实存在的这两处遗留或明显新增阻碍，不扩展无关细枝末节，不为凑数制造问题。说明是否可以结束本轮静态视觉迭代。声音、iPad手感、真实儿童偏好仍待观察。

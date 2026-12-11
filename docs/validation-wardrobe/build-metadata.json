@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-11T03:45:37.993189+00:00",
+  "sourceHashes": {
+    "src/app.js": "75e674bc22de8639bc2b2bf173a322302c059c2df624eb444c64623b1224abaa",
+    "src/pet-companion.js": "d2d98e12a4b183c6556c9a0f1449c15238584fb6099efdf7454308c119d4ff16",
+    "src/pet-bubbles.js": "9bb31f8b3fcd30c7874631b0c0537c2d14e91e47a5bfee684a89f2486e21a7f5",
+    "src/pet-bubble-garden.js": "9247490a0c60bd31aa46a5b32121b402ba411acc787ced6b6f0eddb8d28e0c01",
+    "src/wardrobe-art.js": "f79b22fa1f9db2652781312a642a6a50686d96864b42a827a178922b67d4a32b",
+    "src/wardrobe-model.js": "8397cd74ff82aec27506b8590ef0c487118618e559fc2bb04bb1fb3e325f0a6e",
+    "src/wardrobe-ui-art.js": "1a1b68e4d6cdd1d2cf752f55e3c7397969ceea0e74e1c02707b3a5f2d4ac6fd5",
+    "src/bubble-wand-art.js": "6aae7806859ebf1c6da2dbb2ec1f02f27a154e82fe9df272a56f46773d22dc40",
+    "style.css": "0957790110d9dfc6b39771aa7c694b59e09427f2bfec0e275bfef5fda7fef45b",
+    "assets/audio/manifest.json": "58786b9aedc97303e810d9b0261b44d76b220c084ada2de2ef4c96005b8f9283"
+  },
+  "distMatchesSource": true,
+  "releaseSha256": "b3fadf0c31a2b832f1c112cf1a109b930f252d75d77b371e4793ea7ecc653dda",
+  "nodeTestsExit": 0,
+  "audioLines": 695
+}

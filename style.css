@@ -5462,3 +5462,97 @@ canvas:focus-visible {
 .trail-next {transform-box: fill-box; transform-origin: center; animation: trail-next-pulse 1.4s ease-in-out infinite;}
 @keyframes trail-next-pulse {50% {transform: scale(1.12);}}
 @media (prefers-reduced-motion: reduce) {.trail-next {animation: none;}}
+/* Dream wardrobe: fixed large shelves avoid nested scrolling on an iPad. */
+.companion-links{grid-template-columns:repeat(4,minmax(0,1fr));max-width:420px;}
+.companion-dress{grid-template-columns:minmax(230px,.95fr) minmax(360px,1.5fr) minmax(180px,.65fr);background:#ede1e7;gap:16px;align-items:stretch;padding:20px;}
+.dressing-mirror{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;background:radial-gradient(ellipse at 45% 30%,#fff9e9,#e3d8e4);border:7px solid #c3a1ae;border-radius:45% 45% 25px 25px;box-shadow:inset 0 0 0 4px #fff0da;padding:18px 10px 12px;}
+.dressing-mirror>[data-pose]{background:transparent;border:0;padding:0;width:100%;max-width:300px;touch-action:manipulation;}
+.companion-dress .companion-rabbit{width:100%;max-width:300px;aspect-ratio:260/290;}
+.wardrobe-browser{display:grid;grid-template-rows:74px minmax(180px,1fr) 58px;gap:12px;min-width:0;}
+.wardrobe-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.wardrobe-tabs button{border:2px solid #bea1b2;border-radius:17px;background:#fff4e5;color:#745d78;min-height:64px;padding:4px;font-size:25px;}
+.wardrobe-tabs svg{display:block;width:55px;height:36px;margin:auto;}
+.wardrobe-tabs span{display:block;font-size:14px;}
+.wardrobe-tabs [aria-pressed=true]{background:#dec9e1;border:3px solid #8e739a;}
+.outfit-rack{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;align-self:stretch;}
+.outfit-swatch{background:#fff8eb;border-color:#c7a7b2;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:112px;padding:8px;}
+.outfit-swatch svg{width:100%;height:clamp(65px,12vh,110px);max-width:130px;}
+.outfit-swatch strong{font-size:clamp(12px,1.25vw,16px);margin-top:6px;}
+.outfit-swatch[aria-pressed=true]{background:#fae7ed;border-color:#8a6a98;box-shadow:0 0 0 3px #fff9d9;}
+.outfit-owned{width:25px;height:25px;font-size:19px;top:4px;right:4px;}
+.wardrobe-pages{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#806b86;}
+.wardrobe-pages button{min-width:58px;min-height:54px;border:2px solid #bea1b2;border-radius:16px;background:#fff3dc;color:#7d6486;font-size:26px;padding:5px 10px;}
+.wardrobe-pages button:disabled{opacity:.35;}
+.wardrobe-pages [data-bare]{display:flex;align-items:center;gap:4px;font-size:14px;}
+.wardrobe-pages [data-bare] svg{width:30px;height:30px;}
+.outfit-action{border-color:#c2a2b5;align-content:center;padding:8px;gap:14px;min-width:0;}
+.outfit-action [data-keep-outfit]{display:flex;align-items:center;flex-direction:column;background:#f0cf93;min-height:120px;font-size:17px;}
+.outfit-action [data-keep-outfit]>svg{width:88px;height:66px;margin:0 0 7px;}
+.outfit-action [data-keep-outfit] span svg{width:22px;height:26px;margin:2px 0;}
+.food-reserve,.spending-basket{display:flex;align-items:center;flex-wrap:wrap;background:#fff4df;border-radius:16px;padding:10px;gap:3px;font-size:24px;}
+.food-reserve{background:#e3e7d7;border:2px solid #abb79e;}
+.food-reserve small,.spending-basket small{display:block;flex-basis:100%;font-size:14px;}
+.wear-slots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;min-height:46px;}
+.wear-slots button{position:relative;background:#fff5df;border:2px solid #c4a7b5;border-radius:12px;width:46px;height:46px;padding:5px;}
+.wear-slots svg{width:100%;height:100%;}
+.wear-slots span{position:absolute;right:0;top:-7px;background:#9a7e9c;color:#fff9e8;border-radius:50%;width:17px;font-size:17px;line-height:17px;}
+.mirror-caption{font-size:14px;min-height:32px;text-align:center;margin-top:10px;}
+.empty-wardrobe{grid-column:1/-1;align-self:center;text-align:center;}
+.bubble-garden{position:relative;overflow:hidden;border-radius:30px;background:radial-gradient(ellipse at 30% 10%,#fcf6e0,#d6e6dc 55%,#b5cfbf);min-height:300px;touch-action:none;}
+.bubble-garden:before{content:'';position:absolute;left:-10%;right:-10%;bottom:-20%;height:50%;border-radius:50%;background:#b9cba1;}
+.bubble-garden .companion-rabbit{position:absolute;left:46%;bottom:8%;width:clamp(170px,24vw,280px);height:auto;aspect-ratio:260/290;pointer-events:none;}
+.bubble-field{position:absolute;inset:0;pointer-events:none;}
+.soap-bubble{position:absolute;border-radius:50%;border:3px solid #abc8d7;box-shadow:inset -7px -6px 8px #e4bdda99,inset 6px 5px 6px #fffbe9cc,0 0 0 3px #effaf244;background:radial-gradient(circle at 32% 24%,#fffef1 0 7%,#d9eae766 13%,#b0d6df44 65%);padding:0;pointer-events:auto;animation:soap-float 6.5s linear forwards;z-index:2;touch-action:none;}
+@keyframes soap-float{from{translate:-50% -50%;}to{translate:calc(-50% + var(--drift)) calc(-50% - var(--float));}}
+.soap-bubble.popped{animation:soap-pop .24s ease-out forwards;pointer-events:none;}
+@keyframes soap-pop{to{scale:1.4;opacity:0;}}
+[data-wand]{position:absolute;left:12%;bottom:10%;width:100px;height:130px;padding:8px;border:3px solid #af95b8;border-radius:30px;background:#fff3da;z-index:3;touch-action:none;}
+[data-wand] svg{width:100%;height:100%;pointer-events:none;}
+[data-wand].wand-held{background:#fff6df77;}
+.wand-hand{position:absolute;right:-10px;bottom:-3px;font-size:40px;color:#ac87a7;animation:wand-demo 2s ease-in-out infinite;pointer-events:none;}
+.waving .wand-hand{display:none;}
+@keyframes wand-demo{50%{translate:30px -15px;rotate:15deg;}}
+.bubble-shop{position:absolute;right:18px;top:18px;background:#fff4dfdb;border-radius:22px;padding:12px;max-width:260px;color:#74627c;z-index:4;}
+.bubble-shop button{border:2px solid #b59bb7;border-radius:16px;padding:12px;background:#f2d5a3;min-height:58px;color:#65516f;}
+.bubble-shop svg{width:23px;height:28px;vertical-align:middle;}
+.bubble-shop p{font-size:14px;margin:9px 0 0;}
+@media(max-height:730px){.companion-dress{padding:12px;gap:12px;}.wardrobe-browser{grid-template-rows:66px minmax(180px,1fr) 54px;gap:8px;}.dressing-mirror{padding:10px 6px;}.dressing-mirror>[data-pose]{max-width:235px;}.outfit-swatch{min-height:95px;}.outfit-swatch svg{height:70px;}.outfit-action{gap:9px;}.mirror-caption{font-size:12px;}.outfit-action [data-keep-outfit]{min-height:110px;}}
+@media(prefers-reduced-motion:reduce){.wand-hand{animation:none;}.soap-bubble{animation-duration:12s;}}
+.bubble-shapes{position:absolute;left:18px;top:18px;display:flex;gap:9px;z-index:4;}
+.bubble-shapes button{width:62px;height:62px;border:2px solid #af99b8;border-radius:19px;background:#fff6e4;color:#aa7fa5;font-size:35px;}
+.bubble-shapes [aria-pressed=true]{border:4px solid #9273a6;background:#eddfef;}
+.bubble-shapes .trial-shape:after{content:'♧';display:block;font-size:13px;position:absolute;bottom:1px;right:3px;}
+.bubble-shapes button{position:relative;}
+.soap-bubble[data-shape=heart]{border-radius:40% 40% 20% 40%;rotate:-45deg;background:radial-gradient(circle at 30% 30%,#fff9ef,#e9b9d088);}
+.soap-bubble[data-shape=flower]{border-radius:30%;border-style:dotted;border-width:7px;background:radial-gradient(circle,#fff5c9aa,#d4b4da66);}
+.soap-bubble[data-shape=star]{border-radius:12%;rotate:45deg;background:radial-gradient(circle,#fff8da,#d7c0e388);}
+.soap-bubble:not([data-shape=round]){border:0;border-radius:0;background:none;box-shadow:none;rotate:0deg;}
+.soap-bubble svg{display:block;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 4px #fff7e9);}
+.wear-slots{gap:9px;}
+.wear-slots button{width:50px;height:50px;}
+.wear-slots span{right:-5px;top:-9px;width:28px;height:28px;line-height:28px;font-size:24px;background:#987a97;pointer-events:none;}
+.mirror-caption{display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap;}
+.try-on-chip{display:flex;align-items:center;gap:4px;border:2px dashed #ab87a6;border-radius:12px;padding:2px 6px;background:#fff3de;}
+.try-on-chip svg{width:36px;height:27px;}
+.try-on-chip b{font-size:12px;}
+.reserve-limited .food-reserve,.reserve-limited .spending-basket{outline:3px dashed #b09a77;outline-offset:2px;}
+.bubble-shop button{display:flex;align-items:center;gap:8px;}
+.bubble-shop button>svg{width:55px;height:62px;}
+.bubble-shop button>span{font-size:16px;line-height:1.5;}
+.bubble-shapes .trial-shape:after{content:'♧';background:#fff0d6;border-radius:50%;width:22px;height:22px;line-height:22px;font-size:19px;bottom:-5px;right:-5px;border:1px dashed #ae8aaa;}
+.wear-slots span{width:22px;height:22px;line-height:22px;font-size:20px;right:-8px;top:-8px;}
+.wear-slots .temporarily-stored{opacity:.42;border-style:dashed;filter:grayscale(.8);}
+.try-on-chip{min-width:110px;min-height:46px;color:#8c7194;}
+.try-on-chip svg:first-child{width:30px;height:30px;}
+.try-on-chip span{font-size:26px;}
+.mirror-caption>svg{width:30px;height:30px;}
+.bubble-shapes .trial-shape:after{display:none;}
+.bubble-trial-badge{position:absolute;right:-7px;top:-9px;width:28px;height:30px;border:2px dashed #ad8daf;border-radius:9px;background:#fff3de;}
+.bubble-trial-badge svg{display:block;width:24px;height:26px;}
+.bubble-wallet{display:flex;gap:8px;justify-content:space-between;margin-top:8px;font-size:16px;}
+.bubble-wallet span{display:flex;align-items:center;gap:2px;border-radius:10px;padding:3px;background:#e3e7d7;}
+.bubble-wallet span+span{background:#f2dfb8;}
+.bubble-wallet svg{width:23px;height:24px;}
+.outfit-action [data-keep-outfit][hidden],.bubble-wallet[hidden]{display:none;}
+[data-keep-outfit],.bubble-shop button{position:relative;}
+.budget-lock{position:absolute;right:7px;top:5px;font-size:22px;line-height:30px;font-style:normal;background:#fff2d9;border-radius:9px;min-width:30px;pointer-events:none;}

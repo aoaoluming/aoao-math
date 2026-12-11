@@ -1,0 +1,11 @@
+本轮新画面复评（有效首评后的第一轮修改）。只读取这些SVG视觉快照，不读任何代码、CSS、测试或技术报告：
+D:/work/aoao-math/docs/validation-wardrobe/catalog2/clothes.svg
+D:/work/aoao-math/docs/validation-wardrobe/catalog2/jewelry.svg
+D:/work/aoao-math/docs/validation-wardrobe/catalog2/shoes.svg
+D:/work/aoao-math/docs/validation-wardrobe/round2/1024-mixed-owned.svg
+D:/work/aoao-math/docs/validation-wardrobe/round2/1024-heart-wave.svg
+D:/work/aoao-math/docs/validation-wardrobe/round2/1024-save-error.svg
+D:/work/aoao-math/docs/validation-wardrobe/round2/1180-entry.svg
+这些画面由本轮真实触摸过程重采，SVG省略渐变阴影。已重画七套衣服的袖管，只露手爪；鞋型增加芭蕾丝带、玛丽珍扣袢、高帮彩虹、格纹乐福、露趾凉鞋、南瓜和贝壳外形；草莓重新画果身籽和小叶；耳夹移到长耳。泡泡棒头随心/花/星变化，购买键带玩具图。增加未买试穿实物标记、放大槽叉号。请核实而非相信说明。
+上轮两处说明纠正：小槽整个按钮原本46x46都可脱下，不是只有17x17叉号可点；现整槽50x50叉号28x28。save-error深红条是合成存档失败后的应急提示，不是萝卜不足。缺粮另有饭碗/零花篮图示；不要以错误画面推断。
+最多5个具体问题，优先发现实际剩余的美观、穿戴贴合、款式区别、孩子无字操作。每项优先级/新画面证据/孩子吐槽/改法/验证。明确上轮哪些解决、哪些未解决。声音/手感/兴趣仍待观察。先确认实际读取，不能读图直接说。

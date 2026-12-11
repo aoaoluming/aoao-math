@@ -53,7 +53,9 @@ with sync_playwright() as p:
   assert page.locator('[data-keep-outfit][data-wearing]').is_disabled()
   for id in ('bare','sky'):
    page.locator(f'[data-outfit="{id}"]').tap()
-   page.locator('[data-keep-outfit]').tap();page.wait_for_timeout(180)
+
+   if id!='bare':page.locator('[data-keep-outfit]').tap()
+   page.wait_for_timeout(180)
   s=state();assert s['pet']['outfit']=='sky' and s['balance']==5 and len([e for e in s['ledger'] if e.get('kind')=='outfit'])==1
   screenshot('wardrobe')
   back()

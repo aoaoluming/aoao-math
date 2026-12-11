@@ -189,7 +189,7 @@ function render() {
   if (view === "companion")
     destroyCompanion = mountCompanion(app, companionMode, state, {save:persist,savePurchase:persistCompanionPurchase,log:event});
   if (view === "home") {
-    dressRabbit(app.querySelector(".rabbit-button svg"), state.pet.outfit);
+    dressRabbit(app.querySelector(".rabbit-button svg"), state.pet);
     petLife = mountPet(app.querySelector(".pet-stage"), {
       onFeed: () => act("feed"),
       canFeed: () => !busy,
@@ -608,7 +608,7 @@ async function act(a) {
   sound.unlock();
   if (busy) return;
   if (a === "home") return goHome();
-  if (["pet-walk", "pet-clothes", "pet-music"].includes(a)) {
+  if (["pet-walk", "pet-clothes", "pet-music", "pet-bubbles"].includes(a)) {
     companionMode = a.slice(4);
     return transition("companion");
   }
