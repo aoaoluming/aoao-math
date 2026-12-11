@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "profileId": "cdd5ebae-19be-4beb-9941-8227cc9a1b5c",
+  "createdAt": "2026-12-11T04:38:16.681Z",
+  "balance": 54,
+  "pet": {
+    "day": "2026-12-11",
+    "fed": 0,
+    "weak": false,
+    "boarding": false
+  },
+  "runs": {},
+  "active": null,
+  "completed": {},
+  "events": [],
+  "ledger": [
+    {
+      "id": "welcome",
+      "amount": 3,
+      "reason": "领养礼物",
+      "at": "2026-12-11T04:38:16.681Z"
+    },
+    {
+      "id": "fd183cbc-8bec-4ad4-81f3-e413afb2b10e",
+      "amount": -6,
+      "kind": "activity",
+      "reason": "请朋友吃晚饭",
+      "at": "2026-12-11T04:38:16.682Z",
+      "economyVersion": 3
+    }
+  ],
+  "muted": false,
+  "party": {
+    "id": "fd183cbc-8bec-4ad4-81f3-e413afb2b10e",
+    "kind": "dinner",
+    "version": 2,
+    "cost": 6,
+    "served": [
+      0,
+      0,
+      0
+    ],
+    "finished": false,
+    "play": {
+      "version": 1,
+      "phase": "stir",
+      "stirred": 155,
+      "fruit": [],
+      "out": [],
+      "bowls": [
+        false,
+        false,
+        false
+      ],
+      "icing": [],
+      "creamColor": 0,
+      "giftOpen": false,
+      "gifts": [
+        null,
+        null,
+        null
+      ]
+    }
+  }
+}

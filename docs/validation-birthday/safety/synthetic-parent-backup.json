@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "profileId": "876f92bf-86ca-4c2d-983e-da75607bb75d",
+  "createdAt": "2026-12-11T04:38:18.789Z",
+  "balance": 42,
+  "pet": {
+    "day": "2026-12-11",
+    "fed": 0,
+    "weak": false,
+    "boarding": false,
+    "wardrobe": [
+      "sky"
+    ],
+    "outfit": "sky"
+  },
+  "runs": {},
+  "active": null,
+  "completed": {},
+  "events": [
+    {
+      "id": "0430b3eb-d2fc-4e5a-8d16-4643c882f89f",
+      "type": "party_resumed",
+      "at": "2026-12-11T04:38:19.317Z",
+      "sessionId": "9fdb3b4c-74f0-41c4-9788-79e25100f373",
+      "runId": null,
+      "level": null,
+      "questionIndex": null,
+      "activity": "birthday",
+      "partyId": "7224f512-9a25-4d37-a4c4-f4bff7f44af6"
+    }
+  ],
+  "ledger": [
+    {
+      "id": "welcome",
+      "amount": 3,
+      "reason": "领养礼物",
+      "at": "2026-12-11T04:38:18.789Z"
+    },
+    {
+      "id": "7224f512-9a25-4d37-a4c4-f4bff7f44af6",
+      "amount": -12,
+      "kind": "activity",
+      "reason": "月亮生日会",
+      "at": "2026-12-11T04:38:18.789Z",
+      "economyVersion": 3
+    },
+    {
+      "id": "45a496e6-2de9-491f-9bd1-539204d573f9",
+      "amount": -6,
+      "kind": "activity",
+      "reason": "请朋友吃晚饭",
+      "at": "2026-12-11T04:38:18.789Z",
+      "economyVersion": 3
+    }
+  ],
+  "muted": false,
+  "party": {
+    "id": "7224f512-9a25-4d37-a4c4-f4bff7f44af6",
+    "kind": "birthday",
+    "version": 2,
+    "cost": 12,
+    "served": [
+      0,
+      0,
+      0
+    ],
+    "finished": true,
+    "theme": 0,
+    "play": {
+      "version": 1,
+      "phase": "done",
+      "fruit": [
+        {
+          "kind": 1,
+          "x": 480,
+          "y": 330
+        }
+      ],
+      "icing": [],
+      "creamColor": 0,
+      "giftOpen": false,
+      "gifts": [
+        null,
+        null,
+        null
+      ],
+      "out": [
+        0,
+        1,
+        2
+      ],
+      "stirred": 700,
+      "bowls": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "memories": [
+    {
+      "id": "7224f512-9a25-4d37-a4c4-f4bff7f44af6",
+      "kind": "birthday",
+      "at": "2026-12-11T04:38:18.789Z",
+      "fruit": [
+        {
+          "kind": 1,
+          "x": 480,
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "partyShelves": {
+    "dinner": {
+      "id": "45a496e6-2de9-491f-9bd1-539204d573f9",
+      "kind": "dinner",
+      "version": 2,
+      "cost": 6,
+      "served": [
+        0,
+        0,
+        0
+      ],
+      "finished": false,
+      "play": {
+        "version": 1,
+        "phase": "stir",
+        "stirred": 234,
+        "fruit": [],
+        "out": [],
+        "bowls": [
+          false,
+          false,
+          false
+        ],
+        "icing": [],
+        "creamColor": 0,
+        "giftOpen": false,
+        "gifts": [
+          null,
+          null,
+          null
+        ]
+      }
+    }
+  }
+}

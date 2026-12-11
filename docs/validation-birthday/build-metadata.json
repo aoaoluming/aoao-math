@@ -1,0 +1,42 @@
+[
+  {
+    "path": "src/app.js",
+    "sha256": "c7dee03265da34263b9b234309e18de2c3dfc78f5fb44f25951fa41589b4e9a7",
+    "dist_identical": true
+  },
+  {
+    "path": "src/party-model.js",
+    "sha256": "7d5f2d8a8c9d4895ff6a001d295e679e3e0f410fd94f82d90195aa4a657fe950",
+    "dist_identical": true
+  },
+  {
+    "path": "src/party-play.js",
+    "sha256": "82b1332e78932d6533bd12f53a6e190337c5b24ef92bccd0e0bfa3b4b3ce122e",
+    "dist_identical": true
+  },
+  {
+    "path": "src/party-studio-model.js",
+    "sha256": "00a1298559257e989abc0b8fab083e6a5d419a4166eee67af9fb0ece860bc124",
+    "dist_identical": true
+  },
+  {
+    "path": "src/party-studio-art.js",
+    "sha256": "9a8d1b4979ffdb8225f13fc0885ccc5759423b81c810272597ee48c31fe3d0f1",
+    "dist_identical": true
+  },
+  {
+    "path": "src/home-art.js",
+    "sha256": "9b8a310df715a35730256266ce61af870557d8aea9df54b2b85441efe3e6bc04",
+    "dist_identical": true
+  },
+  {
+    "path": "style.css",
+    "sha256": "d4dbaa21a00e998b763b9162b7de58335137a823e25578852693640dd25aa2cb",
+    "dist_identical": true
+  },
+  {
+    "path": "assets/audio/manifest.json",
+    "sha256": "dc6161b609129df68749971b3007af3ab743179fb92f2e964465f92d5db86778",
+    "dist_identical": true
+  }
+]

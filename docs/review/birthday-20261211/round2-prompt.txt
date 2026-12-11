@@ -1,0 +1,3 @@
+第一轮修改后的新触摸画面复评。只读取本轮SVG图像，不读源码/CSS/测试/技术报告。目录 D:/work/aoao-math/docs/validation-birthday/round2-1024/ ：home-entry.svg、first-invite.svg、invite-while-dinner.svg、decorate-entry.svg、cream-held.svg、ribbon-held.svg、gift-open.svg、three-gifts.svg、birthday-restored.svg。
+非技术说明：生日入口首次只确认生日，单卡且右上56px叉可退出；已付直接免费续玩。首页两入口等高，与下方日常按钮拉开间隔。奶油白色花改蓝灰对比底、颜色花放大；水果盘内热区留缝、工具与果盘分开；拿起奶油袋原位变淡。拉丝带时先保持盒盖贴合，丝带连着盒盖，放手后开盖，拉环改金色，拖动限制在盒子旁不穿蛋糕。三件礼物展开到更宽间距、轻弧形，各自能送人/换回。奶油/蜡烛/礼物的持续手感仍非静态可证明。请核实实际新图，不要只相信说明。
+请逐项确认上轮五项解决情况，再最多5个具体剩余问题：优先级、画面证据、孩子吐槽、改法、验证。保持四岁不识字iPad视角，不要为凑问题制造无关细节。声音与兴趣待真实观察。SVG省略渐变/CSS动画，主开发者同时看PNG。

@@ -1,0 +1,9 @@
+本轮新任务：家长反馈“月团团生日会怎么没了，装饰蛋糕、吹蜡烛那个小孩挺喜欢，再增加玩法”。你是gemini-4-neon，从四岁不识字、会数数、iPad横屏孩子视角讨论。只读取以下本轮新采集的SVG画面/新分镜，不读代码、CSS、测试或其他技术分析，不委派：
+D:/work/aoao-math/docs/review/birthday-20261211/storyboard.svg
+D:/work/aoao-math/docs/validation-birthday/discovery/1024-home.svg
+D:/work/aoao-math/docs/validation-birthday/discovery/1024-party-hub.svg
+D:/work/aoao-math/docs/validation-birthday/before/birthday-decorated.svg
+D:/work/aoao-math/docs/validation-birthday/before/birthday-candles.svg
+实际试玩：原生日会仍能装饰、划灭三根蜡烛和免费重玩；首页入口叫“兔子朋友来做客”，画成房屋，若已有未完晚饭会直接继续晚饭，难找到生日。
+拟改：独立明显蛋糕入口；生日与晚饭可各自继续、进度不丢；保留现有水果/蜡烛/合影，增加拖奶油袋画奶油（三色）、海绵擦掉重画、四种水果可拖回；吹完可拉开礼物丝带，打开后把球/风车/小熊拖给兔子，拿回盒中并免费换礼物。装饰与吹蜡烛仍是核心，不强制做新动作才能吹，不加数学答题/等待/麦克风权限；同场免费玩，首次邀请仍12根并保护口粮。
+这是实现前设计讨论。先确认能读取画面，最多5个具体问题，含优先级、画面证据、孩子吐槽、改法、验证方法；筛掉无趣或负担过多的设计，建议优先实现哪些细节。静态不能确认的声音、手感、真实兴趣标待观察。PNG网关曾不可见，这次只提供可读取的矢量画面，不要臆造没看见的物件。

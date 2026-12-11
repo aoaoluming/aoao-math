@@ -1,0 +1,20 @@
+[
+  {
+    "artifact": "dist",
+    "directBirthday": true,
+    "singleInviteAndLock": true,
+    "creamTouch": true,
+    "fourFruits": true,
+    "candlesAndGiftTouch": true,
+    "errors": []
+  },
+  {
+    "artifact": "release",
+    "directBirthday": true,
+    "singleInviteAndLock": true,
+    "creamTouch": true,
+    "fourFruits": true,
+    "candlesAndGiftTouch": true,
+    "errors": []
+  }
+]

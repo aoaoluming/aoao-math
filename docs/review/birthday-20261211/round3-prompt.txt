@@ -1,0 +1,10 @@
+第二轮修改后第三批新图复评。只读以下SVG画面，不读源码/CSS/测试/技术报告：
+D:/work/aoao-math/docs/validation-birthday/round3-1024/first-invite.svg
+D:/work/aoao-math/docs/validation-birthday/round3-1024/invite-while-dinner.svg
+D:/work/aoao-math/docs/validation-birthday/round3-1024/done-gift-closed.svg
+D:/work/aoao-math/docs/validation-birthday/round3-1024/ribbon-held.svg
+D:/work/aoao-math/docs/validation-birthday/round3-1024/three-gifts.svg
+D:/work/aoao-math/docs/validation-birthday/round3-1180/decorated.svg
+D:/work/aoao-math/docs/validation-birthday/safety-final/album-new-and-old.svg
+本轮实际改动：丝带箭头向外朝右，拖动即隐藏箭头与示范；左右拉开均可（上一轮向左实际上也能打开，并非推不动），主要示范改与箭头一致。胡萝卜不足的卡片角上加独立明显锁；原实际PNG里整卡内容本来统一0.6透明，上一轮SVG导出遗漏父级透明度，现导出已补上，不能把旧导出误差当产品故障。已付可免费直接续玩。聚会相册现在按蛋糕作品缩略图可选回旧作品和未完的新作品，画奶油/水果/吹蜡烛/拆送礼物流程保留，未要求先拍照才保存作品。
+请核实上轮两处剩余问题是否解决，观察新图是否有明显遮挡或误导；最多5个问题，不为凑数扩展无关美术细节。可以结束本轮静态视觉迭代就明确说明。静态图不能证明iPad实际手感、声音与真实儿童持续兴趣，继续标待观察。确认读图后再判断。

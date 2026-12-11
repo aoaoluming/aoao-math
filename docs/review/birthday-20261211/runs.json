@@ -1,0 +1,273 @@
+[
+  {
+    "status": "completed",
+    "started_at": "2026-12-11T04:22:28.366970+00:00",
+    "wall_seconds": 127.956,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "d452886e-5c72-407c-916d-43cac92ea668",
+    "session_id": "d452886e-5c72-407c-916d-43cac92ea668",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "a951278505381006166733729415a9a126a6b12d4eaba6d90f92489e8410c45e",
+    "result_subtype": "success",
+    "invalid_event_lines": 0,
+    "role": "Neon visual",
+    "label": "design",
+    "effective_review": true,
+    "reported_usage_models": [
+      "gemini-4-neon"
+    ],
+    "read_materials": [
+      "D:/work/aoao-math/docs/review/birthday-20261211/storyboard.svg",
+      "D:/work/aoao-math/docs/validation-birthday/before/birthday-candles.svg",
+      "D:/work/aoao-math/docs/validation-birthday/before/birthday-decorated.svg",
+      "D:/work/aoao-math/docs/validation-birthday/discovery/1024-home.svg",
+      "D:/work/aoao-math/docs/validation-birthday/discovery/1024-party-hub.svg"
+    ],
+    "source": "D:\\work\\aoao-math-review-runs\\birthday-20261211\\20261211-122228-3d4e5dddb596",
+    "report": "design.md"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-11T04:35:24.276624+00:00",
+    "wall_seconds": 205.188,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "d452886e-5c72-407c-916d-43cac92ea668",
+    "session_id": "d452886e-5c72-407c-916d-43cac92ea668",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "9e715ea2755a2e2bf8e7794272dbfffc2e552948ca28665a9a5872d3d6c90104",
+    "result_subtype": "success",
+    "invalid_event_lines": 0,
+    "role": "Neon visual",
+    "label": "visual-round1",
+    "effective_review": true,
+    "reported_usage_models": [
+      "gemini-4-neon"
+    ],
+    "read_materials": [
+      "D:/work/aoao-math/docs/validation-birthday/round1-1024/birthday-restored.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round1-1024/candles.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round1-1024/cream-held.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round1-1024/decorate-entry.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round1-1024/decorated.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round1-1024/done-gift-closed.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round1-1024/first-invite.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round1-1024/gift-open.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round1-1024/gift-to-rabbit.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round1-1024/home-entry.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round1-1024/invite-while-dinner.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round1-1024/ribbon-held.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round1-1024/three-gifts.svg"
+    ],
+    "source": "D:\\work\\aoao-math-review-runs\\birthday-20261211\\20261211-123524-583490a48c14",
+    "report": "visual-round1.md"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-11T04:42:58.691082+00:00",
+    "wall_seconds": 155.474,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "d452886e-5c72-407c-916d-43cac92ea668",
+    "session_id": "d452886e-5c72-407c-916d-43cac92ea668",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "76c96c290f54ba66078bcbec0f550782bee62ff9aa6c3e9375d5917ae68d1499",
+    "result_subtype": "success",
+    "invalid_event_lines": 0,
+    "role": "Neon visual",
+    "label": "visual-round2",
+    "effective_review": true,
+    "reported_usage_models": [
+      "gemini-4-neon"
+    ],
+    "read_materials": [
+      "D:/work/aoao-math/docs/validation-birthday/round2-1024/birthday-restored.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round2-1024/cream-held.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round2-1024/decorate-entry.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round2-1024/first-invite.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round2-1024/gift-open.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round2-1024/home-entry.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round2-1024/invite-while-dinner.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round2-1024/ribbon-held.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round2-1024/three-gifts.svg"
+    ],
+    "source": "D:\\work\\aoao-math-review-runs\\birthday-20261211\\20261211-124258-93e05842acfb",
+    "report": "visual-round2.md"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-11T04:53:01.999714+00:00",
+    "wall_seconds": 48.938,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "d452886e-5c72-407c-916d-43cac92ea668",
+    "session_id": "d452886e-5c72-407c-916d-43cac92ea668",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "c07b34da2a2c58b46816419c1ee3aeec161317f3221946aab88723b4a40b9303",
+    "result_subtype": "success",
+    "invalid_event_lines": 0,
+    "role": "Neon visual",
+    "label": "visual-round3",
+    "effective_review": true,
+    "reported_usage_models": [
+      "gemini-4-neon"
+    ],
+    "read_materials": [
+      "D:/work/aoao-math/docs/validation-birthday/round3-1024/done-gift-closed.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round3-1024/first-invite.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round3-1024/invite-while-dinner.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round3-1024/ribbon-held.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round3-1024/three-gifts.svg",
+      "D:/work/aoao-math/docs/validation-birthday/round3-1180/decorated.svg",
+      "D:/work/aoao-math/docs/validation-birthday/safety-final/album-new-and-old.svg"
+    ],
+    "source": "D:\\work\\aoao-math-review-runs\\birthday-20261211\\20261211-125301-051d8ef97ea3",
+    "report": "visual-round3.md"
+  },
+  {
+    "status": "timed_out",
+    "started_at": "2026-12-11T04:35:37.739993+00:00",
+    "wall_seconds": 480.264,
+    "exit_code": 1,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "e322c8e0-ef66-4984-8e1b-9c881c01ee46",
+    "session_id": "e322c8e0-ef66-4984-8e1b-9c881c01ee46",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "ff78b7b680323185275bbd0224e2f430d869868c2b9a44e013706586549fd2d5",
+    "result_subtype": null,
+    "invalid_event_lines": 0,
+    "role": "Claude technical",
+    "label": "technical-1",
+    "effective_review": false,
+    "reported_usage_models": [],
+    "read_materials": [
+      "D:\\work\\aoao-math\\scripts\\test-birthday-studio-touch.py",
+      "D:\\work\\aoao-math\\src\\app.js",
+      "D:\\work\\aoao-math\\src\\party-model.js",
+      "D:\\work\\aoao-math\\src\\party-play.js",
+      "D:\\work\\aoao-math\\src\\party-studio-art.js",
+      "D:\\work\\aoao-math\\src\\party-studio-model.js",
+      "D:\\work\\aoao-math\\tests\\party-studio.test.mjs"
+    ],
+    "source": "D:\\work\\aoao-math-review-runs\\birthday-20261211-technical\\20261211-123537-3594401b3c04",
+    "report": null
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-11T04:44:37.495707+00:00",
+    "wall_seconds": 127.288,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "e322c8e0-ef66-4984-8e1b-9c881c01ee46",
+    "session_id": "e322c8e0-ef66-4984-8e1b-9c881c01ee46",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "3e086676598c557ff1f2066e106891ce858a7efaeb6ad08d668bd49ebb1ca857",
+    "result_subtype": "success",
+    "invalid_event_lines": 0,
+    "role": "Claude technical",
+    "label": "technical-2",
+    "effective_review": true,
+    "reported_usage_models": [
+      "claude-opus-5"
+    ],
+    "read_materials": [],
+    "source": "D:\\work\\aoao-math-review-runs\\birthday-20261211-technical\\20261211-124437-2b6b15cdcdce",
+    "report": "technical-2.md"
+  },
+  {
+    "status": "timed_out",
+    "started_at": "2026-12-11T04:53:14.887553+00:00",
+    "wall_seconds": 180.347,
+    "exit_code": 1,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "e322c8e0-ef66-4984-8e1b-9c881c01ee46",
+    "session_id": "e322c8e0-ef66-4984-8e1b-9c881c01ee46",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "b30cd94c31e4c5683406ecd70078e6f9ebccac1cc1f561bbd3a9946074c843b6",
+    "result_subtype": null,
+    "invalid_event_lines": 0,
+    "role": "Claude technical",
+    "label": "technical-3",
+    "effective_review": false,
+    "reported_usage_models": [],
+    "read_materials": [
+      "D:\\work\\aoao-math\\src\\app.js",
+      "D:\\work\\aoao-math\\src\\party-model.js",
+      "D:\\work\\aoao-math\\src\\party-play.js",
+      "D:\\work\\aoao-math\\src\\party-studio-model.js"
+    ],
+    "source": "D:\\work\\aoao-math-review-runs\\birthday-20261211-technical\\20261211-125314-978c1f1f2d52",
+    "report": null
+  }
+]

@@ -5556,3 +5556,46 @@ canvas:focus-visible {
 .outfit-action [data-keep-outfit][hidden],.bubble-wallet[hidden]{display:none;}
 [data-keep-outfit],.bubble-shop button{position:relative;}
 .budget-lock{position:absolute;right:7px;top:5px;font-size:22px;line-height:30px;font-style:normal;background:#fff2d9;border-radius:9px;min-width:30px;pointer-events:none;}
+.home-party-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:370px;margin:5px auto;}
+.home .home-party-links button{display:flex;align-items:center;justify-content:center;gap:7px;border:2px solid #c6a5bc;border-radius:19px;min-height:67px;padding:4px 8px;margin:0;background:#e8dac9;color:#665575;font-size:17px;}
+.home .home-party-links .birthday-link{background:#f1d2c6;border-color:#d5a7bd;box-shadow:0 3px #b28d9e;}
+.home .home-party-links svg{width:68px;height:54px;flex-shrink:0;}
+.party-choice{display:flex;flex-direction:column;gap:8px;}
+.party-choice .activity-card{width:100%;height:100%;}
+.party-choice .activity-card>svg{display:block;width:125px;height:88px;margin:auto;}
+.party-options .activity-card span{font-size:15px;}
+.party-options .new-party{font-size:14px;min-height:44px;padding:8px;}
+.party-hand.cream{animation:party-cream-demo 2.6s infinite;}
+.party-hand.ribbon{animation:party-ribbon-demo 2.6s infinite;}
+.party-hand.give{animation:party-give-demo 2.6s infinite;}
+@keyframes party-cream-demo{0%,20%{translate:0 0;opacity:0}35%{opacity:1}80%{translate:400px 135px;opacity:1}100%{translate:400px 135px;opacity:0}}
+@keyframes party-ribbon-demo{0%,20%{translate:0 0;opacity:0}35%{opacity:1}80%{translate:65px 0;opacity:1}100%{translate:65px 0;opacity:0}}
+@keyframes party-give-demo{0%,20%{translate:0 0;opacity:0}35%{opacity:1}80%{translate:350px -225px;opacity:1}100%{translate:350px -225px;opacity:0}}
+.rabbit-party-board [data-gift],.rabbit-party-board [data-cream-color]{cursor:grab;}
+.rabbit-party-board .party-icing{pointer-events:none;}
+.party-play-footer{flex-wrap:nowrap;}
+@media(max-height:700px){.home .home-party-links{margin:3px auto;}.home .home-party-links button{min-height:61px;font-size:15px;}.home .home-party-links svg{width:59px;height:49px;}}
+@media(prefers-reduced-motion:reduce){.party-hand.cream,.party-hand.ribbon,.party-hand.give{animation:none;}}
+.gift-inviting .living-rabbit{filter:drop-shadow(0 0 10px #fff0b6);}
+.party-menu-modal{max-width:740px;padding:20px;}
+.party-menu-modal h2{margin:0 0 8px;}
+.party-menu-modal p{font-size:15px;line-height:1.5;margin:8px 0;}
+.party-menu-modal .memory-gallery{margin:8px 0;max-height:105px;}
+.party-menu-modal .memory-rabbits{height:48px;}
+.party-menu-modal .memory-rabbits .sprite{height:44px;width:31px;}
+.party-menu-modal .memory-photo{min-width:135px;padding:4px;}
+.party-menu-modal .memory-photo b{margin:3px;font-size:11px;}
+.home .pet-controls .home-party-links{margin:4px auto 14px;align-items:stretch;}
+.home .pet-controls .home-party-links button{height:69px;min-height:69px;margin:0;align-self:stretch;}
+.party-menu-modal{position:relative;}
+.party-menu-modal h2{padding-right:60px;}
+.party-menu-modal .party-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.party-menu-modal.birthday-invite .party-options{grid-template-columns:1fr;}
+.party-modal-close{position:absolute;right:10px;top:10px;width:56px;height:56px;border-radius:17px;background:#e8d9df;color:#80647e;font-size:39px;line-height:48px;border:2px solid #b69aaf;}
+@keyframes party-ribbon-demo{0%,20%{translate:0 0;opacity:0}35%{opacity:1}80%{translate:-65px 0;opacity:1}100%{translate:-65px 0;opacity:0}}
+@keyframes party-give-demo{0%,20%{translate:0 0;opacity:0}35%{opacity:1}80%{translate:var(--gift-dx) var(--gift-dy);opacity:1}100%{translate:var(--gift-dx) var(--gift-dy);opacity:0}}
+.party-choice{position:relative;}
+.party-lock{position:absolute;right:16px;top:16px;display:grid;place-items:center;min-width:52px;min-height:52px;border:2px dashed #ad8b9d;border-radius:17px;background:#fff0d4;font-size:31px;pointer-events:none;}
+@keyframes party-ribbon-demo{0%,20%{translate:0 0;opacity:0}35%{opacity:1}80%{translate:30px 0;opacity:1}100%{translate:30px 0;opacity:0}}
+.memory-gallery button.memory-photo{flex-shrink:0;cursor:pointer;color:#725d76;}
+.party-menu-modal .memory-rabbits>svg{height:100%;width:100%;max-width:130px;display:block;}

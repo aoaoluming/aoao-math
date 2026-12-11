@@ -1,0 +1,4 @@
+本轮实装首评：请只读本轮新触摸SVG画面（不是源代码或CSS），均在 D:/work/aoao-math/docs/validation-birthday/round1-1024/：
+home-entry.svg、first-invite.svg、invite-while-dinner.svg、decorate-entry.svg、cream-held.svg、decorated.svg、candles.svg、done-gift-closed.svg、ribbon-held.svg、gift-open.svg、gift-to-rabbit.svg、three-gifts.svg、birthday-restored.svg。
+实际非技术操作：独立蜡烛蛋糕生日入口；原有另一场晚饭不会挡住生日，也不会丢进度。初次明确邀请12根，已付生日直接免费接着玩。三个奶油颜色选择，点蛋糕挤花或抓袋子拖画；海绵擦掉重画；四水果可拖回；铃铛和原三根蜡烛保留。吹完仍同桌出现礼盒，横拉丝带打开，球/风车/小熊各可拖给兔子，换新物旧物回盒，也能直接拿回。可免费重新包装、拍照、再吹和回装饰。月团团居中戴生日纸帽，朋友有不同颜色领结，原03关首页图改气球点心以区分两个蛋糕。
+先核实新图是否真正可读，最多5个具体问题，包含优先级/精确画面/孩子吐槽/改法/验证。重点看四岁不识字孩子第一下发现、物件贴合、手指遮挡、工具与礼物能否认出、自由重复是否顺畅；不要认为通关脚本能证明孩子喜欢。静态不能确认的声音/手感/兴趣标待观察。SVG省略渐变和CSS动画，PNG由主开发者同时核对，不能因为导出未体现动画就断言产品不动。不要读源码/测试/技术审查，不委派。

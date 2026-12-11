@@ -1,0 +1,19 @@
+{
+  "viewport": [
+    1180,
+    820
+  ],
+  "touch": "Chromium CDP",
+  "paidOnce": 12,
+  "balance": 42,
+  "ledger": 3,
+  "memories": 1,
+  "separateDinnerProgress": 155,
+  "creamPaintEraseCancelRestore": true,
+  "fourFruits": true,
+  "candlesTapCancelAndSwipe": true,
+  "giftUnwrapSwapReturnRestore": true,
+  "freeReplay": true,
+  "noMathAttempts": true,
+  "errors": []
+}

@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "profileId": "d358274e-f064-4288-9793-010cea8829bc",
+  "createdAt": "2026-12-11T04:52:32.705Z",
+  "balance": 42,
+  "pet": {
+    "day": "2026-12-11",
+    "fed": 0,
+    "weak": false,
+    "boarding": false,
+    "wardrobe": [
+      "sky"
+    ],
+    "outfit": "sky"
+  },
+  "runs": {},
+  "active": null,
+  "completed": {},
+  "events": [
+    {
+      "id": "8504d89e-d364-44d0-80f9-e233175332ae",
+      "type": "party_resumed",
+      "at": "2026-12-11T04:52:33.163Z",
+      "sessionId": "1ff1d83c-0c76-48f2-bda2-58a41f68f505",
+      "runId": null,
+      "level": null,
+      "questionIndex": null,
+      "activity": "birthday",
+      "partyId": "eeb3a546-1d91-4188-8148-67b692fef45c"
+    }
+  ],
+  "ledger": [
+    {
+      "id": "welcome",
+      "amount": 3,
+      "reason": "领养礼物",
+      "at": "2026-12-11T04:52:32.705Z"
+    },
+    {
+      "id": "eeb3a546-1d91-4188-8148-67b692fef45c",
+      "amount": -12,
+      "kind": "activity",
+      "reason": "月亮生日会",
+      "at": "2026-12-11T04:52:32.705Z",
+      "economyVersion": 3
+    },
+    {
+      "id": "a552455e-3788-4387-b5a2-609f32221e54",
+      "amount": -6,
+      "kind": "activity",
+      "reason": "请朋友吃晚饭",
+      "at": "2026-12-11T04:52:32.705Z",
+      "economyVersion": 3
+    }
+  ],
+  "muted": false,
+  "party": {
+    "id": "eeb3a546-1d91-4188-8148-67b692fef45c",
+    "kind": "birthday",
+    "version": 2,
+    "cost": 12,
+    "served": [
+      0,
+      0,
+      0
+    ],
+    "finished": true,
+    "play": {
+      "version": 1,
+      "phase": "done",
+      "stirred": 0,
+      "fruit": [
+        {
+          "kind": 1,
+          "x": 480,
+          "y": 330
+        }
+      ],
+      "out": [],
+      "bowls": [
+        false,
+        false,
+        false
+      ],
+      "icing": [],
+      "creamColor": 0,
+      "giftOpen": false,
+      "gifts": [
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "memories": [
+    {
+      "id": "eeb3a546-1d91-4188-8148-67b692fef45c",
+      "kind": "birthday",
+      "at": "2026-12-11T04:52:32.705Z",
+      "partySnapshot": {
+        "id": "eeb3a546-1d91-4188-8148-67b692fef45c",
+        "kind": "birthday",
+        "version": 2,
+        "cost": 12,
+        "served": [
+          0,
+          0,
+          0
+        ],
+        "finished": true,
+        "play": {
+          "version": 1,
+          "phase": "done",
+          "stirred": 0,
+          "fruit": [
+            {
+              "kind": 1,
+              "x": 480,
+              "y": 330
+            }
+          ],
+          "out": [],
+          "bowls": [
+            false,
+            false,
+            false
+          ],
+          "icing": [],
+          "creamColor": 0,
+          "giftOpen": false,
+          "gifts": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "fruit": [
+        {
+          "kind": 1,
+          "x": 480,
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "partyShelves": {
+    "dinner": {
+      "id": "a552455e-3788-4387-b5a2-609f32221e54",
+      "kind": "dinner",
+      "version": 2,
+      "cost": 6,
+      "served": [
+        0,
+        0,
+        0
+      ],
+      "finished": false,
+      "play": {
+        "version": 1,
+        "phase": "stir",
+        "stirred": 234,
+        "fruit": [],
+        "out": [],
+        "bowls": [
+          false,
+          false,
+          false
+        ],
+        "icing": [],
+        "creamColor": 0,
+        "giftOpen": false,
+        "gifts": [
+          null,
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "partyAlbums": {
+    "a552455e-3788-4387-b5a2-609f32221e54": {
+      "id": "a552455e-3788-4387-b5a2-609f32221e54",
+      "kind": "dinner",
+      "version": 2,
+      "cost": 6,
+      "served": [
+        0,
+        0,
+        0
+      ],
+      "finished": false,
+      "play": {
+        "version": 1,
+        "phase": "stir",
+        "stirred": 234,
+        "fruit": [],
+        "out": [],
+        "bowls": [
+          false,
+          false,
+          false
+        ],
+        "icing": [],
+        "creamColor": 0,
+        "giftOpen": false,
+        "gifts": [
+          null,
+          null,
+          null
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "paymentFailureRollback": true,
+  "backgroundDoesNotSaveFailedPurchase": true,
+  "emergencyBackupRolledBack": true,
+  "historicBirthdayRecoveredWithoutNewCharge": true,
+  "wornClothingOnBirthdayRabbit": true,
+  "parentBackupImportPartyShelvesAndLedger": true,
+  "noMathAttempts": true
+}

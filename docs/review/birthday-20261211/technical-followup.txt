@@ -1,0 +1,5 @@
+上一轮在480秒时限内未交有效最终报告，已记录timed_out，不把中间推理当通过。请在同一会话继续，这次只做三个窄检查并尽快交最终结论，不再广泛检索：
+1) 当前src/party-studio-model.js的savedParty/openParty，是否可能重复扣费或覆盖未完成晚饭/已付历史生日；
+2) 当前src/app.js中enterSelectedParty，仅这一个函数，失败后party/partyShelves/partyAlbums/余额/流水/事件回退与persistCompanionPurchase的后台写盘闸是否一致；
+3) src/party-play.js中礼物moveGift调用及取消分支，是否可能重复玩具或产生数学attempt。
+只读相关函数，不读取Neon报告、不委派、不写文件。最多3条能证实的问题；没有就说明“在所读范围未发现”与验证边界，不需要写长分析。代码已更新视觉布局、邀请框单卡和礼物位置，但金融模型未变。请本轮180秒内完成非空最终报告，超时无最终仍记失败。

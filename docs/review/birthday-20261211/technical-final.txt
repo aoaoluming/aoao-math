@@ -1,0 +1,5 @@
+请在同一技术会话定点复核你上一轮3项发现的修复，限定当前相关函数，180秒内给简短最终结论。只读不改文件、不委派，不读Neon材料。
+- src/party-model.js 新rememberParty、completeParty：完成时自动把完整作品快照放进对应memory，之后已完成场次的party_play也更新快照，不要求先拍照。
+- src/party-studio-model.js savedParty/openParty 新可选partyId：读取partyAlbums和memory.partySnapshot，支持按id选旧作品；同kind切换保留另一个未完作品，不删不同id的shelf；未知id不收费。旧照片无giftOpen时按gifts推导盒盖状态。
+- src/app.js enterSelectedParty失败分支移除dialog，回退字段和saving闸保留；partyAlbumEntries及data-party-memory按钮可免费按id选回旧作品，通用“兔子聚会”现在总能打开选择页。
+本地已通过：未拍照完成旧作品→另开生日→未完新作品→相册选旧→再选新，无重复扣款/进度丢失；故障注入的邀请失败回退、隐藏后台无落盘、备份导入；旧礼物照片恢复开盒。请核实代码而非相信测试描述，最多3条确证剩余问题，没有则写范围内未发现；不做大范围搜索。

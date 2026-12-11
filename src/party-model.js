@@ -11,17 +11,27 @@ export function partyPlay(p) {
         (n) => n >= (p.kind === "birthday" ? 4 : 2),
       ),
     };
+  p.play.icing ??= [];
+  p.play.creamColor ??= 0;
+  p.play.giftOpen ??= false;
+  p.play.gifts ??= [null, null, null];
   return p.play;
+}
+export function rememberParty(s) {
+  const p = s.party;
+  if (!p?.finished) return;
+  const m = s.memories?.find((v) => v.id === p.id);
+  if (m) m.partySnapshot = structuredClone(p);
 }
 export function completeParty(s) {
   const p = s.party;
   if (!p) return;
-  p.play.phase = "done";
-  if (p.finished) return;
+  partyPlay(p).phase = "done";
   p.finished = true;
   s.memories ??= [];
   if (!s.memories.some((m) => m.id === p.id))
     s.memories.push({ id: p.id, kind: p.kind, at: new Date().toISOString() });
+  rememberParty(s);
 }
 export function replayParty(p, decorate = false) {
   const d = partyPlay(p);

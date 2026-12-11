@@ -1,0 +1,46 @@
+[
+  {
+    "engine": "webkit",
+    "viewport": [
+      1024,
+      650
+    ],
+    "stages": 3,
+    "homeBirthdayVisible": true,
+    "targets44": true,
+    "noOverflow": true
+  },
+  {
+    "engine": "webkit",
+    "viewport": [
+      1024,
+      768
+    ],
+    "stages": 3,
+    "homeBirthdayVisible": true,
+    "targets44": true,
+    "noOverflow": true
+  },
+  {
+    "engine": "webkit",
+    "viewport": [
+      1180,
+      820
+    ],
+    "stages": 3,
+    "homeBirthdayVisible": true,
+    "targets44": true,
+    "noOverflow": true
+  },
+  {
+    "engine": "webkit",
+    "viewport": [
+      1366,
+      1024
+    ],
+    "stages": 3,
+    "homeBirthdayVisible": true,
+    "targets44": true,
+    "noOverflow": true
+  }
+]

@@ -1,0 +1,2 @@
+独立技术审查，只读不改文件、不委派、不读取真实儿童存档。本轮生日会任务，仓库D:/work/aoao-math。请核查 src/party-studio-model.js、src/party-studio-art.js、src/party-play.js、src/party-model.js、src/app.js中enterSelectedParty/partyMenu/首页birthday入口，tests/party-studio.test.mjs和scripts/test-birthday-studio-touch.py。Neon单独只做画面评审，不读其报告。
+用户要求找回原装饰蛋糕/吹蜡烛并增加玩法。已有12根生日/6根晚饭、口粮2根、新3条本地语音；生日和晚饭可各自暂存，旧已付生日可从合影和活动流水恢复；新聚会需明确付钱，续玩免费。新增奶油点挤/拖画、擦除、四水果、拆礼物/送回/替换。请检查旧档/历史恢复、支付幂等/失败回退/后台写盘、指针取消多指与边缘几何、礼物守恒和数学日志。最多5个可复现关键问题，给位置/条件/修法，限定读这些相关部分尽快提交非空最终报告。上次claude-opus-5网关曾出现402额度限制，若当前仍失败如实返回，勿换账号或路线。

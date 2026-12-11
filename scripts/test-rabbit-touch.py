@@ -27,10 +27,13 @@ with sync_playwright() as pw:
    send('touchMove',q,*([(b[0]+30,b[1]+30)] if extra else []))
   send('touchCancel' if cancel else 'touchEnd');page.wait_for_timeout(180)
  def resume():
-  page.reload();tap('#welcome-start');tap('[data-act="party-menu"]');page.locator('.rabbit-party-board').wait_for()
+  page.reload();tap('#welcome-start');tap('[data-act="party-menu"]');
+  if page.locator('.party-options').count():tap(f'[data-party-select="{state()["party"]["kind"]}"]')
+  page.locator('.rabbit-party-board').wait_for()
  def seed(kind,legacy=False):
   page.evaluate('''async ({kind,legacy})=>{const m=await import('./src/model.js'),store=await import('./src/store.js');let s=m.initial();await store.openStore();s.balance=60;s.muted=true;m.startParty(s,kind);if(legacy){delete s.party.version;s.party.served=[1,0,0];}await store.write(s)}''',{'kind':kind,'legacy':legacy})
   page.reload();tap('#welcome-start');tap('[data-act="party-menu"]')
+  if page.locator('.party-options').count():tap(f'[data-party-select="{kind}"]')
  def snap(name):
   page.screenshot(path=OUT/f'{name}.png')
   vector=page.evaluate(r"""()=>{

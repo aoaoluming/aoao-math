@@ -1,0 +1,8 @@
+import json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+out=Path('docs/validation-birthday/left-ribbon');out.mkdir(parents=True,exist_ok=True)
+with sync_playwright() as p:
+ b=p.chromium.launch();c=b.new_context(viewport={'width':1024,'height':650},has_touch=True,is_mobile=True);pg=c.new_page();pg.goto('http://127.0.0.1:4174');pg.locator('#welcome-start').tap();pg.evaluate("async()=>{const m=await import('./src/model.js'),st=await import('./src/store.js'),pm=await import('./src/party-model.js');const s=m.initial();s.balance=30;m.startParty(s,'birthday');pm.partyPlay(s.party);pm.completeParty(s);await st.write(s);}");pg.reload();pg.locator('#welcome-start').tap();pg.locator('[data-act="birthday"]').tap();pg.locator('.rabbit-party-board').wait_for();r=pg.locator('.rabbit-party-board').bounding_box();k=min(r['width']/1000,r['height']/540);pt=lambda x,y:(r['x']+(r['width']-1000*k)/2+x*k,r['y']+(r['height']-540*k)/2+y*k);cdp=c.new_cdp_session(pg)
+ for t,pnt in [('touchStart',pt(250,315)),('touchMove',pt(210,315)),('touchEnd',None)]:cdp.send('Input.dispatchTouchEvent',{'type':t,'touchPoints':[] if pnt is None else [{'x':pnt[0],'y':pnt[1],'id':0}]})
+ pg.wait_for_timeout(150);s=pg.evaluate("async()=>await(await import('./src/store.js')).openStore()");assert s['party']['play']['giftOpen'];assert s['balance']==18 and len(s['ledger'])==2 and len(s['memories'])==1;pg.screenshot(path=out/'opened-left.png');(out/'results.json').write_text(json.dumps({'leftPullOpens':True,'expenseUnchanged':True,'memories':1},indent=2),encoding='utf-8');b.close();print('PASS left pull remains accepted')

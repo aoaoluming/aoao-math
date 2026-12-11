@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 920" width="1440" height="920">
+<rect width="1440" height="920" fill="#f8efdf"/>
+<text x="35" y="45" font-family="sans-serif" font-size="28" fill="#715c7e">月团团生日会 · 新玩法分镜（设计，尚未实现）</text>
+<g font-family="sans-serif" font-size="21" fill="#725e78" stroke-linejoin="round">
+<rect x="25" y="75" width="330" height="815" rx="30" fill="#e5d9e9" stroke="#bea2b9" stroke-width="3"/>
+<text x="45" y="115">① 首页直接看见蛋糕</text>
+<rect x="65" y="170" width="250" height="210" rx="25" fill="#fff5e5" stroke="#bda1af" stroke-width="4"/>
+<ellipse cx="190" cy="320" rx="91" ry="20" fill="#f0d7a3"/>
+<path d="M105 260V310Q190 350 275 310V260" fill="#dcaa91" stroke="#a87c7d" stroke-width="4"/>
+<ellipse cx="190" cy="260" rx="85" ry="30" fill="#fff1d7" stroke="#a87c7d" stroke-width="4"/>
+<path d="M160 245V205M190 245V199M220 245V205" stroke="#b6a3d0" stroke-width="10"/>
+<path d="M160 202q-15-13 0-28q15 15 0 28M190 195q-15-13 0-28q15 15 0 28M220 202q-15-13 0-28q15 15 0 28" fill="#efc66d"/>
+<text x="155" y="365">生日会</text>
+<text x="48" y="450">原先做过的，继续/重玩免费</text>
+<text x="48" y="490">还没举办的，明确邀请才花12根</text>
+<text x="48" y="550">生日和晚饭都能分别接着玩</text>
+<text x="48" y="590">切换不会丢掉另一场聚会</text>
+<text x="48" y="680">旧装饰、蜡烛进度和合影保留</text>
+<rect x="375" y="75" width="330" height="815" rx="30" fill="#f0d9d0" stroke="#bea2b9" stroke-width="3"/>
+<text x="395" y="115">② 挤奶油 + 摆水果</text>
+<ellipse cx="545" cy="350" rx="135" ry="48" fill="#fff5e4" stroke="#ad8990" stroke-width="4"/>
+<path d="M420 355V415Q545 465 670 415V355" fill="#dca77f" stroke="#ad8990" stroke-width="4"/>
+<ellipse cx="545" cy="350" rx="125" ry="42" fill="#fff5e4" stroke="#ad8990" stroke-width="4"/>
+<path d="M465 350Q500 318 525 345T610 350" fill="none" stroke="#e2a9c2" stroke-width="17" stroke-linecap="round"/>
+<path d="M433 195L470 195L480 260L447 289L424 251Z" fill="#e0b2c7" stroke="#ad8990" stroke-width="4"/>
+<path d="M447 289L447 309" stroke="#a78d83" stroke-width="8"/>
+<path d="M452 305Q475 320 495 337" fill="none" stroke="#a68cac" stroke-width="4" stroke-dasharray="8 5"/>
+<rect x="597" y="200" width="64" height="44" rx="12" fill="#e5c78e" stroke="#ad8990" stroke-width="4"/>
+<circle cx="435" cy="520" r="22" fill="#d78fa1"/><circle cx="490" cy="520" r="22" fill="#a993ca"/><circle cx="550" cy="520" r="22" fill="#e5b176"/><circle cx="610" cy="520" r="22" fill="#a7be8e"/>
+<text x="400" y="595">抓奶油袋慢慢画，三种奶油</text>
+<text x="400" y="635">海绵擦掉重画；四种水果可拿回</text>
+<text x="400" y="695">没有答题、没有标准图案</text>
+<text x="400" y="735">想吹蜡烛时再拉铃</text>
+<rect x="725" y="75" width="330" height="815" rx="30" fill="#dfe5d0" stroke="#a4b496" stroke-width="3"/>
+<text x="745" y="115">③ 原来的吹蜡烛保留</text>
+<ellipse cx="890" cy="350" rx="125" ry="45" fill="#fff1dc" stroke="#ad8990" stroke-width="4"/>
+<path d="M820 340V267M890 340V267M960 340V267" stroke="#a1bccc" stroke-width="12"/>
+<path d="M820 260q-19-20 0-43q19 23 0 43M890 260q-19-20 0-43q19 23 0 43" fill="#edbe65"/>
+<path d="M960 255q-18-18 0-37" fill="none" stroke="#a998b7" stroke-width="5"/>
+<path d="M770 230Q860 205 990 230M770 245Q850 225 910 243" fill="none" stroke="#fffaf0" stroke-width="9" stroke-linecap="round"/>
+<text x="750" y="450">手指划过火苗，一根根吹灭</text>
+<text x="750" y="490">保留没吹灭的继续试</text>
+<text x="750" y="550">再点蜡烛图，可以免费再吹</text>
+<text x="750" y="610">随时回到蛋糕重新装饰</text>
+<text x="750" y="710">保留孩子已经喜欢的动作</text>
+<rect x="1075" y="75" width="340" height="815" rx="30" fill="#dce5ec" stroke="#aab6c4" stroke-width="3"/>
+<text x="1095" y="115">④ 拉丝带，拆礼物再分享</text>
+<rect x="1115" y="310" width="125" height="110" rx="13" fill="#b4a4cf" stroke="#8d7d9a" stroke-width="4"/>
+<path d="M1180 315V418M1115 350H1240" stroke="#f3d598" stroke-width="16"/>
+<path d="M1110 303H1248V328H1110Z" fill="#cbb8dc" stroke="#8d7d9a" stroke-width="4"/>
+<path d="M1180 300Q1130 250 1129 278Q1133 304 1180 300Q1218 254 1233 276Q1233 302 1180 300L1290 300" fill="none" stroke="#e8c787" stroke-width="9"/>
+<path d="M1250 275H1325M1306 260L1325 275L1306 289" fill="none" stroke="#8e779e" stroke-width="5"/>
+<circle cx="1315" cy="395" r="36" fill="#a3c8bd" stroke="#829d96" stroke-width="4"/>
+<path d="M1283 393Q1315 367 1348 393M1314 361V429" fill="none" stroke="#f7e9b9" stroke-width="5"/>
+<text x="1095" y="495">拉开丝带，盒盖跟着打开</text>
+<text x="1095" y="535">把球/风车/小熊拖给兔子</text>
+<text x="1095" y="575">还能拿回盒里，换个礼物</text>
+<text x="1095" y="635">同场免费反复玩，不再扣钱</text>
+<text x="1095" y="695">原有拍照合影也保留</text>
+</g></svg>

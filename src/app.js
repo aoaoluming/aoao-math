@@ -1,3 +1,5 @@
+import { partyEntryArt,partyAlbumArt } from "./party-studio-art.js";
+import { savedParty, openParty } from "./party-studio-model.js";
 import { storyMathStories } from "./story-math-model.js";
 import { companionEntries, companionView, dressRabbit, mountCompanion } from "./pet-companion.js";
 import { mountStoryMath } from "./story-math.js";
@@ -204,7 +206,7 @@ function render() {
 function home() {
   rollDay(state);
   const p = state.pet;
-  return `<section class="home animate-in"><div class="stars"></div><header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button><button class="pill" data-act="parent-gate">家长</button></div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage"><div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button><span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><button class="party-link" data-act="party-menu">${actionArt("home")} ${state.party && (!state.party.finished || (state.party.play && state.party.play.phase !== "done")) ? "继续兔子聚会" : "兔子朋友来做客"}</button>${companionEntries()}</div></section><section class="adventure"><div class="section-label"><h2>今天，去哪儿玩？</h2>${adventurePager()}</div>${levels.filter((l) => adventurePage(l.id) === homePage).map((l) => `<button class="level-card ${l.color}" data-level="${l.id}"><div><span class="level-no">小冒险 ${String(l.id).padStart(2,"0")}</span><span class="level-title">${l.title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span><span class="level-subtitle">${state.active && run()?.level === l.id && !run().settled ? "继续上次的小冒险" : l.subtitle}</span></div><span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span><div class="level-art">${homeCover(l.id)}</div></button>`).join("")}</section></div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
+  return `<section class="home animate-in"><div class="stars"></div><header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button><button class="pill" data-act="parent-gate">家长</button></div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage"><div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button><span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><div class="home-party-links"><button class="birthday-link" data-act="birthday" aria-label="月团团生日会，装饰蛋糕和吹蜡烛">${partyEntryArt("birthday")}<span>生日会</span></button><button class="party-link" data-act="party-menu">${partyEntryArt("dinner")}<span>兔子聚会</span></button></div>${companionEntries()}</div></section><section class="adventure"><div class="section-label"><h2>今天，去哪儿玩？</h2>${adventurePager()}</div>${levels.filter((l) => adventurePage(l.id) === homePage).map((l) => `<button class="level-card ${l.color}" data-level="${l.id}"><div><span class="level-no">小冒险 ${String(l.id).padStart(2,"0")}</span><span class="level-title">${l.title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span><span class="level-subtitle">${state.active && run()?.level === l.id && !run().settled ? "继续上次的小冒险" : l.subtitle}</span></div><span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span><div class="level-art">${homeCover(l.id)}</div></button>`).join("")}</section></div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
 }
 function top() {
   return `<header class="game-top"><button class="back" data-act="home" aria-label="保存并返回月亮">⌂</button><div class="game-name">${level().title}<small>布鲁伊家的周末 · 第 ${level().id} 个故事</small></div><div class="game-tools"><button class="icon-btn" data-act="repeat" aria-label="再听一遍">🔊</button><span class="pill" style="color:#997340">🥕 ${state.balance}</span></div></header>`;
@@ -701,6 +703,7 @@ async function act(a) {
     return;
   }
   if (a === "party-menu") return partyMenu();
+  if (a === "birthday") return partyMenu("birthday");
   if (a === "backup")
     return download(
       `aoao-backup-${dayKey()}.json`,
@@ -893,59 +896,40 @@ async function boot() {
     app.innerHTML = `<div class="loading">暂时无法打开存档。<br>请使用普通浏览窗口，并允许网站储存数据。<br><small>${esc(e.message)}</small></div>`;
   }
 }
-function partyMenu() {
-  if (state.party && (!state.party.finished || (state.party.play && state.party.play.phase !== "done"))) {
-    transition("party");
-    return;
+async function enterSelectedParty(kind,fresh=false,dialog=null,partyId=null){
+  if(busy)return;
+  const fields=['party','partyShelves','partyAlbums'];
+  const before=Object.fromEntries(fields.map(k=>[k,structuredClone(state[k])])),balance=state.balance,ledgerSize=state.ledger.length,eventSize=state.events.length;
+  const result=openParty(state,kind,fresh,partyId);
+  if(!result){toast('先留好今天的口粮，再邀请朋友吧。');return;}
+  dialog?.querySelectorAll('button').forEach(b=>b.disabled=true);
+  event(result.paid?'activity_purchased':'party_resumed',{activity:kind,partyId:state.party.id});
+  if(!(await persistCompanionPurchase())){
+    for(const k of fields){if(before[k]===undefined)delete state[k];else state[k]=before[k];}
+    state.balance=balance;state.ledger.splice(ledgerSize);state.events.splice(eventSize);dialog?.remove();return;
   }
-  const reserve = Math.max(0, ECONOMY.dailyFood - state.pet.fed);
-  const m = modal(
-    `<h2>兔子朋友来做客</h2><p>准备一场小聚会，留下月亮上的快乐回忆。<br>篮子里有 ${state.balance} 根，今天还要留 ${reserve} 根给团团吃饭。</p><div class="party-options">${Object.entries(
-      ECONOMY.activities,
-    )
-      .map(
-        ([k, a]) =>
-          `<button class="activity-card" data-buy="${k}" ${state.balance < a.cost + reserve ? "disabled" : ""}><b>${k === "birthday" ? "🎂" : "🥗"} ${a.name}</b><span>${a.description}</span><strong>邀请 · ${a.cost} 根胡萝卜</strong></button>`,
-      )
-      .join(
-        "",
-      )}</div><p style="margin-top:15px">已经留下 ${state.memories?.length || 0} 张聚会合影。</p><div class="memory-gallery">${(
-      state.memories || []
-    )
-      .slice(-3)
-      .reverse()
-      .map(
-        (memory) =>
-          `<div class="memory-photo"><div class="memory-rabbits">${[0, 1, 2].map((i) => `<span class="guest-${i}">${character("rabbit")}</span>`).join("")}</div><b>${ECONOMY.activities[memory.kind]?.name || "兔子聚会"}</b><small>${new Date(memory.at).toLocaleDateString("zh-CN", { timeZone: "Asia/Shanghai" })}</small></div>`,
-      )
-      .join(
-        "",
-      )}</div><div class="actions">${state.party?.version === 2 && state.party.finished ? `<button class="primary" data-party-resume>${state.party.kind === "birthday" ? "🎂" : "🥣"} 再玩上次的聚会 · 免费</button>` : ""}<button class="secondary" id="party-close">再攒一攒</button></div>`,
-  );
-  bindTap(m.querySelector("#party-close"), () => m.remove());
-  const replay = m.querySelector("[data-party-resume]");
-  if (replay) bindTap(replay, () => { m.remove(); transition("party"); });
-  m.querySelectorAll("[data-buy]").forEach(
-    (b) =>
-      (b.onclick = async () => {
-        if (busy) return;
-        busy = true;
-        if (startParty(state, b.dataset.buy)) {
-          event("activity_purchased", {
-            activity: state.party.kind,
-            partyId: state.party.id,
-          });
-          if (!(await persist())) return;
-          busy = false;
-          m.remove();
-          transition("party");
-
-        } else {
-          busy = false;
-          toast("先留好今天的口粮，再邀请朋友吧。");
-        }
-      }),
-  );
+  dialog?.remove();transition('party');
+}
+function partyAlbumEntries(){
+ const entries=new Map((state.memories||[]).map(m=>[m.id,{...m}]));
+ for(const p of [state.party,...Object.values(state.partyShelves||{}),...Object.values(state.partyAlbums||{})])if(p&&ECONOMY.activities[p.kind]){
+  const before=entries.get(p.id);entries.set(p.id,{...before,id:p.id,kind:p.kind,at:before?.at||state.ledger.find(e=>e.id===p.id)?.at||state.createdAt});
+ }
+ return [...entries.values()].sort((a,b)=>new Date(b.at)-new Date(a.at));
+}
+async function partyMenu(preferred) {
+  const selected=preferred?savedParty(state,preferred):state.party;
+  if(selected&&preferred){return enterSelectedParty(selected.kind);}
+  rollDay(state);
+  const reserve=Math.max(0,ECONOMY.dailyFood-state.pet.fed);
+  const albums=partyAlbumEntries();
+  const m=modal(`<button class="party-modal-close" data-party-close aria-label="关闭生日邀请，回家">×</button><h2>${preferred?'月团团的生日蛋糕':'兔子朋友来做客'}</h2><p>饭碗留 ${reserve} 根，零花篮还有 ${Math.max(0,state.balance-reserve)} 根。已经邀请过的聚会可以免费接着玩。</p><div class="party-options">${Object.entries(ECONOMY.activities).filter(([kind])=>!preferred||kind===preferred).sort(([a],[b])=>preferred?(a===preferred?-1:b===preferred?1:0):0).map(([kind,a])=>{const saved=savedParty(state,kind),can=saved||state.balance>=a.cost+reserve;return `<div class="party-choice"><button class="activity-card" data-party-select="${kind}" data-buy="${kind}" ${can?'':'disabled'}>${partyEntryArt(kind)}<b>${a.name}</b><span>${saved?'✓ 接着玩 · 免费':a.description}</span><strong>${saved?'↪':`邀请 ${a.cost} 🥕`}</strong></button>${!can?'<span class="party-lock" aria-label="胡萝卜还没攒够">🔒</span>':''}${saved?.finished&&(!saved.play||saved.play.phase==='done')?`<button class="secondary new-party" data-new-party="${kind}" ${state.balance>=a.cost+reserve?'':'disabled'}>另开一场 ${a.cost} 🥕</button>`:''}</div>`;}).join('')}</div><p>已保留 ${state.memories?.length||0} 张聚会合影。</p><div class="memory-gallery">${albums.map(memory=>`<button class="memory-photo" data-party-memory="${esc(memory.id)}" aria-label="免费回到${ECONOMY.activities[memory.kind]?.name||'聚会作品'}"><div class="memory-rabbits">${partyAlbumArt(savedParty(state,memory.kind,memory.id))}</div><b>${ECONOMY.activities[memory.kind]?.name||"兔子聚会"}</b><small>${new Date(memory.at).toLocaleDateString("zh-CN",{timeZone:"Asia/Shanghai"})}</small></button>`).join("")}</div><div class="actions">${state.party?.finished?'<button class="secondary" data-party-resume>↪ 上次聚会 · 免费</button>':''}<button class="secondary" id="party-close">回家</button></div>`);
+  m.querySelector('.modal').classList.add('party-menu-modal');m.querySelector('.modal').classList.toggle('birthday-invite',preferred==='birthday');
+  m.querySelectorAll('#party-close,[data-party-close]').forEach(b=>bindTap(b,()=>{if(!busy)m.remove();}));
+  m.querySelectorAll('[data-party-select]').forEach(b=>bindTap(b,()=>{if(!b.disabled)enterSelectedParty(b.dataset.partySelect,false,m);}));
+  m.querySelectorAll('[data-new-party]').forEach(b=>bindTap(b,()=>{if(!b.disabled)enterSelectedParty(b.dataset.newParty,true,m);}));
+  m.querySelectorAll('[data-party-memory]').forEach(b=>bindTap(b,()=>{const memory=albums.find(v=>v.id===b.dataset.partyMemory);if(memory)enterSelectedParty(memory.kind,false,m,memory.id);}));
+  const replay=m.querySelector('[data-party-resume]');if(replay)bindTap(replay,()=>enterSelectedParty(state.party.kind,false,m));
 }
 function partyView() {
   if (!state.party.version) return legacyPartyView();
