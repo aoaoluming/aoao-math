@@ -1,3 +1,6 @@
+import { mountGardenChallenge } from "./garden-challenge.js";
+import { failGarden } from "./garden-challenge-model.js";
+import { displayLevel } from "./level-order.js";
 import { partyEntryArt,partyAlbumArt } from "./party-studio-art.js";
 import { savedParty, openParty } from "./party-studio-model.js";
 import { storyMathStories } from "./story-math-model.js";
@@ -126,6 +129,7 @@ function event(type, data = {}) {
     sessionId,
     runId: run()?.id ?? null,
     level: run()?.level ?? null,
+    displayLevel: run()?.level ? displayLevel(run().level) : null,
     questionIndex: run()?.step ?? null,
     ...data,
   });
@@ -206,7 +210,7 @@ function render() {
 function home() {
   rollDay(state);
   const p = state.pet;
-  return `<section class="home animate-in"><div class="stars"></div><header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button><button class="pill" data-act="parent-gate">家长</button></div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage"><div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button><span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><div class="home-party-links"><button class="birthday-link" data-act="birthday" aria-label="月团团生日会，装饰蛋糕和吹蜡烛">${partyEntryArt("birthday")}<span>生日会</span></button><button class="party-link" data-act="party-menu">${partyEntryArt("dinner")}<span>兔子聚会</span></button></div>${companionEntries()}</div></section><section class="adventure"><div class="section-label"><h2>今天，去哪儿玩？</h2>${adventurePager()}</div>${levels.filter((l) => adventurePage(l.id) === homePage).map((l) => `<button class="level-card ${l.color}" data-level="${l.id}"><div><span class="level-no">小冒险 ${String(l.id).padStart(2,"0")}</span><span class="level-title">${l.title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span><span class="level-subtitle">${state.active && run()?.level === l.id && !run().settled ? "继续上次的小冒险" : l.subtitle}</span></div><span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span><div class="level-art">${homeCover(l.id)}</div></button>`).join("")}</section></div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
+  return `<section class="home animate-in"><div class="stars"></div><header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button><button class="pill" data-act="parent-gate">家长</button></div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage"><div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button><span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><div class="home-party-links"><button class="birthday-link" data-act="birthday" aria-label="月团团生日会，装饰蛋糕和吹蜡烛">${partyEntryArt("birthday")}<span>生日会</span></button><button class="party-link" data-act="party-menu">${partyEntryArt("dinner")}<span>兔子聚会</span></button></div>${companionEntries()}</div></section><section class="adventure"><div class="section-label"><h2>今天，去哪儿玩？</h2>${adventurePager()}</div>${levels.filter((l) => adventurePage(l.id) === homePage).map((l) => `<button class="level-card ${l.color}" data-level="${l.id}"><div><span class="level-no">小冒险 ${String(displayLevel(l.id)).padStart(2,"0")}</span><span class="level-title">${l.title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span><span class="level-subtitle">${state.active && run()?.level === l.id && !run().settled ? "继续上次的小冒险" : l.subtitle}</span></div><span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span><div class="level-art">${homeCover(l.id)}</div></button>`).join("")}</section></div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
 }
 function top() {
   return `<header class="game-top"><button class="back" data-act="home" aria-label="保存并返回月亮">⌂</button><div class="game-name">${level().title}<small>布鲁伊家的周末 · 第 ${level().id} 个故事</small></div><div class="game-tools"><button class="icon-btn" data-act="repeat" aria-label="再听一遍">🔊</button><span class="pill" style="color:#997340">🥕 ${state.balance}</span></div></header>`;
@@ -304,7 +308,7 @@ async function startLevel(id) {
   view = "adventure";
   app.setAttribute("data-play-surface", "");
   sound.stop();
-  const mount = storyMathStories[id] ? mountStoryMath : bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
+  const mount = id===63 ? mountGardenChallenge : storyMathStories[id] ? mountStoryMath : bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
   destroyAdventure = mount(app, {
     run: r,
     save: persist,
@@ -314,6 +318,8 @@ async function startLevel(id) {
       if (id >= 21 && r.settled && r.reward > 0)
         app.querySelector(".balance")?.classList.add("studio-earned");
     },
+    restart: () => startLevel(id),
+    fail: async () => {if(failGarden(r))event("run_failed",{reason:"garden_stolen_all",reward:0});return await persist();},
     complete: async () => {
       finish(state, r);
       event("run_finished", { reward: r.reward });
@@ -481,7 +487,7 @@ function parent() {
         return `<tr><td>${esc(t)}</td><td>${a.filter((e) => e.correct).length} / ${a.length}</td><td>${h.length}</td></tr>`;
       })
       .join("") || '<tr><td colspan="3">玩过关卡后，这里会出现记录。</td></tr>'
-  }</tbody></table></div></details><details open><summary>逐次答题记录</summary><div style="margin-top:15px"><select id="filter" aria-label="筛选关卡"><option value="all">全部关卡</option>${levels.map((l) => `<option value="${l.id}" ${parentFilter == l.id ? "selected" : ""}>${l.title}</option>`).join("")}</select></div><div class="table-wrap"><table><thead><tr><th>时间 / 题目</th><th>答案</th><th>结果</th><th>尝试 / 提示</th><th>有效时长</th><th>家长标记</th></tr></thead><tbody>${
+  }</tbody></table></div></details><details open><summary>逐次答题记录</summary><div style="margin-top:15px"><select id="filter" aria-label="筛选关卡"><option value="all">全部关卡</option>${levels.map((l) => `<option value="${l.id}" ${parentFilter == l.id ? "selected" : ""}>第${displayLevel(l.id)}关 · ${l.title}</option>`).join("")}</select></div><div class="table-wrap"><table><thead><tr><th>时间 / 题目</th><th>答案</th><th>结果</th><th>尝试 / 提示</th><th>有效时长</th><th>家长标记</th></tr></thead><tbody>${
     filter
       .slice(-100)
       .reverse()
@@ -514,6 +520,7 @@ function exportCsv() {
   const fields = [
     "at",
     "level",
+    "displayLevel",
     "runId",
     "questionId",
     "prompt",
@@ -531,6 +538,7 @@ function exportCsv() {
     .filter((e) => e.type === "attempt")
     .map((e) => ({
       ...e,
+      displayLevel: displayLevel(e.level),
       questionId: e.question.id,
       prompt: e.question.prompt,
       tag: e.question.tag,
@@ -547,9 +555,9 @@ function exportCsv() {
   );
 }
 const analysisPrompt = `你是一位幼儿数学学习观察者。分析随附的 aoao-math JSON，孩子4岁，能数到100、理解1000和10000、会简单加减。\n只依据事件中的题目、答案、提示、重复练习和家长标记提出假设，不作心理或医学诊断。\n1. 按知识点统计无提示首次答对、独立重试答对、提示后答对、演示后完成，列出样本数。重复相同题目不可视为全新独立证据。\n2. 每项可能的理解偏差引用具体 event id / runId / question.id 和答案序列，至少提出一种其他解释（误触、题意、注意力）。\n3. activeMs 是本题累计前台时长，不是每次尝试的纯思考时间。不能据此断言能力不足。\n4. 提出2到3道用于验证每项假设的新题，保留同一数学关系，改变物品或题目表述。\n5. 推荐下一关故事、教学目标、数值范围、提示路径、答案与干扰项的数学依据。题目应可用实物操作完成，不依赖识字。\n6. 输出：观察事实、可能解释、不确定性、验证题、下一关建议。样本不足明确说明。`;
-const adventurePages = [1, 9, 16, 21, 24, 30, 33, 38, 43, 48, 53, 58];
+const adventurePages = [1, 9, 16, 21, 24, 30, 33, 38, 43, 48, 53, 58, 63];
 const lastAdventurePage = adventurePages.length - 1;
-const adventurePage = (level) => adventurePages.findLastIndex((first) => level >= first);
+const adventurePage = (level) => adventurePages.findLastIndex((first) => displayLevel(level) >= first);
 
 function adventurePager() {
   const arrow = (left) => `<svg viewBox="0 0 52 38" aria-hidden="true"><path d="${left ? "M31 9L17 19L31 29" : "M19 9L33 19L19 29"}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -717,6 +725,7 @@ async function act(a) {
           schemaVersion: 1,
           exportedAt: new Date().toISOString(),
           profileId: state.profileId,
+          levelCatalog: levels.map(l=>({id:l.id,displayLevel:displayLevel(l.id),title:l.title})),
           runs: state.runs,
           events: state.events,
         },
@@ -831,7 +840,7 @@ async function boot() {
       }
     }
     state = await openStore();
-    if ((bonusStories[run()?.level] || storyMathStories[run()?.level]) && !run().settled) homePage = adventurePage(run().level);
+    if ((run()?.level===63 || bonusStories[run()?.level] || storyMathStories[run()?.level]) && !run().settled) homePage = adventurePage(run().level);
     rollDay(state);
     sound.mute(state.muted);
     await persist();

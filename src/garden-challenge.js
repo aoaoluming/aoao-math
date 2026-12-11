@@ -1,0 +1,424 @@
+import * as sound from "./audio.js";
+import { bindTap } from "./direct-drag.js";
+import { actionArt, gestureHand } from "./interaction-art.js";
+import {
+  gardenState,
+  currentGardenQuestion,
+  answerGarden,
+  resolveGardenThrow,
+  nextGardenQuestion,
+  gardenLines,
+  GARDEN_TITLE,
+} from "./garden-challenge-model.js";
+import {
+  gardenWorld,
+  gardenHud,
+  gardenMath,
+  gardenReward,
+  gardenTheft,
+  gardenReplayArt,
+} from "./garden-challenge-art.js";
+import {
+  wolfPose,
+  wolfReaction,
+  wolfCollisionPose,
+  movingWolfHit,
+} from "./wolf-play.js";
+import { flightPoint } from "./story-math-model.js";
+export function mountGardenChallenge(
+  root,
+  { run, save, log, home, complete, fail, restart },
+) {
+  const s = gardenState(run);
+  let board,
+    held = null,
+    flight = null,
+    impact = null,
+    walk = 0,
+    offset = 0,
+    dodge = 0,
+    dodgeAge = -1,
+    age = 0,
+    last = 0,
+    raf,
+    dead = false,
+    locked = false,
+    failed = false,
+    clock = 0,
+    generation = 0,
+    mark = null,
+    markTimer;
+  const active = () => !dead && !failed && !locked;
+  const q = () => currentGardenQuestion(run);
+  const base = () =>
+    impact?.origin || {
+      ...wolfPose(walk, dodge),
+      x: wolfPose(walk, dodge).x + offset,
+    };
+  const target = () => wolfCollisionPose(base(), impact?.age ?? -1);
+  function flush() {
+    if (clock && s.phase === "question")
+      s.activeMs += Math.max(0, performance.now() - clock);
+    clock = !document.hidden && s.phase === "question" ? performance.now() : 0;
+  }
+  async function persist() {
+    if (dead || failed) return false;
+    const ok = await save();
+    if (!ok) failed = true;
+    return ok;
+  }
+  function say(text, preserve = false) {
+    generation++;
+    sound.say(text, { preserveEffects: preserve });
+    const line = root.querySelector(".garden-line");
+    if (line) line.textContent = text;
+  }
+  function paint() {
+    if (!board || dead || held?.role === "answer") return;
+    board.dataset.gardenPhase = s.phase;
+    board.querySelector(".garden-world").innerHTML =
+      gardenWorld(s, { pose: base(), impact, flight, held, stealAge: age }) +
+      (s.phase === "question" ? gardenMath(q()) : "") +
+      gardenHud(s) +
+      gardenTheft(s, { pose: base(), stealAge: age }) +
+      (mark
+        ? `<circle cx="${mark.x}" cy="${mark.y}" r="32" fill="none" stroke="#fff2a8" stroke-width="5"/>`
+        : "");
+    board.querySelector(".garden-guide").innerHTML =
+      s.phase === "loaded" && !held && !flight
+        ? gestureHand(220, 390, 0, -100)
+        : "";
+  }
+  function show(narrate = true) {
+    clearTimeout(markTimer);
+    mark = null;
+    held = null;
+    flight = null;
+    age = 0;
+    last = 0;
+    clock = 0;
+    if (["won", "lost"].includes(s.phase)) {
+      const won = s.phase === "won";
+      root.innerHTML = `<section class="garden-ending"><header><button data-garden-home aria-label="回家">${actionArt("home")}</button><h1>${GARDEN_TITLE}</h1></header><svg viewBox="0 0 1000 540">${gardenWorld({ ...s, phase: won ? "hit" : "steal" }, { pose: wolfPose(0), impact: won ? { age: 1, origin: wolfPose(0), point: { x: 780, y: 330 }, blastAge: 1 } : null, stealAge: 1.3 })}${gardenHud(s)}${!won ? gardenTheft({ ...s, phase: "steal" }, { stealAge: 1.3 }) : ""}</svg><div class="garden-result"><p>${won ? "菜园守住啦！" : "这次没守住，再来吧！"}</p><p>${won ? `🥕 +${run.reward || 0}` : "+0"}</p>${gardenReward(won ? run.reward || 0 : 0)}<div class="garden-result-actions"><button data-garden-home aria-label="回家找月团团">${actionArt("home")}</button><button data-garden-restart aria-label="重新挑战">${gardenReplayArt()}</button></div></div></section>`;
+      board = null;
+      root
+        .querySelectorAll("[data-garden-home]")
+        .forEach((b) => bindTap(b, home));
+      bindTap(root.querySelector("[data-garden-restart]"), restart);
+      if (narrate) say(won ? gardenLines.win : gardenLines.lost);
+      return;
+    }
+    root.innerHTML = `<section class="story-math-shell garden-challenge"><header><button data-garden-home aria-label="回家">${actionArt("home")}</button><h1>${GARDEN_TITLE}</h1><button data-garden-rules aria-label="重听规则">?</button><button data-garden-repeat aria-label="重听题目">${actionArt("listen")}</button></header><div class="story-math-stage"><svg class="story-math-board garden-board" viewBox="0 0 1000 540" aria-label="保护四根胡萝卜，命中六次获胜"><g class="garden-world"></g><g class="garden-guide" pointer-events="none"></g></svg></div><footer><p class="garden-line"></p></footer></section>`;
+    board = root.querySelector(".garden-board");
+    bindTap(root.querySelector("[data-garden-home]"), async () => {
+      if (!active()) return;
+      flush();
+      flight = null;
+      if (await persist()) home();
+    });
+    bindTap(root.querySelector("[data-garden-rules]"), () => {
+      if (active()) say(gardenLines.intro);
+    });
+    bindTap(root.querySelector("[data-garden-repeat]"), () => {
+      if (active())
+        say(
+          s.phase === "question"
+            ? q().prompt
+            : s.phase === "loaded"
+              ? gardenLines.loaded
+              : gardenLines[s.phase === "steal" ? "wrong" : s.phase] ||
+                gardenLines.intro,
+          true,
+        );
+    });
+    for (const [type, fn] of Object.entries({
+      pointerdown: down,
+      pointermove: move,
+      pointerup: up,
+      pointercancel: cancel,
+      lostpointercapture: cancel,
+    }))
+      board.addEventListener(type, fn);
+    board.addEventListener("keydown", (e) => {
+      const el = e.target.closest("[data-garden-answer]");
+      if (
+        el &&
+        ["Enter", " "].includes(e.key) &&
+        active() &&
+        s.phase === "question"
+      ) {
+        e.preventDefault();
+        choose(+el.dataset.gardenAnswer);
+      }
+    });
+    if (s.phase === "hit")
+      impact = {
+        age: 0,
+        blastAge: 1,
+        origin: wolfPose(walk),
+        point: { x: 780, y: 330 },
+      };
+    paint();
+    flush();
+    if (narrate) {
+      if (s.phase === "question") say(q().prompt);
+      else if (s.phase === "loaded") say(gardenLines.loaded);
+      else if (s.phase === "steal") say(gardenLines.wrong);
+    }
+  }
+  async function choose(value) {
+    if (!active() || s.phase !== "question") return;
+    flush();
+    locked = true;
+    const result = answerGarden(run, value);
+    if (!result) {
+      locked = false;
+      return;
+    }
+    log("attempt", {
+      question: result.question,
+      answer: value,
+      correct: result.correct,
+      attemptNumber: 1,
+      hintLevel: 0,
+      activeMs: Math.round(result.activeMs),
+      strategy: "看图选择数字答案",
+      outcome: result.correct ? "独立首次答对" : "继续尝试",
+      gardenLives: s.lives,
+      gardenHits: s.hits,
+    });
+    if (await persist()) {
+      locked = false;
+      show();
+      if (result.correct) sound.effect("place");
+      else sound.effect("return");
+    }
+  }
+  function point(e) {
+    const r = board.getBoundingClientRect(),
+      k = Math.min(r.width / 1000, r.height / 540);
+    return {
+      x: Math.max(
+        0,
+        Math.min(1000, (e.clientX - r.x - (r.width - k * 1000) / 2) / k),
+      ),
+      y: Math.max(
+        0,
+        Math.min(540, (e.clientY - r.y - (r.height - k * 540) / 2) / k),
+      ),
+    };
+  }
+  function down(e) {
+    if (!active() || held || flight || !e.isPrimary || e.button !== 0) return;
+    const answer = e.target.closest("[data-garden-answer]"),
+      aim = e.target.closest("[data-garden-aim]"),
+      count = e.target.closest("[data-garden-count]");
+    if (count && s.phase === "question") {
+      const i = +count.dataset.gardenCount;
+      if (q().op === "add" || i < q().answer) {
+        say(String(i + 1));
+        mark = point(e);
+        clearTimeout(markTimer);
+        markTimer = setTimeout(() => {
+          mark = null;
+          paint();
+        }, 500);
+        paint();
+      }
+      return;
+    }
+    if (!(answer && s.phase === "question") && !(aim && s.phase === "loaded"))
+      return;
+    e.preventDefault();
+    generation++;
+    sound.stopSpeech();
+    sound.unlock();
+    const p = point(e);
+    held = {
+      id: e.pointerId,
+      role: answer ? "answer" : "aim",
+      value: answer ? +answer.dataset.gardenAnswer : null,
+      start: p,
+      point: p,
+      aim: s.aim,
+      moved: false,
+      cancelled: false,
+      element: answer,
+    };
+    board.setPointerCapture(e.pointerId);
+    if (answer) answer.setAttribute("data-pressed", "true");
+    paintPressed();
+  }
+  function paintPressed() {
+    if (held?.role === "aim") paint();
+  }
+  function move(e) {
+    if (held?.id !== e.pointerId) return;
+    const p = point(e);
+    held.point = p;
+    held.moved ||= Math.hypot(p.x - held.start.x, p.y - held.start.y) > 10;
+    if (held.role === "aim") {
+      s.aim = Math.max(
+        15,
+        Math.min(70, held.aim - (p.y - held.start.y) * 0.22),
+      );
+      paint();
+    } else {
+      const r = held.element.getBoundingClientRect();
+      if (
+        e.clientX < r.left ||
+        e.clientX > r.right ||
+        e.clientY < r.top ||
+        e.clientY > r.bottom
+      )
+        held.cancelled = true;
+      held.element.setAttribute("data-pressed", String(!held.cancelled));
+    }
+  }
+  function up(e) {
+    if (held?.id !== e.pointerId) return;
+    move(e);
+    const h = held;
+    held = null;
+    if (board.hasPointerCapture(h.id)) board.releasePointerCapture(h.id);
+    if (h.role === "answer") {
+      h.element.removeAttribute("data-pressed");
+      if (!h.cancelled) choose(h.value);
+      return;
+    }
+    if (!h.moved) {
+      paint();
+      return;
+    }
+    flight = {
+      aim: s.aim,
+      time: 0,
+      point: { x: 220, y: 390 },
+      last: { x: 220, y: 390 },
+    };
+    dodgeAge = -1;
+    sound.stopSpeech();
+    sound.effect("carrot-launch");
+    paint();
+  }
+  function cancel(e) {
+    if (held?.id !== e.pointerId) return;
+    const h = held;
+    held = null;
+    h.element?.removeAttribute("data-pressed");
+    if (board?.hasPointerCapture(h.id)) board.releasePointerCapture(h.id);
+    if (h.role === "aim") s.aim = h.aim;
+    paint();
+  }
+  async function shotEnd(hit, p) {
+    flight = null;
+    locked = true;
+    resolveGardenThrow(run, hit);
+    log("exploration", {
+      action: hit ? "garden_throw_hit" : "garden_throw_miss",
+      gardenHits: s.hits,
+      gardenLives: s.lives,
+      shots: s.shots,
+    });
+    if (await persist()) {
+      locked = false;
+      age = 0;
+      if (hit) {
+        impact = { age: 0, blastAge: 0, origin: base(), point: p };
+        sound.stopSpeech();
+        sound.effect("carrot-boom");
+        const line = root.querySelector(".garden-line");
+        if (line) line.textContent = gardenLines.hit;
+      } else {
+        impact = null;
+        sound.effect("carrot-thud");
+        say(gardenLines.miss, true);
+      }
+      paint();
+    }
+  }
+  async function advance() {
+    if (!active()) return;
+    locked = true;
+    flush();
+    nextGardenQuestion(run);
+    impact = null;
+    let ok;
+    if (s.phase === "won") ok = await complete();
+    else if (s.phase === "lost") ok = await fail();
+    else ok = await persist();
+    if (ok) {
+      locked = false;
+      show();
+    } else failed = true;
+  }
+  function tick(now) {
+    if (dead) return;
+    const dt = Math.min(0.05, (now - (last || now)) / 1000);
+    last = now;
+    if (board && !document.hidden && active()) {
+      const previous = target();
+      if (impact) {
+        impact.age += dt;
+        impact.blastAge += dt;
+      } else {
+        walk += dt;
+        offset *= Math.exp(-5 * dt);
+        if (
+          flight &&
+          s.shots % 3 === 0 &&
+          dodgeAge < 0 &&
+          Math.hypot(flight.point.x - previous.x, flight.point.y - previous.y) <
+            175
+        )
+          dodgeAge = 0;
+        if (dodgeAge >= 0) {
+          dodgeAge += dt;
+          dodge = Math.sin(Math.PI * Math.min(1, dodgeAge / 0.34));
+        }
+      }
+      if (flight) {
+        flight.time += dt;
+        const p = flightPoint(flight.aim, flight.time),
+          hit = movingWolfHit(flight.last, p, previous, target());
+        flight.point = p;
+        flight.last = p;
+        if (hit || p.y > 470 || p.x > 980) shotEnd(hit, p);
+      }
+      if (["steal", "hit", "miss"].includes(s.phase)) {
+        age += dt;
+        if (age > (s.phase === "hit" ? 2.2 : s.phase === "steal" ? 1.3 : 1.1))
+          advance();
+      }
+      if (s.phase !== "question") paint();
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  function suspend() {
+    if (dead || failed) return;
+    flush();
+    if (held) cancel({ pointerId: held.id });
+    last = 0;
+    sound.stop();
+    persist();
+    if (!document.hidden) {
+      flush();
+      paint();
+    }
+  }
+  document.addEventListener("visibilitychange", suspend);
+  window.addEventListener("pagehide", suspend);
+  show();
+  raf = requestAnimationFrame(tick);
+  return () => {
+    flush();
+    dead = true;
+    generation++;
+    clearTimeout(markTimer);
+    if (held) cancel({ pointerId: held.id });
+    cancelAnimationFrame(raf);
+    sound.stop();
+    document.removeEventListener("visibilitychange", suspend);
+    window.removeEventListener("pagehide", suspend);
+  };
+}

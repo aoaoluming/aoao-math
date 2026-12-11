@@ -1,0 +1,37 @@
+[
+  {
+    "path": "src/garden-challenge.js",
+    "sha256": "2f14d2d89a7d1f2fc338fc57bfc7481a7f2ebd83eb216f7b1e3c945a1a1d6be2",
+    "dist_identical": true
+  },
+  {
+    "path": "src/garden-challenge-art.js",
+    "sha256": "0348800a776828748a3192b60856577ee1ce5f36a3bd9fc3db765585952b0aa2",
+    "dist_identical": true
+  },
+  {
+    "path": "src/garden-challenge-model.js",
+    "sha256": "4e6802e289851cf708361af2b854509631551cf09f1cf4b35dfbda071309f4bd",
+    "dist_identical": true
+  },
+  {
+    "path": "src/level-order.js",
+    "sha256": "791fb90ab6e47303b309e5d12a2b34197507f01f4937a1862b3d9d04e67d1410",
+    "dist_identical": true
+  },
+  {
+    "path": "src/app.js",
+    "sha256": "73a2a345521f8dd0ddc86f0fc03d762a53693e901eac72ab474453e5675bf790",
+    "dist_identical": true
+  },
+  {
+    "path": "src/model.js",
+    "sha256": "cd6a64d5c6cfa46275f8f7aee132e21af9bd43ed3d88a1c653d8f96a3fd80967",
+    "dist_identical": true
+  },
+  {
+    "path": "src/economy.js",
+    "sha256": "4836a31e73e3584f53f3cd69e21a1356d9080ab168b40186571d4471534fb238",
+    "dist_identical": true
+  }
+]

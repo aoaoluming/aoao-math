@@ -1,3 +1,4 @@
+import { displayLevel } from "./level-order.js";
 import { ECONOMY, quoteReward } from "./economy.js";
 export const VERSION = 1;
 export const uid = () =>
@@ -58,7 +59,7 @@ export function feed(s) {
   return true;
 }
 export function finish(s, run) {
-  if (run.settled) return 0;
+  if (run.settled || run.failed) return 0;
   const day = dayKey(),
     quote = quoteReward(s, run.level, day),
     amount = quote.amount;
@@ -71,7 +72,7 @@ export function finish(s, run) {
   s.ledger.push({
     id: run.id,
     amount,
-    reason: `第${run.level}关${quote.label}`,
+    reason: `第${displayLevel(run.level)}关${quote.label}`,
     kind: quote.kind,
     level: run.level,
     day,

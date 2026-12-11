@@ -1,0 +1,203 @@
+{
+  "engine": "webkit",
+  "cases": [
+    {
+      "w": 1024,
+      "h": 650,
+      "phase": "question",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "phase": "question",
+      "index": 1,
+      "minTarget": 52
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "phase": "loaded",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "phase": "steal",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "phase": "hit",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "phase": "won",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1024,
+      "h": 650,
+      "phase": "lost",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "phase": "question",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "phase": "question",
+      "index": 1,
+      "minTarget": 52
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "phase": "loaded",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "phase": "steal",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "phase": "hit",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "phase": "won",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "phase": "lost",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "phase": "question",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "phase": "question",
+      "index": 1,
+      "minTarget": 52
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "phase": "loaded",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "phase": "steal",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "phase": "hit",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "phase": "won",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "phase": "lost",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "phase": "question",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "phase": "question",
+      "index": 1,
+      "minTarget": 52
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "phase": "loaded",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "phase": "steal",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "phase": "hit",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "phase": "won",
+      "index": 0,
+      "minTarget": 52
+    },
+    {
+      "w": 1366,
+      "h": 1024,
+      "phase": "lost",
+      "index": 0,
+      "minTarget": 52
+    }
+  ],
+  "errors": [],
+  "audio": "Windows WebKit does not provide Web Audio; not an audio approval"
+}

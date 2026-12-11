@@ -5,6 +5,7 @@ export const ECONOMY = {
   welcome: 3,
   paidRepeatsPerLevelPerDay: 2,
   levels: {
+    63: { first: 4, repeat: 2 },
     1: { first: 3, repeat: 1 },
     2: { first: 5, repeat: 1 },
     3: { first: 8, repeat: 2 },

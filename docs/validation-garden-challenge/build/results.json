@@ -1,0 +1,18 @@
+[
+  {
+    "artifact": "dist",
+    "answerEarnsBomb": true,
+    "actualTouchThrow": true,
+    "fourWrongFailure": true,
+    "clearHomeAndRetry": true,
+    "errors": []
+  },
+  {
+    "artifact": "release",
+    "answerEarnsBomb": true,
+    "actualTouchThrow": true,
+    "fourWrongFailure": true,
+    "clearHomeAndRetry": true,
+    "errors": []
+  }
+]

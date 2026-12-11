@@ -1,3 +1,4 @@
+import { gardenCover } from "./garden-challenge-art.js";
 import { storyMathStories } from "./story-math-model.js";
 import { storyMathCover } from "./story-math-art.js";
 import { playroomStories } from "./playroom-model.js";
@@ -12,6 +13,7 @@ import { studioCover } from "./math-studio.js";
 import { discoveryStories } from "./discovery-model.js";
 import { discoveryCover } from "./discovery-art.js";
 export function homeCover(level) {
+  if(level===63)return gardenCover();
   if(storyMathStories[level])return storyMathCover(level);
   if (discoveryStories[level]) return discoveryCover(level);
   if (studioStories[level]) return studioCover(level);

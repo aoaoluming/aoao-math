@@ -1,0 +1,12 @@
+{
+  "failureOnlyRun": true,
+  "inserted35AndOldIDsIntact": true,
+  "slideOutAndCancelNoAttempt": true,
+  "wrongStealsOneLocalCarrot": true,
+  "sameQuestionAndLivesAfterRefresh": true,
+  "earnedBombSurvivesRefreshAndCancel": true,
+  "sixHitsSingleReward": true,
+  "fourWrongFailNoRewardNoRealInventoryLoss": true,
+  "retryStartsFreshRun": true,
+  "errors": []
+}

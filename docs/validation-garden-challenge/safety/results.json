@@ -1,0 +1,6 @@
+{
+  "failedAnswerSaveNoLostLifeOrAttempt": true,
+  "backgroundDoesNotBypassFailure": true,
+  "failedWinSaveNoReward": true,
+  "reloadRetriesSixthHitSettlementExactlyOnce": true
+}

@@ -1,3 +1,5 @@
+import { GARDEN_TITLE } from "./garden-challenge-model.js";
+import { orderLevels } from "./level-order.js";
 import { storyMathStories } from "./story-math-model.js";
 import { bonusStories } from "./bonus-model.js";
 
@@ -62,6 +64,8 @@ levels.push(...Object.entries(bonusStories).map(([id, story]) => ({
   id: Number(id), ...story, color: ["peach", "mint", "lavender"][(Number(id) - 9) % 3],
 })));
 levels.push(...Object.entries(storyMathStories).map(([id,story])=>({id:+id,...story,color:["peach","mint","lavender"][(+id-33)%3]})));
+levels.push({id:63,title:GARDEN_TITLE,subtitle:"答题造炸弹 · 四根守园粮 · 炸中六次",character:"bluey",color:"mint",ending:"菜园守住啦！"});
+levels.splice(0,levels.length,...orderLevels(levels));
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 export function questions(level) {
   let n = pick([5, 6, 7]),
