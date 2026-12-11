@@ -1,0 +1,27 @@
+[
+  {
+    "path": "src/wolf-play.js",
+    "sha256": "d084c7575a4300179fefc88d0d6f8006731151c43fec96715109ba8ae954a816",
+    "dist_identical": true
+  },
+  {
+    "path": "src/story-math.js",
+    "sha256": "74c86f8571825d9ef49be783bd8d680a956b99ee0691b24c6235eccfc546f6e8",
+    "dist_identical": true
+  },
+  {
+    "path": "src/story-math-art.js",
+    "sha256": "5d3f910f0b675c933983a38a3d5be7a22ec0c70b73380d1efe88511d69537e5e",
+    "dist_identical": true
+  },
+  {
+    "path": "src/audio.js",
+    "sha256": "1d5a937de2efe90aacb52498bcebd912f5c79db35bd9fb37a703d66f88d6e728",
+    "dist_identical": true
+  },
+  {
+    "path": "src/effect-voice.js",
+    "sha256": "115a992df9e1c9b3f99597a87c6413b6b22a9fd66d18f9ea114cb3ec19ec2a77",
+    "dist_identical": true
+  }
+]

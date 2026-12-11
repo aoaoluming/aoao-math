@@ -1,8 +1,22 @@
+import {
+  isWolfLaunch,
+  wolfPose,
+  wolfReaction,
+  movingWolfHit,
+  segmentBox,
+  wolfCollisionPose,
+  WOLF_CRATE,
+} from "./wolf-play.js";
 import * as sound from "./audio.js";
 import { bindTap } from "./direct-drag.js";
 import { actionArt, carrotArt } from "./interaction-art.js";
 import { outingDraft } from "./outing-courses.js";
-import { beginOuting, finishOuting, moveOuting, tickOuting } from "./outing-play.js";
+import {
+  beginOuting,
+  finishOuting,
+  moveOuting,
+  tickOuting,
+} from "./outing-play.js";
 import {
   storyMathStories,
   storyMathLines as lines,
@@ -39,6 +53,13 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
   let board,
     held = null,
     flight = null,
+    impact = null,
+    wolfTime = 0,
+    dodge = 0,
+    dodgeTime = -1,
+    wolfOffset = 0,
+    missPause = 0,
+    afterImpactTimer,
     raf,
     guideTimer,
     idleTimer,
@@ -82,7 +103,9 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
   function speak(text) {
     const el = root.querySelector(".story-math-line");
     if (el) el.textContent = text;
-    sound.say(text);
+    sound.say(text, {
+      preserveEffects: !math() && isWolfLaunch(run.level, q()),
+    });
   }
   const line = () =>
     s.phase === "choose"
@@ -101,7 +124,7 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
     clearTimeout(idleTimer);
     board?.querySelector(".story-guide")?.replaceChildren();
   }
-  function guide(delay = (!math() && q().route === "trail" ? 0 : 700)) {
+  function guide(delay = !math() && q().route === "trail" ? 0 : 700) {
     clearTimeout(guideTimer);
     clearTimeout(idleTimer);
     guideTimer = setTimeout(() => {
@@ -141,6 +164,33 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
       );
     }
   }
+  const wolfBase = () => {
+    const p = impact?.origin || wolfPose(wolfTime, dodge);
+    return { ...p, x: p.x + (impact ? 0 : wolfOffset) };
+  };
+  const wolfTarget = () => wolfCollisionPose(wolfBase(), impact?.age ?? -1);
+  function impactFeedback(action) {
+    clearTimeout(afterImpactTimer);
+    // say() stops effects. Leave the actual boom intact before the next line.
+    sound.stopSpeech();
+    sound.effect(action === "throw_hit" ? "carrot-boom" : "carrot-thud");
+    const phase = s.phase,
+      episode = s.episode;
+    afterImpactTimer = setTimeout(() => {
+      if (
+        !active() ||
+        document.hidden ||
+        phase !== s.phase ||
+        episode !== s.episode ||
+        held ||
+        flight
+      )
+        return;
+      if (s.phase === "action" && ad().hit) speak(lines.actionDone);
+      else if (s.phase === "free" && ad().operations === 1)
+        speak(lines.freeNext);
+    }, 750);
+  }
   function paint() {
     if (!board || dead) return;
     board.querySelector(".story-objects").innerHTML = math()
@@ -148,9 +198,14 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
       : actionScene(run.level, s.episode, q(), held?.outingPreview ?? ad(), {
           held,
           flight,
+          wolfPose: isWolfLaunch(run.level, q()) ? wolfBase() : undefined,
+          impact,
           free: s.phase === "free",
-        }) + (packing ? packingScene(q()) : "") +
-        (q().course && mark ? `<circle cx="${mark.x}" cy="${mark.y}" r="30" fill="none" stroke="#fff6bb" stroke-width="5" pointer-events="none"/>` : "");
+        }) +
+        (packing ? packingScene(q()) : "") +
+        (q().course && mark
+          ? `<circle cx="${mark.x}" cy="${mark.y}" r="30" fill="none" stroke="#fff6bb" stroke-width="5" pointer-events="none"/>`
+          : "");
     footer();
   }
   async function next() {
@@ -410,6 +465,15 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
         ...(d.outing ? { outing: structuredClone(d.outing) } : {}),
       },
     });
+    if (
+      isWolfLaunch(run.level, q()) &&
+      ["throw_hit", "throw_retry"].includes(action)
+    ) {
+      impactFeedback(action);
+      if (d.hit && s.phase === "action") hideGuide();
+      footer();
+      return;
+    }
     if (d.hit) sound.effect("sparkle");
     if (d.hit && s.phase === "action") {
       hideGuide();
@@ -443,6 +507,11 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
       return;
     }
     d.bump = false;
+    if (h.role === "aim" && !h.moved) {
+      paint();
+      guide(0);
+      return;
+    }
     if (h.role === "aim" && h.moved) {
       d.shots++;
       flight = {
@@ -452,7 +521,11 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
         point: { x: 220, y: 390 },
         aim: d.aim,
       };
-      sound.effect("slide");
+      clearTimeout(afterImpactTimer);
+      dodgeTime = -1;
+      if (isWolfLaunch(run.level, q())) sound.stopSpeech();
+      else sound.stop();
+      sound.effect(isWolfLaunch(run.level, q()) ? "carrot-launch" : "slide");
     } else if (h.role === "cloud" && h.moved) {
       flight = {
         kind: "jump",
@@ -489,6 +562,39 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
     if (board && !document.hidden && active() && !math()) {
       const d = ad();
       let dirty = false;
+      const oldWolfTarget = isWolfLaunch(run.level, q()) ? wolfTarget() : null;
+      if (oldWolfTarget) {
+        if (impact) {
+          impact.age += dt;
+          impact.blastAge += dt;
+          if (impact.age >= 2.1) {
+            wolfOffset = impact.origin.x - wolfPose(wolfTime, 0).x;
+            impact = null;
+            dodge = 0;
+          }
+        } else if (!d.hit || s.phase === "free") {
+          if (missPause > 0) missPause -= dt;
+          else wolfTime += dt;
+          wolfOffset *= Math.exp(-dt * 5);
+          if (
+            flight &&
+            flight.kind === "launch" &&
+            d.shots % 3 === 1 &&
+            !d.lastMiss &&
+            dodgeTime < 0 &&
+            Math.hypot(
+              flight.point.x - oldWolfTarget.x,
+              flight.point.y - oldWolfTarget.y,
+            ) < 175
+          )
+            dodgeTime = 0;
+          if (dodgeTime >= 0) {
+            dodgeTime += dt;
+            dodge = Math.sin(Math.PI * Math.min(1, dodgeTime / 0.34));
+          }
+        }
+        dirty = true;
+      }
       if (
         q()?.course &&
         held &&
@@ -505,21 +611,49 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
         dirty = true;
         if (flight.kind === "launch") {
           const p = flightPoint(flight.aim, flight.time),
-            target = launchTarget(run.level, s.episode, q());
+            target = oldWolfTarget
+              ? wolfTarget()
+              : launchTarget(run.level, s.episode, q());
           const blocked =
-            run.level === 34 && p.x >= 495 && p.x <= 600 && p.y >= 320;
-          const hit = segmentNear(
-            flight.last,
-            p,
-            target,
-            Math.min(target.rx, target.ry),
-          );
+            run.level === 34 && segmentBox(flight.last, p, WOLF_CRATE);
+          const hit = oldWolfTarget
+            ? movingWolfHit(flight.last, p, oldWolfTarget, target)
+            : segmentNear(
+                flight.last,
+                p,
+                target,
+                Math.min(target.rx, target.ry),
+              );
           flight.point = p;
           flight.last = p;
           if (hit || blocked || p.y > 470 || p.x > 980) {
-            if (hit && !blocked) d.hit = true;
+            const landed = hit && !blocked;
+            if (landed) {
+              d.hit = true;
+              if (oldWolfTarget) {
+                const origin = wolfBase();
+                impact = impact
+                  ? {
+                      ...impact,
+                      age: impact.age > 0.75 ? 0.1 : impact.age,
+                      blastAge: 0,
+                      point: { x: p.x, y: p.y },
+                    }
+                  : {
+                      age: 0,
+                      blastAge: 0,
+                      origin: { ...origin },
+                      point: { x: p.x, y: p.y },
+                    };
+                wolfOffset = 0;
+              }
+            }
+            if (oldWolfTarget) {
+              d.lastMiss = !landed;
+              if (!landed) missPause = 0.65;
+            }
             flight = null;
-            finishAction(hit ? "throw_hit" : "throw_retry");
+            finishAction(landed ? "throw_hit" : "throw_retry");
             guide();
           }
         } else {
@@ -567,6 +701,13 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
   }
   function clear() {
     clearTimeout(packTimer);
+    clearTimeout(afterImpactTimer);
+    impact = null;
+    wolfTime = 0;
+    wolfOffset = 0;
+    dodge = 0;
+    dodgeTime = -1;
+    missPause = 0;
     packing = false;
     hideGuide();
     clearTimeout(markTimer);
@@ -647,11 +788,14 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
   const suspend = () => {
     if (failed || dead || locked) return;
     flush();
+    clearTimeout(afterImpactTimer);
+    sound.stop();
     if (held) cancel({ pointerId: held.id });
-    flight = null;
+    // Keep transient flight/reaction while this page is hidden; RAF already pauses.
+    // Navigation/reload still restores the same solved parcel to the hand.
     persist();
+    last = 0;
     if (!document.hidden) {
-      last = 0;
       paint();
       guide();
     }

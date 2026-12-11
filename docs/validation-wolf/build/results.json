@@ -1,0 +1,16 @@
+[
+  {
+    "artifact": "dist",
+    "touchThrow": true,
+    "boomBufferStarted": true,
+    "flySootRecover": true,
+    "errors": []
+  },
+  {
+    "artifact": "release",
+    "touchThrow": true,
+    "boomBufferStarted": true,
+    "flySootRecover": true,
+    "errors": []
+  }
+]

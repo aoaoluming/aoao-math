@@ -1,0 +1,11 @@
+{
+  "engine": "webkit",
+  "transformedPoseSamples": 360,
+  "minTop": 72.35440063476562,
+  "maxRight": 988.962646484375,
+  "maxBottom": 524.491943359375,
+  "fourLandscapeSizes": true,
+  "touchHomeCleanup": true,
+  "errors": [],
+  "audio": "not a listening approval; Windows WebKit has no Web Audio"
+}

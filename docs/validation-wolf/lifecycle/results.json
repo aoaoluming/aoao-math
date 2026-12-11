@@ -1,0 +1,11 @@
+{
+  "tapOnlyShowsGuide": true,
+  "multiTouchCancelNoShot": true,
+  "backgroundFlightPausesAndResumes": true,
+  "backgroundReactionPausesAndResumes": true,
+  "repeatHitKeepsGroundOrigin": true,
+  "sootAutomaticallyClears": true,
+  "refreshKeepsSolvedParcelAndSameQuestions": true,
+  "noMathAttemptOrSpend": true,
+  "homeCleansScene": true
+}

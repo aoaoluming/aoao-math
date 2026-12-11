@@ -1,0 +1,300 @@
+[
+  {
+    "status": "completed",
+    "started_at": "2026-12-11T08:07:12.561596+00:00",
+    "wall_seconds": 119.383,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "17ff694d-c09f-4f24-ad61-d004844612df",
+    "session_id": "17ff694d-c09f-4f24-ad61-d004844612df",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "7cff0aac140a0ed0cf4ed1131bec16ff18bf7badd49db392ae08a9f11a0794ad",
+    "result_subtype": "success",
+    "invalid_event_lines": 0,
+    "role": "Neon visual",
+    "label": "design",
+    "effective_review": true,
+    "reported_usage_models": [
+      "gemini-4-neon"
+    ],
+    "read_materials": [
+      "D:/work/aoao-math/docs/review/wolf-impact-20261211/storyboard.svg",
+      "D:/work/aoao-math/docs/validation-wolf/before/33-0-free.svg"
+    ],
+    "source": "D:\\work\\aoao-math-review-runs\\wolf-impact-20261211\\20261211-160712-20542bc65890",
+    "report": "design.md"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-11T08:09:27.453252+00:00",
+    "wall_seconds": 41.032,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "17ff694d-c09f-4f24-ad61-d004844612df",
+    "session_id": "17ff694d-c09f-4f24-ad61-d004844612df",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "2c1ab2934d6398231e6a36a76cd17dc709fdd1e5d165a9dbb6e692f4f96ec7a7",
+    "result_subtype": "success",
+    "invalid_event_lines": 0,
+    "role": "Neon visual",
+    "label": "motion-design",
+    "effective_review": true,
+    "reported_usage_models": [
+      "gemini-4-neon"
+    ],
+    "read_materials": [],
+    "source": "D:\\work\\aoao-math-review-runs\\wolf-impact-20261211\\20261211-160927-6255bffe100f",
+    "report": "motion-design.md"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-11T08:10:42.704994+00:00",
+    "wall_seconds": 44.5,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "17ff694d-c09f-4f24-ad61-d004844612df",
+    "session_id": "17ff694d-c09f-4f24-ad61-d004844612df",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "bdbe2cdf4eea65f6c269cedea2120a439c512b120e4a3fd3b1611e0ec94ac49e",
+    "result_subtype": "success",
+    "invalid_event_lines": 0,
+    "role": "Neon visual",
+    "label": "boom-design",
+    "effective_review": true,
+    "reported_usage_models": [
+      "gemini-4-neon"
+    ],
+    "read_materials": [],
+    "source": "D:\\work\\aoao-math-review-runs\\wolf-impact-20261211\\20261211-161042-10af9b46a083",
+    "report": "boom-design.md"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-11T08:14:32.682517+00:00",
+    "wall_seconds": 89.511,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "17ff694d-c09f-4f24-ad61-d004844612df",
+    "session_id": "17ff694d-c09f-4f24-ad61-d004844612df",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "60832ba4b94c81ec1eed43b04db982c2f89a261a8c256a348dcf6789b5a68afc",
+    "result_subtype": "success",
+    "invalid_event_lines": 0,
+    "role": "Neon visual",
+    "label": "visual-round1",
+    "effective_review": true,
+    "reported_usage_models": [
+      "gemini-4-neon"
+    ],
+    "read_materials": [
+      "D:/work/aoao-math/docs/validation-wolf/round1/33-boom.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round1/33-entry.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round1/33-flying.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round1/33-restored.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round1/33-shake.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round1/33-soot.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round1/33-walking.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round1/34-flying.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round1/42-soot.svg"
+    ],
+    "source": "D:\\work\\aoao-math-review-runs\\wolf-impact-20261211\\20261211-161432-f8f735b9cc80",
+    "report": "visual-round1.md"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-11T08:19:31.692527+00:00",
+    "wall_seconds": 70.874,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "17ff694d-c09f-4f24-ad61-d004844612df",
+    "session_id": "17ff694d-c09f-4f24-ad61-d004844612df",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "d4aac9ea70bcd40b51f9f854eac51ea34f4694d6ac9a1fbf974579288e0ef943",
+    "result_subtype": "success",
+    "invalid_event_lines": 0,
+    "role": "Neon visual",
+    "label": "visual-round2",
+    "effective_review": true,
+    "reported_usage_models": [
+      "gemini-4-neon"
+    ],
+    "read_materials": [
+      "D:/work/aoao-math/docs/validation-wolf/round2/33-boom.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round2/33-dodge.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round2/33-flying.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round2/33-restored.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round2/33-shake.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round2/33-soot.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round2/34-soot.svg",
+      "D:/work/aoao-math/docs/validation-wolf/round2/42-soot.svg"
+    ],
+    "source": "D:\\work\\aoao-math-review-runs\\wolf-impact-20261211\\20261211-161931-801b4458f4eb",
+    "report": "visual-round2.md"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-11T08:28:27.056190+00:00",
+    "wall_seconds": 174.157,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "17ff694d-c09f-4f24-ad61-d004844612df",
+    "session_id": "17ff694d-c09f-4f24-ad61-d004844612df",
+    "requested_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "cad601e4bd258b2c5b6579921b7d849357f7c7e9e4fbc0edece5f4f063961c91",
+    "result_subtype": "success",
+    "invalid_event_lines": 0,
+    "role": "Neon visual",
+    "label": "visual-round3",
+    "effective_review": true,
+    "reported_usage_models": [
+      "gemini-4-neon"
+    ],
+    "read_materials": [
+      "D:\\work\\aoao-math\\docs\\validation-wolf\\round3\\33-blink.svg",
+      "D:\\work\\aoao-math\\docs\\validation-wolf\\round3\\33-boom.svg",
+      "D:\\work\\aoao-math\\docs\\validation-wolf\\round3\\33-dodge.svg",
+      "D:\\work\\aoao-math\\docs\\validation-wolf\\round3\\33-flying.svg",
+      "D:\\work\\aoao-math\\docs\\validation-wolf\\round3\\33-restored.svg",
+      "D:\\work\\aoao-math\\docs\\validation-wolf\\round3\\33-shake.svg",
+      "D:\\work\\aoao-math\\docs\\validation-wolf\\round3\\33-soot.svg",
+      "D:\\work\\aoao-math\\docs\\validation-wolf\\round3\\34-flying.svg",
+      "D:\\work\\aoao-math\\docs\\validation-wolf\\round3\\42-soot.svg"
+    ],
+    "source": "D:\\work\\aoao-math-review-runs\\wolf-impact-20261211\\20261211-162827-bd9c2f12c3eb",
+    "report": "visual-round3.md"
+  },
+  {
+    "status": "completed",
+    "started_at": "2026-12-11T08:15:29.234768+00:00",
+    "wall_seconds": 501.845,
+    "exit_code": 0,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "92a9caa9-e26e-4daa-8586-a8781c0244bf",
+    "session_id": "92a9caa9-e26e-4daa-8586-a8781c0244bf",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "19834fee27e107b543e3c87de3210504f6ff675b3386878ffa70833f2912049d",
+    "result_subtype": "success",
+    "invalid_event_lines": 0,
+    "role": "Claude technical",
+    "label": "technical-round1",
+    "effective_review": true,
+    "reported_usage_models": [
+      "claude-opus-5"
+    ],
+    "read_materials": [
+      "D:\\work\\aoao-math\\scripts\\test-wolf-impact.py",
+      "D:\\work\\aoao-math\\src\\audio.js",
+      "D:\\work\\aoao-math\\src\\effect-voice.js",
+      "D:\\work\\aoao-math\\src\\story-math-art.js",
+      "D:\\work\\aoao-math\\src\\story-math-model.js",
+      "D:\\work\\aoao-math\\src\\story-math.js",
+      "D:\\work\\aoao-math\\src\\wolf-play.js"
+    ],
+    "source": "D:\\work\\aoao-math-review-runs\\wolf-impact-20261211-technical\\20261211-161529-0e3b5e974b2a",
+    "report": "technical-round1.md"
+  },
+  {
+    "status": "timed_out",
+    "started_at": "2026-12-11T08:28:02.308559+00:00",
+    "wall_seconds": 240.26,
+    "exit_code": 1,
+    "cwd": "D:\\work\\aoao-math",
+    "config_dir": "C:\\Users\\laiyangjun\\.claude",
+    "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+    "requested_session_id": "92a9caa9-e26e-4daa-8586-a8781c0244bf",
+    "session_id": "92a9caa9-e26e-4daa-8586-a8781c0244bf",
+    "requested_model": "claude-opus-5",
+    "init_model": "claude-opus-5",
+    "effort": "medium",
+    "claude_version": "2.1.285",
+    "available_tools": [
+      "Glob",
+      "Grep",
+      "Read"
+    ],
+    "input_sha256": "e25bcca11f22ab69334d7f17f8b7a018467c7d95bd361e269344194d9f3440b4",
+    "result_subtype": null,
+    "invalid_event_lines": 0,
+    "role": "Claude technical",
+    "label": "technical-followup",
+    "effective_review": false,
+    "reported_usage_models": [],
+    "read_materials": [
+      "D:\\work\\aoao-math\\src\\audio.js",
+      "D:\\work\\aoao-math\\src\\story-math.js",
+      "D:\\work\\aoao-math\\src\\wolf-play.js"
+    ],
+    "source": "D:\\work\\aoao-math-review-runs\\wolf-impact-20261211-technical\\20261211-162802-5e853c2ec688",
+    "report": null
+  }
+]

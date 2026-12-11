@@ -1,0 +1,9 @@
+{
+  "boom": true,
+  "preserved": true,
+  "mutedStops": true,
+  "mutedNoNew": true,
+  "defaultSayStillStops": true,
+  "throttled": true,
+  "backgroundStops": true
+}

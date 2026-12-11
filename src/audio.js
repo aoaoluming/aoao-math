@@ -38,16 +38,19 @@ export function mute(v) {
   if (v) stop();
   duckEffects();
 }
-export function stop() {
+export function stopSpeech() {
   token++;
   speaking = false;
-  stopEffects();
-  duckEffects();
   if (current) {
     current.pause();
     current = null;
   }
   globalThis.speechSynthesis?.cancel();
+  duckEffects();
+}
+export function stop() {
+  stopSpeech();
+  stopEffects();
 }
 export function unlock() {
   try {
@@ -111,8 +114,14 @@ export function effect(kind = "tap") {
       }
       return true;
     }
-    const moonNote = {"moon-note-0":392,"moon-note-1":494,"moon-note-2":587}[kind];
-    const notes = moonNote ? [moonNote] : kind === "sparkle"
+    const moonNote = {
+      "moon-note-0": 392,
+      "moon-note-1": 494,
+      "moon-note-2": 587,
+    }[kind];
+    const notes = moonNote
+      ? [moonNote]
+      : kind === "sparkle"
         ? [523, 659, 784]
         : kind === "horn"
           ? [220, 277]
@@ -153,8 +162,9 @@ export function effect(kind = "tap") {
     return false;
   }
 }
-export async function say(text) {
-  stop();
+export async function say(text, { preserveEffects = false } = {}) {
+  if (preserveEffects) stopSpeech();
+  else stop();
   const id = token;
   if (muted) return;
   speaking = true;

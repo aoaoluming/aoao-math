@@ -1,3 +1,4 @@
+import { wolfArt, wolfBlast, WOLF_CRATE } from "./wolf-play.js";
 import { dog, rabbit } from "./art.js";
 import { gestureHand } from "./interaction-art.js";
 import {
@@ -208,13 +209,6 @@ const bluey = (x = 55, y = 285, w = 145) =>
     "<svg ",
     `<svg x="${x}" y="${y}" width="${w}" height="${(w * 230) / 180}" `,
   );
-function wolf(x, y, hit = false) {
-  return atStory(
-    x,
-    y,
-    `<g class="${hit ? "story-wolf-hit" : ""}"><ellipse cy="50" rx="52" ry="66" fill="#969ba7" stroke="#697785" stroke-width="4"/><path d="M-47-22L-41-94L-13-63L16-64L44-96L52-15Z" fill="#a7abb5" stroke="#697785" stroke-width="4"/><ellipse cy="-7" rx="58" ry="42" fill="#a7abb5" stroke="#697785" stroke-width="4"/><ellipse cy="7" rx="36" ry="24" fill="#e2dccf"/><circle cx="-18" cy="-25" r="6" fill="#555b6b"/><circle cx="18" cy="-25" r="6" fill="#555b6b"/><ellipse cy="-1" rx="12" ry="8" fill="#555b6b"/><path d="M-20 24Q0 40 21 24" fill="none" stroke="#777081" stroke-width="4"/><g class="story-wolf-hat"><path d="M-36-65L-20-103H29L39-65Z" fill="#ba91b4"/><path d="M-57-64H57" stroke="#92708e" stroke-width="10" stroke-linecap="round"/></g></g>`,
-  );
-}
 const ring = (role, x, y) =>
   atStory(
     x,
@@ -233,7 +227,7 @@ export function actionScene(
   episode,
   q,
   d,
-  { held, flight, free = false } = {},
+  { held, flight, free = false, wolfPose, impact } = {},
 ) {
   if (q.course) return outingScene(q, d, held, free);
   const r = q.route;
@@ -247,12 +241,16 @@ export function actionScene(
       bluey() +
       `<path opacity="${d.hit && !free ? 0 : 1}" d="${path.map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ")}" fill="none" stroke="#fff7d8" stroke-width="5" stroke-dasharray="9 9" pointer-events="none"/>`;
     if (level === 34)
-      body +=
-        '<rect x="505" y="330" width="82" height="130" rx="10" fill="#be9c7a" stroke="#96795f" stroke-width="5"/><path d="M520 345L571 445M571 345L520 445" stroke="#e0c29b" stroke-width="7"/>';
+      body += `<rect x="${WOLF_CRATE.x}" y="${WOLF_CRATE.y}" width="${WOLF_CRATE.w}" height="${WOLF_CRATE.h}" rx="10" fill="#be9c7a" stroke="#96795f" stroke-width="5"/><path d="M520 345L571 445M571 345L520 445" stroke="#e0c29b" stroke-width="7"/>`;
     body +=
       level === 35
         ? `<path d="M${target.x - 53} 20V${target.y}M${target.x + 53} 20V${target.y}" stroke="#9f8497" stroke-width="6"/><path d="M${target.x - 67} ${target.y - 13}H${target.x + 67}L${target.x + 51} ${target.y + 54}H${target.x - 51}Z" fill="#d3b37a" stroke="#a0886a" stroke-width="5"/>${rabbit().replace("<svg ", `<svg x="${target.x - 44}" y="${target.y - 110}" width="88" height="100" `)}`
-        : wolf(target.x, target.y - 20, d.hit);
+        : wolfBlast(impact) +
+          wolfArt(
+            wolfPose || { ...target, step: 0, lean: 0 },
+            impact?.age ?? -1,
+            d.hit && !free,
+          );
     const p = flight?.point || { x: 220, y: 390 };
     if (!flight && (!d.hit || free)) body += ring("aim", 220, 390);
     body += `<g pointer-events="none" opacity="${d.hit && !free ? 0 : 1}">${!free ? `<ellipse cx="${p.x}" cy="${p.y + 4}" rx="35" ry="39" fill="#e4c298" stroke="#ac8b6c" stroke-width="4"/>` : ""}${storyItem("根胡萝卜", p.x, p.y, free ? 0.65 : 1.2)}${!free ? `<circle cx="${p.x + 19}" cy="${p.y + 18}" r="15" fill="#f8e2aa"/><text x="${p.x + 19}" y="${p.y + 25}" text-anchor="middle" font-size="20" fill="#816247">${q.type === "missing" ? q.right : q.answer}</text>` : ""}</g>`;
@@ -387,7 +385,7 @@ export function actionScene(
       '<rect x="140" y="416" width="120" height="42" rx="15" fill="#a4b3b5"/><path d="M200 425V330" stroke="#aa8c74" stroke-width="13"/><circle cx="200" cy="328" r="31" fill="#d2aac3" stroke="#9b7f96" stroke-width="4"/>',
     );
   }
-  if (d.hit)
+  if (d.hit && !(r === "launch" && level !== 35))
     body +=
       '<g class="story-success-spark" pointer-events="none">' +
       [0, 1, 2, 3, 4]

@@ -67,11 +67,13 @@ with sync_playwright() as pw:
       assert ss()['actions'][f'{episode}-{"free" if free else "action"}']['outing']['progress']==i
      else:drag(xy(a['x'],a['y']),xy(z['x'],z['y']))
   elif route=='launch':
-   # Full trajectory determined by direction, independent of the answer.
-   angle=40 if level==35 and episode==1 else 30
-   a=xy(220,390);z=xy(220,390+(30-angle)/.22+2)
-   if abs(z[1]-a[1])<12:z=xy(220,445);drag(a,z);pg.wait_for_timeout(2200);a=xy(220,390);z=xy(220,390+(15-angle)/.22)
-   drag(a,z);pg.wait_for_timeout(2300)
+   # Moving wolves can honestly dodge; retry the same solved parcel without another answer.
+   for trial in range(5):
+    d=ss()['actions'][f'{episode}-{"free" if free else "action"}']
+    angle=(40 if level==35 and episode==1 else 30) if trial%2==0 else 28
+    a=xy(220,390);z=xy(220,390+(d['aim']-angle)/.22)
+    touch('touchStart',a);move(a,xy(220,445));move(xy(220,445),z);touch('touchEnd');pg.wait_for_timeout(2100)
+    if ss()['actions'][f'{episode}-{"free" if free else "action"}']['hit']:break
   elif route=='spray':
    a=xy(190,395);touch('touchStart',a)
    for x,y in [(510,220),(670,335),(830,205)]:

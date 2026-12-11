@@ -1,6 +1,33 @@
 // Original, synthesized foley and stylized small-animal voices. No sampled recordings.
 // The same renderer is used live and by the offline listening-preview script.
 export const effectSpecs = {
+  "carrot-launch": {
+    duration: 0.26,
+    frequency: 680,
+    end: 170,
+    noise: 0.65,
+    filter: 1500,
+    level: 0.09,
+    cooldown: 160,
+  },
+  "carrot-boom": {
+    duration: 0.62,
+    frequency: 135,
+    end: 42,
+    noise: 0.52,
+    filter: 1800,
+    level: 0.3,
+    cooldown: 120,
+  },
+  "carrot-thud": {
+    duration: 0.2,
+    frequency: 140,
+    end: 65,
+    noise: 0.28,
+    filter: 950,
+    level: 0.09,
+    cooldown: 150,
+  },
   pickup: { duration: 0.12, frequency: 520, end: 760, level: 0.025 },
   place: { duration: 0.13, frequency: 260, end: 170, noise: 0.22, level: 0.04 },
   return: { duration: 0.16, frequency: 390, end: 260, level: 0.025 },

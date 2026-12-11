@@ -1,0 +1,35 @@
+{
+  "results": [
+    {
+      "level": 33,
+      "walks": true,
+      "twoLegs": true,
+      "cancelNoShot": true,
+      "missThenHit": true,
+      "boomFlySootRecover": true,
+      "noMathAttemptOrSpend": true
+    },
+    {
+      "level": 34,
+      "walks": true,
+      "twoLegs": true,
+      "cancelNoShot": true,
+      "missThenHit": true,
+      "boomFlySootRecover": true,
+      "noMathAttemptOrSpend": true
+    },
+    {
+      "level": 42,
+      "walks": true,
+      "twoLegs": true,
+      "cancelNoShot": true,
+      "missThenHit": true,
+      "boomFlySootRecover": true,
+      "noMathAttemptOrSpend": true
+    }
+  ],
+  "boomStarts": 6,
+  "boomNotCutByImmediateSpeech": true,
+  "errors": [],
+  "listening": "WAV supplied; no human/audio-model listening approval"
+}
