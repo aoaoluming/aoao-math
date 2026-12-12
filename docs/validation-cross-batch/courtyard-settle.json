@@ -1,0 +1,51 @@
+[
+  {
+    "level": 74,
+    "failedAction": true,
+    "abortDuringSettlement": true,
+    "resumedAction": true,
+    "oneRewardAfterReload": true
+  },
+  {
+    "level": 75,
+    "failedAction": true,
+    "abortDuringSettlement": true,
+    "resumedAction": true,
+    "oneRewardAfterReload": true
+  },
+  {
+    "level": 76,
+    "failedAction": true,
+    "abortDuringSettlement": true,
+    "resumedAction": true,
+    "oneRewardAfterReload": true
+  },
+  {
+    "level": 77,
+    "failedAction": true,
+    "abortDuringSettlement": true,
+    "resumedAction": true,
+    "oneRewardAfterReload": true
+  },
+  {
+    "level": 78,
+    "failedAction": true,
+    "abortDuringSettlement": true,
+    "resumedAction": true,
+    "oneRewardAfterReload": true
+  },
+  {
+    "level": 79,
+    "failedAction": true,
+    "abortDuringSettlement": true,
+    "resumedAction": true,
+    "oneRewardAfterReload": true
+  },
+  {
+    "level": 80,
+    "failedAction": true,
+    "abortDuringSettlement": true,
+    "resumedAction": true,
+    "oneRewardAfterReload": true
+  }
+]

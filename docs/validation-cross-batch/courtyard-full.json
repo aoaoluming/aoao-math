@@ -1,0 +1,149 @@
+[
+  {
+    "level": 74,
+    "variant": 3,
+    "viewport": [
+      1024,
+      650
+    ],
+    "engine": "webkit",
+    "board": "mouse",
+    "buttons": "tap",
+    "undo": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": true,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 75,
+    "variant": 2,
+    "viewport": [
+      1024,
+      650
+    ],
+    "engine": "webkit",
+    "board": "mouse",
+    "buttons": "tap",
+    "undo": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": true,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 76,
+    "variant": 2,
+    "viewport": [
+      1024,
+      650
+    ],
+    "engine": "webkit",
+    "board": "mouse",
+    "buttons": "tap",
+    "undo": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": true,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 77,
+    "variant": 0,
+    "viewport": [
+      1024,
+      650
+    ],
+    "engine": "webkit",
+    "board": "mouse",
+    "buttons": "tap",
+    "undo": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": true,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 78,
+    "variant": 0,
+    "viewport": [
+      1024,
+      650
+    ],
+    "engine": "webkit",
+    "board": "mouse",
+    "buttons": "tap",
+    "undo": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": true,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 79,
+    "variant": 2,
+    "viewport": [
+      1024,
+      650
+    ],
+    "engine": "webkit",
+    "board": "mouse",
+    "buttons": "tap",
+    "undo": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": true,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 80,
+    "variant": 1,
+    "viewport": [
+      1024,
+      650
+    ],
+    "engine": "webkit",
+    "board": "mouse",
+    "buttons": "tap",
+    "undo": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": true,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  }
+]
