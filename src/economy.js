@@ -5,7 +5,7 @@ export const ECONOMY = {
   welcome: 3,
   paidRepeatsPerLevelPerDay: 2,
   levels: {
-    ...Object.fromEntries(Array.from({length:7},(_,i)=>[74+i,{first:4,repeat:2}])),
+    ...Object.fromEntries(Array.from({length:14},(_,i)=>[74+i,{first:4,repeat:2}])),
     64: { first: 4, repeat: 2 },
     65: { first: 4, repeat: 2 },
     66: { first: 4, repeat: 2 },

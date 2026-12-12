@@ -1,0 +1,1 @@
+只读 r4/85.svg、r4/87.svg，r4/dock-model.js 的 release 与 previewMove、r4/play-board.js 的 move、up 和 resetGuide，r4/test-dock.py 关于 encore 的断言。两个图各说一个非文字细节，只复核87加拍是否丢亮叶，拖动捕获和引导延迟。限400字，最多三条，图不可读须说明。不读其它，不委派不修改不联系他人。

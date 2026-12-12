@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T10:46:50.207009+00:00",
+  "wall_seconds": 57.019,
+  "exit_code": 0,
+  "cwd": "D:\\work\\aoao-math\\.tools\\dock-tech",
+  "config_dir": "C:\\Users\\laiyangjun\\.claude",
+  "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+  "requested_session_id": "dc730272-0667-4bcd-b03f-b293112399f4",
+  "session_id": "dc730272-0667-4bcd-b03f-b293112399f4",
+  "requested_model": "claude-opus-5-5",
+  "init_model": "claude-opus-5-5",
+  "effort": "medium",
+  "claude_version": "2.1.285",
+  "available_tools": [
+    "Glob",
+    "Grep",
+    "Read"
+  ],
+  "input_sha256": "ce1cdccc0f299ab1bfc6172e89546adaa3257253c9edd0b8130efd45dde19167",
+  "result_subtype": "success",
+  "invalid_event_lines": 0,
+  "receipt": [
+    "claude-opus-5-5"
+  ],
+  "reads": [
+    "r2/85.svg",
+    "r2/87.svg",
+    "r2/dock-art.js",
+    "r2/dock-model.js"
+  ]
+}

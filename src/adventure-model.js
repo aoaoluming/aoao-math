@@ -1,3 +1,4 @@
+import {dockStories,dockVariants} from "./dock-model.js";
 import { courtyardStories, courtyardVariants } from "./courtyard-model.js";
 import { familyStories, familyVariants, newFamilyState } from './family-games-model.js';
 import { gardenVariants, newGardenState } from "./garden-challenge-model.js";
@@ -12,6 +13,7 @@ export const adventureTitles = [
 ];
 const numberWord = n => ['零','一','二','三','四','五','六','七','八','九','十','十一','十二'][n];
 export function adventureQuestionVariants(level) {
+  if(dockStories[level])return dockVariants(level);
   if(courtyardStories[level])return courtyardVariants(level);
   if(familyStories[level])return familyVariants(level);
   if(level===63)return gardenVariants();

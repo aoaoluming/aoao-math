@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 880">
+<defs>
+<g id="pool"><path d="M0 0V76H160V0" fill="#b2e1e5" stroke="#406072" stroke-width="5"/><path d="M0 24H160M0 50H160" stroke="white" stroke-width="3"/></g>
+<g id="duck"><path d="M0 2h58q-2 17-30 17T0 2" fill="#f09f55"/><circle cx="41" cy="-8" r="14" fill="#ffc251"/><circle cx="44" cy="-11" r="3"/><path d="M53-9h14l-14 7" fill="#d86c51"/></g>
+<g id="leaf"><path d="M0 0Q0-40 46-30Q42 6 0 0" fill="#659561"/><path d="M0 0L33-22" stroke="#fff"/></g>
+<g id="cup"><path d="M0 0h48Q24 46 0 0" fill="#f88e61" stroke="#594b44" stroke-width="3"/></g>
+<g id="wheel" stroke="#68513d" stroke-width="7"><circle r="40" fill="#f8ddae"/><path d="M0-40V40M-40 0H40"/><circle cx="-40" r="13" fill="#ea9567"/><circle cx="40" r="13" fill="#ea9567"/></g>
+<g id="post"><path d="M0 0h125v18H0z" fill="#986746"/><path d="M40 16V72M92 16V72" stroke="#684c33" stroke-width="10"/></g>
+</defs>
+<rect width="1000" height="880" fill="#fff4dc"/>
+<g font-family="sans-serif" font-size="23" fill="#415464"><text x="125" y="31">自由试</text><text x="433" y="31">自己调，按铃</text><text x="800" y="31">接着玩</text>
+<g transform="translate(0 64)"><text y="35">81</text><use href="#pool" x="128"/><use href="#duck" x="166" y="5"/><path d="M68 20q30 56 59 0h-59l-21-26" fill="#edba5c" stroke="#564333" stroke-width="6"/><use href="#pool" x="390" y="21"/><use href="#duck" x="440" y="24"/><use href="#post" x="550"/><use href="#post" x="807"/><use href="#duck" x="788" y="-9"/></g>
+<g transform="translate(0 181)"><text y="35">82</text><path d="M72 0v44h98M360 0v44h62M452 44h76M558 44h60v-44M723 0v44h170v-44" stroke="#78b7be" fill="none" stroke-width="32"/><use href="#leaf" x="800" y="57"/></g>
+<g transform="translate(0 300)"><text y="35">83</text><use href="#leaf" x="82" y="42"/><circle cx="215" cy="30" r="33" stroke="#714a2a" fill="none" stroke-width="5"/><use href="#leaf" x="410" y="43"/><use href="#leaf" x="509" y="43" opacity=".35"/><path d="M507 3l53 50" stroke="#ab4b38" stroke-width="7"/><use href="#leaf" x="787" y="43"/><use href="#post" x="845" y="19"/></g>
+<g transform="translate(0 410)"><text y="35">84</text><path d="M80 20l150 20M391 29h180M748 29h180" stroke="#8b6745" stroke-width="13"/><rect x="480" y="-13" width="39" height="37" fill="#ad724c"/><rect x="427" y="44" width="46" height="28" rx="12" fill="#d69b50"/><use href="#cup" x="808" y="-7"/><circle cx="820" cy="17" r="8"/><circle cx="846" cy="17" r="8"/></g>
+<g transform="translate(0 555)"><text>85</text><use href="#wheel" x="167"/><use href="#wheel" x="434"/><circle cx="552" r="18" fill="#ed8051"/><circle cx="603" r="10"/><use href="#wheel" x="821"/></g>
+<g transform="translate(0 661)"><text>86</text><use href="#cup" x="128"/><use href="#cup" x="185"/><use href="#post" x="328" y="18"/><use href="#post" x="539" y="18"/><use href="#cup" x="479" y="45"/><use href="#cup" x="842"/><use href="#post" x="806" y="18"/></g>
+<g transform="translate(0 780)"><text y="35">87</text><use href="#pool" x="85"/><use href="#pool" x="336"/><use href="#pool" x="523"/><g fill="none" stroke="#42798c" stroke-width="5"><ellipse cx="163" cy="42" rx="54" ry="23"/><ellipse cx="163" cy="42" rx="27" ry="14"/></g><use href="#leaf" x="395" y="82"/><ellipse cx="836" cy="36" rx="74" ry="32" fill="#d49c6c"/></g></g></svg>

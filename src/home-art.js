@@ -1,3 +1,5 @@
+import {dockCover} from "./dock-art.js";
+import {dockStories} from "./dock-model.js";
 import { courtyardCover } from "./courtyard-art.js";
 import { courtyardStories } from "./courtyard-model.js";
 import { familyCover } from './family-games-art.js';
@@ -17,6 +19,7 @@ import { studioCover } from "./math-studio.js";
 import { discoveryStories } from "./discovery-model.js";
 import { discoveryCover } from "./discovery-art.js";
 export function homeCover(level) {
+  if(dockStories[level])return dockCover(level);
   if(courtyardStories[level])return courtyardCover(level);
   if(familyStories[level])return familyCover(level);
   if(level===63)return gardenCover();

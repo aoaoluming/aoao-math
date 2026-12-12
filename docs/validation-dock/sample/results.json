@@ -1,0 +1,21 @@
+[
+  {
+    "level": 81,
+    "variant": 2,
+    "viewport": [
+      1180,
+      820
+    ],
+    "firstFinger": true,
+    "cancel": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": true,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  }
+]

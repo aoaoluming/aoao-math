@@ -1,0 +1,170 @@
+[
+  {
+    "level": 81,
+    "engine": "webkit",
+    "viewport": [
+      1024,
+      650
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 103.95675659179688,
+    "home": true
+  },
+  {
+    "level": 81,
+    "engine": "webkit",
+    "viewport": [
+      1180,
+      820
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 119.79562377929688,
+    "home": true
+  },
+  {
+    "level": 82,
+    "engine": "webkit",
+    "viewport": [
+      1024,
+      650
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 220.42678833007812,
+    "home": true
+  },
+  {
+    "level": 82,
+    "engine": "webkit",
+    "viewport": [
+      1180,
+      820
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 254.01107788085938,
+    "home": true
+  },
+  {
+    "level": 83,
+    "engine": "webkit",
+    "viewport": [
+      1024,
+      650
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 99.1439208984375,
+    "home": true
+  },
+  {
+    "level": 83,
+    "engine": "webkit",
+    "viewport": [
+      1180,
+      820
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 114.24951171875,
+    "home": true
+  },
+  {
+    "level": 84,
+    "engine": "webkit",
+    "viewport": [
+      1024,
+      650
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 76.04241943359375,
+    "home": true
+  },
+  {
+    "level": 84,
+    "engine": "webkit",
+    "viewport": [
+      1180,
+      820
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 87.6282958984375,
+    "home": true
+  },
+  {
+    "level": 85,
+    "engine": "webkit",
+    "viewport": [
+      1024,
+      650
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 93.3685302734375,
+    "home": true
+  },
+  {
+    "level": 85,
+    "engine": "webkit",
+    "viewport": [
+      1180,
+      820
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 107.59423828125,
+    "home": true
+  },
+  {
+    "level": 86,
+    "engine": "webkit",
+    "viewport": [
+      1024,
+      650
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 76.04241943359375,
+    "home": true
+  },
+  {
+    "level": 86,
+    "engine": "webkit",
+    "viewport": [
+      1180,
+      820
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 87.6282958984375,
+    "home": true
+  },
+  {
+    "level": 87,
+    "engine": "webkit",
+    "viewport": [
+      1024,
+      650
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 76.04241943359375,
+    "home": true
+  },
+  {
+    "level": 87,
+    "engine": "webkit",
+    "viewport": [
+      1180,
+      820
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 87.6282958984375,
+    "home": true
+  }
+]

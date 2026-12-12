@@ -1,0 +1,13 @@
+{
+  "cancel": true,
+  "panels": [
+    2,
+    2
+  ],
+  "reload": true,
+  "undo": true,
+  "attempts": 2,
+  "repeatCurtain": true,
+  "sessionOnly": true,
+  "errors": []
+}

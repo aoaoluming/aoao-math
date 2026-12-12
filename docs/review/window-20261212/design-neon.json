@@ -1,0 +1,30 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T10:45:06.564153+00:00",
+  "wall_seconds": 81.738,
+  "exit_code": 0,
+  "cwd": "D:\\work\\aoao-math\\docs\\review\\window-20261212\\boards",
+  "config_dir": "C:\\Users\\laiyangjun\\.claude",
+  "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+  "requested_session_id": "a0fc7a8a-74ce-4757-8804-aa927b1c1c8d",
+  "session_id": "a0fc7a8a-74ce-4757-8804-aa927b1c1c8d",
+  "requested_model": "gemini-4-neon",
+  "init_model": "gemini-4-neon",
+  "effort": "medium",
+  "claude_version": "2.1.285",
+  "available_tools": [
+    "Glob",
+    "Grep",
+    "Read"
+  ],
+  "input_sha256": "79230e995432d5f43ac8daa223d2cc2a46d358a71fdbe850e212afd5ebe24fbd",
+  "result_subtype": "success",
+  "invalid_event_lines": 0,
+  "receipt": [
+    "gemini-4-neon"
+  ],
+  "reads": [
+    "boards/story.txt",
+    "boards/window.svg"
+  ]
+}

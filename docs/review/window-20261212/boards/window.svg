@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 905" fill="#586477" font-family="sans-serif" font-size="22">
+<defs>
+ <path id="petal" d="M0 0C-66 81 -94 5 -48 0C-104 -18 -49 -77 0 0Z" fill="#e8857b" stroke="#ab564c" stroke-width="4"/>
+ <g id="owl"><path d="M-25-24L-9-15Q0-20 9-15L25-24V6Q0 41 -25 6Z" fill="#b76f57"/><circle cx="-11" cy="-3" r="8" fill="#fff"/><circle cx="11" cy="-3" r="8" fill="#fff"/></g>
+ <g id="chair"><path d="M-18 -30v36h36v-36Z" fill="#e8a35a"/><path d="M-22 5H22M-14 6L-19 25M14 6L19 25" stroke="#71503b" stroke-width="6"/></g>
+ <g id="bunny"><ellipse rx="10" ry="25" cx="-12" cy="-17" fill="#fcfaf6" stroke="#856356" stroke-width="3"/><ellipse rx="10" ry="25" cx="12" cy="-17" fill="#fcfaf6" stroke="#856356" stroke-width="3"/><circle r="22" cy="11" fill="#fff" stroke="#856356" stroke-width="3"/><circle cy="9" cx="-8" r="3"/><circle cy="9" cx="8" r="3"/></g>
+ <g id="rail"><path d="M0 0H240" stroke="#805e45" stroke-width="10" stroke-linecap="round"/><circle r="16" cx="67" fill="#ffc64d"/></g>
+ <g id="curtain"><rect width="124" height="88" fill="#947dae" rx="6"/><path d="M0 21H124M0 43H124M0 65H124" stroke="#fff1d8" stroke-width="4"/></g>
+ <g id="ticks"><path d="M0 0v18h160V0Z M40 0v18M80 0v18M120 0v18" stroke="#927256" fill="#fff4c2" stroke-width="4"/></g>
+</defs>
+<rect width="960" height="905" fill="#fff1d8"/>
+<text x="120" y="30">来回试</text><text x="418" y="30">自己摆，点对勾</text><text x="747" y="30">继续演</text>
+<g transform="translate(0 106)"><text>88</text><use href="#rail" x="58" y="37"/><use href="#petal" x="147"/><use href="#petal" transform="translate(218 0) scale(-1 1)"/><use href="#petal" x="478"/><use href="#petal" transform="translate(480 0) scale(-1 1)"/><use href="#petal" x="781"/><use href="#petal" transform="translate(781 0) scale(-1 1)"/><use href="#bunny" x="781"/></g>
+<g transform="translate(0 229)"><text>89</text><use href="#rail" x="58" y="25"/><path d="M125 12L276 -55V11Z" fill="#ffd56a"/><ellipse cx="260" cy="-20" rx="26" ry="33"/><use href="#ticks" x="397" y="15"/><ellipse cx="476" cy="-15" rx="80" ry="26"/><rect x="672" y="-46" width="212" height="84" rx="9" fill="#f3e1ac"/><ellipse cx="780" cy="-5" rx="51" ry="33"/></g>
+<g transform="translate(0 342)"><text>90</text><use href="#chair" x="114"/><use href="#chair" x="172"/><use href="#chair" x="230"/><use href="#chair" x="414"/><use href="#chair" x="472"/><use href="#chair" x="530"/><use href="#owl" x="414" y="-16"/><use href="#owl" x="530" y="-16"/><use href="#owl" x="798"/><use href="#rail" x="668" y="33"/></g>
+<g transform="translate(0 462)"><text>91</text><use href="#owl" x="99"/><use href="#owl" x="153"/><use href="#owl" x="235"/><use href="#curtain" x="360" y="-49"/><use href="#owl" x="557"/><use href="#owl" x="711"/><use href="#owl" x="765"/><use href="#owl" x="847"/></g>
+<g transform="translate(0 582)"><text>92</text><use href="#bunny" x="139"/><path d="M181 -52v98M480 -52v98" stroke="#6c9baf" stroke-width="7"/><use href="#bunny" x="222"/><use href="#bunny" x="393"/><use href="#ticks" x="400" y="36"/><use href="#bunny" x="738"/><use href="#bunny" x="814"/></g>
+<g transform="translate(0 706)"><text>93</text><use href="#curtain" x="113" y="-50"/><use href="#curtain" x="417" y="-50"/><circle cx="565" r="15" fill="#f1b652"/><circle cx="780" r="33" fill="#efb546"/><path d="M691 24H882" stroke="#815d3f" stroke-width="10"/></g>
+<g transform="translate(0 834)"><text>94</text><use href="#owl" x="116"/><use href="#rail" x="68" y="38"/><path d="M423 -29L443 -16L461 -29V7Q443 42 423 7Z"/><use href="#owl" transform="translate(553 0) rotate(90)"/><use href="#owl" x="782"/></g></svg>

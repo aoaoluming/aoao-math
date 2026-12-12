@@ -1,0 +1,23 @@
+{
+  "status": "timed_out",
+  "started_at": "2026-12-12T10:39:57.294125+00:00",
+  "wall_seconds": 540.376,
+  "exit_code": 1,
+  "cwd": "D:\\work\\aoao-math\\.tools\\dock-tech",
+  "config_dir": "C:\\Users\\laiyangjun\\.claude",
+  "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+  "requested_session_id": "ef2c7bb6-5f9d-45ac-8933-f0f528be4e57",
+  "session_id": "ef2c7bb6-5f9d-45ac-8933-f0f528be4e57",
+  "requested_model": "claude-opus-5-5",
+  "init_model": "claude-opus-5-5",
+  "effort": "medium",
+  "claude_version": "2.1.285",
+  "available_tools": [
+    "Glob",
+    "Grep",
+    "Read"
+  ],
+  "input_sha256": "db3b22c84f7680a5ad3577cec0c0d3e492e28f2b50a433893ed937c278ae520e",
+  "result_subtype": null,
+  "invalid_event_lines": 0
+}
