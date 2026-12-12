@@ -20,6 +20,7 @@
   "input_sha256": "751b62d830e02487860258c671bdffae6e286b2eecde00531e5df422d6002c5e",
   "result_subtype": "success",
   "invalid_event_lines": 0,
+  "svgGeometryGrep": [],
   "receipt": [
     "claude-opus-5-5"
   ],

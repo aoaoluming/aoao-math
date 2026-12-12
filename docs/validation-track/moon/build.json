@@ -1,0 +1,26 @@
+[
+  {
+    "artifact": "source",
+    "catalog": 101,
+    "allNine": true,
+    "touchJump": true,
+    "parentJsonCsv": true,
+    "errors": []
+  },
+  {
+    "artifact": "dist/",
+    "catalog": 101,
+    "allNine": true,
+    "touchJump": true,
+    "parentJsonCsv": true,
+    "errors": []
+  },
+  {
+    "artifact": "release/",
+    "catalog": 101,
+    "allNine": true,
+    "touchJump": true,
+    "parentJsonCsv": true,
+    "errors": []
+  }
+]

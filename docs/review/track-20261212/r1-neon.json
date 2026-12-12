@@ -1,0 +1,36 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T11:25:55.782208+00:00",
+  "wall_seconds": 84.847,
+  "exit_code": 0,
+  "cwd": "D:\\work\\aoao-math\\docs\\review\\track-20261212\\boards",
+  "config_dir": "C:\\Users\\laiyangjun\\.claude",
+  "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+  "requested_session_id": "9ccf1723-c2a9-44a7-a629-c40a5f5eabb2",
+  "session_id": "9ccf1723-c2a9-44a7-a629-c40a5f5eabb2",
+  "requested_model": "gemini-4-neon",
+  "init_model": "gemini-4-neon",
+  "effort": "medium",
+  "claude_version": "2.1.285",
+  "available_tools": [
+    "Glob",
+    "Grep",
+    "Read"
+  ],
+  "input_sha256": "acf6178c0542dd99072240560f0b8d2000dc4cbc7168f3b408f63ed5018b22fd",
+  "result_subtype": "success",
+  "invalid_event_lines": 0,
+  "svgGeometryGrep": [],
+  "receipt": [
+    "gemini-4-neon"
+  ],
+  "reads": [
+    "r1/100.svg",
+    "r1/101.svg",
+    "r1/95.svg",
+    "r1/96.svg",
+    "r1/97.svg",
+    "r1/98.svg",
+    "r1/99.svg"
+  ]
+}

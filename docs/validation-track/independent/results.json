@@ -1,0 +1,51 @@
+[
+  {
+    "level": 95,
+    "edgeGrab": true,
+    "backgroundCancel": true,
+    "independent": true,
+    "doneHome": true
+  },
+  {
+    "level": 96,
+    "edgeGrab": true,
+    "backgroundCancel": true,
+    "independent": true,
+    "doneHome": true
+  },
+  {
+    "level": 97,
+    "edgeGrab": true,
+    "backgroundCancel": true,
+    "independent": true,
+    "doneHome": true
+  },
+  {
+    "level": 98,
+    "edgeGrab": true,
+    "backgroundCancel": true,
+    "independent": true,
+    "doneHome": true
+  },
+  {
+    "level": 99,
+    "edgeGrab": true,
+    "backgroundCancel": true,
+    "independent": true,
+    "doneHome": true
+  },
+  {
+    "level": 100,
+    "edgeGrab": true,
+    "backgroundCancel": true,
+    "independent": true,
+    "doneHome": true
+  },
+  {
+    "level": 101,
+    "edgeGrab": true,
+    "backgroundCancel": true,
+    "independent": true,
+    "doneHome": true
+  }
+]

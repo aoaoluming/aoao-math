@@ -1,5 +1,7 @@
+import { trackStories } from "./track-model.js";
 import { windowStories } from "./window-model.js";
 import { dockStories } from "./dock-model.js";
+import { mountTrack } from "./track.js";
 import { mountWindow } from "./window.js";
 import { mountDock } from "./dock.js";
 import { mountCourtyard } from "./courtyard.js";
@@ -320,7 +322,7 @@ async function startLevel(id) {
   view = "adventure";
   app.setAttribute("data-play-surface", "");
   sound.stop();
-  const mount = windowStories[id] ? mountWindow : dockStories[id] ? mountDock : courtyardStories[id] ? mountCourtyard : familyStories[id] ? mountFamilyGames : id===63 ? mountGardenChallenge : storyMathStories[id] ? mountStoryMath : bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
+  const mount = trackStories[id] ? mountTrack : windowStories[id] ? mountWindow : dockStories[id] ? mountDock : courtyardStories[id] ? mountCourtyard : familyStories[id] ? mountFamilyGames : id===63 ? mountGardenChallenge : storyMathStories[id] ? mountStoryMath : bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
   destroyAdventure = mount(app, {
     run: r,
     save: persist,
@@ -854,7 +856,7 @@ async function boot() {
       }
     }
     state = await openStore();
-    if ((windowStories[run()?.level] || dockStories[run()?.level] || courtyardStories[run()?.level] || familyStories[run()?.level] || run()?.level===63 || bonusStories[run()?.level] || storyMathStories[run()?.level]) && !run().settled) homePage = adventurePage(run().level);
+    if ((trackStories[run()?.level] || windowStories[run()?.level] || dockStories[run()?.level] || courtyardStories[run()?.level] || familyStories[run()?.level] || run()?.level===63 || bonusStories[run()?.level] || storyMathStories[run()?.level]) && !run().settled) homePage = adventurePage(run().level);
     rollDay(state);
     sound.mute(state.muted);
     if (!(await persist())) return;

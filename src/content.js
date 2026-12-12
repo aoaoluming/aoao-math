@@ -1,3 +1,4 @@
+import {trackStories} from "./track-model.js";
 import {windowStories} from "./window-model.js";
 import {dockStories} from "./dock-model.js";
 import { courtyardStories } from "./courtyard-model.js";
@@ -70,6 +71,7 @@ levels.push(...Object.entries(bonusStories).map(([id, story]) => ({
 levels.push(...Object.entries(storyMathStories).map(([id,story])=>({id:+id,...story,color:["peach","mint","lavender"][(+id-33)%3]})));
 levels.push({id:63,title:GARDEN_TITLE,subtitle:"答题造炸弹 · 四根守园粮 · 炸中六次",character:"bluey",color:"mint",ending:"菜园守住啦！"});
 levels.push(...Object.entries(familyStories).map(([id,story])=>({id:+id,...story,color:["peach","mint","lavender"][(+id-64)%3]})));
+levels.push(...Object.entries(trackStories).map(([id,story])=>({id:+id,...story,color:["mint","lavender","peach"][+id%3]})));
 levels.push(...Object.entries(windowStories).map(([id,story])=>({id:+id,...story,color:["mint","lavender","peach"][+id%3]})));
 levels.push(...Object.entries(dockStories).map(([id,story])=>({id:+id,...story,color:["mint","lavender","peach"][+id%3]})));
 levels.push(...Object.entries(courtyardStories).map(([id,story])=>({id:+id,...story,color:["peach","mint","lavender"][+id%3]})));

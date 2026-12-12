@@ -1,0 +1,86 @@
+[
+  {
+    "level": 97,
+    "variant": 2,
+    "viewport": [
+      1180,
+      820
+    ],
+    "freeReverse": true,
+    "firstFinger": true,
+    "cancel": true,
+    "undoAndAdjust": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": true,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 98,
+    "variant": 2,
+    "viewport": [
+      1180,
+      820
+    ],
+    "freeReverse": true,
+    "firstFinger": true,
+    "cancel": true,
+    "undoAndAdjust": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": true,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 99,
+    "variant": 2,
+    "viewport": [
+      1180,
+      820
+    ],
+    "freeReverse": true,
+    "firstFinger": true,
+    "cancel": true,
+    "undoAndAdjust": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": true,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 101,
+    "variant": 2,
+    "viewport": [
+      1180,
+      820
+    ],
+    "freeReverse": true,
+    "firstFinger": true,
+    "cancel": true,
+    "undoAndAdjust": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": true,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  }
+]

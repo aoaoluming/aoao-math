@@ -1,0 +1,598 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 5740">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" width="1180" height="820" y="0">
+<rect width="1180" height="820" fill="#f7efdd" />
+<rect x="0" y="0" width="1180" height="820" rx="0" fill="rgb(244, 229, 207)" stroke="none" stroke-width="0" opacity="1" />
+<rect x="35.390625" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<svg viewBox="0 0 90 85" x="45.390625" y="18" width="57" height="53" style="opacity: 1;" id="f0">
+<path d="M10 42L33 21L55 42V72H14V42" fill="#e7bc82" stroke="#577c76" stroke-width="4" />
+<path d="M24 72V52H39V72" fill="#fff3d9" />
+<path d="M60 43Q43 5 54 6Q64 9 65 35Q66 3 77 8Q84 17 73 43" fill="#fff3d9" stroke="#8c8394" stroke-width="3" />
+<ellipse cx="66" cy="55" rx="20" ry="23" fill="#fff3d9" stroke="#8c8394" stroke-width="3" />
+<circle cx="60" cy="52" r="2.5" fill="#575773" />
+<circle cx="73" cy="52" r="2.5" fill="#575773" />
+<path d="M62 63Q67 67 72 62" fill="none" stroke="#a57f86" stroke-width="2" />
+</svg>
+<text x="521" y="48.82" font-size="23px" font-family="sans-serif" font-weight="700" fill="rgb(99, 88, 117)" opacity="1">宾果的野餐路</text>
+<rect x="1067.609375" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<svg viewBox="0 0 90 85" x="1077.609375" y="18" width="57" height="53" style="opacity: 1;" id="f1">
+<path d="M8 20Q8 10 20 10H68Q80 10 80 22V54Q80 65 67 65H36L20 77V65H20Q8 65 8 53Z" fill="#d4e5df" />
+<path d="M21 32H32L47 22V55L32 45H21Z" fill="#497d7b" />
+<path d="M56 28Q69 39 56 50" fill="none" stroke="#497d7b" stroke-width="5" stroke-linecap="round" />
+</svg>
+<svg viewBox="0 0 1000 480" x="35.390625" y="85" width="1109.21875" height="633" style="opacity: 1;" id="f2">
+    <g>
+<rect x="3" y="3" width="994" height="474" rx="28" fill="#f1e0bd" stroke="#ebca96" stroke-width="4" />
+<rect x="132" y="31" width="838" height="270" rx="23" fill="#bfda92" stroke="#87b46f" stroke-width="4" />
+<rect x="222" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="331" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="440" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="440" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="549" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="658" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<g transform="translate(908 220) scale(1)">
+<path d="M-28 0Q0 -69 28 0" fill="none" stroke="#744a41" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="-36" y="-7" width="72" height="54" rx="10" fill="#ffc859" stroke="#744a41" stroke-width="4" />
+</g>
+<svg x="120.5" y="50.199999999999996" width="95" height="121.60000000000001" viewBox="0 0 180 230" id="f3">
+<svg viewBox="0 0 180 230" role="img" id="f4">
+<g stroke="#B96E39" stroke-width="3" stroke-linejoin="round">
+<path d="M41 182 Q12 191 18 158 Q31 178 47 164" fill="#E8A45D" />
+<path d="M49 179 L45 213 Q47 224 72 219 L77 177" fill="#E8A45D" />
+<path d="M105 177 L109 217 Q131 224 137 212 L129 176" fill="#E8A45D" />
+<path d="M47 111 Q23 127 24 153 Q33 161 43 143" fill="#E8A45D" />
+<path d="M132 113 Q155 125 156 151 Q147 162 137 145" fill="#E8A45D" />
+<path d="M43 91 Q39 131 43 178 Q88 199 138 177 L137 88Z" fill="#E8A45D" />
+<path d="M57 140 Q92 116 121 143 L125 180 Q88 192 54 179Z" fill="#FFE3AF" stroke="none" />
+<path d="M44 54 L36 9 Q60 12 73 46 M107 46 Q125 12 145 9 L139 62" fill="#E8A45D" />
+<path d="M46 41 L44 22 L61 43 M120 45 L137 22 L133 48" fill="#B96E39" stroke="none" />
+<path d="M38 49 Q91 33 141 51 L144 119 Q137 139 91 139 Q45 136 37 115Z" fill="#E8A45D" />
+<path d="M38 52 Q62 43 73 51 L72 88 Q52 104 37 94 M111 48 Q136 45 141 53 L144 98 Q123 99 112 85Z" fill="#B96E39" stroke="none" />
+<ellipse cx="73" cy="83" rx="17" ry="23" fill="white" />
+<ellipse cx="109" cy="83" rx="17" ry="23" fill="white" />
+<ellipse cx="78" cy="84" rx="7" ry="12" fill="#253A48" stroke="none" />
+<ellipse cx="104" cy="84" rx="7" ry="12" fill="#253A48" stroke="none" />
+<path d="M54 107 Q64 92 88 103 Q119 91 132 108 L128 122 Q88 145 54 122Z" fill="#FFE3AF" stroke="none" />
+<path d="M79 103 Q90 96 102 103 L97 113 L85 113Z" fill="#253A48" />
+<path d="M72 120 Q91 135 111 119" fill="#6D4142" stroke="#253A48" stroke-width="2" />
+</g>
+</svg>
+</svg>
+<g>
+<g transform="translate(200 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="145" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(319 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="264" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(438 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="383" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(557 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="502" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(676 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="621" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(795 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="740" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(914 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="859" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+</g>
+<g>
+<g transform="translate(200 405)">
+<g style="--guide-x:0px;--guide-y:-38px" opacity="0.892757">
+    <circle cy="-8" r="27" fill="none" stroke="#fff9dc" stroke-width="5" />
+    <path d="M7 29L-12 10Q-15 2-9 2L-1 8V-14Q0-22 7-15V-1Q22-4 23 7L22 18Q19 27 7 29Z" fill="#fff3d7" stroke="#806c58" stroke-width="3" />
+  </g>
+</g>
+</g>
+</svg>
+<text x="35.390625" y="763.62" font-size="18px" font-family="sans-serif" font-weight="400" fill="rgb(106, 93, 118)" opacity="1">把方石压进泥里，再拿起来看看。</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" width="1180" height="820" y="820">
+<rect width="1180" height="820" fill="#f7efdd" />
+<rect x="0" y="0" width="1180" height="820" rx="0" fill="rgb(244, 229, 207)" stroke="none" stroke-width="0" opacity="1" />
+<rect x="35.390625" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f0" /><text x="521" y="48.82" font-size="23px" font-family="sans-serif" font-weight="700" fill="rgb(99, 88, 117)" opacity="1">宾果的野餐路</text>
+<rect x="976.609375" y="14" width="77" height="61" rx="22" fill="rgb(232, 239, 219)" stroke="none" stroke-width="0" opacity="1" />
+<svg viewBox="0 0 90 85" x="986.609375" y="18" width="57" height="53" style="opacity: 1;" id="f5">
+<circle cx="37" cy="33" r="21" fill="#d9e9d9" stroke="#426e70" stroke-width="5" />
+<path d="M53 49L76 72" stroke="#b68254" stroke-width="12" stroke-linecap="round" />
+</svg>
+<rect x="1067.609375" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f1" /><svg viewBox="0 0 1000 480" x="35.390625" y="85" width="1109.21875" height="633" style="opacity: 1;" id="f6">
+    <g>
+<rect x="3" y="3" width="994" height="474" rx="28" fill="#f1e0bd" stroke="#ebca96" stroke-width="4" />
+<rect x="132" y="31" width="838" height="270" rx="23" fill="#bfda92" stroke="#87b46f" stroke-width="4" />
+<rect x="222" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="331" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="440" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="440" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="549" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="658" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<g transform="translate(908 220) scale(1)">
+<path d="M-28 0Q0 -69 28 0" fill="none" stroke="#744a41" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="-36" y="-7" width="72" height="54" rx="10" fill="#ffc859" stroke="#744a41" stroke-width="4" />
+</g>
+<use href="#f3" /><g>
+<g transform="translate(200 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="145" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(319 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="264" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(438 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="383" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(557 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="502" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(676 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="621" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(795 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="740" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(914 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="859" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+</g>
+<g>
+<g transform="translate(200 405)">
+<g style="--guide-x:0px;--guide-y:-38px" opacity="0.989236">
+    <circle cy="-8" r="27" fill="none" stroke="#fff9dc" stroke-width="5" />
+    <path d="M7 29L-12 10Q-15 2-9 2L-1 8V-14Q0-22 7-15V-1Q22-4 23 7L22 18Q19 27 7 29Z" fill="#fff3d7" stroke="#806c58" stroke-width="3" />
+  </g>
+</g>
+</g>
+</svg>
+<text x="35.390625" y="763.62" font-size="18px" font-family="sans-serif" font-weight="400" fill="rgb(106, 93, 118)" opacity="1">把泥路全铺上方石，一块压一块可不行。</text>
+<rect x="996.21875" y="730.5" width="86" height="61" rx="22" fill="rgb(222, 218, 203)" stroke="none" stroke-width="0" opacity="1" />
+<svg viewBox="0 0 90 85" x="1006.21875" y="734.5" width="57" height="53" style="opacity: 1;" id="f7">
+<path d="M17 44L35 62L71 20" fill="none" stroke="#426e70" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" width="1180" height="820" y="1640">
+<rect width="1180" height="820" fill="#f7efdd" />
+<rect x="0" y="0" width="1180" height="820" rx="0" fill="rgb(244, 229, 207)" stroke="none" stroke-width="0" opacity="1" />
+<rect x="35.390625" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f0" /><text x="521" y="48.82" font-size="23px" font-family="sans-serif" font-weight="700" fill="rgb(99, 88, 117)" opacity="1">宾果的野餐路</text>
+<rect x="976.609375" y="14" width="77" height="61" rx="22" fill="rgb(232, 239, 219)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f5" /><rect x="1067.609375" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f1" /><svg viewBox="0 0 1000 480" x="35.390625" y="85" width="1109.21875" height="633" style="opacity: 1;" id="f8">
+    <g>
+<rect x="3" y="3" width="994" height="474" rx="28" fill="#f1e0bd" stroke="#ebca96" stroke-width="4" />
+<rect x="132" y="31" width="838" height="270" rx="23" fill="#bfda92" stroke="#87b46f" stroke-width="4" />
+<rect x="222" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="331" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="440" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="440" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="549" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="658" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<g transform="translate(908 220) scale(1)">
+<path d="M-28 0Q0 -69 28 0" fill="none" stroke="#744a41" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="-36" y="-7" width="72" height="54" rx="10" fill="#ffc859" stroke="#744a41" stroke-width="4" />
+</g>
+<use href="#f3" /><g>
+<g transform="translate(200 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="145" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(319 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="264" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(438 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="383" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(557 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="502" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(676 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="621" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(795 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="740" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(914 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="859" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+</g>
+<g>
+<g transform="translate(200 405)">
+<g style="--guide-x:0px;--guide-y:-38px">
+    <circle cy="-8" r="27" fill="none" stroke="#fff9dc" stroke-width="5" />
+    <path d="M7 29L-12 10Q-15 2-9 2L-1 8V-14Q0-22 7-15V-1Q22-4 23 7L22 18Q19 27 7 29Z" fill="#fff3d7" stroke="#806c58" stroke-width="3" />
+  </g>
+</g>
+</g>
+</svg>
+<text x="35.390625" y="763.62" font-size="18px" font-family="sans-serif" font-weight="400" fill="rgb(106, 93, 118)" opacity="1">看看哪里还露着泥。没用完的石头留在岸上。</text>
+<rect x="996.21875" y="730.5" width="86" height="61" rx="22" fill="rgb(222, 218, 203)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f7" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" width="1180" height="820" y="2460">
+<rect width="1180" height="820" fill="#f7efdd" />
+<rect x="0" y="0" width="1180" height="820" rx="0" fill="rgb(244, 229, 207)" stroke="none" stroke-width="0" opacity="1" />
+<rect x="35.390625" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f0" /><rect x="126.390625" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<svg viewBox="0 0 90 85" x="136.390625" y="18" width="57" height="53" style="opacity: 1;" id="f9">
+<path d="M34 14L12 36L34 58M14 36H52Q82 36 75 58Q71 72 45 71" stroke="#577c76" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</svg>
+<text x="521" y="48.82" font-size="23px" font-family="sans-serif" font-weight="700" fill="rgb(99, 88, 117)" opacity="1">宾果的野餐路</text>
+<rect x="976.609375" y="14" width="77" height="61" rx="22" fill="rgb(232, 239, 219)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f5" /><rect x="1067.609375" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f1" /><svg viewBox="0 0 1000 480" x="35.390625" y="85" width="1109.21875" height="633" style="opacity: 1;" id="f10">
+    <g>
+<rect x="3" y="3" width="994" height="474" rx="28" fill="#f1e0bd" stroke="#ebca96" stroke-width="4" />
+<rect x="132" y="31" width="838" height="270" rx="23" fill="#bfda92" stroke="#87b46f" stroke-width="4" />
+<rect x="222" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="331" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="440" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="440" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="549" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="658" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<g transform="translate(277 111) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(386 111) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(495 111) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(495 220) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(604 220) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(713 220) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(908 220) scale(1)">
+<path d="M-28 0Q0 -69 28 0" fill="none" stroke="#744a41" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="-36" y="-7" width="72" height="54" rx="10" fill="#ffc859" stroke="#744a41" stroke-width="4" />
+</g>
+<use href="#f3" /><g>
+<g transform="translate(277 111) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="222" y="56" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(386 111) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="331" y="56" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(495 111) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="440" y="56" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(495 220) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="440" y="165" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(604 220) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="549" y="165" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(713 220) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="658" y="165" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+<g>
+<g transform="translate(914 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="859" y="350" width="110" height="110" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+</g>
+<g />
+</svg>
+<text x="35.390625" y="763.62" font-size="18px" font-family="sans-serif" font-weight="400" fill="rgb(106, 93, 118)" opacity="1">把泥路全铺上方石，一块压一块可不行。</text>
+<rect x="996.21875" y="730.5" width="86" height="61" rx="22" fill="rgb(244, 212, 138)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f7" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" width="1180" height="820" y="3280">
+<rect width="1180" height="820" fill="#f7efdd" />
+<rect x="0" y="0" width="1180" height="820" rx="0" fill="rgb(244, 229, 207)" stroke="none" stroke-width="0" opacity="1" />
+<rect x="35.390625" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f0" /><text x="521" y="48.82" font-size="23px" font-family="sans-serif" font-weight="700" fill="rgb(99, 88, 117)" opacity="1">宾果的野餐路</text>
+<rect x="1067.609375" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f1" /><svg viewBox="0 0 1000 480" x="35.390625" y="85" width="1109.21875" height="633" style="opacity: 1;" id="f11">
+    <g>
+<rect x="3" y="3" width="994" height="474" rx="28" fill="#f1e0bd" stroke="#ebca96" stroke-width="4" />
+<rect x="132" y="31" width="838" height="270" rx="23" fill="#bfda92" stroke="#87b46f" stroke-width="4" />
+<rect x="222" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="331" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="440" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="440" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="549" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="658" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<g transform="translate(277 111) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(386 111) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(495 111) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(495 220) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(604 220) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(713 220) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(908 220) scale(1)">
+<path d="M-28 0Q0 -69 28 0" fill="none" stroke="#744a41" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="-36" y="-7" width="72" height="54" rx="10" fill="#ffc859" stroke="#744a41" stroke-width="4" />
+</g>
+<g transform="translate(277 111) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(386 111) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(495 111) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(495 220) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(604 220) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(713 220) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(914 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g>
+<svg x="121" y="50.839999999999996" width="94" height="120.32000000000001" viewBox="0 0 180 230" id="f12">
+<use href="#f4" /></svg>
+<rect x="110" y="51" width="116" height="120" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+</g>
+<g>
+<g transform="translate(168 111)">
+<g style="--guide-x:40.33px;--guide-y:0px">
+    <circle cy="-8" r="27" fill="none" stroke="#fff9dc" stroke-width="5" />
+    <path d="M7 29L-12 10Q-15 2-9 2L-1 8V-14Q0-22 7-15V-1Q22-4 23 7L22 18Q19 27 7 29Z" fill="#fff3d7" stroke="#806c58" stroke-width="3" />
+  </g>
+</g>
+</g>
+</svg>
+<text x="35.390625" y="763.62" font-size="18px" font-family="sans-serif" font-weight="400" fill="rgb(106, 93, 118)" opacity="1">牵着宾果沿着石头走，去篮子那里野餐！</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" width="1180" height="820" y="4100">
+<rect width="1180" height="820" fill="#f7efdd" />
+<rect x="0" y="0" width="1180" height="820" rx="0" fill="rgb(244, 229, 207)" stroke="none" stroke-width="0" opacity="1" />
+<rect x="35.390625" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f0" /><text x="521" y="48.82" font-size="23px" font-family="sans-serif" font-weight="700" fill="rgb(99, 88, 117)" opacity="1">宾果的野餐路</text>
+<rect x="1067.609375" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f1" /><svg viewBox="0 0 1000 480" x="35.390625" y="85" width="1109.21875" height="633" style="opacity: 1;" id="f13">
+    <g>
+<rect x="3" y="3" width="994" height="474" rx="28" fill="#f1e0bd" stroke="#ebca96" stroke-width="4" />
+<rect x="132" y="31" width="838" height="270" rx="23" fill="#bfda92" stroke="#87b46f" stroke-width="4" />
+<rect x="222" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="331" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="440" y="56" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="440" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="549" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<rect x="658" y="165" width="110" height="110" rx="0" fill="#b47b58" stroke="none" stroke-width="4" />
+<g transform="translate(277 111) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(386 111) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(495 111) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(495 220) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(604 220) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(713 220) scale(1)">
+<rect x="-49" y="-49" width="98" height="98" rx="12" fill="#9f6848" stroke="#935938" stroke-width="4" />
+</g>
+<g transform="translate(908 220) scale(1)">
+<path d="M-28 0Q0 -69 28 0" fill="none" stroke="#744a41" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="-36" y="-7" width="72" height="54" rx="10" fill="#ffc859" stroke="#744a41" stroke-width="4" />
+</g>
+<g transform="translate(277 111) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(386 111) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(495 111) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(495 220) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(604 220) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(713 220) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#daf3ee" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(914 405) scale(1)">
+<rect x="-51" y="-51" width="102" height="102" rx="13" fill="#98cbc1" stroke="#4b7565" stroke-width="4" />
+<path d="M-34 -11V-32H8" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g>
+<svg x="775" y="159.84" width="94" height="120.32000000000001" viewBox="0 0 180 230" id="f14">
+<use href="#f4" /></svg>
+<rect x="764" y="160" width="116" height="120" rx="8" fill="transparent" stroke="none" stroke-width="4" />
+</g>
+</g>
+<g />
+</svg>
+<text x="35.390625" y="763.62" font-size="18px" font-family="sans-serif" font-weight="400" fill="rgb(106, 93, 118)" opacity="1">牵着宾果沿着石头走，去篮子那里野餐！</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" width="1180" height="820" y="4920">
+<rect width="1180" height="820" fill="#f7efdd" />
+<rect x="0" y="0" width="1180" height="820" rx="0" fill="rgb(244, 229, 207)" stroke="none" stroke-width="0" opacity="1" />
+<rect x="35.390625" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f0" /><text x="521" y="48.82" font-size="23px" font-family="sans-serif" font-weight="700" fill="rgb(99, 88, 117)" opacity="1">宾果的野餐路</text>
+<rect x="1067.609375" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1" />
+<use href="#f1" /><use href="#f13" /><text x="35.390625" y="763.62" font-size="18px" font-family="sans-serif" font-weight="400" fill="rgb(106, 93, 118)" opacity="1">好啦！点小房子回家，或者再玩一次。</text>
+<svg viewBox="0 0 400 85" x="626.609375" y="728" width="310" height="62" style="opacity: 1;" id="f15">
+<g transform="translate(102.5 43) scale(0.8)" opacity="1">
+<rect x="-30" y="-37" width="60" height="70" fill="transparent" />
+<path d="M-16-15Q0-22 17-12Q12 12-8 30Q-17 7-16-15" fill="#e9aa64" stroke="#a77951" stroke-width="3" />
+<path d="M-1-16Q-17-37-7-35Q3-32 3-18Q11-39 20-31Q23-24 5-15" fill="#83aa77" />
+<path d="M-13-1L-1 4M0 13L8 16" stroke="#c58e54" stroke-width="3" />
+</g>
+<g transform="translate(167.5 43) scale(0.8)" opacity="1">
+<rect x="-30" y="-37" width="60" height="70" fill="transparent" />
+<path d="M-16-15Q0-22 17-12Q12 12-8 30Q-17 7-16-15" fill="#e9aa64" stroke="#a77951" stroke-width="3" />
+<path d="M-1-16Q-17-37-7-35Q3-32 3-18Q11-39 20-31Q23-24 5-15" fill="#83aa77" />
+<path d="M-13-1L-1 4M0 13L8 16" stroke="#c58e54" stroke-width="3" />
+</g>
+<g transform="translate(232.5 43) scale(0.8)" opacity="1">
+<rect x="-30" y="-37" width="60" height="70" fill="transparent" />
+<path d="M-16-15Q0-22 17-12Q12 12-8 30Q-17 7-16-15" fill="#e9aa64" stroke="#a77951" stroke-width="3" />
+<path d="M-1-16Q-17-37-7-35Q3-32 3-18Q11-39 20-31Q23-24 5-15" fill="#83aa77" />
+<path d="M-13-1L-1 4M0 13L8 16" stroke="#c58e54" stroke-width="3" />
+</g>
+<g transform="translate(297.5 43) scale(0.8)" opacity="1">
+<rect x="-30" y="-37" width="60" height="70" fill="transparent" />
+<path d="M-16-15Q0-22 17-12Q12 12-8 30Q-17 7-16-15" fill="#e9aa64" stroke="#a77951" stroke-width="3" />
+<path d="M-1-16Q-17-37-7-35Q3-32 3-18Q11-39 20-31Q23-24 5-15" fill="#83aa77" />
+<path d="M-13-1L-1 4M0 13L8 16" stroke="#c58e54" stroke-width="3" />
+</g>
+</svg>
+<rect x="954.609375" y="731" width="86" height="60" rx="22" fill="rgb(222, 218, 203)" stroke="none" stroke-width="0" opacity="1" />
+<svg viewBox="0 0 80 80" x="972.109375" y="735" width="51" height="48" style="opacity: 1;" id="f16">
+<path d="M58 22A26 26 0 1 0 64 48M58 8v18H40" fill="none" stroke="#5d7d7a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
+<rect x="1058.609375" y="730.5" width="86" height="61" rx="22" fill="rgb(241, 204, 122)" stroke="none" stroke-width="0" opacity="1" />
+<svg viewBox="0 0 90 85" x="1068.609375" y="734.5" width="57" height="53" style="opacity: 1;" id="f17">
+<path d="M10 42L33 21L55 42V72H14V42" fill="#e7bc82" stroke="#577c76" stroke-width="4" />
+<path d="M24 72V52H39V72" fill="#fff3d9" />
+<path d="M60 43Q43 5 54 6Q64 9 65 35Q66 3 77 8Q84 17 73 43" fill="#fff3d9" stroke="#8c8394" stroke-width="3" />
+<ellipse cx="66" cy="55" rx="20" ry="23" fill="#fff3d9" stroke="#8c8394" stroke-width="3" />
+<circle cx="60" cy="52" r="2.5" fill="#575773" />
+<circle cx="73" cy="52" r="2.5" fill="#575773" />
+<path d="M62 63Q67 67 72 62" fill="none" stroke="#a57f86" stroke-width="2" />
+</svg>
+</svg></svg>

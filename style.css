@@ -5664,3 +5664,11 @@ canvas:focus-visible {
 .courtyard .yard-retry {outline:4px dashed #d39160;outline-offset:3px}
 
 #app:has(.courtyard) + #toast.show {bottom: 106px}
+
+/* Keep the child-facing home heading on one line as new pages are added. */
+.home .adventure-page span.adventure-page-dots {
+  gap: 4px;
+  max-width: 27vw;
+  flex-wrap: wrap;
+}
+.home .adventure-page-dots i { width: 8px; height: 8px; }

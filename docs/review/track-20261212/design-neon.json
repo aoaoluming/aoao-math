@@ -20,6 +20,7 @@
   "input_sha256": "829f7dc73bf5955ae240285e586b577667026ce5874a5d57c09cff48744cb73b",
   "result_subtype": "success",
   "invalid_event_lines": 0,
+  "svgGeometryGrep": [],
   "receipt": [
     "gemini-4-neon"
   ],

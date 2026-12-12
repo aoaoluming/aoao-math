@@ -1,0 +1,23 @@
+[
+  {
+    "level": 88,
+    "edgeGrab": true,
+    "backgroundCancel": true,
+    "independent": true,
+    "doneHome": true
+  },
+  {
+    "level": 92,
+    "edgeGrab": true,
+    "backgroundCancel": true,
+    "independent": true,
+    "doneHome": true
+  },
+  {
+    "level": 94,
+    "edgeGrab": true,
+    "backgroundCancel": true,
+    "independent": true,
+    "doneHome": true
+  }
+]

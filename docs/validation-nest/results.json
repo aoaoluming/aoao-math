@@ -1,0 +1,14 @@
+{
+  "cancel": true,
+  "visitors": 5,
+  "counts": [
+    3,
+    2
+  ],
+  "reload": true,
+  "undo": true,
+  "attempts": 2,
+  "revisit": true,
+  "sessionOnly": true,
+  "errors": []
+}
