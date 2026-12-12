@@ -21,7 +21,7 @@ const run = () => ({
   settled: false,
 });
 test("new displayed level35 leaves all original storage IDs and content in place", () => {
-  assert.equal(levels.length, 73);
+  assert.deepEqual(levels.slice(0,73).map(l=>displayLevel(l.id)), Array.from({length:73},(_,i)=>i+1));
   assert.deepEqual(
     levels.slice(32, 36).map((l) => l.id),
     [33, 34, 63, 35],

@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" width="1180" height="820">
+<rect width="1180" height="820" fill="#f7efdd"/>
+<rect x="0" y="0" width="1180" height="820" rx="0" fill="rgb(244, 229, 207)" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="35.390625" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1"/>
+<svg viewBox="0 0 90 85" aria-hidden="true" x="45.390625" y="18" width="57" height="53" style="opacity: 1;">
+<path d="M10 42L33 21L55 42V72H14V42" fill="#e7bc82" stroke="#577c76" stroke-width="4"/>
+<path d="M24 72V52H39V72" fill="#fff3d9"/>
+<path d="M60 43Q43 5 54 6Q64 9 65 35Q66 3 77 8Q84 17 73 43" fill="#fff3d9" stroke="#8c8394" stroke-width="3"/>
+<ellipse cx="66" cy="55" rx="20" ry="23" fill="#fff3d9" stroke="#8c8394" stroke-width="3"/>
+<circle cx="60" cy="52" r="2.5" fill="#575773"/>
+<circle cx="73" cy="52" r="2.5" fill="#575773"/>
+<path d="M62 63Q67 67 72 62" fill="none" stroke="#a57f86" stroke-width="2"/>
+</svg>
+<text x="521" y="48.82" font-size="23px" font-family="sans-serif" font-weight="700" fill="rgb(99, 88, 117)" opacity="1">月团团看风旗</text>
+<rect x="1067.609375" y="14" width="77" height="61" rx="22" fill="rgb(255, 243, 219)" stroke="none" stroke-width="0" opacity="1"/>
+<svg viewBox="0 0 90 85" aria-hidden="true" x="1077.609375" y="18" width="57" height="53" style="opacity: 1;">
+<path d="M8 20Q8 10 20 10H68Q80 10 80 22V54Q80 65 67 65H36L20 77V65H20Q8 65 8 53Z" fill="#d4e5df"/>
+<path d="M21 32H32L47 22V55L32 45H21Z" fill="#497d7b"/>
+<path d="M56 28Q69 39 56 50" fill="none" stroke="#497d7b" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<svg id="yard" viewBox="0 0 1000 480" aria-label="月团团看风旗" data-phase="action" x="35.390625" y="85" width="1109.21875" height="633" style="opacity: 1;">
+    <g id="scene">
+<rect width="1000" height="480" rx="34" fill="#dceeea"/>
+<path d="M0 302Q168 244 388 303T768 288T1000 292V480H0Z" fill="#bed5a5"/>
+<path d="M0 410Q334 375 520 424T1000 403V480H0Z" fill="#a8c68e"/>
+<circle cx="94" cy="72" r="43" fill="#fae2a0"/>
+<svg x="406" y="249" width="173" height="221.44" viewBox="0 0 180 230">
+<svg viewBox="0 0 260 290" role="img" aria-label="月团团">
+<ellipse cx="128" cy="271" rx="72" ry="12" fill="#51577b" opacity="0.16"/>
+<g stroke="#857b91" stroke-width="3.5" stroke-linejoin="round">
+  <ellipse cx="198" cy="220" rx="22" ry="23" fill="#fff5df"/>
+<g data-pet-part="belly">
+<path d="M72 176Q48 225 78 259Q126 277 179 256Q205 222 178 177Z" fill="#fff2d8"/>
+<ellipse cx="128" cy="225" rx="41" ry="36" fill="#ffe9ca" stroke="none"/>
+</g>
+  <g>
+<ellipse cx="85" cy="264" rx="29" ry="14" fill="#fff5df"/>
+</g>
+<g>
+<ellipse cx="171" cy="264" rx="29" ry="14" fill="#fff5df"/>
+</g>
+  <g data-pet-part="face">
+<g data-pet-part="ear">
+<path d="M83 116Q48 58 66 20Q77 2 91 24Q111 60 108 111Z" fill="#fff5df"/>
+<path d="M87 92Q69 48 77 30Q91 47 95 96" fill="#e5aeb0" stroke="none"/>
+</g>
+<g data-pet-part="ear">
+<path d="M142 110Q137 38 160 17Q177 5 185 29Q194 66 168 112Z" fill="#fff5df"/>
+<path d="M153 95Q153 43 166 30Q179 54 162 97" fill="#e5aeb0" stroke="none"/>
+</g>
+  <path d="M52 134Q51 95 100 93Q127 86 157 94Q206 100 206 143L203 167Q191 200 129 199Q67 200 53 168Z" fill="#fff5df"/>
+  <path d="M126 103A12 12 0 1 0 139 119A12 12 0 0 1 126 103" fill="#e8bf68" stroke="none"/>
+  <g>
+<ellipse cx="93" cy="147" rx="8" ry="12" fill="#54546e" stroke="none"/>
+<ellipse cx="166" cy="147" rx="8" ry="12" fill="#54546e" stroke="none"/>
+<ellipse cx="95" cy="143" rx="2.2" ry="3" fill="#fff" stroke="none"/>
+<ellipse cx="168" cy="143" rx="2.2" ry="3" fill="#fff" stroke="none"/>
+</g>
+  <g fill="none" stroke="#54546e" stroke-width="4" stroke-linecap="round" display="none">
+<path d="M84 146Q93 137 102 146M157 146Q166 137 175 146"/>
+</g>
+  <g fill="#e9b6ae" stroke="none">
+<ellipse cx="75" cy="164" rx="15" ry="9"/>
+<ellipse cx="184" cy="164" rx="15" ry="9"/>
+</g>
+  <path d="M124 159Q130 155 136 159L130 166Z" fill="#bd8d90" stroke="none"/>
+<path d="M118 173Q124 181 130 172Q136 181 142 173" fill="none" stroke-width="2.5"/>
+<ellipse cx="130" cy="176" rx="9" ry="10" fill="#ac7c81" stroke="none" display="none"/>
+  <g stroke="none" fill="#efd38a" pointer-events="none" display="none">
+<path d="M42 133l3 6 6 3-6 3-3 6-3-6-6-3 6-3zM217 118l3 5 5 3-5 2-3 5-2-5-5-2 5-3z"/>
+</g>
+  </g>
+<g>
+<path d="M73 197Q59 204 73 231Q89 239 94 222L88 200" fill="#fff5df"/>
+</g>
+<g>
+<path d="M179 197Q196 204 183 231Q168 239 163 222L167 200" fill="#fff5df"/>
+</g>
+  <g stroke="none" display="none">
+<g fill="#88a573">
+<path d="M132 222Q110 207 121 199Q136 207 137 220Q132 193 145 196Q150 209 139 224Q156 204 163 214Q158 225 138 230Z"/>
+</g>
+<path d="M126 220Q145 215 150 231L130 264Q121 274 121 260Z" fill="#dc965b"/>
+<path d="M128 234L139 238M125 245L132 248" stroke="#be7a48" stroke-width="3"/>
+</g>
+  </g>
+</svg>
+</svg>
+<rect x="264" y="35" width="469" height="30" rx="14" fill="#80b19e" stroke="#67594f" stroke-width="4"/>
+<g data-yard="shade" data-index="0" data-x="651" data-y="81">
+<rect x="590" y="52" width="122" height="53" rx="14" fill="#e9bb6e" stroke="#67594f" stroke-width="4"/>
+<rect x="580" y="38" width="142" height="86" fill="transparent"/>
+</g>
+<g transform="translate(788 127) rotate(90)">
+<path d="M-24 0H24M10-14L24 0L10 14" fill="none" stroke="#48736e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<g id="guide" pointer-events="none">
+<g transform="translate(659 89)" pointer-events="none">
+<g aria-hidden="true" style="--guide-x:0px;--guide-y:57px">
+    <circle cy="-8" r="27" fill="none" stroke="#fff9dc" stroke-width="5"/>
+    <path d="M7 29L-12 10Q-15 2-9 2L-1 8V-14Q0-22 7-15V-1Q22-4 23 7L22 18Q19 27 7 29Z" fill="#fff3d7" stroke="#806c58" stroke-width="3"/>
+  </g>
+</g>
+</g>
+</svg>
+<svg x="510.0893249511719" y="436.0602722167969" width="141.70693969726562" height="200.08731079101562" viewBox="0 0 180 230" style="opacity: 1;">
+<svg viewBox="0 0 260 290" role="img" aria-label="月团团">
+<ellipse cx="128" cy="271" rx="72" ry="12" fill="#51577b" opacity="0.16"/>
+<g stroke="#857b91" stroke-width="3.5" stroke-linejoin="round">
+  <ellipse cx="198" cy="220" rx="22" ry="23" fill="#fff5df"/>
+<g data-pet-part="belly">
+<path d="M72 176Q48 225 78 259Q126 277 179 256Q205 222 178 177Z" fill="#fff2d8"/>
+<ellipse cx="128" cy="225" rx="41" ry="36" fill="#ffe9ca" stroke="none"/>
+</g>
+  <g>
+<ellipse cx="85" cy="264" rx="29" ry="14" fill="#fff5df"/>
+</g>
+<g>
+<ellipse cx="171" cy="264" rx="29" ry="14" fill="#fff5df"/>
+</g>
+  <g data-pet-part="face">
+<g data-pet-part="ear">
+<path d="M83 116Q48 58 66 20Q77 2 91 24Q111 60 108 111Z" fill="#fff5df"/>
+<path d="M87 92Q69 48 77 30Q91 47 95 96" fill="#e5aeb0" stroke="none"/>
+</g>
+<g data-pet-part="ear">
+<path d="M142 110Q137 38 160 17Q177 5 185 29Q194 66 168 112Z" fill="#fff5df"/>
+<path d="M153 95Q153 43 166 30Q179 54 162 97" fill="#e5aeb0" stroke="none"/>
+</g>
+  <path d="M52 134Q51 95 100 93Q127 86 157 94Q206 100 206 143L203 167Q191 200 129 199Q67 200 53 168Z" fill="#fff5df"/>
+  <path d="M126 103A12 12 0 1 0 139 119A12 12 0 0 1 126 103" fill="#e8bf68" stroke="none"/>
+  <g>
+<ellipse cx="93" cy="147" rx="8" ry="12" fill="#54546e" stroke="none"/>
+<ellipse cx="166" cy="147" rx="8" ry="12" fill="#54546e" stroke="none"/>
+<ellipse cx="95" cy="143" rx="2.2" ry="3" fill="#fff" stroke="none"/>
+<ellipse cx="168" cy="143" rx="2.2" ry="3" fill="#fff" stroke="none"/>
+</g>
+  <g fill="none" stroke="#54546e" stroke-width="4" stroke-linecap="round" display="none">
+<path d="M84 146Q93 137 102 146M157 146Q166 137 175 146"/>
+</g>
+  <g fill="#e9b6ae" stroke="none">
+<ellipse cx="75" cy="164" rx="15" ry="9"/>
+<ellipse cx="184" cy="164" rx="15" ry="9"/>
+</g>
+  <path d="M124 159Q130 155 136 159L130 166Z" fill="#bd8d90" stroke="none"/>
+<path d="M118 173Q124 181 130 172Q136 181 142 173" fill="none" stroke-width="2.5"/>
+<ellipse cx="130" cy="176" rx="9" ry="10" fill="#ac7c81" stroke="none" display="none"/>
+  <g stroke="none" fill="#efd38a" pointer-events="none" display="none">
+<path d="M42 133l3 6 6 3-6 3-3 6-3-6-6-3 6-3zM217 118l3 5 5 3-5 2-3 5-2-5-5-2 5-3z"/>
+</g>
+  </g>
+<g>
+<path d="M73 197Q59 204 73 231Q89 239 94 222L88 200" fill="#fff5df"/>
+</g>
+<g>
+<path d="M179 197Q196 204 183 231Q168 239 163 222L167 200" fill="#fff5df"/>
+</g>
+  <g stroke="none" display="none">
+<g fill="#88a573">
+<path d="M132 222Q110 207 121 199Q136 207 137 220Q132 193 145 196Q150 209 139 224Q156 204 163 214Q158 225 138 230Z"/>
+</g>
+<path d="M126 220Q145 215 150 231L130 264Q121 274 121 260Z" fill="#dc965b"/>
+<path d="M128 234L139 238M125 245L132 248" stroke="#be7a48" stroke-width="3"/>
+</g>
+  </g>
+</svg>
+</svg>
+<svg viewBox="0 0 260 290" role="img" aria-label="月团团" x="510.0893249511719" y="436.0602722167969" width="141.70693969726562" height="200.08731079101562" style="opacity: 1;">
+<ellipse cx="128" cy="271" rx="72" ry="12" fill="#51577b" opacity="0.16"/>
+<g stroke="#857b91" stroke-width="3.5" stroke-linejoin="round">
+  <ellipse cx="198" cy="220" rx="22" ry="23" fill="#fff5df"/>
+<g data-pet-part="belly">
+<path d="M72 176Q48 225 78 259Q126 277 179 256Q205 222 178 177Z" fill="#fff2d8"/>
+<ellipse cx="128" cy="225" rx="41" ry="36" fill="#ffe9ca" stroke="none"/>
+</g>
+  <g>
+<ellipse cx="85" cy="264" rx="29" ry="14" fill="#fff5df"/>
+</g>
+<g>
+<ellipse cx="171" cy="264" rx="29" ry="14" fill="#fff5df"/>
+</g>
+  <g data-pet-part="face">
+<g data-pet-part="ear">
+<path d="M83 116Q48 58 66 20Q77 2 91 24Q111 60 108 111Z" fill="#fff5df"/>
+<path d="M87 92Q69 48 77 30Q91 47 95 96" fill="#e5aeb0" stroke="none"/>
+</g>
+<g data-pet-part="ear">
+<path d="M142 110Q137 38 160 17Q177 5 185 29Q194 66 168 112Z" fill="#fff5df"/>
+<path d="M153 95Q153 43 166 30Q179 54 162 97" fill="#e5aeb0" stroke="none"/>
+</g>
+  <path d="M52 134Q51 95 100 93Q127 86 157 94Q206 100 206 143L203 167Q191 200 129 199Q67 200 53 168Z" fill="#fff5df"/>
+  <path d="M126 103A12 12 0 1 0 139 119A12 12 0 0 1 126 103" fill="#e8bf68" stroke="none"/>
+  <g>
+<ellipse cx="93" cy="147" rx="8" ry="12" fill="#54546e" stroke="none"/>
+<ellipse cx="166" cy="147" rx="8" ry="12" fill="#54546e" stroke="none"/>
+<ellipse cx="95" cy="143" rx="2.2" ry="3" fill="#fff" stroke="none"/>
+<ellipse cx="168" cy="143" rx="2.2" ry="3" fill="#fff" stroke="none"/>
+</g>
+  <g fill="none" stroke="#54546e" stroke-width="4" stroke-linecap="round" display="none">
+<path d="M84 146Q93 137 102 146M157 146Q166 137 175 146"/>
+</g>
+  <g fill="#e9b6ae" stroke="none">
+<ellipse cx="75" cy="164" rx="15" ry="9"/>
+<ellipse cx="184" cy="164" rx="15" ry="9"/>
+</g>
+  <path d="M124 159Q130 155 136 159L130 166Z" fill="#bd8d90" stroke="none"/>
+<path d="M118 173Q124 181 130 172Q136 181 142 173" fill="none" stroke-width="2.5"/>
+<ellipse cx="130" cy="176" rx="9" ry="10" fill="#ac7c81" stroke="none" display="none"/>
+  <g stroke="none" fill="#efd38a" pointer-events="none" display="none">
+<path d="M42 133l3 6 6 3-6 3-3 6-3-6-6-3 6-3zM217 118l3 5 5 3-5 2-3 5-2-5-5-2 5-3z"/>
+</g>
+  </g>
+<g>
+<path d="M73 197Q59 204 73 231Q89 239 94 222L88 200" fill="#fff5df"/>
+</g>
+<g>
+<path d="M179 197Q196 204 183 231Q168 239 163 222L167 200" fill="#fff5df"/>
+</g>
+  <g stroke="none" display="none">
+<g fill="#88a573">
+<path d="M132 222Q110 207 121 199Q136 207 137 220Q132 193 145 196Q150 209 139 224Q156 204 163 214Q158 225 138 230Z"/>
+</g>
+<path d="M126 220Q145 215 150 231L130 264Q121 274 121 260Z" fill="#dc965b"/>
+<path d="M128 234L139 238M125 245L132 248" stroke="#be7a48" stroke-width="3"/>
+</g>
+  </g>
+</svg>
+<text x="35.390625" y="763.62" font-size="18px" font-family="sans-serif" font-weight="400" fill="rgb(106, 93, 118)" opacity="1">把帘子往下拉，让月团团乘凉。</text>
+</svg>

@@ -1,0 +1,1 @@
+只读本目录内冻结的第74关原型源码 clothesline.js、prototype.js、prototype.html、test-clothesline-sample.py、两张实际触摸SVG及results.json。禁止查看其它文件或数据库，禁止编辑、通知或委派。请先阅读实际文件，从技术角度最多提出5项可复现问题并给复现步骤与修法。步骤：用右侧杆拉开布，脚印进入数学，在布角摆夹，可错提交/撤回，再提交后摇绳；测试用隔离sessionStorage，不应读写真孩子的IndexedDB。重点首指、多指、取消、坐标和图像一致，离场/切后台，提示与失败保存，未来接入正式结算的边界。将小样范围与实际缺陷区分。

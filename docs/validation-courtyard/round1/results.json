@@ -1,0 +1,13 @@
+{
+  "viewport": [
+    1180,
+    820
+  ],
+  "firstFinger": true,
+  "cancel": true,
+  "invalidDrop": true,
+  "explicitWrongThenCorrect": true,
+  "reloadWithPeg": true,
+  "repeatedWind": true,
+  "errors": []
+}

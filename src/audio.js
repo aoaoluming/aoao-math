@@ -181,7 +181,9 @@ export async function say(text, { preserveEffects = false } = {}) {
         a.onended = resolve;
         a.onerror = resolve;
         a.play().catch(() => {
-          document.dispatchEvent(new CustomEvent("audio-blocked"));
+          // A replaced clip can reject after the next instruction has begun.
+          if (id === token && current === a)
+            document.dispatchEvent(new CustomEvent("audio-blocked"));
           resolve();
         });
         setTimeout(resolve, 20000);

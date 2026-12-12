@@ -1,0 +1,1 @@
+只读当前目录 batch4 子目录。定点复核第3轮三项，缺材料请明说，限500字。读冻结 courtyard-model.js 的 restoreCourtyard、courtyard-play.js 的 submissionKey、courtyard.js 的 controls 及 74.svg、75.svg 两张本轮触摸导出图、results.json。先给两张图各一处确实可见细节。仅复核 ①74旧档间距、79老风次字段；把叶子放对不等于确实观察过两次，不推断第二次；②相同提交后的对勾颜色；③结合 test-courtyard.py 检查第二指和保存中断验证边界。已知WebKit只做布局，不声称真机。不要泛评，禁止修改、委派、联系他人或读取其他材料。

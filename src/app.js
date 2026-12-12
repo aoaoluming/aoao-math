@@ -1,3 +1,5 @@
+import { mountCourtyard } from "./courtyard.js";
+import { courtyardStories } from "./courtyard-model.js";
 import { mountFamilyGames } from './family-games.js';
 import { familyStories } from './family-games-model.js';
 import { mountGardenChallenge } from "./garden-challenge.js";
@@ -102,7 +104,10 @@ async function persist() {
     await write(state);
     return true;
   } catch (e) {
+    if (storageFailed) return false;
     storageFailed = true;
+    window.dispatchEvent(new Event("aoao-storage-failed"));
+    for (const child of app.children) child.inert = true;
     busy = true;
     app.insertAdjacentHTML(
       "beforeend",
@@ -170,6 +175,7 @@ function transition(v) {
   render();
 }
 function render() {
+  if (storageFailed) return;
   destroyCompanion();
   destroyCompanion = () => {};
   destroyParty();
@@ -310,7 +316,7 @@ async function startLevel(id) {
   view = "adventure";
   app.setAttribute("data-play-surface", "");
   sound.stop();
-  const mount = familyStories[id] ? mountFamilyGames : id===63 ? mountGardenChallenge : storyMathStories[id] ? mountStoryMath : bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
+  const mount = courtyardStories[id] ? mountCourtyard : familyStories[id] ? mountFamilyGames : id===63 ? mountGardenChallenge : storyMathStories[id] ? mountStoryMath : bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
   destroyAdventure = mount(app, {
     run: r,
     save: persist,
@@ -323,6 +329,7 @@ async function startLevel(id) {
     restart: () => startLevel(id),
     fail: async () => {if(failGarden(r))event("run_failed",{reason:"garden_stolen_all",reward:0});return await persist();},
     complete: async () => {
+      if (storageFailed || r.settled) return false;
       finish(state, r);
       event("run_finished", { reward: r.reward });
       return await persist();
@@ -557,7 +564,7 @@ function exportCsv() {
   );
 }
 const analysisPrompt = `你是一位幼儿数学学习观察者。分析随附的 aoao-math JSON，孩子4岁，能数到100、理解1000和10000、会简单加减。\n只依据事件中的题目、答案、提示、重复练习和家长标记提出假设，不作心理或医学诊断。\n1. 按知识点统计无提示首次答对、独立重试答对、提示后答对、演示后完成，列出样本数。重复相同题目不可视为全新独立证据。\n2. 每项可能的理解偏差引用具体 event id / runId / question.id 和答案序列，至少提出一种其他解释（误触、题意、注意力）。\n3. activeMs 是本题累计前台时长，不是每次尝试的纯思考时间。不能据此断言能力不足。\n4. 提出2到3道用于验证每项假设的新题，保留同一数学关系，改变物品或题目表述。\n5. 推荐下一关故事、教学目标、数值范围、提示路径、答案与干扰项的数学依据。题目应可用实物操作完成，不依赖识字。\n6. 输出：观察事实、可能解释、不确定性、验证题、下一关建议。样本不足明确说明。`;
-const adventurePages = [1, 9, 16, 21, 24, 30, 33, 38, 43, 48, 53, 58, 63, 68, 73];
+const adventurePages = [1, 9, 16, 21, 24, 30, 33, 38, 43, 48, 53, 58, 63, 68, 73, 78];
 const lastAdventurePage = adventurePages.length - 1;
 const adventurePage = (level) => adventurePages.findLastIndex((first) => displayLevel(level) >= first);
 
@@ -792,7 +799,7 @@ async function importBackup(e) {
   };
 }
 document.addEventListener("visibilitychange", () => {
-  if (!state) return;
+  if (!state || storageFailed) return;
   if (document.hidden) {
     stopTimer();
     saveQuestionDraft();
@@ -812,7 +819,7 @@ document.addEventListener("visibilitychange", () => {
 window.addEventListener("pagehide", () => {
   if (state && !storageFailed && !savingCompanionPurchase) {
     saveQuestionDraft();
-    write(state);
+    persist();
   }
 });
 document.addEventListener("audio-blocked", () =>
@@ -842,10 +849,10 @@ async function boot() {
       }
     }
     state = await openStore();
-    if ((familyStories[run()?.level] || run()?.level===63 || bonusStories[run()?.level] || storyMathStories[run()?.level]) && !run().settled) homePage = adventurePage(run().level);
+    if ((courtyardStories[run()?.level] || familyStories[run()?.level] || run()?.level===63 || bonusStories[run()?.level] || storyMathStories[run()?.level]) && !run().settled) homePage = adventurePage(run().level);
     rollDay(state);
     sound.mute(state.muted);
-    await persist();
+    if (!(await persist())) return;
     render();
     const w = modal(
       `<div class="welcome">${character("rabbit")}<h2>月团团的数学小冒险</h2><p>和布鲁伊一起动动脑，<br>带胡萝卜回月亮，照顾小兔子。</p><p class="welcome-hint">轻点任意位置，开始玩</p></div>`,

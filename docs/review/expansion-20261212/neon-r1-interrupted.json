@@ -1,0 +1,12 @@
+{
+  "status": "collector_failed",
+  "session_id": "52705d9b-1603-4cdd-8144-6b34790d9f90",
+  "requested_model": "gemini-4-neon",
+  "init_model": "gemini-4-neon",
+  "cwd": "D:\\work\\aoao-math\\docs\\review\\expansion-20261212\\boards",
+  "effort": "medium",
+  "config_dir": "C:\\Users\\laiyangjun\\.claude",
+  "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+  "input_sha256": "dc69028af1ff8802a14709e0501ada415390810a16d106546c20132106c65fdd",
+  "wall_seconds": null
+}

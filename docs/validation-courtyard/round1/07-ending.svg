@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" width="1180" height="820">
+<rect width="1180" height="820" fill="#f7efdd"/>
+<text x="0" y="26.88" font-size="32px" font-family="sans-serif" font-weight="700" fill="rgb(49, 87, 89)" opacity="1">宾果的手帕晾好了</text>
+<rect x="1090" y="402.5" width="70" height="56" rx="22" fill="rgb(255, 251, 233)" stroke="rgb(164, 185, 170)" stroke-width="2" opacity="1"/>
+<svg viewBox="0 0 90 85" aria-hidden="true" x="1098" y="406.5" width="54" height="48" style="opacity: 1;">
+<g fill="#527f78" transform="rotate(25 45 42)">
+<ellipse cx="29" cy="30" rx="12" ry="20"/>
+<ellipse cx="29" cy="58" rx="10" ry="8"/>
+<ellipse cx="60" cy="19" rx="12" ry="18"/>
+<ellipse cx="60" cy="46" rx="10" ry="8"/>
+</g>
+<path d="M62 72L79 56M67 56H79V68" fill="none" stroke="#c49758" stroke-width="4" stroke-linecap="round"/>
+</svg>
+</svg>

@@ -5613,3 +5613,26 @@ canvas:focus-visible {
 .family-games header h1{flex:1;font-size:clamp(20px,2.5vw,28px)}.family-games header button{min-width:54px;min-height:54px}.family-board [data-family-role],.family-board [data-family-stock],.family-board [data-family-snack],.family-board [data-family-value]{cursor:grab}.family-board [data-family-confirm]{cursor:pointer}.family-ending{height:100dvh;padding:14px 3vw;background:#f4e5cf;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}.family-ending header{display:flex;align-items:center;gap:20px}.family-ending header button{width:60px;height:60px;background:#fff3d8;border-radius:20px;border:0;padding:10px}.family-ending>svg{width:100%;height:calc(100dvh - 90px)}.family-result{position:absolute;left:30%;right:30%;top:25%;padding:18px;background:#fff1d6f0;border:5px solid #c6a97f;border-radius:25px;text-align:center;color:#607384;font-size:24px}.family-result>svg{width:100%;height:70px}.family-result>div{display:flex;justify-content:center;gap:24px}.family-result button{width:88px;height:78px;background:#eed38e;color:#68888a;border:4px solid #b29c7e;border-radius:22px;font-size:55px}.family-result button svg{width:100%;height:100%}
 
 .family-games [data-family-next].story-ready{outline:4px solid #e2c17d;outline-offset:3px;animation:family-ready 1.6s ease-in-out infinite}@keyframes family-ready{50%{box-shadow:0 0 0 7px #edcf9033}}
+
+.courtyard #yard{touch-action:none}
+.courtyard [data-yard]{cursor:grab}
+.courtyard .yard-prize{width:min(29vw,310px)}
+.courtyard .yard-prize:empty{display:none}
+.courtyard .yard-prize svg{width:100%;max-height:62px}
+.courtyard [data-yard-again] svg{width:51px;height:48px}
+.courtyard footer button{flex-shrink:0}
+.courtyard .story-math-line{flex:1}
+.courtyard [data-yard-help]{background:#e8efdb}
+.courtyard button.story-ready{outline:3px solid #cfad67;animation:family-ready 1.6s ease-in-out infinite}
+
+/* Keep the bubble bottle above the windmill even on short landscape screens. */
+.pet-stage .pet-bubble-launch {
+  top: auto;
+  bottom: calc(33% + 90px);
+  height: clamp(50px, 67% - 94px, 80px);
+}
+
+.courtyard #next.yard-edited {background:#f4d48a}
+.courtyard .yard-retry {outline:4px dashed #d39160;outline-offset:3px}
+
+#app:has(.courtyard) + #toast.show {bottom: 106px}

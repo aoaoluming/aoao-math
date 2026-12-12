@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>晾衣院 · 七关触摸回放</title>
+<style>
+body{max-width:1000px;margin:auto;background:#faf2e5;color:#344e54;font:18px/1.5 system-ui;padding:1rem}
+button{font:inherit;background:#fffbf2;color:inherit;padding:.5em .8em;margin:.2em;border-radius:1em;border:1px solid #bcb7aa;cursor:pointer}
+[aria-pressed=true]{background:#286862;color:white} img{display:block;width:100%;border-radius:1.4em;margin:1em 0}h1{font-size:1.6em;margin:0}
+</style>
+<h1>晾衣院 · 七关触摸回放</h1>
+<p>每关都用临时存档实玩。选一关，再点下面的动作看当时的画面。这里只展示截图，不会读写游戏进度。</p>
+<nav id="levels"></nav><nav id="steps"></nav><img alt="实触截图" id="shot" width="1180" style="height:auto">
+<script>
+const names=['手帕绳','挤水','卷袜子','铺浴巾','转布贴','看风旗','推衣篮'];
+const steps={free:'自由玩',math:'听题',retry:'试错',undo:'撤回',placed:'摆放',action:'下一步',playing:'动手',done:'完成'};
+const levelButtons=document.querySelector('#levels'),stepButtons=document.querySelector('#steps');
+let level=74,stage="math";
+function choose(node,values,selected,onClick){
+  if(!node.children.length)for(const [key,label] of Object.entries(values)){
+    const b=document.createElement('button'); b.textContent=label; b.value=key;
+    b.onclick=()=>{onClick(key);update()};node.append(b);
+  }
+  for(const b of node.children)b.setAttribute('aria-pressed',b.value==selected);
+}
+function update(){
+  choose(levelButtons,Object.fromEntries(names.map((n,i)=>[i+74,(i+74)+' '+n])),level,n=>level=n);
+  choose(stepButtons,steps,stage,n=>stage=n);
+  document.querySelector('#shot').src='production4/'+level+'-'+stage+'.png';
+}
+update();
+</script></html>

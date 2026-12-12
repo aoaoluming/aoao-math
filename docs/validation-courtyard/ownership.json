@@ -1,0 +1,289 @@
+[
+  {
+    "level": 74,
+    "before": {
+      "operations": 2,
+      "attempts": 0,
+      "hint": 0,
+      "history": 1
+    },
+    "after": {
+      "operations": 2,
+      "attempts": 0,
+      "hint": 0,
+      "history": 1
+    },
+    "pointerdowns": [
+      [
+        true,
+        "peg"
+      ],
+      [
+        false,
+        "要一点提示"
+      ],
+      [
+        true,
+        "peg"
+      ],
+      [
+        false,
+        "退回上一步"
+      ],
+      [
+        true,
+        "重听和看动作"
+      ],
+      [
+        false,
+        "peg"
+      ]
+    ]
+  },
+  {
+    "level": 75,
+    "before": {
+      "operations": 2,
+      "attempts": 0,
+      "hint": 0,
+      "history": 1
+    },
+    "after": {
+      "operations": 2,
+      "attempts": 0,
+      "hint": 0,
+      "history": 1
+    },
+    "pointerdowns": [
+      [
+        true,
+        "sponge"
+      ],
+      [
+        false,
+        "要一点提示"
+      ],
+      [
+        true,
+        "sponge"
+      ],
+      [
+        false,
+        "退回上一步"
+      ],
+      [
+        true,
+        "重听和看动作"
+      ],
+      [
+        false,
+        "sponge"
+      ]
+    ]
+  },
+  {
+    "level": 76,
+    "before": {
+      "operations": 2,
+      "attempts": 0,
+      "hint": 0,
+      "history": 1
+    },
+    "after": {
+      "operations": 2,
+      "attempts": 0,
+      "hint": 0,
+      "history": 1
+    },
+    "pointerdowns": [
+      [
+        true,
+        "sock"
+      ],
+      [
+        false,
+        "要一点提示"
+      ],
+      [
+        true,
+        "sock"
+      ],
+      [
+        false,
+        "退回上一步"
+      ],
+      [
+        true,
+        "重听和看动作"
+      ],
+      [
+        false,
+        "sock"
+      ]
+    ]
+  },
+  {
+    "level": 77,
+    "before": {
+      "operations": 2,
+      "attempts": 0,
+      "hint": 0,
+      "history": 1
+    },
+    "after": {
+      "operations": 2,
+      "attempts": 0,
+      "hint": 0,
+      "history": 1
+    },
+    "pointerdowns": [
+      [
+        true,
+        "towel"
+      ],
+      [
+        false,
+        "要一点提示"
+      ],
+      [
+        true,
+        "towel"
+      ],
+      [
+        false,
+        "退回上一步"
+      ],
+      [
+        true,
+        "重听和看动作"
+      ],
+      [
+        false,
+        "towel"
+      ]
+    ]
+  },
+  {
+    "level": 78,
+    "before": {
+      "operations": 2,
+      "attempts": 0,
+      "hint": 0,
+      "history": 1
+    },
+    "after": {
+      "operations": 2,
+      "attempts": 0,
+      "hint": 0,
+      "history": 1
+    },
+    "pointerdowns": [
+      [
+        true,
+        "patch"
+      ],
+      [
+        false,
+        "要一点提示"
+      ],
+      [
+        true,
+        "patch"
+      ],
+      [
+        false,
+        "退回上一步"
+      ],
+      [
+        true,
+        "重听和看动作"
+      ],
+      [
+        false,
+        "patch"
+      ]
+    ]
+  },
+  {
+    "level": 79,
+    "before": {
+      "operations": 2,
+      "attempts": 0,
+      "hint": 0,
+      "history": 1
+    },
+    "after": {
+      "operations": 2,
+      "attempts": 0,
+      "hint": 0,
+      "history": 1
+    },
+    "pointerdowns": [
+      [
+        true,
+        "leaf"
+      ],
+      [
+        false,
+        "要一点提示"
+      ],
+      [
+        true,
+        "leaf"
+      ],
+      [
+        false,
+        "退回上一步"
+      ],
+      [
+        true,
+        "重听和看动作"
+      ],
+      [
+        false,
+        "leaf"
+      ]
+    ]
+  },
+  {
+    "level": 80,
+    "before": {
+      "operations": 2,
+      "attempts": 0,
+      "hint": 0,
+      "history": 1
+    },
+    "after": {
+      "operations": 2,
+      "attempts": 0,
+      "hint": 0,
+      "history": 1
+    },
+    "pointerdowns": [
+      [
+        true,
+        "turn"
+      ],
+      [
+        false,
+        "要一点提示"
+      ],
+      [
+        true,
+        "turn"
+      ],
+      [
+        false,
+        "退回上一步"
+      ],
+      [
+        true,
+        "重听和看动作"
+      ],
+      [
+        false,
+        "turn"
+      ]
+    ]
+  }
+]

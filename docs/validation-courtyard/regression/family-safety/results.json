@@ -1,0 +1,72 @@
+[
+  {
+    "level": 64,
+    "cancelAndMultitouchNoAttempt": true,
+    "tapCountsNoRemoval": true,
+    "dragBackAdjusts": true,
+    "saveFailureGate": true
+  },
+  {
+    "level": 65,
+    "cancelAndMultitouchNoAttempt": true,
+    "tapCountsNoRemoval": true,
+    "dragBackAdjusts": true,
+    "saveFailureGate": true
+  },
+  {
+    "level": 66,
+    "cancelAndMultitouchNoAttempt": true,
+    "tapCountsNoRemoval": true,
+    "dragBackAdjusts": true,
+    "saveFailureGate": true
+  },
+  {
+    "level": 67,
+    "cancelAndMultitouchNoAttempt": true,
+    "tapCountsNoRemoval": true,
+    "dragBackAdjusts": true,
+    "saveFailureGate": true
+  },
+  {
+    "level": 68,
+    "cancelAndMultitouchNoAttempt": true,
+    "tapCountsNoRemoval": true,
+    "dragBackAdjusts": true,
+    "saveFailureGate": true
+  },
+  {
+    "level": 69,
+    "cancelAndMultitouchNoAttempt": true,
+    "tapCountsNoRemoval": true,
+    "dragBackAdjusts": true,
+    "saveFailureGate": true
+  },
+  {
+    "level": 70,
+    "cancelAndMultitouchNoAttempt": true,
+    "tapCountsNoRemoval": true,
+    "dragBackAdjusts": true,
+    "saveFailureGate": true
+  },
+  {
+    "level": 71,
+    "cancelAndMultitouchNoAttempt": true,
+    "tapCountsNoRemoval": true,
+    "dragBackAdjusts": true,
+    "saveFailureGate": true
+  },
+  {
+    "level": 72,
+    "cancelAndMultitouchNoAttempt": true,
+    "tapCountsNoRemoval": true,
+    "dragBackAdjusts": true,
+    "saveFailureGate": true
+  },
+  {
+    "level": 73,
+    "cancelAndMultitouchNoAttempt": true,
+    "tapCountsNoRemoval": true,
+    "dragBackAdjusts": true,
+    "saveFailureGate": true
+  }
+]

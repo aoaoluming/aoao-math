@@ -1,0 +1,44 @@
+[
+  {
+    "level": 74,
+    "variant": 1,
+    "viewport": [
+      1180,
+      820
+    ],
+    "firstFinger": true,
+    "cancel": true,
+    "lostCapture": true,
+    "undo": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": true,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 80,
+    "variant": 1,
+    "viewport": [
+      1180,
+      820
+    ],
+    "firstFinger": true,
+    "cancel": true,
+    "lostCapture": true,
+    "undo": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": true,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  }
+]

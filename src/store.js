@@ -25,17 +25,17 @@ function read() {
 }
 export function write(s) {
   const snapshot = structuredClone(s);
-  queue = queue
-    .catch(() => {})
-    .then(
-      () =>
-        new Promise((resolve, reject) => {
-          const tx = db.transaction("save", "readwrite");
-          tx.objectStore("save").put(snapshot, "main");
-          tx.oncomplete = resolve;
-          tx.onerror = () => reject(tx.error);
-          tx.onabort = () => reject(tx.error || Error("存档写入中断"));
-        }),
-    );
+  // A rejected write freezes this page, including snapshots already queued
+  // by pagehide. Only a new page may reopen the last committed save.
+  queue = queue.then(
+    () =>
+      new Promise((resolve, reject) => {
+        const tx = db.transaction("save", "readwrite");
+        tx.objectStore("save").put(snapshot, "main");
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error || Error("存档写入中断"));
+      }),
+  );
   return queue;
 }

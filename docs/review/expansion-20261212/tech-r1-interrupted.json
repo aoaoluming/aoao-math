@@ -1,0 +1,12 @@
+{
+  "status": "collector_failed",
+  "session_id": "069e4e72-7f5d-460a-8a52-e3cbae965ff5",
+  "requested_model": "claude-opus-5-5",
+  "init_model": "claude-opus-5-5",
+  "cwd": "D:\\work\\aoao-math\\.tools\\expansion-review\\74-technical-r1",
+  "effort": "medium",
+  "config_dir": "C:\\Users\\laiyangjun\\.claude",
+  "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+  "input_sha256": "5183355c64e35479fae9b93f2b32177380e36d8280291e1e05a66c220267fb51",
+  "wall_seconds": null
+}
