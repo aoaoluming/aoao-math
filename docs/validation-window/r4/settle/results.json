@@ -1,0 +1,9 @@
+[
+  {
+    "level": 92,
+    "failedAction": true,
+    "abortDuringSettlement": true,
+    "resumedAction": true,
+    "oneRewardAfterReload": true
+  }
+]

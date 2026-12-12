@@ -1,0 +1,11 @@
+{
+  "cancel": true,
+  "mudPrint": true,
+  "collisionSafe": true,
+  "reload": true,
+  "undo": true,
+  "attempts": 2,
+  "steps": 6,
+  "sessionOnly": true,
+  "errors": []
+}

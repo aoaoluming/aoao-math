@@ -1,0 +1,15 @@
+{
+  "app.js": "388a6a15abceec8961a471ff1b314fd042b47bdc0aa4949bfb3c611eb09cab06",
+  "store.js": "09ea9dc862c792546fa8527b190e384a558c7dbc6c49a25ebe7fd71a59f26aaa",
+  "model.js": "cd6a64d5c6cfa46275f8f7aee132e21af9bd43ed3d88a1c653d8f96a3fd80967",
+  "play-board.js": "c6e0edc42ebe6a7f31e04a2b1da85cff1baadd898f3791785e06f33a2dd1064a",
+  "window.js": "0a32a61aaf129dcbeafe9be893891bd8114d6f97fa62d19028c123a220bde34b",
+  "window-art.js": "147212693868b09dc14dd6326cc6e30b2db69a0f33266ba25ed0fd8c5376dc08",
+  "window-model.js": "fa9104a525dbcdd08190be253befea7b1fc4cbccdd7e6a57a01d8c3340a50c50",
+  "economy.js": "da9e64be79ac5087f1f43451154b35d7144ac4ec0ae27824e4311af19086dcc7",
+  "direct-drag.js": "e0e330aa4d4179e12e94bafd12ac69dc3058a4fe896b6e425be2892cc9da6780",
+  "test-window.py": "bf40fbbfc90a29a8e3d9cd7932fd8c21129bade64e4d3d340d19b225b11ecb08",
+  "results.json": "70c40707d71e609e6b5175a3fee6d0189f85fde5b7bed637542432f08a6f5b99",
+  "variant0.svg": "237e5cf7c5f38c8ea207b8db3f414254296d00c2cd437b5c790d295f404a7b22",
+  "variant3.svg": "4117d9c4cd9357ed7d99ed9c396defce0dbbda4c7ab00c8487929f7f7fcb8d38"
+}

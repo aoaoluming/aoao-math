@@ -1,0 +1,26 @@
+[
+  {
+    "level": 92,
+    "engine": "webkit",
+    "viewport": [
+      1024,
+      650
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 100.10647583007812,
+    "home": true
+  },
+  {
+    "level": 92,
+    "engine": "webkit",
+    "viewport": [
+      1180,
+      820
+    ],
+    "free": true,
+    "math": true,
+    "minTarget": 115.3587646484375,
+    "home": true
+  }
+]

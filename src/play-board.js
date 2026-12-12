@@ -20,6 +20,7 @@ export function mountPlayBoard(
     capture,
     submissionKey = (d, q) => JSON.stringify(answer(q, d)),
     afterMove,
+    onHelp,
     feedback,
   },
 ) {
@@ -350,6 +351,7 @@ export function mountPlayBoard(
   bindTap(help, async () => {
     if (!ready() || grip || d.phase !== "math") return;
     if (d.hint) {
+      onHelp?.(q, d, paint);
       say(story.hint);
       resetGuide(0);
       return;
@@ -361,7 +363,10 @@ export function mountPlayBoard(
       hintLevel: 1,
       activeMs: Math.round(d.activeMs),
     });
-    if (await commit()) say(story.hint);
+    if (await commit()) {
+      onHelp?.(q, d, paint);
+      say(story.hint);
+    }
   });
   bindTap(find("[data-yard-listen]"), () => {
     if (!ready() || grip) return;

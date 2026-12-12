@@ -1,0 +1,35 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T11:17:37.248339+00:00",
+  "wall_seconds": 48.262,
+  "exit_code": 0,
+  "cwd": "D:\\work\\aoao-math\\.tools\\window-tech",
+  "config_dir": "C:\\Users\\laiyangjun\\.claude",
+  "route_sha256": "6d04c9e03d12fcd92ccf96ef5b973056f0c28d35d37d8668851b4d8390266909",
+  "requested_session_id": "24693030-30da-43a7-bb43-958fe148dd24",
+  "session_id": "24693030-30da-43a7-bb43-958fe148dd24",
+  "requested_model": "claude-opus-5-5",
+  "init_model": "claude-opus-5-5",
+  "effort": "medium",
+  "claude_version": "2.1.285",
+  "available_tools": [
+    "Glob",
+    "Grep",
+    "Read"
+  ],
+  "input_sha256": "f5fdc2f5692eaa742657e19a5dadaf72d55f0e2a0087198083f1ca4cd397ede9",
+  "result_subtype": "success",
+  "invalid_event_lines": 0,
+  "svgGeometryGrep": [
+    "r4/variant0.svg",
+    "r4/variant3.svg"
+  ],
+  "receipt": [
+    "claude-opus-5-5"
+  ],
+  "reads": [
+    "r4/results.json",
+    "r4/test-window.py",
+    "r4/window-model.js"
+  ]
+}
