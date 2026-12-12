@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="670" font-size="17" fill="#644d63">
+<defs>
+<g id="bun" fill="#fff9e7" stroke="#84617b" stroke-width="3">
+<ellipse cy="-42" cx="-20" rx="11" ry="36"/>
+<ellipse cy="-42" cx="20" rx="11" ry="36"/>
+<circle cy="44" r="42"/>
+<ellipse rx="50" ry="39"/>
+<path d="M-20 0v6m40-6v6M-6 16q6 8 12 0" fill="none"/>
+</g>
+<path id="dress" d="M-18-24L-7-24Q0-10 7-24H18L26-8L17-5L28 18Q0 31-28 18L-17-5L-26-8Z" stroke="#81657a" stroke-width="2"/>
+</defs>
+<g transform="translate(0 0)">
+<rect width="495" height="330" rx="22" fill="#f2e1e7"/>
+<text x="12" y="26">没买的可试穿</text>
+<rect x="145" y="38" width="79" height="42" rx="12" fill="#d2bfdc"/>
+<text x="152" y="65">衣服</text>
+<rect x="230" y="38" width="79" height="42" rx="12" fill="#fff4d9"/>
+<text x="237" y="65">首饰</text>
+<rect x="315" y="38" width="79" height="42" rx="12" fill="#fff4d9"/>
+<text x="322" y="65">鞋子</text>
+<rect x="400" y="38" width="79" height="42" rx="12" fill="#fff4d9"/>
+<text x="407" y="65">我</text>
+<use href="#bun" x="69" y="158"/>
+<use href="#dress" transform="translate(70 208) scale(1.35)" fill="#f9eab0"/>
+<g transform="translate(145 88)">
+<rect width="106" height="82" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(53 40) scale(1.25)" fill="#f49199"/>
+</g>
+<g transform="translate(255 88)">
+<rect width="106" height="82" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(53 40) scale(1.25)" fill="#96b2ce"/>
+</g>
+<g transform="translate(365 88)">
+<rect width="106" height="82" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(53 40) scale(1.25)" fill="#a9dcb3"/>
+</g>
+<g transform="translate(145 176)">
+<rect width="106" height="82" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(53 40) scale(1.25)" fill="#f4d888"/>
+</g>
+<g transform="translate(255 176)">
+<rect width="106" height="82" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(53 40) scale(1.25)" fill="#d3a2ca"/>
+</g>
+<g transform="translate(365 176)">
+<rect width="106" height="82" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(53 40) scale(1.25)" fill="#ecb383"/>
+</g>
+<text x="160" y="306">◀　　 ▦ 图册　　　 ▶</text>
+</g>
+<g transform="translate(505 0)">
+<rect width="495" height="330" rx="22" fill="#f2e1e7"/>
+<text x="12" y="26">留下小裙子，原格补入一件</text>
+<rect x="145" y="38" width="79" height="42" rx="12" fill="#d2bfdc"/>
+<text x="152" y="65">衣服</text>
+<rect x="230" y="38" width="79" height="42" rx="12" fill="#fff4d9"/>
+<text x="237" y="65">首饰</text>
+<rect x="315" y="38" width="79" height="42" rx="12" fill="#fff4d9"/>
+<text x="322" y="65">鞋子</text>
+<rect x="400" y="38" width="79" height="42" rx="12" fill="#fff4d9"/>
+<text x="407" y="65">我</text>
+<use href="#bun" x="69" y="158"/>
+<use href="#dress" transform="translate(70 208) scale(1.35)" fill="#f49199"/>
+<g transform="translate(145 88)">
+<rect width="106" height="82" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(53 40) scale(1.25)" fill="#96b2ce"/>
+</g>
+<g transform="translate(255 88)">
+<rect width="106" height="82" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(53 40) scale(1.25)" fill="#a9dcb3"/>
+</g>
+<g transform="translate(365 88)">
+<rect width="106" height="82" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(53 40) scale(1.25)" fill="#f4d888"/>
+</g>
+<g transform="translate(145 176)">
+<rect width="106" height="82" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(53 40) scale(1.25)" fill="#d3a2ca"/>
+</g>
+<g transform="translate(255 176)">
+<rect width="106" height="82" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(53 40) scale(1.25)" fill="#ecb383"/>
+</g>
+<g transform="translate(365 176)">
+<rect width="106" height="82" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(53 40) scale(1.25)" fill="#ada8db"/>
+</g>
+<text x="160" y="306">◀　　 ▦ 图册　　　 ▶</text>
+</g>
+<g transform="translate(0 338)">
+<rect width="495" height="330" rx="22" fill="#f2e1e7"/>
+<text x="12" y="26">点兔头像「我」只看买过的</text>
+<rect x="145" y="38" width="79" height="42" rx="12" fill="#d2bfdc"/>
+<text x="152" y="65">衣服</text>
+<rect x="230" y="38" width="79" height="42" rx="12" fill="#fff4d9"/>
+<text x="237" y="65">首饰</text>
+<rect x="315" y="38" width="79" height="42" rx="12" fill="#fff4d9"/>
+<text x="322" y="65">鞋子</text>
+<rect x="400" y="38" width="79" height="42" rx="12" fill="#9cd7bf"/>
+<text x="407" y="65">我 ✓</text>
+<use href="#bun" x="69" y="158"/>
+<use href="#dress" transform="translate(70 208) scale(1.35)" fill="#f49199"/>
+<g transform="translate(145 88)">
+<rect width="106" height="82" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(53 40) scale(1.25)" fill="#f49199"/>
+</g>
+<text x="160" y="306">◀　　 ▦ 图册　　　 ▶</text>
+</g>
+<g transform="translate(505 338)">
+<rect width="495" height="330" rx="22" fill="#f2e1e7"/>
+<text x="12" y="26">点图册，直接翻到喜欢的那页</text>
+<rect x="145" y="38" width="79" height="42" rx="12" fill="#d2bfdc"/>
+<text x="152" y="65">衣服</text>
+<rect x="230" y="38" width="79" height="42" rx="12" fill="#fff4d9"/>
+<text x="237" y="65">首饰</text>
+<rect x="315" y="38" width="79" height="42" rx="12" fill="#fff4d9"/>
+<text x="322" y="65">鞋子</text>
+<rect x="400" y="38" width="79" height="42" rx="12" fill="#fff4d9"/>
+<text x="407" y="65">我</text>
+<use href="#bun" x="69" y="158"/>
+<use href="#dress" transform="translate(70 208) scale(1.35)" fill="#f49199"/>
+<g transform="translate(145 88)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#f49199"/>
+</g>
+<g transform="translate(211 88)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#96b2ce"/>
+</g>
+<g transform="translate(277 88)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#a9dcb3"/>
+</g>
+<g transform="translate(343 88)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#f4d888"/>
+</g>
+<g transform="translate(409 88)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#d3a2ca"/>
+</g>
+<g transform="translate(145 132)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#ecb383"/>
+</g>
+<g transform="translate(211 132)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#ada8db"/>
+</g>
+<g transform="translate(277 132)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#f49199"/>
+</g>
+<g transform="translate(343 132)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#96b2ce"/>
+</g>
+<g transform="translate(409 132)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#a9dcb3"/>
+</g>
+<g transform="translate(145 176)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#f4d888"/>
+</g>
+<g transform="translate(211 176)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#d3a2ca"/>
+</g>
+<g transform="translate(277 176)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#ecb383"/>
+</g>
+<g transform="translate(343 176)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#ada8db"/>
+</g>
+<g transform="translate(409 176)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#f49199"/>
+</g>
+<g transform="translate(145 220)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#96b2ce"/>
+</g>
+<g transform="translate(211 220)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#a9dcb3"/>
+</g>
+<g transform="translate(277 220)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#f4d888"/>
+</g>
+<g transform="translate(343 220)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#d3a2ca"/>
+</g>
+<g transform="translate(409 220)">
+<rect width="62" height="40" rx="11" fill="#fff9f0"/>
+<use href="#dress" transform="translate(31 20) scale(0.65)" fill="#ecb383"/>
+</g>
+<text x="160" y="306">◀　　 收起　　　 ▶</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T15:18:49.562595+00:00",
+  "wall_seconds": 51.872,
+  "exit_code": 0,
+  "requested_session_id": "214cc0b8-1f7e-49b4-9cc9-954eec62be49",
+  "session_id": "214cc0b8-1f7e-49b4-9cc9-954eec62be49",
+  "requested_model": "claude-opus-5-5",
+  "init_model": "claude-opus-5-5",
+  "effort": "medium",
+  "claude_version": "2.1.285",
+  "available_tools": [
+    "Glob",
+    "Grep",
+    "Read"
+  ],
+  "input_sha256": "74f3d9f489db76179019720a51c296a98127471a064021029c012e897317ec8b",
+  "result_subtype": "success",
+  "invalid_event_lines": 0,
+  "receipt": [
+    "claude-opus-5-5-jibao"
+  ],
+  "materials": {
+    "r3/bought.svg": "9d1ce78f7aeb1436bb3a4856c59ba377b8dbc91aadb7b174ed9ab5a4f32bd475",
+    "r3/owned.svg": "7b66769f574d666c233a168df1e407587a4889bb499bd5dd2ebb8f00e4829ea4",
+    "r3/complete.svg": "9d86a562c4b0a45c9016c3a3e67a4e801ced61b8faa1fe632a97149f7a3daf60",
+    "r3/pet-companion.js": "154c0e5ed2252a4098e18328ccea30d30698368d0f62587793757ae0677dc436",
+    "r3/wardrobe-model.js": "f22ebfab9e25ebe702741183ab7b317208e508f28321fbbfb99912734c414f9e",
+    "r3/test-wardrobe-filter.py": "dc44567463dc62fa5c1ecd61225eeb209245dc287e89322a12b018825da13a50",
+    "r3/results.json": "6741b13e8b1a29d70eacd9fef12a1942aef0225f41dc0ce110cf6928c68410e6"
+  }
+}

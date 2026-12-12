@@ -1,4 +1,4 @@
-import { wardrobeItems } from "./wardrobe-art.js";
+import { wardrobe, wardrobeItems } from "./wardrobe-art.js";
 import { ECONOMY } from "./economy.js";
 import { rollDay, dayKey, uid } from "./model.js";
 export const reserveForPet = (s) => Math.max(0, ECONOMY.dailyFood - s.pet.fed);
@@ -70,4 +70,25 @@ export function buyBubbleToy(s, shape = "flower") {
     economyVersion: ECONOMY.version,
   });
   return true;
+}
+
+// Keep shop pages stable while an item moves into the newest-first closet.
+export function wardrobePages(s, category, mine) {
+  const catalog = wardrobe[category];
+  const owned = new Set(Array.isArray(s.pet.wardrobe) ? s.pet.wardrobe : []);
+  const pages = [];
+  if (mine) {
+    const items = [...owned]
+      .reverse()
+      .map((id) => wardrobeItems[id])
+      .filter((o) => o?.category === category);
+    for (let i = 0; i < items.length; i += 6) pages.push(items.slice(i, i + 6));
+  } else {
+    for (const o of catalog) {
+      const i = o.chapter;
+      const group = (pages[i] ??= []);
+      if (!owned.has(o.id)) group.push(o);
+    }
+  }
+  return pages.filter((page) => page.length);
 }

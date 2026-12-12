@@ -1,0 +1,24 @@
+[
+  {
+    "width": 1024,
+    "height": 650,
+    "tipReserve": true,
+    "touchWalkAndCancel": true,
+    "revisitScenery": true,
+    "oneClothesDebit": true,
+    "writeFailurePreservesWardrobe": true,
+    "musicInterrupt": true,
+    "errors": []
+  },
+  {
+    "width": 1180,
+    "height": 820,
+    "tipReserve": true,
+    "touchWalkAndCancel": true,
+    "revisitScenery": true,
+    "oneClothesDebit": true,
+    "writeFailurePreservesWardrobe": true,
+    "musicInterrupt": true,
+    "errors": []
+  }
+]

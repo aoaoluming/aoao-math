@@ -3,20 +3,14 @@ import { hangerIcon, basketIcon, bowlIcon } from "./wardrobe-ui-art.js";
 import { wandArt } from "./bubble-wand-art.js";
 import { BUBBLE_LINE } from "./pet-bubbles.js";
 import { mountBubbles } from "./pet-bubble-garden.js";
-import {
-  wardrobe,
-  wardrobeItems,
-  itemArt,
-  itemIcon,
-  sleeveArt,
-} from "./wardrobe-art.js";
+import { wardrobeItems, itemArt, itemIcon, sleeveArt } from "./wardrobe-art.js";
 import {
   reserveForPet,
   hasOutfit,
   keepOutfit,
   equipped,
   removeWear,
-  buyBubbleToy,
+  wardrobePages,
 } from "./wardrobe-model.js";
 export { reserveForPet, hasOutfit, keepOutfit } from "./wardrobe-model.js";
 import { rabbit } from "./art.js";
@@ -26,10 +20,36 @@ import { rollDay } from "./model.js";
 import { bindTap } from "./direct-drag.js";
 import * as sound from "./audio.js";
 
-const outfits = {
-  bare: { name: "原本的样子", price: 0, color: "#fff1d7" },
-  ...wardrobeItems,
+import { motifIcon } from "./wardrobe-themes.js";
+
+const faceIcon =
+  '<svg viewBox="0 0 66 60" aria-hidden="true"><g stroke="#876980" stroke-width="3" fill="#fff6da"><path d="M18 35Q-2 -5 16 3Q25 6 28 32M38 32Q42 0 52 3Q63 8 48 35"/><ellipse cx="33" cy="39" rx="25" ry="18"/><path d="M22 36V40M44 36V40M29 46Q33 51 37 46" stroke-linecap="round" fill="none"/></g><path d="M35 23a5 5 0 1 0 5 6q-7 0-5-6" fill="#edb751"/></svg>';
+const badge = (back) =>
+  '<svg class="wardrobe-badge" viewBox="0 0 30 30" aria-hidden="true">' +
+  (back
+    ? '<path d="M10 5L3 12L10 19M4 12H19Q28 12 25 20Q24 25 14 24" stroke="#20594d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>'
+    : '<path d="M15 2L19 10L28 11L21 18L23 27L15 23L7 27L9 18L2 11L11 10Z" fill="#ffc75d" stroke="#a55822" stroke-width="2"/>') +
+  "</svg>";
+const goArrow =
+  '<svg class="wardrobe-go" viewBox="0 0 60 40" aria-hidden="true"><path d="M5 20H53M36 5L53 20L36 35" fill="none" stroke="#527b70" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/></svg>';
+const bookIcon =
+  '<svg viewBox="0 0 52 40" aria-hidden="true"><path d="M26 8Q17 1 3 4V33Q14 30 26 37Q38 30 49 33V4Q36 1 26 8V37" fill="#fff8e3" stroke="#876980" stroke-width="3"/><path d="M9 12H19M9 19H17" stroke="#e98a88" stroke-width="4"/><circle cx="37" cy="18" r="6" fill="#86bbac"/></svg>';
+const lines = {
+  shop: "选一件试试。点小兔头像，看买过的。点小书，翻图册。",
+  mine: "这是你的衣柜，穿上不花胡萝卜。再点小兔头像，回去逛逛。",
+  complete: "这一类都收好啦！点小兔头像，换一件吧。",
+  noOwned: "这里还没有。点小兔头像，回去逛逛。",
+  album: "选个喜欢的图案吧。小箭头还能翻页。",
+  saved: "收进你的衣柜啦！点小兔头像就能找到。",
+  buy: "喜欢这一件，点右边的胡萝卜，买下来。",
+  wear: "点右边的勾勾，就穿上啦。",
 };
+const paper = (i) =>
+  [0, 1, 4, 5].includes(Math.floor(i / 5))
+    ? "#fff4d7"
+    : i >= 30
+      ? "#fce5ec"
+      : "#ddf2ee";
 const modes = {
   walk: {
     title: "陪月团团去散步",
@@ -39,7 +59,7 @@ const modes = {
   clothes: {
     title: "月团团的衣柜",
     icon: "🧣",
-    words: companionLines.clothes,
+    words: lines.shop,
   },
   bubbles: { title: "月团团的泡泡花园", icon: "○", words: BUBBLE_LINE },
   music: {
@@ -96,7 +116,7 @@ export function dressRabbit(svg, pet) {
       id,
     );
 }
-const outfitIcon = (id) => (id === "bare" ? rabbit() : itemIcon(id));
+
 const bubbleWand = wandArt();
 const categories = { clothes: "衣服", jewelry: "首饰", shoes: "鞋子" };
 const categoryIcon = {
@@ -130,7 +150,7 @@ export function companionView(mode, state) {
             )
             .join(
               "",
-            )}<button data-owned-only aria-label="只看已有装扮">✓<span>我的</span></button></nav><div class="outfit-rack"></div><nav class="wardrobe-pages"><button data-page="-1" aria-label="前一页">◀</button><button data-bare data-outfit="bare" aria-label="脱下当前部位">${hangerIcon()}<span>放回</span></button><span data-page-label></span><button data-page="1" aria-label="后一页">▶</button></nav></div><aside class="outfit-action"><div class="food-reserve"></div><div class="spending-basket"></div><button data-keep-outfit></button><p data-outfit-hint aria-live="polite"></p></aside></div>`
+            )}<button data-owned-only aria-label="我，切换已买和未买">${faceIcon}<span>我</span></button></nav><div class="outfit-rack"></div><nav class="wardrobe-pages"><button data-page="-1" aria-label="前一页">◀</button><button data-bare data-outfit="bare" aria-label="取消试穿">${hangerIcon()}<span>放回</span></button><button data-atlas aria-label="打开或收起图册">${bookIcon}<span>图册</span></button><span data-page-label></span><button data-page="1" aria-label="后一页">▶</button></nav></div><aside class="outfit-action"><div class="food-reserve"></div><div class="spending-basket"></div><button data-keep-outfit></button><p data-outfit-hint aria-live="polite"></p></aside></div>`
         : mode === "bubbles"
           ? `<div class="bubble-garden"><div class="bubble-field"></div>${rabbitAt("data-bubble-rabbit")}<button data-wand aria-label="拿起泡泡棒，按住挥动">${bubbleWand}<span class="wand-hand" aria-hidden="true">☝</span></button><nav class="bubble-shapes"><button data-bubble-shape="round" aria-label="圆泡泡">○</button><button data-bubble-shape="heart" aria-label="爱心泡泡">♡</button><button data-bubble-shape="flower" aria-label="花朵泡泡">✿</button><button data-bubble-shape="star" aria-label="星星泡泡">☆</button></nav><aside class="bubble-shop"><button data-buy-bubbles></button><p data-bubble-hint></p></aside><div class="bubble-trail" aria-hidden="true"></div></div>`
           : `<div class="companion-band">${rabbitAt("data-music-rabbit")}<span class="companion-echo-mark" aria-hidden="true">♫</span><div class="companion-keys">${["低鼓", "中鼓", "高鼓"].map((n, i) => `<button data-note-pad="${i}" aria-label="${n}"><span aria-hidden="true">${["●", "✿", "✦"][i]}</span></button>`).join("")}</div><div class="companion-phrase" aria-hidden="true"></div></div>`;
@@ -148,14 +168,15 @@ export function mountCompanion(root, mode, state, options) {
     timer,
     phrase = [],
     beatTimers = [],
-    selected = activeOutfit(state),
+    selected = null,
+    hint = modes[mode].words,
     buying = false;
   function repeat() {
     sound.unlock();
-    sound.say(modes[mode].words);
+    sound.say(hint);
   }
   bindTap(board.querySelector("[data-companion-repeat]"), repeat);
-  sound.say(modes[mode].words);
+  if (mode !== "clothes") sound.say(hint);
   function update() {
     void save();
   }
@@ -214,39 +235,93 @@ export function mountCompanion(root, mode, state, options) {
       page = 0,
       ownedOnly = false;
     const rack = board.querySelector(".outfit-rack");
-    const list = () =>
-      wardrobe[category].filter((o) => !ownedOnly || hasOutfit(state, o.id));
-    const preview = () => {
-      const p = structuredClone(state.pet),
-        o = outfits[selected];
-      if (selected === "bare") p.outfit = "bare";
-      else if (o.category === "clothes") p.outfit = selected;
-      else if (o.category === "shoes") p.shoes = selected;
-      else p.accessories = { ...p.accessories, [o.slot]: selected };
-      return p;
-    };
+    const mineButton = board.querySelector("[data-owned-only]"),
+      book = board.querySelector("[data-atlas]"),
+      bare = board.querySelector("[data-bare]");
+    let album = false,
+      sheet = 0,
+      shopPage = 0;
+    const fresh = new Set();
+    function cancel() {
+      if (buying || failed) return;
+      sound.effect("return");
+      changeView(page);
+    }
+    bindTap(bare, cancel);
+    function changeView(next, talk = false) {
+      selected = null;
+      page = next;
+      render();
+      if (talk || rack.querySelector(".empty-wardrobe")) sound.say(hint);
+      else sound.stopSpeech();
+    }
+    function toggleMine() {
+      if (buying || failed) return;
+      if (!ownedOnly) shopPage = page;
+      ownedOnly = !ownedOnly;
+      album = false;
+      changeView(ownedOnly ? 0 : shopPage, true);
+    }
     function render() {
       rollDay(state);
-      const items = list(),
-        pages = Math.max(1, Math.ceil(items.length / 6));
-      page = Math.min(page, pages - 1);
-      rack.innerHTML =
-        items
-          .slice(page * 6, page * 6 + 6)
+      const groups = wardrobePages(state, category, ownedOnly);
+      page = Math.max(0, Math.min(page, groups.length - 1));
+      const current = groups[page] || [];
+      const pages = album ? Math.ceil(groups.length / 20) : groups.length;
+      const index = album ? sheet : page;
+      const empty = !current.length;
+      const item = current.find((o) => o.id === selected);
+      const owned = !!item && ownedOnly;
+      const wearing = owned && equipped(state, item.id);
+      const trying = !!item && !wearing;
+      const available = Math.max(0, state.balance - reserveForPet(state));
+      const limited = item && !owned && available < item.price;
+      const slots = [
+        ["clothes", state.pet.outfit],
+        ...Object.entries(state.pet.accessories || {}),
+        ["shoes", state.pet.shoes],
+      ].filter(([, id]) => Object.hasOwn(wardrobeItems, id));
+
+      rack.classList.toggle("wardrobe-atlas", album);
+      if (album) {
+        rack.innerHTML = groups
+          .slice(sheet * 20, sheet * 20 + 20)
+          .map((group, i) => {
+            const o = group[0];
+            const theme = group.find((piece) => piece.theme)?.theme;
+            const index = o.chapter;
+            return `<button data-chapter="${index}" data-position="${sheet * 20 + i}" aria-label="${theme?.name ?? o.name}" aria-pressed="${sheet * 20 + i === page}" style="--paper:${paper(index)}">${theme ? motifIcon(theme) : itemIcon(o.id)}</button>`;
+          })
+          .join("");
+        rack.querySelectorAll("[data-chapter]").forEach((b) =>
+          bindTap(b, () => {
+            if (buying || failed) return;
+            album = false;
+            changeView(Number(b.dataset.position));
+          }),
+        );
+      } else if (empty) {
+        rack.innerHTML = `<button class="empty-wardrobe"><span class="wardrobe-route">${ownedOnly ? faceIcon : hangerIcon()}${goArrow}${ownedOnly ? hangerIcon() : faceIcon}</span><span>${ownedOnly ? "还没收藏，去逛逛" : "这一类都买啦，去我的衣柜"}</span></button>`;
+        bindTap(rack.firstElementChild, toggleMine);
+      } else {
+        rack.innerHTML = current
           .map(
             (o) =>
-              `<button data-outfit="${o.id}" class="outfit-swatch ${hasOutfit(state, o.id) ? "owned" : ""}" aria-label="试穿${o.name}" aria-pressed="${selected === o.id}" style="--cloth:${o.color}">${itemIcon(o.id)}<i class="outfit-owned" aria-hidden="true">✓</i><strong>${o.name}</strong></button>`,
+              `<button data-outfit="${o.id}" class="outfit-swatch ${ownedOnly ? "owned" : ""}" aria-label="试穿${o.name}" aria-pressed="${selected === o.id}" style="--cloth:${o.color}">${itemIcon(o.id)}<i class="outfit-owned" aria-hidden="true">✓</i><strong>${o.name}</strong></button>`,
           )
-          .join("") ||
-        '<div class="empty-wardrobe">衣架还空着，点上方实物试穿</div>';
-      rack.querySelectorAll("[data-outfit]").forEach((b) =>
-        bindTap(b, () => {
-          if (buying) return;
-          selected = b.dataset.outfit;
-          sound.effect("tap");
-          render();
-        }),
-      );
+          .join("");
+        rack.querySelectorAll("[data-outfit]").forEach((b) =>
+          bindTap(b, () => {
+            if (buying || failed) return;
+            selected = b.dataset.outfit;
+            sound.effect("tap");
+            render();
+            if (hint === lines.buy || hint === lines.wear)
+              sound.say(hint, { preserveEffects: true });
+            else sound.stopSpeech();
+          }),
+        );
+      }
       board
         .querySelectorAll("[data-category]")
         .forEach((b) =>
@@ -255,145 +330,175 @@ export function mountCompanion(root, mode, state, options) {
             String(b.dataset.category === category),
           ),
         );
+      mineButton.setAttribute("aria-pressed", String(ownedOnly));
+      book.hidden = ownedOnly || empty;
+      book.setAttribute("aria-pressed", String(album));
+      book.querySelector("span").textContent = album ? "收起" : "图册";
+      bare.hidden = !trying;
+      if (ownedOnly) fresh.delete(category);
+      mineButton.toggleAttribute("data-fresh", fresh.size > 0);
+      mineButton.querySelector(".wardrobe-badge")?.remove();
+      if (ownedOnly || fresh.size > 0)
+        mineButton.insertAdjacentHTML("beforeend", badge(ownedOnly));
+      mineButton.querySelector("span").textContent = ownedOnly
+        ? "我 · 返回"
+        : "我";
       board
-        .querySelector("[data-owned-only]")
-        .setAttribute("aria-pressed", String(ownedOnly));
+        .querySelector(".wardrobe-pages")
+        .classList.toggle("single-page", pages < 2);
       board.querySelector("[data-page-label]").textContent =
-        `${page + 1} / ${pages}`;
-      board.querySelector('[data-page="-1"]').disabled = page === 0;
-      board.querySelector('[data-page="1"]').disabled = page === pages - 1;
-      const owned = hasOutfit(state, selected),
-        item = outfits[selected],
-        wearing =
-          selected === "bare"
-            ? activeOutfit(state) === "bare"
-            : equipped(state, selected),
-        available = Math.max(0, state.balance - reserveForPet(state));
+        pages < 2 ? "" : `${index + 1} / ${pages}`;
+      for (const b of board.querySelectorAll("[data-page]")) {
+        b.hidden = pages < 2;
+        b.disabled =
+          Number(b.dataset.page) > 0 ? index >= pages - 1 : index === 0;
+      }
       board.querySelector(".food-reserve").innerHTML =
         `<span aria-hidden="true">🔒</span> ${bowlIcon()} ${Array.from({ length: reserveForPet(state) }, carrotArt).join("")}<small>饭碗</small>`;
       board.querySelector(".spending-basket").innerHTML =
         `${basketIcon()} ${available} ${carrotArt()}<small>零花篮</small>`;
-      confirm.innerHTML = `${outfitIcon(selected)}<span>${owned ? (wearing ? "✓ 已穿上" : "✓ 穿上") : `留下这一件 ${Array.from({ length: item.price }, () => carrotArt()).join("")}`}</span>`;
-      if (!owned && available < item.price)
+      confirm.innerHTML = item
+        ? itemIcon(selected) +
+          "<span>" +
+          (owned
+            ? wearing
+              ? "✓ 已穿上"
+              : "✓ 穿上"
+            : "留下这一件 " +
+              Array.from({ length: item.price }, () => carrotArt()).join("")) +
+          "</span>"
+        : "";
+      if (limited)
         confirm.insertAdjacentHTML(
           "beforeend",
           '<i class="budget-lock" aria-hidden="true">🔒</i>',
         );
-      confirm.hidden = selected === "bare";
-      confirm.toggleAttribute("data-wearing", owned && wearing);
-      confirm.disabled =
-        buying ||
-        failed ||
-        (owned && wearing) ||
-        (!owned && available < item.price);
+      confirm.hidden = !item;
+      confirm.disabled = buying || failed || !item || wearing || limited;
+      confirm.toggleAttribute("data-wearing", wearing);
       board
         .querySelector(".outfit-action")
-        .classList.toggle("reserve-limited", !owned && available < item.price);
+        .classList.toggle("reserve-limited", !!limited);
+      tip.hidden = empty || album;
       tip.textContent = failed
         ? "衣柜暂时无法存档"
-        : owned
-          ? "衣柜里的装扮"
-          : available < item.price
+        : ownedOnly
+          ? "我的装扮，免费穿"
+          : limited
             ? "先把饭碗里的口粮留给月团团"
             : "免费试穿，留下才花胡萝卜";
-      bunny.classList.toggle("previewing", !owned);
-      board.querySelector("[data-preview-label]").innerHTML = !owned
-        ? `<button data-cancel-preview class="try-on-chip" aria-label="放回试穿，恢复原来的搭配">${hangerIcon()}${outfitIcon(selected)}<span aria-hidden="true">×</span></button><span>${item.name}</span>`
-        : selected === "bare"
-          ? `${hangerIcon()} 挑一件试试`
-          : `✓ ${item.name}`;
-      board.querySelector("[data-cancel-preview]") &&
-        bindTap(board.querySelector("[data-cancel-preview]"), () => {
-          selected = activeOutfit(state);
-          sound.effect("return");
-          render();
-        });
-      dressRabbit(art, preview());
-      const slots = [
-        ["clothes", state.pet.outfit],
-        ...Object.entries(state.pet.accessories || {}),
-        ["shoes", state.pet.shoes],
-      ].filter(([, id]) => wardrobeItems[id]);
+      hint = album
+        ? lines.album
+        : empty
+          ? ownedOnly
+            ? lines.noOwned
+            : lines.complete
+          : ownedOnly
+            ? trying
+              ? lines.wear
+              : lines.mine
+            : item && !limited
+              ? lines.buy
+              : lines.shop;
+      board.querySelector(".companion-line").textContent = hint;
+      bunny.classList.toggle("previewing", trying);
+      board.querySelector("[data-preview-label]").innerHTML = trying
+        ? `<button data-cancel-preview class="try-on-chip" aria-label="放回试穿，恢复原来的搭配">${hangerIcon()}${itemIcon(selected)}<span aria-hidden="true">×</span></button><span>${item.name}</span>`
+        : wearing
+          ? "✓ " + item.name
+          : empty
+            ? ""
+            : hangerIcon() + " 挑一件试试";
+      if (trying) bindTap(board.querySelector("[data-cancel-preview]"), cancel);
+      const look = structuredClone(state.pet);
+      if (trying) {
+        if (item.category === "clothes") look.outfit = selected;
+        else if (item.category === "shoes") look.shoes = selected;
+        else look.accessories = { ...look.accessories, [item.slot]: selected };
+      }
+      dressRabbit(art, look);
       board.querySelector(".wear-slots").innerHTML = slots
         .map(
           ([slot, id]) =>
-            `<button data-remove-slot="${slot}" class="${!owned && outfits[selected].slot === slot ? "temporarily-stored" : ""}" aria-label="脱下${outfits[id].name}">${itemIcon(id)}<span aria-hidden="true">×</span></button>`,
+            `<button data-remove-slot="${slot}" class="${trying && item.slot === slot ? "temporarily-stored" : ""}" aria-label="脱下${wardrobeItems[id].name}">${itemIcon(id)}<span aria-hidden="true">×</span></button>`,
         )
         .join("");
-      board.querySelectorAll("[data-remove-slot]").forEach((b) =>
-        bindTap(b, async () => {
-          if (
-            await transaction(
-              () => {
-                removeWear(state, b.dataset.removeSlot);
-                return true;
-              },
-              {
-                part: "wardrobe",
-                action: "remove",
-                slot: b.dataset.removeSlot,
-              },
-            )
-          ) {
-            selected = activeOutfit(state);
-          }
-          if (!dead) render();
-        }),
-      );
+      async function remove(slot) {
+        if (buying || failed) return;
+        await transaction(
+          () => {
+            removeWear(state, slot);
+            return true;
+          },
+          { part: "wardrobe", action: "remove", slot },
+        );
+        if (!dead) changeView(page);
+      }
+      board
+        .querySelectorAll("[data-remove-slot]")
+        .forEach((b) => bindTap(b, () => remove(b.dataset.removeSlot)));
     }
     board.querySelectorAll("[data-category]").forEach((b) =>
       bindTap(b, () => {
-        if (buying) return;
+        if (buying || failed) return;
         category = b.dataset.category;
-        page = 0;
-        selected = list()[0]?.id || "bare";
-        render();
+        album = false;
+        shopPage = 0;
+        changeView(0);
       }),
     );
     board.querySelectorAll("[data-page]").forEach((b) =>
       bindTap(b, () => {
-        if (buying) return;
-        page += Number(b.dataset.page);
-        render();
+        if (buying || failed || b.disabled) return;
+        if (album) sheet += Number(b.dataset.page);
+        changeView(album ? page : page + Number(b.dataset.page));
       }),
     );
-    bindTap(board.querySelector("[data-owned-only]"), () => {
-      if (buying) return;
-      ownedOnly = !ownedOnly;
-      page = 0;
-      render();
-    });
-    bindTap(board.querySelector("[data-bare]"), async () => {
-      const o = outfits[selected];
-      if (
-        await transaction(
-          () => {
-            removeWear(state, o.slot || "clothes");
-            return true;
-          },
-          { part: "wardrobe", action: "remove", slot: o.slot || "clothes" },
-        )
-      )
-        selected = activeOutfit(state);
-      if (!dead) render();
+    bindTap(mineButton, toggleMine);
+    bindTap(book, () => {
+      if (buying || failed) return;
+      album = !album;
+      sheet = Math.floor(page / 20);
+      changeView(page, album);
     });
     bindTap(board.querySelector("[data-pose]"), () => {
       bounce("contented");
       sound.effect("bunny-face");
     });
     bindTap(confirm, async () => {
-      if (confirm.disabled) return;
+      if (confirm.disabled || !selected || buying || failed) return;
       const id = selected;
-      const pending = transaction(() => keepOutfit(state, id), {
+      const purchase = !hasOutfit(state, id);
+      if (purchase === ownedOnly) return;
+      confirm.disabled = true;
+      const ok = await transaction(() => keepOutfit(state, id), {
         part: "wardrobe",
-        action: hasOutfit(state, id) ? "wear" : "buy",
+        action: purchase ? "buy" : "wear",
         outfit: id,
       });
+      if (dead) return;
+      sound.stopSpeech();
+      if (ok && purchase) {
+        selected = null;
+        fresh.add(category);
+      }
       render();
-      await pending;
-      if (!dead) render();
+      if (ok && purchase) {
+        mineButton.animate(
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(1.1)", background: "#ffe18c" },
+            { transform: "scale(1)" },
+          ],
+          { duration: 680 },
+        );
+        if (rack.querySelector(".outfit-swatch")) hint = lines.saved;
+        board.querySelector(".companion-line").textContent = hint;
+        sound.say(hint, { preserveEffects: true });
+      }
     });
     render();
+    sound.say(hint);
   }
   const destroyBubbles =
     mode === "bubbles"

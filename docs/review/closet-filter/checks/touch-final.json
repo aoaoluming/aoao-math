@@ -1,0 +1,34 @@
+[
+  {
+    "width": 1024,
+    "height": 650,
+    "engine": "chromium",
+    "catalog": [
+      220,
+      220,
+      220
+    ],
+    "independentLayers": true,
+    "freePreview": true,
+    "repeatDebit": false,
+    "failureRollback": true,
+    "noMathAttempts": true,
+    "errors": []
+  },
+  {
+    "width": 1180,
+    "height": 820,
+    "engine": "chromium",
+    "catalog": [
+      220,
+      220,
+      220
+    ],
+    "independentLayers": true,
+    "freePreview": true,
+    "repeatDebit": false,
+    "failureRollback": true,
+    "noMathAttempts": true,
+    "errors": []
+  }
+]

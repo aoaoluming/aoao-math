@@ -50,12 +50,15 @@ with sync_playwright() as p:
   page.reload();page.locator('#welcome-start').tap();open_room('clothes')
   page.locator('[data-outfit="sky"]').tap()
   page.locator('[data-keep-outfit]').tap();page.wait_for_timeout(280)
+  assert page.locator('[data-keep-outfit]').is_hidden() and not page.locator('[data-outfit="sky"]').count()
+  page.locator('[data-owned-only]').tap()
+  page.locator('[data-outfit="sky"]').tap()
   assert page.locator('[data-keep-outfit][data-wearing]').is_disabled()
-  for id in ('bare','sky'):
-   page.locator(f'[data-outfit="{id}"]').tap()
-
-   if id!='bare':page.locator('[data-keep-outfit]').tap()
-   page.wait_for_timeout(180)
+  page.locator('[data-remove-slot="clothes"]').tap()
+  page.locator('[data-remove-slot="clothes"]').wait_for(state='detached')
+  page.locator('[data-outfit="sky"]').tap()
+  page.locator('[data-keep-outfit]').tap()
+  page.wait_for_timeout(180)
   s=state();assert s['pet']['outfit']=='sky' and s['balance']==5 and len([e for e in s['ledger'] if e.get('kind')=='outfit'])==1
   screenshot('wardrobe')
   back()
@@ -70,6 +73,7 @@ with sync_playwright() as p:
   back();page.wait_for_timeout(960)
   s=state();assert s['balance']==5 and not [e for e in s['events'] if e['type']=='attempt']
   open_room('clothes')
+  page.locator('[data-page="1"]').tap()
   page.locator('[data-outfit="peach"]').tap()
   page.evaluate("""()=>{const original=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(...a){IDBObjectStore.prototype.put=original;throw Error('synthetic wardrobe failure');};}""")
   page.locator('[data-keep-outfit]').tap()

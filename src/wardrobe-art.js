@@ -1,4 +1,5 @@
 // Flat, outlined wardrobe art shares the rabbit's 260 × 290 coordinate space.
+import { collection, themedArt } from "./wardrobe-themes.js";
 const ink = "#806b86";
 const path = (d, fill, extra = "") =>
   `<path d="${d}" fill="${fill}" ${extra}/>`;
@@ -87,15 +88,18 @@ const rows = {
 export const wardrobe = Object.fromEntries(
   Object.entries(rows).map(([category, items]) => [
     category,
-    items.map(([id, name, price, color, shape]) => ({
-      id: category === "clothes" ? id : `${category}-${id}`,
-      name,
-      price,
-      color,
-      shape,
-      category,
-      slot: category === "jewelry" ? shape : category,
-    })),
+    items
+      .map(([id, name, price, color, shape], chapter) => ({
+        chapter,
+        id: category === "clothes" ? id : `${category}-${id}`,
+        name,
+        price,
+        color,
+        shape,
+        category,
+        slot: category === "jewelry" ? shape : category,
+      }))
+      .concat(collection(category)),
   ]),
 );
 export const wardrobeItems = Object.fromEntries(
@@ -700,15 +704,16 @@ export function sleeveArt(id, side) {
   const o = wardrobeItems[id];
   if (
     !o ||
-    ![
-      "pajamas",
-      "sailor",
-      "raincoat",
-      "kimono",
-      "bee",
-      "coat",
-      "sweater",
-    ].includes(o.shape)
+    (!(o.theme && o.category === "clothes" && [1, 6, 8].includes(o.cut)) &&
+      ![
+        "pajamas",
+        "sailor",
+        "raincoat",
+        "kimono",
+        "bee",
+        "coat",
+        "sweater",
+      ].includes(o.shape))
   )
     return "";
   const d =
@@ -722,22 +727,30 @@ export function sleeveArt(id, side) {
 export function itemArt(id) {
   const o = Object.hasOwn(wardrobeItems, id) ? wardrobeItems[id] : null;
   return o
-    ? `<g data-wear-item="${id}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${o.category === "clothes" ? clothes(o) : o.category === "jewelry" ? jewelry(o) : shoes(o)}</g>`
+    ? `<g data-wear-item="${id}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${o.theme ? themedArt(o) : o.category === "clothes" ? clothes(o) : o.category === "jewelry" ? jewelry(o) : shoes(o)}</g>`
     : "";
 }
 export function itemIcon(id) {
   const o = Object.hasOwn(wardrobeItems, id) ? wardrobeItems[id] : null;
   const box =
-    o?.category === "clothes"
-      ? "65 180 130 100"
-      : o?.category === "shoes"
-        ? "48 220 165 63"
-        : o?.slot === "head"
-          ? "48 50 165 85"
-          : o?.slot === "ear"
-            ? "34 50 194 145"
-            : o?.slot === "wrist"
-              ? "53 195 150 48"
-              : "85 186 95 63";
+    o?.theme && o.slot === "head"
+      ? "56 20 148 96"
+      : o?.theme && o.slot === "ear"
+        ? "52 28 58 54"
+        : o?.theme && o.slot === "wrist"
+          ? "54 201 51 43"
+          : o?.theme && o.slot === "chest"
+            ? "127 192 48 48"
+            : o?.category === "clothes"
+              ? "65 180 130 100"
+              : o?.category === "shoes"
+                ? "48 220 165 63"
+                : o?.slot === "head"
+                  ? "48 50 165 85"
+                  : o?.slot === "ear"
+                    ? "34 50 194 145"
+                    : o?.slot === "wrist"
+                      ? "53 195 150 48"
+                      : "85 186 95 63";
   return `<svg viewBox="${box}" aria-hidden="true">${itemArt(id)}</svg>`;
 }

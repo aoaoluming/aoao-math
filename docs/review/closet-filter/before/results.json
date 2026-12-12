@@ -1,0 +1,23 @@
+[
+  {
+    "step": "shop",
+    "rack": [
+      "sky",
+      "peach",
+      "plum",
+      "berry",
+      "sunflower",
+      "night"
+    ],
+    "mine": "false",
+    "action": "✓ 已穿上"
+  },
+  {
+    "step": "mine",
+    "rack": [
+      "berry"
+    ],
+    "mine": "true",
+    "action": "留下这一件 "
+  }
+]
