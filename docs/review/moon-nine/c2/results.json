@@ -1,0 +1,71 @@
+{
+  "toys": [
+    "stamp",
+    "clay",
+    "rain"
+  ],
+  "scale": 0.9625625,
+  "errors": [],
+  "events": [
+    {
+      "id": "e32eba04-ec2c-4641-9f62-e195c8083a9a",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:20:32.788Z",
+      "sessionId": "b9128f27-f6aa-4bd6-9b91-ffa882d3db70",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "stamp",
+      "action": "play",
+      "distance": 0,
+      "result": "pair"
+    },
+    {
+      "id": "55ef98e2-e6ec-4993-9c47-151aad0e7e77",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:20:33.785Z",
+      "sessionId": "b9128f27-f6aa-4bd6-9b91-ffa882d3db70",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "stamp",
+      "action": "play",
+      "distance": 126,
+      "result": "pair"
+    },
+    {
+      "id": "fcf6b5f2-1110-4c61-9995-58d5f899826f",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:20:36.484Z",
+      "sessionId": "b9128f27-f6aa-4bd6-9b91-ffa882d3db70",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "clay",
+      "action": "play",
+      "distance": 152,
+      "result": "shape"
+    },
+    {
+      "id": "7a585d12-a5b5-4db7-be60-973b0445242d",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:20:42.001Z",
+      "sessionId": "b9128f27-f6aa-4bd6-9b91-ffa882d3db70",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "rain",
+      "action": "play",
+      "distance": 389,
+      "result": "flower"
+    }
+  ]
+}

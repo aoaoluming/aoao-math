@@ -1,0 +1,101 @@
+{
+  "toys": [
+    "stamp",
+    "clay",
+    "rain"
+  ],
+  "scale": 0.9625625,
+  "errors": [],
+  "events": [
+    {
+      "id": "fce598f3-196b-4069-a53a-3333ce5f4fc7",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:24:22.394Z",
+      "sessionId": "e8e1e047-d84c-427f-b140-d0facb62a370",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "stamp",
+      "action": "play",
+      "distance": 0,
+      "result": "pair"
+    },
+    {
+      "id": "a7725819-b370-45c5-bd2d-b439e7fc918f",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:24:23.409Z",
+      "sessionId": "e8e1e047-d84c-427f-b140-d0facb62a370",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "stamp",
+      "action": "play",
+      "distance": 126,
+      "result": "pair"
+    },
+    {
+      "id": "7885e002-6d1c-4ab8-9ad6-39827586e6a2",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:24:23.876Z",
+      "sessionId": "e8e1e047-d84c-427f-b140-d0facb62a370",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "stamp",
+      "action": "play",
+      "distance": 0,
+      "result": "pair"
+    },
+    {
+      "id": "ff092478-b2ff-46f5-ae16-32ccc33cfdd8",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:24:24.096Z",
+      "sessionId": "e8e1e047-d84c-427f-b140-d0facb62a370",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "stamp",
+      "action": "play",
+      "distance": 0,
+      "result": "pair"
+    },
+    {
+      "id": "415a6570-4a96-4c9a-80ff-6338cdc9b18e",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:24:26.791Z",
+      "sessionId": "e8e1e047-d84c-427f-b140-d0facb62a370",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "clay",
+      "action": "play",
+      "distance": 152,
+      "result": "shape"
+    },
+    {
+      "id": "1a1c4da4-7502-43d1-bba1-ee494d13fc15",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:24:32.575Z",
+      "sessionId": "e8e1e047-d84c-427f-b140-d0facb62a370",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "rain",
+      "action": "play",
+      "distance": 389,
+      "result": "flower"
+    }
+  ]
+}

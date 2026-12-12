@@ -1,0 +1,56 @@
+{
+  "toys": [
+    "jump",
+    "kite",
+    "swing"
+  ],
+  "scale": 0.9625625,
+  "errors": [],
+  "events": [
+    {
+      "id": "afaae410-29af-4956-8cf6-06d2e8b8809e",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:02:14.144Z",
+      "sessionId": "0928a2c0-e9ef-4b61-ac98-a51f00c91e08",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "jump",
+      "action": "play",
+      "distance": 88,
+      "result": "flower"
+    },
+    {
+      "id": "1468af66-6f82-4612-9c35-eb27597bf6bd",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:02:15.562Z",
+      "sessionId": "0928a2c0-e9ef-4b61-ac98-a51f00c91e08",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "kite",
+      "action": "play",
+      "distance": 430,
+      "result": "played"
+    },
+    {
+      "id": "79fa68d1-6873-4196-87bd-5f704ebe4b71",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:02:16.978Z",
+      "sessionId": "0928a2c0-e9ef-4b61-ac98-a51f00c91e08",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "swing",
+      "action": "play",
+      "distance": 426,
+      "result": "sleep"
+    }
+  ]
+}

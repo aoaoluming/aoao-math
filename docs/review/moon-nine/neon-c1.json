@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T11:15:20.409469+00:00",
+  "wall_seconds": 64.939,
+  "exit_code": 0,
+  "requested_session_id": "7a7e8de3-64a6-4dba-9a25-8b7b01682c11",
+  "session_id": "7a7e8de3-64a6-4dba-9a25-8b7b01682c11",
+  "requested_model": "gemini-4-neon",
+  "init_model": "gemini-4-neon",
+  "effort": "medium",
+  "claude_version": "2.1.285",
+  "available_tools": [
+    "Glob",
+    "Grep",
+    "Read"
+  ],
+  "input_sha256": "eef20885db1ae09bcf99dc313668b9bf407275f9d6b73307c5154d77515c103d",
+  "result_subtype": "success",
+  "invalid_event_lines": 0,
+  "receipt": [
+    "gemini-4-neon"
+  ],
+  "materials": {
+    "c1/stamp.svg": "815ec598e2fdc0c9845d60de36a05d879c65dcb2883a2c856b4538beeae4ba33",
+    "c1/clay.svg": "2696e4b64d60df7f98dc61a182eb0eaf6dd9b8c58c364d361bdf9f57e3ff4bc0",
+    "c1/rain.svg": "3e54348616c365b6468966708d809773f37b59d0c005ce6ed9e683df2025d4a3"
+  }
+}

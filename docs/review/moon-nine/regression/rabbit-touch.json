@@ -1,0 +1,18 @@
+{
+  "touch": "Chromium CDP",
+  "viewport": [
+    1024,
+    650
+  ],
+  "checks": [
+    "birthday reversible fruit, cancellation, multitouch",
+    "bell tap does not advance",
+    "candles line intersections, cancel, tap, refresh",
+    "dinner progress, invalid drop, ghost tolerance, refresh",
+    "completion, replay and photo idempotency",
+    "bubble tap, wave, pop, cancellation, close",
+    "legacy paid save unchanged",
+    "no math attempts or extra ledger entries"
+  ],
+  "errors": []
+}

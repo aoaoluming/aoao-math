@@ -1,0 +1,4 @@
+# Frozen vector captures retain the exact bytes received by reviewers.
+*.svg binary
+*.txt text eol=crlf
+*/results.json text eol=crlf

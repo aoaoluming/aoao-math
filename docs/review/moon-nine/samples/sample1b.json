@@ -1,0 +1,39 @@
+{
+  "toys": [
+    "jump"
+  ],
+  "scale": 0.9625625,
+  "errors": [],
+  "events": [
+    {
+      "id": "c3e02973-3f5d-4057-b821-3cb2f1947f88",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:01:06.230Z",
+      "sessionId": "94959413-ccf5-4a26-ace8-15c5e63c3d6f",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "jump",
+      "action": "play",
+      "distance": 31,
+      "result": "played"
+    },
+    {
+      "id": "25bf37e6-2f79-4857-8924-9347ae6a7404",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:01:06.796Z",
+      "sessionId": "94959413-ccf5-4a26-ace8-15c5e63c3d6f",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "jump",
+      "action": "play",
+      "distance": 90,
+      "result": "flower"
+    }
+  ]
+}

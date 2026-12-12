@@ -1,0 +1,11 @@
+{
+  "/": 200,
+  "dist/": 200,
+  "release/": 200,
+  "src/moon-box.js": 200,
+  "src/moon-outdoor.js": 200,
+  "src/moon-window.js": 200,
+  "src/moon-studio.js": 200,
+  "src/moon-art.js": 200,
+  "childSelectAllBlocked": true
+}

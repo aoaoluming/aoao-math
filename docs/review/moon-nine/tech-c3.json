@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T11:24:40.946795+00:00",
+  "wall_seconds": 34.573,
+  "exit_code": 0,
+  "requested_session_id": "25aafca5-aebd-4917-9605-1d68f47363fe",
+  "session_id": "25aafca5-aebd-4917-9605-1d68f47363fe",
+  "requested_model": "claude-opus-5-5",
+  "init_model": "claude-opus-5-5",
+  "effort": "medium",
+  "claude_version": "2.1.285",
+  "available_tools": [
+    "Glob",
+    "Grep",
+    "Read"
+  ],
+  "input_sha256": "2b83e3b0e020d4b87e023d7c9b2af1ac427263dbba18a603346313c5aae18881",
+  "result_subtype": "success",
+  "invalid_event_lines": 0,
+  "receipt": [
+    "claude-opus-5-5-jibao"
+  ],
+  "materials": {
+    "c3/stamp.svg": "fc54fad13fe81d6e2e825a9b94b3999d4df4d9a96c88fae4656994a9668b280a",
+    "c3/clay.svg": "e0f8ac5dabb00cf34f42d51d968ff29d768345bda8ef24941b4d879033524837",
+    "c3/rain.svg": "0776eeaf32ec75faf1dec03793d1771de656537e404974533430ce549e3344d6",
+    "c3/moon-studio.js": "369099180fecb67fcd1cd23f458561fef88597245782482aaca13af1c486ea80",
+    "c3/moon-box.js": "be9f676d043f04df546b48e879c62a8286c2a1d51ed689362dc5baadad47c59a",
+    "c3/test-moon-box.py": "6a7a6a8b70d8773da8409c2df8561691a55ca47c2d73b22d95c69dc85197babb",
+    "c3/results.json": "a1fb2e2fc59492dd18ca6db6881b45bb01e09202966f35ead287c0cceb7274c4"
+  }
+}

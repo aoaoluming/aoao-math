@@ -1,3 +1,4 @@
+import { boxEntry, mountBox } from "./moon-box.js";
 import { hangerIcon, basketIcon, bowlIcon } from "./wardrobe-ui-art.js";
 import { wandArt } from "./bubble-wand-art.js";
 import { BUBBLE_LINE } from "./pet-bubbles.js";
@@ -109,8 +110,9 @@ export const companionEntries = () =>
       ([id, m]) =>
         `<button data-act="pet-${id}" aria-label="${m.title}"><span aria-hidden="true">${m.icon}</span> ${{ walk: "散步", clothes: "试衣", music: "合奏", bubbles: "泡泡" }[id]}</button>`,
     )
-    .join("")}</div>`;
+    .join("")}${boxEntry}</div>`;
 export function companionView(mode, state) {
+  if (mode === "toys") return '<section class="moon-box"></section>';
   const m = modes[mode],
     equipped = activeOutfit(state);
   const rabbitAt = (tag) =>
@@ -135,7 +137,9 @@ export function companionView(mode, state) {
   return `<section class="companion-shell" data-companion="${mode}" data-equipped="${equipped}"><header><button data-act="home" aria-label="回家">${actionArt("home")}</button><h1>${m.title}</h1><span data-companion-balance aria-label="胡萝卜库存">🥕 ${state.balance}</span><button data-companion-repeat aria-label="重听玩法">${actionArt("listen")}</button></header>${body}<p class="companion-line">${m.words}</p></section>`;
 }
 
-export function mountCompanion(root, mode, state, { save, savePurchase, log }) {
+export function mountCompanion(root, mode, state, options) {
+  if (mode === "toys") return mountBox(root, state, options, dressRabbit);
+  const { save, savePurchase, log } = options;
   const board = root.querySelector(".companion-shell");
   const bunny = board.querySelector(".companion-rabbit");
   const art = bunny.querySelector("svg");

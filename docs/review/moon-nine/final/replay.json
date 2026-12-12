@@ -1,0 +1,56 @@
+[
+  {
+    "toy": "jump",
+    "result": "flower",
+    "reset": true,
+    "retainedEvents": 1
+  },
+  {
+    "toy": "kite",
+    "result": "rainbow",
+    "reset": true,
+    "retainedEvents": 1
+  },
+  {
+    "toy": "swing",
+    "result": "sleep",
+    "reset": true,
+    "retainedEvents": 1
+  },
+  {
+    "toy": "fog",
+    "result": "bird",
+    "reset": true,
+    "retainedEvents": 1
+  },
+  {
+    "toy": "light",
+    "result": "butterfly",
+    "reset": true,
+    "retainedEvents": 1
+  },
+  {
+    "toy": "boat",
+    "result": "shore",
+    "reset": true,
+    "retainedEvents": 1
+  },
+  {
+    "toy": "stamp",
+    "result": "pair",
+    "reset": true,
+    "retainedEvents": 1
+  },
+  {
+    "toy": "clay",
+    "result": "shape",
+    "reset": true,
+    "retainedEvents": 1
+  },
+  {
+    "toy": "rain",
+    "result": "flower",
+    "reset": true,
+    "retainedEvents": 1
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T11:03:06.148022+00:00",
+  "wall_seconds": 57.371,
+  "exit_code": 0,
+  "requested_session_id": "0b08a676-6240-4942-a2e8-d6a3ab4f66c2",
+  "session_id": "0b08a676-6240-4942-a2e8-d6a3ab4f66c2",
+  "requested_model": "claude-opus-5-5",
+  "init_model": "claude-opus-5-5",
+  "effort": "medium",
+  "claude_version": "2.1.285",
+  "available_tools": [
+    "Glob",
+    "Grep",
+    "Read"
+  ],
+  "input_sha256": "642b2f89ea22ed4add52b3f6ed3f7867e2d10546e496ced55c3fab190da325e2",
+  "result_subtype": "success",
+  "invalid_event_lines": 0,
+  "receipt": [
+    "claude-opus-5-5-jibao"
+  ],
+  "materials": {
+    "a1/jump.svg": "60f6a29c77eabc1f71adf8e3282b215a10629d0de4bef933d19eedbdc2cb0bdb",
+    "a1/kite.svg": "755680bdd7159d9a3838d67906ebd420151579566e6f1464785ab5b4412a79c4",
+    "a1/swing.svg": "df2131e4e79f1ad84338056066d0a85fad8c73bb191e595b31c0367aef80ca4e",
+    "a1/moon-outdoor.js": "e67d8f9b9ee06dd43f6441a7124c7ea5237f14d0349623b5278154045e68df2c",
+    "a1/moon-box.js": "c7da6cb44c97fbbfbec93ceab722e5e28e8007030cce163b517205145c02a704",
+    "a1/test-moon-box.py": "d326fb17b243dbd043c42c5e3cc89f3ac8655a943aaf587a2b9fddf7d4c12958",
+    "a1/results.json": "60159c4e3640188ff3687159fcda8a09e2a69bba81d49c4c53d668d37a481969"
+  }
+}

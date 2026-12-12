@@ -1,0 +1,24 @@
+{
+  "toys": [
+    "boat"
+  ],
+  "scale": 0.9625625,
+  "errors": [],
+  "events": [
+    {
+      "id": "0b709466-4c38-4f0f-8476-c2c19be5aa95",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:08:28.697Z",
+      "sessionId": "3cdbec6f-151d-4548-8143-b2580f559d5f",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "boat",
+      "action": "play",
+      "distance": 277,
+      "result": "shore"
+    }
+  ]
+}

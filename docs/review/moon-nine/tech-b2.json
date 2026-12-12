@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-12T11:11:32.750524+00:00",
+  "wall_seconds": 56.054,
+  "exit_code": 0,
+  "requested_session_id": "1e0deaa9-5851-4e66-b0b7-c33713bf928e",
+  "session_id": "1e0deaa9-5851-4e66-b0b7-c33713bf928e",
+  "requested_model": "claude-opus-5-5",
+  "init_model": "claude-opus-5-5",
+  "effort": "medium",
+  "claude_version": "2.1.285",
+  "available_tools": [
+    "Glob",
+    "Grep",
+    "Read"
+  ],
+  "input_sha256": "f8fc1ec0e66ea6f7eab0b3228bb4c97b422f629a17d5d675597dda28954cd2ef",
+  "result_subtype": "success",
+  "invalid_event_lines": 0,
+  "receipt": [
+    "claude-opus-5-5-jibao"
+  ],
+  "materials": {
+    "b2/fog.svg": "56eced0880c5f9551af400e8ce163b362bb1f4de8655cc607f337bdbdec4ab33",
+    "b2/light.svg": "9d5d5c866e6e7cfc05172fb41ce5a6a4322d2398341236cbed9b2517d98abee4",
+    "b2/boat.svg": "53eb93139e2340c3a8196c5a79b04a1cc55570356b2c111171aa4c3609eaf4c3",
+    "b2/moon-window.js": "406b5c43b750e7a8dca873bb54e3b883602407f66b1d6a97bee6a09166d7b47e",
+    "b2/moon-box.js": "e77ca75223bf6b128c50e3697b3d2a444b143c4ac694f73b83f8c76849183145",
+    "b2/test-moon-box.py": "da507efc14afdf5c26c97cb8e395d5919f7baa77004f8b2e0ae3dbd643604b39",
+    "b2/results.json": "0d1d12d4e2110227528751d22a1b6ba6ece4604c2814a90f42f2d9ff3f3e9937"
+  }
+}

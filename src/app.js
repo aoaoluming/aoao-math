@@ -117,8 +117,8 @@ async function persist() {
       "beforeend",
       '<div class="saving-error">存档暂时无法写入。请保留此页面，并导出备份。<button id="emergency">导出备份</button></div>',
     );
-    document.querySelector("#emergency").onclick = () =>
-      download("aoao-backup.json", JSON.stringify(state, null, 2));
+    bindTap(document.querySelector("#emergency"), () =>
+      download("aoao-backup.json", JSON.stringify(state, null, 2)));
     return false;
   }
 }
@@ -205,7 +205,7 @@ function render() {
     else destroyParty = mountPartyPlay(app.querySelector(".party-play-host"), { state, save: persist, log: event, canPlay: () => !busy });
   }
   if (view === "companion")
-    destroyCompanion = mountCompanion(app, companionMode, state, {save:persist,savePurchase:persistCompanionPurchase,log:event});
+    destroyCompanion = mountCompanion(app, companionMode, state, {save:persist,savePurchase:persistCompanionPurchase,log:event,home:goHome});
   if (view === "home") {
     dressRabbit(app.querySelector(".rabbit-button svg"), state.pet);
     petLife = mountPet(app.querySelector(".pet-stage"), {
@@ -632,7 +632,7 @@ async function act(a) {
   sound.unlock();
   if (busy) return;
   if (a === "home") return goHome();
-  if (["pet-walk", "pet-clothes", "pet-music", "pet-bubbles"].includes(a)) {
+  if (["pet-walk", "pet-clothes", "pet-music", "pet-bubbles", "pet-toys"].includes(a)) {
     companionMode = a.slice(4);
     return transition("companion");
   }

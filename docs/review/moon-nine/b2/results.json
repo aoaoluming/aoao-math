@@ -1,0 +1,56 @@
+{
+  "toys": [
+    "fog",
+    "light",
+    "boat"
+  ],
+  "scale": 0.9625625,
+  "errors": [],
+  "events": [
+    {
+      "id": "85191b15-1617-49d8-9296-7419e0b4f44c",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:11:20.340Z",
+      "sessionId": "4ec889c2-6c46-4940-8086-16d78d009904",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "fog",
+      "action": "play",
+      "distance": 446,
+      "result": "bird"
+    },
+    {
+      "id": "cfca3900-6174-4cfc-afb2-a057e8c9952f",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:11:22.957Z",
+      "sessionId": "4ec889c2-6c46-4940-8086-16d78d009904",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "light",
+      "action": "play",
+      "distance": 210,
+      "result": "butterfly"
+    },
+    {
+      "id": "67f70118-05b6-409f-9ff7-434548b2df13",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:11:25.556Z",
+      "sessionId": "4ec889c2-6c46-4940-8086-16d78d009904",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "boat",
+      "action": "play",
+      "distance": 277,
+      "result": "shore"
+    }
+  ]
+}

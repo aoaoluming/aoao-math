@@ -5463,7 +5463,35 @@ canvas:focus-visible {
 @keyframes trail-next-pulse {50% {transform: scale(1.12);}}
 @media (prefers-reduced-motion: reduce) {.trail-next {animation: none;}}
 /* Dream wardrobe: fixed large shelves avoid nested scrolling on an iPad. */
-.companion-links{grid-template-columns:repeat(4,minmax(0,1fr));max-width:420px;}
+.companion-links{grid-template-columns:repeat(4,minmax(0,1fr)) 68px;max-width:440px;gap:6px}
+.companion-links button{padding:2px;font-size:14px;white-space:nowrap}
+.companion-links span{font-size:17px;margin:0}
+.companion-links [data-act="pet-toys"]{background:#ffdda0}
+.companion-links svg{height:40px;vertical-align:middle}
+.moon-box{height:100dvh;display:grid;grid-template-rows:66px minmax(0,1fr) 38px;padding:12px 3%;gap:8px;color:#fff4d6;touch-action:none}
+.moon-box header{display:flex;align-items:center;gap:16px}
+.moon-box header h1{font-size:clamp(21px,3vw,36px);margin:0;flex:1;text-align:center;color:inherit}
+.moon-box button{border:3px solid #fee3b3;background:#fff3da;border-radius:20px;box-shadow:0 5px #493f6f;touch-action:none}
+.moon-box button:active{transform:translateY(3px)}
+.moon-box header button{width:72px;height:60px;padding:4px}
+.moon-box header>svg{height:54px}
+.moon-box button svg{height:100%;width:100%;display:block;pointer-events:none}
+.moon-box p{font-size:21px;margin:0;text-align:center;color:inherit}
+.toy-board{width:100%;height:100%;touch-action:none;overflow:hidden}
+.toy-board *{pointer-events:none!important}
+.toy-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:22px;padding:10px 4%}
+.toy-shelf button{min-height:0;padding:6px;border-radius:34px;background:#ffebc8}
+.toy-shelf button:nth-child(3n+2){background:#c3e4dc}
+.toy-shelf button:nth-child(3n){background:#f7d4d8}
+.toy-bunny .bunny-eyes{animation:none;transform:translateX(var(--look))}
+.toy-bunny.sleeping .bunny-eyes,.toy-bunny.smiling .bunny-eyes{opacity:0}
+.toy-bunny.smiling .bunny-smile-eyes{opacity:1}
+.shelf-hand{animation:shelf-tap 6s infinite}
+@keyframes shelf-tap{0%,28%,100%{opacity:0;transform:translateY(10px)}9%,19%{opacity:1;transform:translateY(-14px)}}
+.toy-grow{animation:toy-grow 2s infinite}
+@keyframes toy-grow{0%,20%{transform:scale(.55)}75%,100%{transform:scale(1.4)}}
+.toy-hand{animation:toy-show 2s infinite}
+@keyframes toy-show{0%,10%{transform:translate(0);opacity:0}20%{opacity:1}70%,86%{transform:translate(var(--tx),var(--ty));opacity:1}100%{transform:translate(var(--tx),var(--ty));opacity:0}}
 .companion-dress{grid-template-columns:minmax(230px,.95fr) minmax(360px,1.5fr) minmax(180px,.65fr);background:#ede1e7;gap:16px;align-items:stretch;padding:20px;}
 .dressing-mirror{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;background:radial-gradient(ellipse at 45% 30%,#fff9e9,#e3d8e4);border:7px solid #c3a1ae;border-radius:45% 45% 25px 25px;box-shadow:inset 0 0 0 4px #fff0da;padding:18px 10px 12px;}
 .dressing-mirror>[data-pose]{background:transparent;border:0;padding:0;width:100%;max-width:300px;touch-action:manipulation;}

@@ -1,0 +1,280 @@
+import { rabbit } from "./art.js";
+import { actionArt } from "./interaction-art.js";
+import { bindTap } from "./direct-drag.js";
+import * as audio from "./audio.js";
+import { box, group, line, guide, clamp, hand } from "./moon-art.js";
+import { jump, kite, swing } from "./moon-outdoor.js";
+import { fog, light, boat } from "./moon-window.js";
+import { stamp, clay, rain } from "./moon-studio.js";
+const toys = { jump, kite, swing, fog, light, boat, stamp, clay, rain };
+export const boxEntry = `<button data-act="pet-toys" aria-label="月亮玩具箱">${box}</button>`;
+const arrow = (again) =>
+  `<svg viewBox="0 0 80 80">${line(again ? "M20 23A26 26 0 1 1 17 52M17 10L17 29L36 29" : "M11 35H47Q70 35 68 61M29 15L10 35L29 54", "none", "#4c7473", 9)}</svg>`;
+const button = (id, label, art) =>
+  `<button data-toy-action="${id}" aria-label="${label}">${art}</button>`;
+const intro = "挑一件玩具，和我一起玩吧！";
+export function mountBox(root, state, { save, log, home: homeAction }, dress) {
+  const shell = root.querySelector(".moon-box");
+  const temp = document.createElement("div");
+  temp.innerHTML = rabbit();
+  dress(temp.firstChild, state.pet);
+  const bunny = temp.firstChild.innerHTML;
+  temp.querySelector(".bunny-arm.left")?.remove();
+  const tapping = temp.firstChild.innerHTML;
+  const r = (x, y, k = 1, angle = 0, look = 0, smile = false, tap = false) =>
+    group(
+      x,
+      y,
+      `<g class="toy-bunny ${smile === "nap" ? "sleeping" : smile ? "smiling" : ""}" style="--look:${look}px" transform="translate(-130 -145)">${tap ? tapping : bunny}${smile === "nap" ? line("M81 146q12 13 24 0M154 146q12 13 24 0", "none", "#554863", 5) : ""}</g>`,
+      `rotate(${angle}) scale(${k})`,
+    );
+  let name,
+    toy,
+    s,
+    board,
+    gesture,
+    history = [],
+    dead = false,
+    frame,
+    idle,
+    round = 0;
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(idle);
+  };
+  function show(which) {
+    stop();
+    audio.stop();
+    name = which;
+    toy = toys[name];
+    history = [];
+    const home = `<button data-act="home" aria-label="回家">${actionArt("home")}</button>`;
+    shell.innerHTML =
+      `<header>${home}${toy ? button("shelf", "玩具箱", box) : box}<h1>${toy?.name || "月亮玩具箱"}</h1>${toy ? button("undo", "上一步", arrow(false)) + button("again", "换一轮", arrow(true)) : ""}${button("hear", "再听再看", actionArt("listen"))}</header>` +
+      (toy
+        ? `<svg class="toy-board" viewBox="0 0 1000 520" aria-label="${toy.name}"></svg>`
+        : `<div class="toy-shelf">${Object.entries(toys)
+            .map(([key, t]) =>
+              button(
+                key,
+                t.name,
+                `<svg viewBox="-92 -70 184 140">${t.icon}${key === "jump" ? group(29, 13, `<g class="shelf-hand">${hand}</g>`, "scale(.62)") : ""}</svg>`,
+              ),
+            )
+            .join("")}</div>`) +
+      `<p></p>`;
+    bindTap(shell.querySelector('[data-act="home"]'), () => {
+      if (!gesture && !dead) homeAction();
+    });
+    for (const b of shell.querySelectorAll("[data-toy-action]"))
+      bindTap(b, () => act(b.dataset.toyAction));
+    board = shell.querySelector(".toy-board");
+    if (toy) {
+      s = toy.init(round);
+      board.onpointerdown = down;
+      board.onpointermove = move;
+      board.onpointerup = up;
+      board.onlostpointercapture = board.onpointercancel = (e) => {
+        if (e.pointerId === gesture?.id) cancel();
+      };
+    }
+    teach();
+  }
+
+  function paint(help = false) {
+    if (!board || dead) return;
+    board.innerHTML = toy.paint(s, r) + (help ? guide(toy.hint(s)) : "");
+    board.dataset.done = String(!!s.done);
+    shell.querySelector('[data-toy-action="undo"]').disabled = !history.length;
+  }
+  function teach(talk = true) {
+    clearTimeout(idle);
+    if (dead || gesture || document.hidden) return;
+    const line = (s?.done && toy?.after) || toy?.voice || intro;
+    shell.querySelector("p").textContent = line;
+    paint(true);
+    if (talk) audio.say(line);
+  }
+  function later() {
+    clearTimeout(idle);
+    idle = setTimeout(() => teach(false), 3300);
+  }
+  function act(key) {
+    if (dead || gesture || document.hidden) return;
+    if (key === "hear") {
+      if (!toy) {
+        show("shelf");
+        return;
+      }
+      stop();
+      if (s?.landed === false && toy) {
+        toy.animate?.(s, 10000);
+        s.landed = true;
+      }
+      return teach();
+    }
+    if (key === "undo") {
+      stop();
+      s = history.pop() || s;
+      teach(false);
+      return;
+    }
+    round = key === "again" ? round + 1 : 0;
+    show(key === "again" ? name : key);
+  }
+  function point(e) {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+      board.getScreenCTM().inverse(),
+    );
+    return [clamp(p.x, 0, 1000), clamp(p.y, 0, 520)];
+  }
+  function down(e) {
+    if (dead || gesture || !e.isPrimary || e.button !== 0 || document.hidden)
+      return;
+    e.preventDefault();
+    const [x, y] = point(e);
+    if (!toy.hit(s, x, y)) {
+      teach(false);
+      return;
+    }
+    stop();
+    audio.stopSpeech();
+    board.setPointerCapture(e.pointerId);
+    if (s.pat || s.pending) toy.animate(s, 1000);
+    s.lift = 0;
+    s.landed = true;
+    gesture = {
+      id: e.pointerId,
+      x,
+      y,
+      startX: x,
+      startY: y,
+      dx: 0,
+      dy: 0,
+      base: structuredClone(s),
+      distance: 0,
+      time: performance.now(),
+    };
+    if (toy.hold) {
+      const current = gesture;
+      toy.move(s, current);
+      function hold() {
+        if (gesture !== current || dead) return;
+        const more = toy.hold(s, current, performance.now());
+        paint();
+        if (more) frame = requestAnimationFrame(hold);
+      }
+      hold();
+    } else paint();
+  }
+  function move(e) {
+    const g = gesture;
+    if (!g || g.id !== e.pointerId) return;
+    const [x, y] = point(e);
+    g.distance += Math.hypot(x - g.x, y - g.y);
+    Object.assign(g, {
+      prevX: g.x,
+      prevY: g.y,
+      x,
+      y,
+      dx: x - g.startX,
+      dy: y - g.startY,
+    });
+    toy.move(s, g);
+    paint();
+  }
+  function up(e) {
+    if (gesture?.id !== e.pointerId) return;
+    move(e);
+    cancelAnimationFrame(frame);
+    toy.hold?.(s, gesture, performance.now());
+    const g = gesture;
+    gesture = null;
+    if (!toy.release(s, g)) {
+      s = g.base;
+      teach(false);
+      return;
+    }
+    history.push(g.base);
+    if (history.length > 10) history.shift();
+    s.done = toy.goal ? toy.goal(s) : true;
+    s.landed = false;
+    if (!toy.once || !g.base.done || !s.done) {
+      log("pet_interact", {
+        part: "moon-box",
+        toy: name,
+        action: "play",
+        distance: Math.round(g.distance),
+        result: toy.result
+          ? s.done
+            ? toy.result
+            : "try"
+          : s.bloom
+            ? "flower"
+            : s.rainbow
+              ? "rainbow"
+              : s.nap
+                ? "sleep"
+                : "try",
+        runId: null,
+        level: null,
+        displayLevel: null,
+        questionIndex: null,
+      });
+      save();
+      audio.effect(s.done ? "bunny-content" : "tap");
+    }
+    shell.querySelector("p").textContent = (s.done && toy.after) || toy.voice;
+    const start = performance.now();
+    function tick(t) {
+      if (dead) return;
+      const more = toy.animate?.(s, t - start);
+      s.landed = !more;
+      paint();
+      if (more) frame = requestAnimationFrame(tick);
+      else if (!s.done) teach(false);
+      else later();
+    }
+    tick(start);
+  }
+  function cancel() {
+    if (!gesture) return;
+    cancelAnimationFrame(frame);
+    const g = gesture;
+    gesture = null;
+    s = g.base;
+    if (board.hasPointerCapture(g.id)) board.releasePointerCapture(g.id);
+    teach(false);
+  }
+  function hide() {
+    cancel();
+    stop();
+    audio.stop();
+    if (s && toy) {
+      if (s.landed === false) toy.animate?.(s, 10000);
+      s.lift = 0;
+      s.landed = true;
+      paint();
+    }
+  }
+  function visible() {
+    if (document.hidden) hide();
+    else teach(false);
+  }
+  function destroy() {
+    dead = true;
+    hide();
+    events.abort();
+  }
+  const events = new AbortController();
+  for (const [target, type, fn] of [
+    [window, "blur", hide],
+    [window, "pagehide", hide],
+    [window, "pageshow", visible],
+    [document, "visibilitychange", visible],
+    [window, "aoao-storage-failed", destroy],
+  ])
+    target.addEventListener(type, fn, { signal: events.signal });
+  show("shelf");
+  return destroy;
+}

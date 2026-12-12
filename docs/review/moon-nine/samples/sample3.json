@@ -1,0 +1,39 @@
+{
+  "toys": [
+    "stamp"
+  ],
+  "scale": 0.9625625,
+  "errors": [],
+  "events": [
+    {
+      "id": "bf6f7fb5-367f-47ed-ae70-6e4a0a687976",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:13:44.520Z",
+      "sessionId": "d05b5cfb-3cfe-4b36-93d9-8bbf35e142fd",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "stamp",
+      "action": "play",
+      "distance": 0,
+      "result": "pair"
+    },
+    {
+      "id": "0093a059-2830-49f5-85ac-d084e60ca2d4",
+      "type": "pet_interact",
+      "at": "2026-12-12T11:13:45.517Z",
+      "sessionId": "d05b5cfb-3cfe-4b36-93d9-8bbf35e142fd",
+      "runId": null,
+      "level": null,
+      "displayLevel": null,
+      "questionIndex": null,
+      "part": "moon-box",
+      "toy": "stamp",
+      "action": "play",
+      "distance": 126,
+      "result": "pair"
+    }
+  ]
+}
