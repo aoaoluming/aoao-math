@@ -21,7 +21,7 @@ with sync_playwright() as pw:
     p.evaluate("""()=>{
       window.starts = [];
       document.addEventListener("animationstart",e=>{
-        if(e.animationName.startsWith("mirror-")||e.animationName==="shoe-tap") starts.push(e.animationName)
+        if(e.animationName.startsWith("mirror-")||["shoe-tap","fit-shine","sole-light","unfold-silk"].includes(e.animationName)) starts.push(e.animationName==="shoe-tap" && e.target.matches(".bunny-foot") ? "foot-lift" : e.animationName)
       })
     }""")
     cards = p.locator(".outfit-swatch")
@@ -42,6 +42,9 @@ with sync_playwright() as pw:
     p.wait_for_timeout(200)
     assert p.evaluate('starts')==events
     assert not errors and state()==before
+    assert taps["fit-shine"]==20 and taps["unfold-silk"]==10
+    assert not p.locator(".fitting-cue").is_visible()
+    assert taps["foot-lift"]==10 and taps["sole-light"]>=1
     assert taps["mirror-smile"]==20 and taps["shoe-tap"]==10
     (out/"motion.json").write_text(json.dumps({"starts":taps,"reducedMotion":True,"noMutation":True},indent=2))
     browser.close()

@@ -8,9 +8,9 @@ import {
   removeWear,
   wardrobePages,
 } from "../src/wardrobe-model.js";
-test("660 distinct wardrobe objects preserve old purchases and independent body parts", () => {
+test("690 distinct wardrobe objects preserve old purchases and independent body parts", () => {
   for (const items of Object.values(wardrobe)) {
-    assert.equal(items.length, 220);
+    assert.equal(items.length, 230);
     assert.equal(
       new Set(
         items.map((o) =>
@@ -19,7 +19,7 @@ test("660 distinct wardrobe objects preserve old purchases and independent body 
             .replace(/#[0-9a-f]{6}/gi, "COLOR"),
         ),
       ).size,
-      220,
+      230,
     );
   }
   const s = initial();
@@ -115,21 +115,21 @@ test("new clothes, shoes and the five independent accessory slots have stable pr
   const state = initial();
   state.balance = 5000;
   for (const [category, expected] of Object.entries({
-    clothes: 880,
-    jewelry: 520,
-    shoes: 680,
+    clothes: 924,
+    jewelry: 546,
+    shoes: 714,
   })) {
     const added = wardrobe[category].filter((o) => o.theme);
-    assert.equal(added.length, 200);
-    assert.equal(new Set(added.map((o) => o.name)).size, 200);
-    assert.equal(new Set(added.map((o) => o.theme.key)).size, 40);
+    assert.equal(added.length, 210);
+    assert.equal(new Set(added.map((o) => o.name)).size, 210);
+    assert.equal(new Set(added.map((o) => o.theme.key)).size, 42);
     assert.equal(
       added.reduce((sum, o) => sum + o.price, 0),
       expected,
     );
     if (category === "jewelry") {
       for (const slot of ["head", "ear", "neck", "chest", "wrist"])
-        assert.equal(added.filter((o) => o.slot === slot).length, 40);
+        assert.equal(added.filter((o) => o.slot === slot).length, 42);
       assert.ok(
         added
           .filter((o) => o.slot === "head")
@@ -138,10 +138,10 @@ test("new clothes, shoes and the five independent accessory slots have stable pr
     }
     for (const item of added) assert.ok(keepOutfit(state, item.id));
   }
-  assert.equal(state.balance, 2920);
-  assert.equal(state.pet.wardrobe.length, 600);
-  assert.equal(state.pet.accessories.head, "jewelry-daisy-0");
-  assert.equal(state.pet.accessories.ear, "jewelry-daisy-1");
+  assert.equal(state.balance, 2816);
+  assert.equal(state.pet.wardrobe.length, 630);
+  assert.equal(state.pet.accessories.head, "jewelry-plum-wings-0");
+  assert.equal(state.pet.accessories.ear, "jewelry-plum-wings-1");
   const equipped = { ...state.pet.accessories };
   assert.ok(keepOutfit(state, "jewelry-crown"));
   assert.deepEqual(state.pet.accessories, {
@@ -151,7 +151,7 @@ test("new clothes, shoes and the five independent accessory slots have stable pr
   assert.ok(validBackup(JSON.parse(JSON.stringify(state))));
 });
 
-test("shop and closet stay disjoint through all 660 purchases, old saves and empty pages", () => {
+test("shop and closet stay disjoint through all 690 purchases, old saves and empty pages", () => {
   const state = initial();
   state.balance = 5000;
   state.pet.wardrobe = ["future-unknown", "sky", "sky"];
@@ -160,12 +160,12 @@ test("shop and closet stay disjoint through all 660 purchases, old saves and emp
       wardrobePages(state, category, mine)
         .flat()
         .map((o) => o.id);
-    assert.equal(wardrobePages(state, category, false).length, 40);
+    assert.equal(wardrobePages(state, category, false).length, 42);
     for (const o of items) {
       const shop = ids(false),
         owned = ids(true);
-      assert.equal(new Set([...shop, ...owned]).size, 220);
-      assert.equal(shop.length + owned.length, 220);
+      assert.equal(new Set([...shop, ...owned]).size, 230);
+      assert.equal(shop.length + owned.length, 230);
       assert.equal(owned.includes(o.id), !shop.includes(o.id));
       const n = state.ledger.length;
       assert.ok(keepOutfit(state, o.id));
@@ -174,8 +174,48 @@ test("shop and closet stay disjoint through all 660 purchases, old saves and emp
       assert.ok(!ids(false).includes(o.id));
     }
     assert.equal(wardrobePages(state, category, false).length, 0);
-    assert.equal(wardrobePages(state, category, true).length, 37);
+    assert.equal(wardrobePages(state, category, true).length, 39);
     assert.ok(wardrobePages(state, category, true).every((p) => p.length <= 6));
   }
   assert.ok(state.pet.wardrobe.includes("future-unknown"));
+});
+
+test("both front collections cover every slot and never reorder owned items", () => {
+  const s = initial();
+  s.balance = 1000;
+  for (const category of Object.keys(wardrobe)) {
+    const pages = wardrobePages(s, category, false);
+    assert.deepEqual(
+      pages.slice(0, 3).map((p) => p[0].chapter),
+      [40, 41, 0],
+    );
+    for (const [index, key] of ["milk-bun", "plum-wings"].entries()) {
+      const pack = pages[index];
+      assert.equal(pack.length, 5);
+      assert.ok(pack.every((o) => o.theme.key === key));
+      if (category === "jewelry")
+        assert.deepEqual(
+          pack.map((o) => o.slot),
+          ["head", "ear", "neck", "chest", "wrist"],
+        );
+      for (const o of pack) assert.ok(keepOutfit(s, o.id));
+      assert.equal(
+        wardrobePages(s, category, false)[0][0].chapter,
+        index ? 0 : 41,
+      );
+    }
+    const ids = pages
+      .slice(0, 2)
+      .flat()
+      .map((o) => o.id)
+      .reverse();
+    assert.deepEqual(
+      wardrobePages(s, category, true)
+        .flat()
+        .map((o) => o.id),
+      ids,
+    );
+  }
+  assert.equal(s.balance, 896);
+  assert.ok(validBackup(JSON.parse(JSON.stringify(s))));
 });

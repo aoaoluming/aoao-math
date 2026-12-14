@@ -1,3 +1,4 @@
+import { fittingRoom, runway, fittingCue } from "./fitting-room.js";
 import { boxEntry, mountBox } from "./moon-box.js";
 import { hangerIcon, basketIcon, bowlIcon } from "./wardrobe-ui-art.js";
 import { wandArt } from "./bubble-wand-art.js";
@@ -93,7 +94,9 @@ export function dressRabbit(svg, pet) {
   if (!svg) return;
   const wear = typeof pet === "string" ? { outfit: pet } : pet || {};
   svg
-    .querySelectorAll("[data-pet-outfit],[data-pet-wear],[data-pet-sleeve]")
+    .querySelectorAll(
+      "[data-pet-outfit],[data-pet-wear],[data-pet-sleeve],[data-pet-ankles]",
+    )
     .forEach((e) => e.remove());
   const add = (host, id, tag = "data-pet-wear") => {
     if (Object.hasOwn(wardrobeItems, id))
@@ -116,6 +119,15 @@ export function dressRabbit(svg, pet) {
   );
   const shoes = wardrobeItems[wear.shoes];
   svg.classList.toggle("shod", shoes?.category === "shoes");
+  // A short jacket or a raised hem can expose the gap above a low shoe.
+  // The ankle sits behind the hem so it cannot cover a skirt or a pocket.
+  if (svg.classList.contains("tailored") || svg.classList.contains("shod"))
+    svg
+      .querySelector(".bunny-body")
+      ?.insertAdjacentHTML(
+        "beforebegin",
+        '<g data-pet-ankles pointer-events="none" fill="url(#moon-fur) #fff5df" stroke="#926f7b" stroke-width="2"><path d="M77 232Q71 243 76 262H101L109 234Z"/><path d="M179 232Q185 243 180 262H155L147 234Z"/></g>',
+      );
   add(svg, wear.shoes, "data-pet-wear data-pet-shoes");
   for (const [slot, id] of Object.entries(wear.accessories || {}))
     add(
@@ -162,7 +174,7 @@ export function companionView(mode, state) {
     mode === "walk"
       ? `<div class="companion-park"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M12 77Q35 30 50 43T82 61" fill="none" stroke="#f7e3aa" stroke-width="13"/></svg>${stops.map((p, i) => `<button class="companion-stop" style="--land-x:${p.x}%;--land-y:${p.y}%" data-land="${i}" aria-label="${p.name}">${footprints}</button>`).join("")}${stops.map(attractionButton).join("")}${rabbitAt('data-walker role="img" aria-label="可拖动的月团团"')}</div>`
       : mode === "clothes"
-        ? `<div class="companion-dress"><div class="dressing-mirror"><button data-pose aria-label="和月团团摆姿势">${rabbitAt("data-dress-rabbit")}</button><div class="wear-slots" aria-label="身上搭配"></div><div class="mirror-caption" data-preview-label></div></div><div class="wardrobe-browser"><nav class="wardrobe-tabs">${Object.keys(
+        ? `<div class="companion-dress"><div class="dressing-mirror">${fittingRoom}<button data-pose aria-label="和月团团摆姿势">${runway}${rabbitAt("data-dress-rabbit")}</button><div class="wear-slots" aria-label="身上搭配"></div><div class="mirror-caption" data-preview-label></div></div><div class="wardrobe-browser"><nav class="wardrobe-tabs">${Object.keys(
             categories,
           )
             .map(
@@ -285,6 +297,8 @@ export function mountCompanion(root, mode, state, options) {
     }
     function render() {
       art.classList.remove("trying-on", "show-shoes");
+      delete art.dataset.fit;
+      art.querySelector(".fitting-cue")?.remove();
       rollDay(state);
       const groups = wardrobePages(state, category, ownedOnly);
       page = Math.max(0, Math.min(page, groups.length - 1));
@@ -305,6 +319,10 @@ export function mountCompanion(root, mode, state, options) {
       ].filter(([, id]) => Object.hasOwn(wardrobeItems, id));
 
       rack.classList.toggle("wardrobe-atlas", album);
+      rack.classList.toggle(
+        "showcase",
+        !album && !ownedOnly && current.length === 5,
+      );
       if (album) {
         rack.innerHTML = groups
           .slice(sheet * 20, sheet * 20 + 20)
@@ -335,11 +353,18 @@ export function mountCompanion(root, mode, state, options) {
         rack.querySelectorAll("[data-outfit]").forEach((b) =>
           bindTap(b, () => {
             if (buying || failed) return;
-            selected = b.dataset.outfit;
+            const chosen = current.find((o) => o.id === b.dataset.outfit);
+            if (!chosen) return;
+            selected = chosen.id;
             sound.effect("tap");
             render();
             // Restart via a fresh animation name without forcing layout on every tap.
             art.classList.remove("contented");
+            art.dataset.fit = chosen.slot;
+            art.insertAdjacentHTML("beforeend", fittingCue(chosen.slot));
+            art
+              .querySelector(`[data-wear-item="${selected}"]`)
+              ?.setAttribute("data-spotlight", "");
             art.classList.toggle("show-shoes", category === "shoes");
             art.classList.toggle("alternate-pose");
             art.classList.add("trying-on");

@@ -19,20 +19,20 @@ with sync_playwright() as p:
   shot('entry')
   for cat in ['clothes','jewelry','shoes']:
    pg.locator(f'[data-category="{cat}"]').tap();ids=[]
-   for n in range(40):
+   for n in range(42):
     cards=pg.locator('.outfit-rack [data-outfit]');ids+=cards.evaluate_all('(es)=>es.map(e=>e.dataset.outfit)')
     for i in range(cards.count()):
      card=cards.nth(i);item=card.get_attribute('data-outfit');card.tap()
      assert pg.locator(f'.companion-rabbit [data-wear-item="{item}"]').count()==1,item
      assert pg.locator(f'[data-keep-outfit] [data-wear-item="{item}"]').count()==1,item
     if n in (0,19,39):shot(f'{cat}-page{n+1}')
-    if n<39:pg.locator('[data-page="1"]').tap()
-   assert len(ids)==220 and len(set(ids))==220,(cat,ids)
+    if n<41:pg.locator('[data-page="1"]').tap()
+   assert len(ids)==230 and len(set(ids))==230,(cat,ids)
    assert state()['balance']==500
   # Three categories remain independently equipped, and head + necklace coexist.
   def select(cat,id):
    pg.locator(f'[data-category="{cat}"]').tap()
-   for _ in range(40):
+   for _ in range(42):
     if pg.locator(f'.outfit-rack [data-outfit="{id}"]').count():break
     pg.locator('[data-page="1"]').tap()
    pg.locator(f'.outfit-rack [data-outfit="{id}"]').tap()
@@ -65,5 +65,5 @@ with sync_playwright() as p:
   before=state();pg.evaluate("()=>{const old=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(...a){IDBObjectStore.prototype.put=old;throw Error('synthetic wardrobe failure');};}")
   pg.locator('[data-keep-outfit]').tap();pg.locator('.saving-error').wait_for();assert state()['balance']==before['balance'];assert state()['pet']==before['pet'];assert pg.locator('[data-keep-outfit]').is_disabled();shot('save-error')
   assert not errors,errors
-  rows.append({'width':w,'height':h,'engine':engine,'catalog':[220,220,220],'independentLayers':True,'freePreview':True,'repeatDebit':False,'failureRollback':True,'noMathAttempts':True,'errors':errors});c.close()
+  rows.append({'width':w,'height':h,'engine':engine,'catalog':[230,230,230],'independentLayers':True,'freePreview':True,'repeatDebit':False,'failureRollback':True,'noMathAttempts':True,'errors':errors});c.close()
  b.close();(out/'results.json').write_text(json.dumps(rows,indent=2),encoding='utf-8');print('PASS',rows)

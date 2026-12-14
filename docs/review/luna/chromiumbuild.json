@@ -1,0 +1,24 @@
+[
+  {
+    "artifact": "dist",
+    "catalog": [
+      230,
+      230,
+      230
+    ],
+    "touchNewGarden": true,
+    "oldLevel4Entry": true,
+    "errors": []
+  },
+  {
+    "artifact": "release",
+    "catalog": [
+      230,
+      230,
+      230
+    ],
+    "touchNewGarden": true,
+    "oldLevel4Entry": true,
+    "errors": []
+  }
+]

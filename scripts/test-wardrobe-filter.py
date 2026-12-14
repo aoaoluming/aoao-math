@@ -57,7 +57,8 @@ with sync_playwright() as pw:
     base = state()
     snap('shop')
     assert ('berry' in ids()) == before
-    tap('[data-outfit="sky"]')
+    assert ids()[0]=='clothes-milk-bun-0'
+    tap('[data-outfit="clothes-milk-bun-0"]')
     tap(mine)
     snap('mine')
     assert ids() == ['berry']
@@ -75,6 +76,8 @@ with sync_playwright() as pw:
     tap('[data-chapter="3"]')
     assert 'berry' not in ids() and len(ids()) == 5
     tap('[data-category="jewelry"]')
+    tap('[data-atlas]')
+    tap('[data-chapter="0"]')
     tap('[data-outfit="jewelry-bear-0"]')
     tap('[data-bare]')
     assert p.locator(keep).is_hidden() and base['pet']==state()['pet']
@@ -106,11 +109,14 @@ with sync_playwright() as pw:
     assert state()['balance'] == s['balance'] and state()['ledger'] == s['ledger']
     enter()
     tap('[data-category="jewelry"]')
+    tap('[data-atlas]')
+    tap('[data-chapter="0"]')
     assert 'jewelry-bear-0' not in ids() and 'jewelry-bear-1' in ids()
     tap('[data-outfit="jewelry-bear-1"]')
     snap('pair')
     tap('[data-category="shoes"]')
     tap('[data-atlas]')
+    tap('[data-page="1"]')
     tap('[data-page="1"]')
     tap('[data-chapter="39"]')
     assert len(ids()) == 5
@@ -130,9 +136,9 @@ with sync_playwright() as pw:
         tap(f'[data-category="{cat}"]')
         tap('[data-atlas]')
         chapters = lambda: p.locator('[data-chapter]').evaluate_all('bs=>bs.map(b=>+b.dataset.chapter)')
-        assert chapters()==list(range(20))
+        assert chapters()==[40,41]+list(range(18))
         tap('[data-page="1"]')
-        assert chapters()==list(range(20,40))
+        assert chapters()==list(range(18,38))
         tap('[data-page="-1"]')
         tap('[data-chapter="0"]')
         assert all('-bear-' in id for id in ids())
@@ -140,7 +146,7 @@ with sync_playwright() as pw:
     p.evaluate("""async()=>{
         const db=await import('./src/store.js'), s=await db.openStore()
         const {wardrobe}=await import('./src/wardrobe-art.js')
-        s.pet.wardrobe=wardrobe.clothes.slice(0,-1).map(o=>o.id)
+        s.pet.wardrobe=wardrobe.clothes.filter(o=>o.id!=='clothes-daisy-9').map(o=>o.id)
         s.pet.outfit='sky'
         delete s.pet.accessories
         delete s.pet.shoes
@@ -168,7 +174,7 @@ with sync_playwright() as pw:
     assert not ids() and p.locator(keep).is_hidden()
     snap('empty')
     tap('.empty-wardrobe')
-    assert len(ids())==6
+    assert ids()==[f'shoes-milk-bun-{n}' for n in range(5)]
     tap('[data-category="clothes"]')
     assert not ids()
     assert p.locator('.empty-wardrobe').count()==1

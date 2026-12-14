@@ -5760,7 +5760,7 @@ canvas:focus-visible {
 }
 .companion-dress .previewing {outline:0;filter:none}
 .companion-dress .outfit-swatch {
-  background:radial-gradient(ellipse at 50% 36%,#fff 18%,#fffaf3aa 74%,#fff6ecaa),var(--cloth);
+  background:radial-gradient(ellipse at 50% 36%,#fff 18%,#fffbf6d9 74%,#fff4f3cf),var(--cloth);
   border:2px solid #fffcf5;border-radius:22px;color:#614d68;
   box-shadow:inset 0 -4px 0 #9169820e,0 4px 6px #8f577c20;
 }
@@ -5794,7 +5794,7 @@ canvas:focus-visible {
 /* The cuffs and the soles share the same pivots as the bare paws. */
 .tailored .bunny-body > :is(path,ellipse) {
   transform-origin:128px 188px;
-  transform:scale(.77,.91);
+  transform:scale(.75,.8);
 }
 .shod .bunny-foot > ellipse {transform-box:fill-box;transform-origin:center;transform:translateY(-4px) scale(.78,.76)}
 .home .companion-links span svg {width:27px;height:29px;pointer-events:none}
@@ -5830,8 +5830,12 @@ canvas:focus-visible {
   .trying-on .bunny-smile-eyes {animation:mirror-smile .5s ease-out}
   @keyframes mirror-bob {30%,55%{transform:translateY(-7px) rotate(-2deg)}}
   @keyframes mirror-ear {45%{transform:rotate(-14deg)}}
-  @keyframes mirror-blink {12%,74%{opacity:0}}
-  @keyframes mirror-smile {0%,100%{opacity:0}22%,64%{opacity:1}}
+  @keyframes mirror-blink {
+    0%,100% {opacity:1;transform:scaleY(1)}
+    13%,81% {opacity:1;transform:scaleY(.06)}
+    14%,80% {opacity:0;transform:scaleY(.06)}
+  }
+  @keyframes mirror-smile {0%,14%,80%,100%{opacity:0}16%,78%{opacity:1}}
 }
 
 /* Same materials on the story, counting and party controls. No overlay on manipulatives. */
@@ -5847,15 +5851,15 @@ canvas:focus-visible {
 .home .moon-curtain-rod {background:linear-gradient(#ffe4aa,#bb816a);box-shadow:0 1px 2px #462d6340}
 .home .moon-curtain-fabric {background:repeating-linear-gradient(92deg,#977caa,#d6bfe4 12%,#c5a2d4 16%,#977caa 23%)}
 .dressing-mirror .bunny-cheeks {opacity:.8}
+.dressing-mirror .bunny-smile-eyes {transform-origin:130px 147px}
 @media (prefers-reduced-motion:no-preference) {
   .dressing-mirror .trying-on {animation-duration:.72s}
   .dressing-mirror .trying-on.alternate-pose {animation-name:mirror-sway}
   .trying-on.alternate-pose .bunny-ear.left {animation-name:none}
   .trying-on.alternate-pose .bunny-ear.right {animation:mirror-tilt .68s ease-out}
-  .trying-on.show-shoes [data-pet-shoes] > [data-wear-item] > g:first-child {animation:shoe-tap .64s ease-in-out}
   @keyframes mirror-sway {30%,55%{transform:translateY(-8px) rotate(2deg)}}
   @keyframes mirror-tilt {40%{transform:rotate(12deg)}}
-  @keyframes shoe-tap {40%,65%{translate:0 -3px}}
+  @keyframes shoe-tap {30%,48%{translate:-8px -9px}72%{translate:0 1px}84%{translate:0 -2px}}
 }
 .party-screen.party-play-screen {background:radial-gradient(ellipse at 50% 32%,#7386b1,#495989 70%,#414e7d)}
 /* Passenger silhouettes stay inside the original counting targets. */
@@ -5878,3 +5882,88 @@ canvas:focus-visible {
 .world-shell .p-face em::after {content:"";position:absolute;top:1px;left:-2px;width:9px;height:6px;border-radius:50%;border-bottom:1.5px solid #955b56}
 .pictorial-math .joining {background:linear-gradient(#fff3d2,#f8dba6)}
 .pictorial-math .bus-exit-picture svg {width:53px;height:32px;vertical-align:middle}
+/* Moonlit fitting room. The illustration fills only the spare row above the
+   worn pieces. Keeping both trays in normal flow reserves their touch areas. */
+@media (min-width: 800px) {
+  .companion-dress {
+    grid-template-columns:minmax(290px,1.2fr) minmax(376px,1.42fr) minmax(168px,.6fr);
+    padding:16px;gap:14px;
+    background:linear-gradient(140deg,#fbe5de,#efdef0 46%,#deddf8);
+  }
+  .companion-dress .dressing-mirror {
+    isolation:isolate;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto auto;
+    justify-content:stretch;align-items:stretch;
+    padding:12px 6px 10px;gap:9px;
+    border:4px solid #ffedc2;border-radius:46% 46% 32px 32px / 22% 22% 32px 32px;
+  }
+  .dressing-mirror::before {display:none}
+  .fitting-sky {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+  .dressing-mirror > [data-pose] {
+    position:relative;max-width:none;min-height:0;min-width:0;width:100%;height:100%;
+  }
+  .dressing-mirror .companion-rabbit,.dressing-mirror .moon-dais {
+    position:absolute;inset:0;max-width:none;width:100%;height:100%;aspect-ratio:auto;pointer-events:none;
+  }
+  .dressing-mirror .companion-rabbit svg {display:block}
+  .dressing-mirror .wear-slots {min-height:0;gap:10px;align-content:center}
+  .dressing-mirror .wear-slots:empty {display:none}
+  .dressing-mirror .wear-slots button {width:48px;height:48px;background:#fffcf1;border-color:#efc799;box-shadow:0 2px 4px #73476e24}
+  .dressing-mirror .mirror-caption {margin:0;min-height:48px}
+  .dressing-mirror .mirror-caption>svg {width:40px;height:40px}
+  .companion-dress .outfit-swatch {gap:5px;padding:4px}
+  .companion-dress .outfit-swatch svg {height:clamp(64px,12vh,125px);max-width:165px}
+  .companion-dress .outfit-swatch strong {font-size:clamp(13px,1.28vw,17px);margin:0}
+  .companion-dress .outfit-swatch > svg {flex-shrink:1;min-height:0}
+  .companion-dress .outfit-swatch:not(:first-child) > svg {width:106%;overflow:visible}
+  .companion-dress .outfit-action {padding:6px;gap:12px}
+  .companion-dress .outfit-action p {font-size:13px;line-height:1.5}
+  .companion-dress .wardrobe-pages {gap:4px}
+  .companion-dress .wardrobe-pages button {padding-inline:6px;min-width:50px}
+}
+@media(max-width:799px){.fitting-sky,.moon-dais{display:none}}
+@media(min-width:800px) and (max-width:970px) {
+  .companion-dress {grid-template-columns:minmax(210px,1fr) minmax(330px,1.45fr) minmax(140px,.62fr);gap:8px;padding:9px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .trying-on[data-fit=clothes] [data-pet-outfit] {
+    transform-origin:130px 199px;animation:unfold-silk .84s ease-out;
+  }
+  .trying-on[data-fit=clothes] .bunny-arm.left {animation:present-sleeve .86s ease-out}
+  .trying-on[data-fit=clothes] .bunny-arm.right {animation:present-sleeve .86s ease-out;--spread:-1}
+  .trying-on:is([data-fit=head],[data-fit=ear]) .bunny-head {animation:show-hat .96s ease-in-out}
+  .trying-on[data-fit=wrist] .bunny-arm.left {animation:show-cuff .96s ease-in-out}
+  .trying-on:is([data-fit=chest],[data-fit=neck],[data-fit=head],[data-fit=ear],[data-fit=wrist]) [data-spotlight] {animation:lit-gem .85s ease-out}
+  .trying-on.show-shoes [data-pet-shoes] > [data-wear-item] > g:first-child {animation:shoe-tap .82s ease-out}
+  .trying-on.show-shoes .bunny-foot.left {animation:shoe-tap .82s ease-out}
+  @keyframes unfold-silk {0%{transform:scale(.91,.98)}35%{transform:scale(1.12,.96) skewX(-8deg)}65%{transform:scale(.98,1.02) skewX(4deg)}}
+  @keyframes present-sleeve {38%,54%{transform:rotate(calc(21deg * var(--spread,1)))}}
+  @keyframes show-hat {28%,53%{transform:rotate(-8deg) translateY(-2px)}76%{transform:rotate(3deg)}}
+  @keyframes show-cuff {25%,60%{transform:rotate(44deg)}42%{transform:rotate(28deg)}}
+  @keyframes lit-gem {40%{filter:brightness(1.25) drop-shadow(0 0 4px #fff4ab)}}
+}
+@media(min-width:800px) {
+ .companion-dress .showcase .outfit-swatch:first-child {grid-column:span 2}
+ .companion-dress .outfit-swatch:not([aria-pressed=true]) {background:radial-gradient(ellipse,#fffef9 28%,#fff8faeb 76%,#feeaf6eb),var(--cloth)}
+}
+.companion-dress .showcase .outfit-swatch:first-child svg {height:clamp(92px,15vh,165px);max-width:235px}
+.companion-dress .showcase .outfit-swatch:first-child strong {font-size:16px}
+
+.shod [data-pet-shoes] {transform-origin:130px 277px;transform:scaleY(.88)}
+@media(max-height:700px){
+ .companion-dress .showcase .outfit-swatch:first-child svg {height:80px}
+}
+.fitting-cue {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  .trying-on .fitting-cue {display:inline}
+  .fit-spark {animation:fit-shine .74s both}
+  .shoe-ripple {transform-origin:85px 277px;animation:sole-light .44s .46s both}
+  @keyframes fit-shine {
+    0% {opacity:0;transform:translateY(3px) scale(.3)}
+    40% {opacity:1;transform:translateY(-2px) scale(1.12)}
+    100% {opacity:0;transform:translateY(-15px) scale(.65)}
+  }
+  @keyframes sole-light {
+    from {opacity:1;transform:scale(.55)}
+    to {opacity:0;transform:scale(1.38)}
+  }
+}

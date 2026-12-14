@@ -90,5 +90,11 @@ export function wardrobePages(s, category, mine) {
       if (!owned.has(o.id)) group.push(o);
     }
   }
-  return pages.filter((page) => page.length);
+  const visible = pages.filter((page) => page.length);
+  // Promote only shop pages. Owned pieces always retain reverse purchase order.
+  if (!mine)
+    visible.sort(
+      (a, b) => Number(b[0].featured ?? false) - Number(a[0].featured ?? false),
+    );
+  return visible;
 }

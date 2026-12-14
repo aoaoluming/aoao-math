@@ -810,7 +810,7 @@ export function itemIcon(id) {
           : o?.theme && o.slot === "chest"
             ? "127 192 48 48"
             : o?.category === "clothes"
-              ? "59 178 142 95"
+              ? "35 175 190 100"
               : o?.category === "shoes"
                 ? "49 217 158 68"
                 : o?.slot === "head"
@@ -820,5 +820,9 @@ export function itemIcon(id) {
                     : o?.slot === "wrist"
                       ? "53 195 150 48"
                       : "85 186 95 63";
-  return `<svg viewBox="${box}" aria-hidden="true">${itemArt(id)}</svg>`;
+  const sleeves =
+    o?.category === "clothes"
+      ? sleeveArt(id, "left") + sleeveArt(id, "right")
+      : "";
+  return `<svg viewBox="${box}" aria-hidden="true">${itemArt(id)}${sleeves}</svg>`;
 }

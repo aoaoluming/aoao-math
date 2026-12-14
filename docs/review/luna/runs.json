@@ -1,0 +1,132 @@
+[
+  {
+    "round": "design",
+    "files": [
+      "base-second.png",
+      "base-set.png",
+      "plan.svg"
+    ],
+    "response": [
+      "gemini-4-neon"
+    ],
+    "session_id": "bd136bf0-05d7-4915-99d2-a1e3cdd6c136",
+    "wall_seconds": 41.575,
+    "started_at": "2026-12-14T04:00:07.898501+00:00",
+    "init_model": "gemini-4-neon",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "de374fdb189a6feb5560fcfc14d1d2f474f90072085c46153d840d33458786e8"
+  },
+  {
+    "round": "a-tech",
+    "files": [
+      "a-diff.txt",
+      "a-set.png",
+      "a-step.png"
+    ],
+    "response": [
+      "claude-opus-5-5"
+    ],
+    "session_id": "ca1d8473-4197-4b28-a2d8-e7f3d7f8c7f0",
+    "wall_seconds": 31.781,
+    "started_at": "2026-12-14T04:04:32.969422+00:00",
+    "init_model": "claude-opus-5-5",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "e01c5de90edfc956a6a1bcd33ea8aaff2730107b4da11485b87953e3998adda2"
+  },
+  {
+    "round": "a-neon",
+    "files": [
+      "a-set.png",
+      "a-step.png",
+      "a-swing.png"
+    ],
+    "response": [
+      "gemini-4-neon"
+    ],
+    "session_id": "bd136bf0-05d7-4915-99d2-a1e3cdd6c136",
+    "wall_seconds": 46.952,
+    "started_at": "2026-12-14T04:04:34.128454+00:00",
+    "init_model": "gemini-4-neon",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "0ffdaff4f2ec3318cd4e682cc289605c9e5e346e9be0c2de975256c130cabf37"
+  },
+  {
+    "round": "b-neon",
+    "files": [
+      "b-dress.png",
+      "b-set.png",
+      "b-shoes.png",
+      "b-step.png",
+      "b-swing.png"
+    ],
+    "response": [
+      "gemini-4-neon"
+    ],
+    "session_id": "bd136bf0-05d7-4915-99d2-a1e3cdd6c136",
+    "wall_seconds": 37.158,
+    "started_at": "2026-12-14T04:07:17.379591+00:00",
+    "init_model": "gemini-4-neon",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "76e6bd68336d78bb74cb99d375ee015e080ab6ed29aa760e5b6a66e4e31624d3"
+  },
+  {
+    "round": "b-tech",
+    "files": [
+      "b-diff.txt",
+      "b-set.png",
+      "b-step.png"
+    ],
+    "response": [
+      "claude-opus-5-5"
+    ],
+    "session_id": "ca1d8473-4197-4b28-a2d8-e7f3d7f8c7f0",
+    "wall_seconds": 31.999,
+    "started_at": "2026-12-14T04:07:18.737888+00:00",
+    "init_model": "claude-opus-5-5",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "4b8202bd6414ca4547a4ae141dfeb8692f485f6cc7d744e080fe59f4b4f20681"
+  },
+  {
+    "round": "c-tech",
+    "files": [
+      "c-diff.txt",
+      "c-set.png",
+      "c-step.png"
+    ],
+    "response": [
+      "claude-opus-5-5"
+    ],
+    "session_id": "ca1d8473-4197-4b28-a2d8-e7f3d7f8c7f0",
+    "wall_seconds": 38.787,
+    "started_at": "2026-12-14T04:10:55.259683+00:00",
+    "init_model": "claude-opus-5-5",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "fee158431763caef599180e355f24699c815ea390a6f5971602ba3f83815da09"
+  },
+  {
+    "round": "c-neon",
+    "files": [
+      "c-dress.png",
+      "c-set.png",
+      "c-shoes.png",
+      "c-step.png",
+      "c-swing.png"
+    ],
+    "response": [
+      "gemini-4-neon"
+    ],
+    "session_id": "bd136bf0-05d7-4915-99d2-a1e3cdd6c136",
+    "wall_seconds": 32.248,
+    "started_at": "2026-12-14T04:10:55.585880+00:00",
+    "init_model": "gemini-4-neon",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "97edbd04f7ee6b4c903c95773ccd186f55a2bc2f3578d4ecdbd629acc7eda28d"
+  }
+]
