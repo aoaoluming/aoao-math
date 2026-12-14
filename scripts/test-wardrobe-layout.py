@@ -22,7 +22,7 @@ with sync_playwright() as p:
       assert 0<=r['x'] and 0<=r['y'] and r['x']+r['w']<=w+1 and r['y']+r['h']<=h+1,(sel,r,w,h)
     assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight+1')
     if n in (1,2,3):
-     assert pg.locator('[data-chapter]').count()==(2 if n==3 else 20)
+     assert pg.locator('[data-chapter]').count()==(10 if n==3 else 20)
      assert pg.locator('[data-chapter]').evaluate_all('bs=>bs.every(b=>b.clientWidth>=60 && b.clientHeight>=58)')
   if engine=='chromium':
    cdp=c.new_cdp_session(pg);r=pg.locator('.outfit-swatch').first.bounding_box();x=r['x']+r['width']/2;y=r['y']+r['height']/2

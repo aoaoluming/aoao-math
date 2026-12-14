@@ -9,7 +9,8 @@ out.mkdir(exist_ok=True, parents=True)
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     results = []
-    for theme, cut in [('milk-bun',0), ('plum-wings',5)]:
+    for index,theme in enumerate(['milk-bun','plum-wings','berry-bun','wish-moon','tide-bun','ruby-rose','honey-bun','spark-band','petal-bun','polar-moth']):
+        cut = 5*(index%2)
         page = browser.new_page(viewport={'width':1024, 'height':650},has_touch=True,is_mobile=True)
         page.set_default_timeout(5000)
         errors = []
@@ -33,7 +34,7 @@ with sync_playwright() as pw:
         old=state()
         for cat,n in [('clothes',cut),('shoes',cut)]+[('jewelry',i) for i in range(5)]:
             tap(f'[data-category="{cat}"]')
-            if cut:
+            for _ in range(index):
                 tap('[data-page="1"]')
             item=f'{cat}-{theme}-{n}'
             tap(f'[data-outfit="{item}"]')

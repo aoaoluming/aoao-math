@@ -1,0 +1,148 @@
+[
+  {
+    "round": "design",
+    "files": [],
+    "response": [
+      "gemini-4-neon"
+    ],
+    "session_id": "3c7b79aa-cdd7-4e2b-8e3f-12a2ee38de86",
+    "wall_seconds": 31.1,
+    "started_at": "2026-12-14T04:35:51.274907+00:00",
+    "init_model": "gemini-4-neon",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "85776c413c1cbfef157fc0cbc6aaaff6ff04fce239ea9dc4fd98bebb658a419c"
+  },
+  {
+    "round": "a-neon",
+    "files": [
+      "a-0.png",
+      "a-1.png"
+    ],
+    "response": [
+      "gemini-4-neon"
+    ],
+    "session_id": "d4bab100-d441-4b77-85a9-b7677a4b77ce",
+    "wall_seconds": 41.918,
+    "started_at": "2026-12-14T04:39:16.917920+00:00",
+    "init_model": "gemini-4-neon",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "0a0233c4ed9fd4cacf2fd8d1a4da95333b67cf53b1e62579098fccbc4a0e18bf"
+  },
+  {
+    "round": "a-tech",
+    "files": [
+      "a.diff"
+    ],
+    "response": [
+      "claude-opus-5-5"
+    ],
+    "session_id": "d3fec756-3f22-45bc-a6a4-3d4fd88d3328",
+    "wall_seconds": 47.357,
+    "started_at": "2026-12-14T04:39:20.857295+00:00",
+    "init_model": "claude-opus-5-5",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "7bbacc0683595676ab9705cc9e51015b21a80e0c8f76896f6be5dea9c9ffdef6"
+  },
+  {
+    "round": "b-neon",
+    "files": [
+      "b-0.png",
+      "b-1.png"
+    ],
+    "response": [
+      "gemini-4-neon"
+    ],
+    "session_id": "d46127d4-065d-4a20-bb58-242c298810bd",
+    "wall_seconds": 49.717,
+    "started_at": "2026-12-14T04:41:22.999434+00:00",
+    "init_model": "gemini-4-neon",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "4219fff56a405328665f8c31a100eaf54716e5f657a8c0c902adb9f41a10c42f"
+  },
+  {
+    "round": "b-tech",
+    "files": [
+      "b.diff"
+    ],
+    "response": [
+      "claude-opus-5-5"
+    ],
+    "session_id": "d6806efa-20b0-466a-acef-fefed29bc461",
+    "wall_seconds": 31.364,
+    "started_at": "2026-12-14T04:41:25.374088+00:00",
+    "init_model": "claude-opus-5-5",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "070ccc8b55a1521736985571f95f8de20c00269df894c01aa3d276824ac4520b"
+  },
+  {
+    "round": "c-tech",
+    "files": [
+      "c.diff"
+    ],
+    "response": [
+      "claude-opus-5-5"
+    ],
+    "session_id": "e913d084-e5da-45ea-bff4-5119075167c1",
+    "wall_seconds": 30.957,
+    "started_at": "2026-12-14T04:42:57.996862+00:00",
+    "init_model": "claude-opus-5-5",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "d8ba9b21a80fc8a6227ce7f266deb98726f8ffccc9583e8866e862438f10d46a"
+  },
+  {
+    "round": "c-neon",
+    "files": [
+      "c-0.png",
+      "c-1.png"
+    ],
+    "response": [
+      "gemini-4-neon"
+    ],
+    "session_id": "d667fea6-b747-4e99-8391-be4c4abdd86d",
+    "wall_seconds": 27.432,
+    "started_at": "2026-12-14T04:42:57.609093+00:00",
+    "init_model": "gemini-4-neon",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "b0168502a22b5720b731443cfc2fe29c447aef90049e14021b5babec2a4eb597"
+  },
+  {
+    "round": "d-neon",
+    "files": [
+      "d-0.png",
+      "d-1.png"
+    ],
+    "response": [
+      "gemini-4-neon"
+    ],
+    "session_id": "fe100c1b-afc4-49ca-aa66-e5476ea1cc06",
+    "wall_seconds": 52.864,
+    "started_at": "2026-12-14T04:43:52.746085+00:00",
+    "init_model": "gemini-4-neon",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "4850b7110babc50c6957a8f1cc7745f3e293a3c1a31885bd237c3d5583fa25d5"
+  },
+  {
+    "round": "d-tech",
+    "files": [
+      "d.diff"
+    ],
+    "response": [
+      "claude-opus-5-5"
+    ],
+    "session_id": "b494879b-fce5-4f43-b3fb-f21e5c6667cb",
+    "wall_seconds": 35.475,
+    "started_at": "2026-12-14T04:43:54.592644+00:00",
+    "init_model": "claude-opus-5-5",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "317d75be1e8b4ebff46fa24b53cea4f641a5c8d3579babe56925c535bb10a785"
+  }
+]

@@ -311,6 +311,157 @@ const wingHeart =
   ) +
   path("M-6 -3L-4 -5", "none", "#fff9d6", 2.5) +
   path("M0 -20L2 -16L6 -14L2 -13L0 -9L-2 -13L-6 -14L-2 -16Z", gold, ink, 1);
+// Each row pairs a garment, a different jewelry slot and matching footwear.
+// Keep cuts and colors paired in this order to preserve purchases and prices.
+const berry =
+  path("M-13-6Q0-12 13-6Q17 1 0 16Q-17 1-13-6Z", "#f65f70") +
+  path("M-12-10L-4-10L0-16L4-10H12L4-6L0-2L-4-6Z", "#85c586") +
+  dot(-6, 0, 1.6, cream) +
+  dot(5, 0, 1.6, cream) +
+  dot(0, 7, 1.6, cream);
+const shell =
+  path(
+    "M-7 12L-17-3Q-19-10-11-9Q-8-17 0-13Q8-17 11-9Q19-10 17-3L7 12Z",
+    "#ffaabd",
+  ) +
+  path("M-11-8L-3 7M0-12V6M11-8L3 7", "none", cream, 2.5) +
+  dot(0, 10, 5, cream, ink);
+const honey =
+  path("M-8-14H8L16 0L8 14H-8L-16 0Z", "#ffbe47") +
+  path("M-9-5L-6-10H4", "none", cream, 3) +
+  path("M-6 4Q0-13 6 4A6 6 0 1 1-6 4Z", "#ff8a4e");
+const blossom =
+  path(
+    "M0-11C9-23 18-10 10-5C26-6 20 12 9 7C16 21-3 21 0 10C-8 23-20 10-10 4C-25 3-14-16-5-6Q-5-13 0-11Z",
+    "#ffadc8",
+  ) +
+  dot(0, 0, 5, cream, ink) +
+  dot(0, 0, 2.6, gold);
+const crescent =
+  path("M6-16C-24-15-19 23 8 14Q15 10 16 3C1 15-11-6 6-16Z", "#ffda70") +
+  path("M9-14L12-8L18-6L12-4L9 2L6-4L0-6L6-8Z", "#ffc1de");
+const roseBud =
+  path(
+    "M-12 5Q-21-8-10-9Q-3-20 6-13Q22-12 13 4Q11 15 0 14Q-13 14-12 5Z",
+    "#f75981",
+  ) +
+  path(
+    "M-10-8Q5-12 7-3Q7 5-2 3Q-7-3 1-4M-12 3Q5 15 13-3",
+    "none",
+    "#922d62",
+    2.6,
+  ) +
+  path("M-4-10L1-10", "none", cream, 2);
+const bolt =
+  path("M-2-17H13L4-4H15L-7 18L-3 4H-15Z", "#ffda52") +
+  path("M1-12L-4-4", "none", cream, 3);
+const butterfly =
+  path(
+    "M0-3Q-23-26-17-3L-11 3Q-18 20-3 12L0 7L3 12Q18 20 11 3L17-3Q23-26 0-3Z",
+    "#68e1d9",
+  ) +
+  path("M-13-6L-5 0L-9 6M13-6L5 0L9 6", "none", "#7655bd", 3) +
+  dot(0, 1, 4, cream, ink);
+const bunCharm = (symbol) =>
+  place(-2, 1, 0.88, bunny) + place(10, 8, 0.55, symbol);
+const bloom = [
+  {
+    key: "berry-bun",
+    name: "草莓兔",
+    icon: bunCharm(berry),
+    detail: berry,
+    colors: ["#ef6477", "#94c995", "#ff996e", "#f58899", "#fdb3bf"],
+    accent: "#9fd496",
+    cuts: [0, 7, 2, 1, 9],
+    dress: "奶霜裙",
+    hat: "果蒂帽",
+    boots: "草莓靴",
+  },
+  {
+    key: "wish-moon",
+    name: "许愿星",
+    icon: crescent,
+    detail: crescent,
+    colors: ["#50458e", "#af9dec", "#6377be", "#40396a", "#d19ce0"],
+    accent: "#ffd275",
+    cuts: [5, 3, 6, 8, 4],
+    dress: "流星裙",
+    hat: "魔法帽",
+    boots: "星芒靴",
+  },
+  {
+    key: "tide-bun",
+    name: "海盐兔",
+    icon: bunCharm(shell),
+    detail: shell,
+    colors: ["#53bfcd", "#ffb3ac", "#87d6e6", "#5589b8", "#a9ebda"],
+    accent: "#ffc7b6",
+    cuts: [0, 5, 9, 2, 3],
+    dress: "浪花裙",
+    hat: "水手帽",
+    boots: "贝壳靴",
+  },
+  {
+    key: "ruby-rose",
+    name: "绯红玫瑰",
+    icon: roseBud,
+    detail: roseBud,
+    colors: ["#a83660", "#e47a98", "#653657", "#cb536e", "#efadbd"],
+    accent: "#ffd59a",
+    cuts: [5, 4, 8, 7, 6],
+    dress: "舞会裙",
+    hat: "花冠帽",
+    boots: "金边靴",
+  },
+  {
+    key: "honey-bun",
+    name: "蜂蜜兔",
+    icon: bunCharm(honey),
+    detail: honey,
+    colors: ["#ffbc4d", "#f79653", "#f3b96c", "#eaa155", "#ffda79"],
+    accent: "#a86a4c",
+    cuts: [0, 2, 7, 3, 4],
+    dress: "蜜糖裙",
+    hat: "触角帽",
+    boots: "蜂巢靴",
+  },
+  {
+    key: "spark-band",
+    name: "闪电乐队",
+    icon: bolt,
+    detail: bolt,
+    colors: ["#424058", "#ffcd4b", "#e16c99", "#ce5677", "#705398"],
+    accent: "#ffce46",
+    cuts: [5, 1, 2, 7, 9],
+    dress: "摇滚裙",
+    hat: "闪电帽",
+    boots: "铆钉靴",
+  },
+  {
+    key: "petal-bun",
+    name: "樱花兔",
+    icon: bunCharm(blossom),
+    detail: blossom,
+    colors: ["#ffadcb", "#9bd9c4", "#bb6498", "#bea4e0", "#ffcfcd"],
+    accent: "#91d4bd",
+    cuts: [0, 6, 4, 9, 7],
+    dress: "落樱裙",
+    hat: "花簪帽",
+    boots: "花瓣靴",
+  },
+  {
+    key: "polar-moth",
+    name: "极光蝶",
+    icon: butterfly,
+    detail: butterfly,
+    colors: ["#246781", "#6dd9cb", "#8b76cc", "#435c96", "#87bded"],
+    accent: "#81f1d9",
+    cuts: [5, 9, 3, 6, 4],
+    dress: "蝶翼裙",
+    hat: "蝶冠帽",
+    boots: "蝶羽靴",
+  },
+];
 export const themes = [
   ["bear", "小熊", bear, "#e5ad74", "#89b5b1"],
   ["fox", "赤狐", fox, "#efab87", "#91bb9a"],
@@ -354,7 +505,15 @@ export const themes = [
   ["daisy", "小白花", flower, "#8abfac", "#ebbc76"],
   ["milk-bun", "雪绒兔", bunny, "#f393ac", "#8dcecb"],
   ["plum-wings", "夜莓翼", wingHeart, "#51416e", "#c598ec"],
+  ...bloom.map(({ key, name, icon, colors, accent }) => [
+    key,
+    name,
+    icon,
+    colors[0],
+    accent,
+  ]),
 ].map(([key, name, icon, base, trim], index) => ({
+  bloom: bloom.find((row) => row.key === key),
   index,
   key,
   name,
@@ -428,23 +587,27 @@ const frontCollections = {
 export function collection(category) {
   return themes.flatMap((theme, i) =>
     slots.map((slot, j) => {
-      const cut = category === "jewelry" ? j : j + (i % 2) * 5;
+      const b = theme.bloom;
+      const cut = category === "jewelry" ? j : (b?.cuts[j] ?? j + (i % 2) * 5);
       const feature = frontCollections[theme.key];
-      const colors = feature?.colors ?? [
-        theme.base,
-        theme.trim,
-        "#f6dfbc",
-        theme.base,
-        theme.trim,
-      ];
-      const trim = feature
-        ? (theme.key === "milk-bun"
-            ? [cream, cream, "#fa92a7", cream, "#91d4b4"]
-            : ["#f99fcb", "#513766", "#48345f", "#ed9bca", "#473667"])[j]
-        : [theme.trim, cream, theme.base, cream, theme.base][j];
+      const colors = b?.colors ??
+        feature?.colors ?? [
+          theme.base,
+          theme.trim,
+          "#f6dfbc",
+          theme.base,
+          theme.trim,
+        ];
+      const trim = b
+        ? [b.accent, b.colors[0], cream, b.accent, b.colors[3]][j]
+        : feature
+          ? (theme.key === "milk-bun"
+              ? [cream, cream, "#fa92a7", cream, "#91d4b4"]
+              : ["#f99fcb", "#513766", "#48345f", "#ed9bca", "#473667"])[j]
+          : [theme.trim, cream, theme.base, cream, theme.base][j];
       return {
         chapter: theme.index,
-        featured: !!feature,
+        featured: !!feature || !!b,
         id: category + "-" + theme.key + "-" + cut,
         category,
         theme,
@@ -452,7 +615,10 @@ export function collection(category) {
         slot: category === "jewelry" ? slot : category,
         name:
           theme.name +
-          (feature?.[category][j] ??
+          ((b && j === 0
+            ? { clothes: b.dress, shoes: b.boots, jewelry: b.hat }[category]
+            : undefined) ??
+            feature?.[category][j] ??
             (category === "jewelry" && !cut
               ? hatNames[i % hatNames.length]
               : styles[category][cut])),
@@ -492,7 +658,167 @@ function ribbon(x, y, k, c) {
       dot(-1, 0, 2, "#fffdf4"),
   );
 }
+function bloomHat(t, c, a) {
+  const jewel = place(130, 80, 0.82, t.detail);
+  const band = path("M88 84Q130 76 172 84L170 97Q130 89 90 97Z", a);
+  const dome = path("M87 88Q90 53 130 53Q170 53 173 88Z", c);
+  switch (t.key) {
+    case "berry-bun":
+      return (
+        dome +
+        path(
+          "M130 55Q95 40 100 62Q115 58 126 60Q131 79 136 59L161 64Q157 43 130 55Z",
+          a,
+        ) +
+        [101, 112, 148, 159].map((x) => dot(x, 72, 2.4, cream)).join("") +
+        band +
+        ribbon(130, 87, 0.63, cream)
+      );
+    case "wish-moon":
+      return (
+        path("M88 85Q116 68 128 28L170 45L142 48L169 87Z", c) +
+        path("M101 75L160 68L167 84H95Z", a) +
+        path("M68 96Q121 69 193 92Q178 105 68 96Z", c) +
+        path(
+          "M164 37L167 45L175 48L167 51L164 60L161 51L153 48L161 45Z",
+          gold,
+        ) +
+        place(130, 65, 0.86, crescent)
+      );
+    case "tide-bun":
+      return (
+        path("M90 88Q60 54 112 57Q131 42 149 56Q197 55 170 88Z", cream) +
+        path("M90 79Q130 70 170 79V94Q130 85 90 94Z", c) +
+        ribbon(166, 87, 0.59, a) +
+        jewel
+      );
+    case "ruby-rose":
+      return (
+        path("M92 90L79 55L111 71L130 37L149 71L181 55L168 90Z", a) +
+        path("M89 78L111 84L130 56L149 84L171 78L167 95Q130 88 93 95Z", c) +
+        [80, 130, 180]
+          .map((x) => dot(x, x === 130 ? 37 : 55, 5, cream, ink))
+          .join("") +
+        jewel
+      );
+    case "honey-bun":
+      return (
+        path("M117 62L99 40M143 62L161 40", "none", ink, 5) +
+        dot(99, 40, 8, c, ink) +
+        dot(161, 40, 8, c, ink) +
+        dome +
+        band +
+        place(130, 77, 0.8, t.icon)
+      );
+    case "spark-band":
+      return (
+        dome +
+        path("M89 82L170 78Q201 85 192 98Q141 88 89 97Z", a) +
+        path("M98 69L103 65M108 61L113 57", "none", cream, 4) +
+        place(137, 75, 1.04, bolt)
+      );
+    case "petal-bun":
+      return (
+        path("M85 97Q130 28 175 97Q128 85 85 97Z", a) +
+        ribbon(130, 77, 1.3, c) +
+        [92, 166, 130]
+          .map((x, i) =>
+            place(x, i === 2 ? 75 : 89, i === 2 ? 1.03 : 0.64, blossom),
+          )
+          .join("")
+      );
+    case "polar-moth":
+      return (
+        path(
+          "M130 91Q67 95 77 49Q110 58 130 77Q150 58 183 49Q193 95 130 91Z",
+          c,
+        ) +
+        path("M86 61L104 79L82 74M174 61L156 79L178 74", "none", a, 4) +
+        place(130, 76, 1.45, butterfly)
+      );
+  }
+}
+function bloomSkirt(t, c, a) {
+  const edge = (d, color = a, w = 4) => path(d, "none", color, w);
+  const pair = (art) =>
+    art + '<g transform="translate(260 0) scale(-1 1)">' + art + "</g>";
+  const swags = pair(
+    path("M88 216Q111 232 130 221Q106 258 55 243Q69 224 88 216Z", a),
+  );
+  const wave =
+    "M53 242Q70 257 89 244Q104 264 130 249Q156 264 171 244Q190 257 207 242";
+  switch (t.key) {
+    case "berry-bun":
+      return (
+        path(wave + "Q187 216 130 219Q73 216 53 242Z", cream) +
+        pair(
+          path("M66 237Q94 214 117 225Q91 248 66 237Z", a) +
+            dot(94, 234, 3.5, cream),
+        )
+      );
+    case "wish-moon":
+      return (
+        pair(
+          path("M89 216Q73 228 45 233L83 238L78 254L117 224Z", "#8572ca") +
+            edge("M56 233L89 236L83 248", a, 2) +
+            dot(95, 234, 3.5, cream),
+        ) + edge("M104 248Q130 259 156 248", gold, 2)
+      );
+    case "tide-bun":
+      return (
+        path(wave + "Q183 221 161 238Q139 220 115 236Q93 215 53 242Z", cream) +
+        pair(
+          path(
+            "M56 240Q80 213 105 235Q87 226 89 244Q72 254 56 240Z",
+            "#78dfe2",
+          ) + dot(81, 235, 3, cream),
+        )
+      );
+    case "ruby-rose":
+      return (
+        swags +
+        pair(
+          path("M88 216Q104 222 125 222Q98 248 60 237Z", c) +
+            dot(93, 233, 3.5, cream),
+        ) +
+        edge("M85 248Q130 262 175 248", cream, 2)
+      );
+    case "honey-bun":
+      return (
+        edge("M67 235Q130 262 193 235", a, 8) +
+        edge("M73 226Q130 248 187 226", cream, 4) +
+        pair(dot(92, 236, 3.5, cream))
+      );
+    case "spark-band":
+      return (
+        pair(
+          path("M90 213L43 246L85 241L81 255L119 222Z", c) +
+            path("M90 219L57 240L93 231L88 245L113 224Z", a) +
+            dot(100, 241, 3, cream),
+        ) + edge("M107 251L130 255L153 251", a)
+      );
+    case "petal-bun":
+      return pair(
+        path("M89 219Q61 222 47 245Q66 256 87 242Q77 253 101 258L124 223Z", a) +
+          path("M90 215Q70 224 62 241Q97 246 119 222Z", cream) +
+          place(93, 235, 0.58, blossom),
+      );
+    case "polar-moth":
+      return pair(
+        path(
+          "M112 222Q78 196 41 211Q42 236 72 239Q51 262 100 255L121 225Z",
+          "#9073ca",
+        ) +
+          path(
+            "M108 226Q82 209 52 216Q64 237 108 226M108 231Q79 232 78 249Q95 248 108 231Z",
+            a,
+          ) +
+          dot(64, 221, 3, cream),
+      );
+  }
+}
 function hat({ theme: t, color: c, trim: a }) {
+  if (t.bloom) return bloomHat(t.bloom, c, a);
   if (t.key === "milk-bun")
     return (
       path(
@@ -568,9 +894,28 @@ function hat({ theme: t, color: c, trim: a }) {
     "</g>"
   );
 }
+// Matching faceted settings keep necklaces and cuffs distinct at small sizes.
+function setting(t, x, y, k) {
+  const shape = {
+    "berry-bun": "M0 9C-18-5-5-13 0-6C5-13 18-5 0 9Z",
+    "wish-moon": "M0-11L3-3L10 0L3 3L0 11L-3 3L-10 0L-3-3Z",
+    "tide-bun": "M0-11Q-16 7 0 10Q16 7 0-11Z",
+    "ruby-rose": "M0-10L8-4L6 6L0 10L-6 6L-8-4Z",
+    "honey-bun": "M-9 0L-5-8H5L9 0L5 8H-5Z",
+    "spark-band": "M-9-6L0-2L9-6V2L0 9L-9 2Z",
+    "petal-bun": "M0-5Q10-14 7-3Q16 6 5 5Q0 16-5 5Q-16 6-7-3Q-10-14 0-5Z",
+    "polar-moth": "M-10-8L0-3L10-8L7 0L10 8L0 4L-10 8L-7 0Z",
+  }[t.key];
+  return place(
+    x,
+    y,
+    k,
+    path(shape, t.base, cream, 1.7) + dot(-2, -2, 1.9, cream),
+  );
+}
 function jewel(o) {
   const { slot, color: c, trim: a, theme: t } = o;
-  const charm = (x, y, k) => place(x, y, k, t.icon);
+  const charm = (x, y, k) => place(x, y, k, t.bloom?.detail ?? t.icon);
   switch (slot) {
     case "head":
       return hat(o);
@@ -579,7 +924,7 @@ function jewel(o) {
         ribbon(78, 41, 0.76, c) +
         path("M61 43L94 38", "none", ink, 8) +
         path("M61 43L94 38", "none", a, 6) +
-        charm(78, 41, 0.66)
+        charm(78, 41, t.bloom ? 0.94 : 0.66)
       );
     case "neck":
       return (
@@ -589,7 +934,7 @@ function jewel(o) {
           .join("") +
         dot(130, 212, 9, gold, ink) +
         dot(130, 212, 7, c) +
-        charm(130, 212, 0.42)
+        (t.bloom ? setting(t, 130, 212, 0.83) : charm(130, 212, 0.42))
       );
     case "chest":
       return (
@@ -604,8 +949,10 @@ function jewel(o) {
         path("M67 218Q78 229 94 220", "none", c, 7) +
         dot(68, 217, 4, cream, ink) +
         dot(91, 219, 4, cream, ink) +
-        dot(79, 222, 11, gold, ink) +
-        charm(79, 222, 0.55)
+        (t.bloom ? "" : dot(79, 222, 11, gold, ink)) +
+        (t.bloom
+          ? ribbon(79, 221, 0.65, t.bloom.accent) + setting(t, 79, 221, 0.8)
+          : charm(79, 222, 0.55))
       );
   }
 }
@@ -646,6 +993,17 @@ function garment({ theme: t, cut, color: c, trim: a }) {
   const folds =
     '<g stroke="none" opacity=".23"><path fill="#78465a" d="M102 220L83 250L96 252ZM119 223L108 256L118 257ZM141 223L142 257L152 256ZM158 220L164 252L177 250Z"/><path fill="#fff" d="M108 222L98 252L105 253ZM131 224L124 255H136ZM152 222L155 253L162 252Z"/></g>';
   const shirt = path(top + "Q184 222 183 245Q130 263 77 245Q76 222 82 196Z", c);
+  if (t.bloom && cut === t.bloom.cuts[0])
+    return (
+      hem +
+      flared +
+      folds +
+      bloomSkirt(t.bloom, c, a) +
+      collar +
+      sash +
+      ribbon(130, 220, 0.58, a) +
+      place(130, 239, 0.88, t.icon)
+    );
   if (t.key === "milk-bun" && cut === 0)
     return (
       hem +
@@ -893,8 +1251,26 @@ function footwear({ theme: t, color: c, trim: a, cut }) {
       boot +
       path("M-17 -10L-32 -15L-30 -6L-25 -8L-24 -2L-15 -3Z", "#b68ae0") +
       stripe("M-19 -22Q0 -17 14 -22", 4);
+  const shortBoot = t.bloom && cut === t.bloom.cuts[0];
+  if (shortBoot) {
+    const cuff = {
+      "berry-bun": "M-23-24Q-15-14-5-22Q5-14 18-24L17-12H-22Z",
+      "wish-moon": "M-22-25L-8-18L0-26L10-18L17-24V-13H-22Z",
+      "tide-bun": "M-22-21Q-13-30-2-21Q7-12 18-23V-14H-22Z",
+      "ruby-rose": "M-23-25Q-2-17 18-25V-18Q-2-11-23-18Z",
+      "honey-bun": "M-24-23H19V-17H-24Z",
+      "spark-band": "M-23-22L18-26V-18L-23-13Z",
+      "petal-bun": "M-23-23Q-20-9-8-19Q-1-6 6-18Q18-10 18-24Z",
+      "polar-moth": "M-19-9L-31-24L-15-19L-9-27L-5-15L15-23V-14Z",
+    }[t.key];
+    shoe =
+      '<g transform="translate(0 3) scale(1 .76)">' +
+      boot +
+      path(cuff, a) +
+      "</g>";
+  }
   const [x, y] = [0, 5].includes(cut)
-    ? [0, -11]
+    ? [0, shortBoot ? -5 : -11]
     : cut === 7
       ? [11, 0]
       : [13, -1];
@@ -910,8 +1286,13 @@ function footwear({ theme: t, color: c, trim: a, cut }) {
         sole +
         (cut === 9 ? "" : glint) +
         (i === 0
-          ? ribbon(3, [0, 5].includes(cut) ? -8 : -4, 0.38, a)
-          : place(x, y, [0, 5].includes(cut) ? 0.52 : 0.45, t.icon)) +
+          ? ribbon(3, [0, 5].includes(cut) && !shortBoot ? -8 : -4, 0.38, a)
+          : place(
+              x,
+              y,
+              [0, 5].includes(cut) ? 0.52 : 0.45,
+              t.bloom?.detail ?? t.icon,
+            )) +
         "</g>",
     )
     .join("");
