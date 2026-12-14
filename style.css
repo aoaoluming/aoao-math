@@ -5693,3 +5693,188 @@ canvas:focus-visible {
 .empty-wardrobe .wardrobe-route{display:flex;align-items:center;gap:10px}
 .empty-wardrobe .wardrobe-go{width:48px;height:42px}
 .empty-wardrobe svg:not(.wardrobe-go){width:70px;height:72px}
+
+/* Warm skylight. Keep hit boxes, game coordinates and count groups unchanged. */
+.home {
+  background:
+    radial-gradient(ellipse at 20% 49%, #a2b9da66, transparent 41%),
+    radial-gradient(ellipse at 85% 110%, #e2a7c480, transparent 60%),
+    linear-gradient(151deg,#364474,#50689f 54%,#786da6);
+}
+.home .moon {
+  background: radial-gradient(ellipse at 48% 18%,#fffce4,#fbddbb 69%,#dfac9f);
+  border: 3px solid #fff2cd;
+  box-shadow: inset 0 -9px 0 #b884922c,0 8px 28px #30285540,0 0 44px #ffebbb40;
+}
+.home .crater {background:#daa39577;box-shadow:inset 0 3px 0 #975a7326,0 2px 0 #fff8dd;}
+.home .level-card {
+  background:linear-gradient(145deg,#fffef7,var(--paper,#eee5ff));
+  border:2px solid #fff9;
+  box-shadow:inset 0 -4px 0 #66568513,0 4px 0 #29295335,0 6px 14px #2929531a;
+  color:#423c64;
+}
+.home .level-card.peach {--paper:#ffd4ac}
+.home .level-card.mint {--paper:#bce8d6}
+.home .level-card.lavender {--paper:#ccdcfe}
+.home .level-card .level-art {opacity:1}
+.home .reward-chip {background:#fffcf4ad;color:#574360}
+.home .home-party-links button,.home .home-party-links .birthday-link {
+  background:linear-gradient(#fffae5,#ffdbba);
+  border-color:#ffe7c6;
+  box-shadow:0 4px 0 #47346552,inset 0 -3px 0 #ea939844;
+}
+.home .home-party-links .birthday-link {background:linear-gradient(#fff3e8,#ffc6ce)}
+.welcome-entry .modal {
+  border:3px solid #ffedc2;
+  background:radial-gradient(ellipse at 50% 20%,white,#fff5df 63%,#ffdfc9);
+  box-shadow:0 24px 68px #25184466,inset 0 0 0 6px #fffcf099;
+  border-radius:42px;
+}
+.screen,.companion-shell {background:linear-gradient(155deg,#fff8e7,#fff0e3 45%,#ede5f6)}
+.screen .workspace {border-color:#e3c7aa;box-shadow:0 6px 14px #92644917}
+.screen :is(.primary,.secondary),.companion-shell header button {
+  box-shadow: inset 0 3px 1px #ffffff77,inset 0 -4px 0 #90608118,0 3px 6px #6d416518;
+}
+.dog-art,.living-rabbit,.outfit-swatch svg {shape-rendering:geometricPrecision}
+.sprite.dad .dog-art {transform:scale(1.07);transform-origin:50% 100%}
+
+.companion-shell {color:#594868}
+.companion-dress {
+  background:linear-gradient(135deg,#f5dce0,#eedfed 46%,#dcd9f2);
+  box-shadow:inset 0 0 0 2px #fff8,inset 0 -6px 12px #91718c14;
+}
+.dressing-mirror {
+  background:
+    linear-gradient(128deg,transparent 18%,#fff6 18% 21%,transparent 21% 23%,#fff4 23% 29%,transparent 29%),
+    radial-gradient(ellipse at 50% 48%,#fff9db 10%,transparent 55%),
+    linear-gradient(#abc9e6,#dfe7f9 42%,#ffdeda 77%,#fff1da);
+  border:5px solid #ffedc4;
+  border-radius:48% 48% 26px 26px / 25% 25% 26px 26px;
+  box-shadow:0 0 0 2px #c89784,0 6px 14px #9b617b29,inset 0 0 0 2px #bd8e83,inset 0 0 20px #a6709533;
+}
+.dressing-mirror::before {
+  content:"✦";position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  color:#ffedb5;background:linear-gradient(#ba87a3,#9067a0);
+  width:40px;height:40px;border:3px solid #ffe4ac;border-radius:50%;text-align:center;font-size:28px;line-height:38px;
+  pointer-events:none;
+}
+.companion-dress .previewing {outline:0;filter:none}
+.companion-dress .outfit-swatch {
+  background:radial-gradient(ellipse at 50% 36%,#fff 18%,#fffaf3aa 74%,#fff6ecaa),var(--cloth);
+  border:2px solid #fffcf5;border-radius:22px;color:#614d68;
+  box-shadow:inset 0 -4px 0 #9169820e,0 4px 6px #8f577c20;
+}
+.companion-dress .outfit-swatch svg {max-width:148px}
+.companion-dress .outfit-swatch[aria-pressed=true] {
+  background:radial-gradient(ellipse,#fffcf1 22%,#ffdfae);
+  border-color:#fff9dc;box-shadow:0 0 0 3px #c08253,0 5px 14px #c0785244;
+}
+.outfit-swatch[aria-pressed=true]::before {
+  content:"✦";position:absolute;top:3px;left:8px;color:#bc6d47;font-size:22px;pointer-events:none;
+}
+.companion-dress :is(.wardrobe-tabs,.wardrobe-pages) button {
+  color:#634f76;background:linear-gradient(#fffcf5,#fff0e6);
+  border:2px solid #fff8ed;box-shadow:0 3px 0 #ad809b50;
+}
+.companion-dress .wardrobe-tabs [aria-pressed=true],.companion-dress [data-atlas][aria-pressed=true] {
+  background:linear-gradient(#ad91cf,#8268aa);border-color:#fff4d7;color:white;
+}
+.companion-dress .outfit-action {border-left:1px solid #aa83a744}
+.companion-dress .reserve-limited :is(.food-reserve,.spending-basket) {outline:none}
+.companion-dress :is(.food-reserve,.spending-basket) {border:2px solid #fff8;box-shadow:0 3px 5px #9467801c}
+.companion-dress .food-reserve {background:linear-gradient(#f1fae6,#cfebdc)}
+.companion-dress .outfit-action [data-keep-outfit]:enabled {
+  background:linear-gradient(#ffedaf,#ffbb7e);border:2px solid #fff4cc;
+  box-shadow:0 4px 0 #bd7764,0 8px 12px #aa758033;
+}
+@media (prefers-reduced-motion:no-preference){
+  .outfit-swatch[aria-pressed=true] svg {animation:lift-sample .36s ease-out}
+  @keyframes lift-sample {45%{transform:translateY(-4px) rotate(3deg)}}
+}
+/* The cuffs and the soles share the same pivots as the bare paws. */
+.tailored .bunny-body > :is(path,ellipse) {
+  transform-origin:128px 188px;
+  transform:scale(.77,.91);
+}
+.shod .bunny-foot > ellipse {transform-box:fill-box;transform-origin:center;transform:translateY(-4px) scale(.78,.76)}
+.home .companion-links span svg {width:27px;height:29px;pointer-events:none}
+.home .companion-links button {background:linear-gradient(#fffdf4,#ffecd4);border-color:#fff6dc;box-shadow:0 3px 0 #34255238}
+.home .companion-links [data-act="pet-clothes"] {background:linear-gradient(#fff2ef,#ffcdd3)}
+.home .companion-links [data-act="pet-toys"] {background:linear-gradient(#ffefa2,#ffcc99)}
+.dressing-mirror .try-on-chip {background:#fff9ed;border:2px solid #e6b6a7;box-shadow:0 3px 0 #9449571c}
+.dressing-mirror [data-pose] {border-radius:50%}
+.companion-dress .mirror-caption {color:#704862}
+.companion-dress .reserve-limited [data-keep-outfit]:disabled {opacity:.78}
+.world-header,.world-dialogue {background:linear-gradient(#fffef7,#fff4df)}
+.world-stage .chapter-label {
+  top:5%;left:8%;border-radius:24px;padding:13px 24px;background:#fff7e8ed;
+  box-shadow:0 4px 0 #8263531f;pointer-events:none;
+}
+.chapter-label small {display:none}
+.chapter-label h2 {margin:0 0 4px}
+.chapter-label p {color:#586b59}
+.world-stage .backpack {
+  background:linear-gradient(140deg,#ffe7a1,#f3b972 56%,#d78e56);
+  border:4px solid #985f4a;box-shadow:inset 0 5px 1px #fff4be,inset 0 -9px 0 #aa59642e,0 9px 12px #71433c30;
+}
+.backpack .bag-pocket {
+  border:3px solid #ac6849;border-top:6px solid #ac6849;
+  background:linear-gradient(#ffda91,#f3ab64);
+  box-shadow:inset 0 3px 0 #ffefbb,0 4px 0 #ae633747;
+}
+.bag-pocket:after {content:"";position:absolute;right:9px;top:-5px;width:8px;height:16px;border-radius:6px;background:#85ccc4;border:2px solid #856250}
+@media (prefers-reduced-motion:no-preference){
+  .dressing-mirror .trying-on {animation:mirror-bob .48s ease-out}
+  .trying-on .bunny-ear.left {animation:mirror-ear .58s ease-in-out}
+  .trying-on .bunny-eyes {animation:mirror-blink .5s ease-out,bunny-blink 5.7s .5s infinite}
+  .trying-on .bunny-smile-eyes {animation:mirror-smile .5s ease-out}
+  @keyframes mirror-bob {30%,55%{transform:translateY(-7px) rotate(-2deg)}}
+  @keyframes mirror-ear {45%{transform:rotate(-14deg)}}
+  @keyframes mirror-blink {12%,74%{opacity:0}}
+  @keyframes mirror-smile {0%,100%{opacity:0}22%,64%{opacity:1}}
+}
+
+/* Same materials on the story, counting and party controls. No overlay on manipulatives. */
+.weekend-shell,.story-math-shell {
+  background:linear-gradient(146deg,#fff9ea,#fff0e0 58%,#f2e7ee);
+}
+:is(.weekend-shell,.story-math-shell) header button,.party-play-tools .secondary {
+  box-shadow:inset 0 3px 1px #fff9,inset 0 -4px 2px #7752741c,0 3px 5px #80447612;
+}
+.weekend-stage {box-shadow:0 4px 10px #886c5320}
+.math-picture-group:not(.leaving,.joining) {background:linear-gradient(#edf7e6,#d9ebde)}
+.home .earth {box-shadow:inset -7px -5px 9px #45367544, inset 4px 4px 8px #dcffff60,0 0 16px #cffdfa33}
+.home .moon-curtain-rod {background:linear-gradient(#ffe4aa,#bb816a);box-shadow:0 1px 2px #462d6340}
+.home .moon-curtain-fabric {background:repeating-linear-gradient(92deg,#977caa,#d6bfe4 12%,#c5a2d4 16%,#977caa 23%)}
+.dressing-mirror .bunny-cheeks {opacity:.8}
+@media (prefers-reduced-motion:no-preference) {
+  .dressing-mirror .trying-on {animation-duration:.72s}
+  .dressing-mirror .trying-on.alternate-pose {animation-name:mirror-sway}
+  .trying-on.alternate-pose .bunny-ear.left {animation-name:none}
+  .trying-on.alternate-pose .bunny-ear.right {animation:mirror-tilt .68s ease-out}
+  .trying-on.show-shoes [data-pet-shoes] > [data-wear-item] > g:first-child {animation:shoe-tap .64s ease-in-out}
+  @keyframes mirror-sway {30%,55%{transform:translateY(-8px) rotate(2deg)}}
+  @keyframes mirror-tilt {40%{transform:rotate(12deg)}}
+  @keyframes shoe-tap {40%,65%{translate:0 -3px}}
+}
+.party-screen.party-play-screen {background:radial-gradient(ellipse at 50% 32%,#7386b1,#495989 70%,#414e7d)}
+/* Passenger silhouettes stay inside the original counting targets. */
+.world-shell .passenger[style*="--fur"] {
+  border-radius:48% 48% 30% 30%;
+  background:linear-gradient(#ffffff48,transparent 55%,#72495524),var(--fur);
+  box-shadow:inset 0 -3px 0 #74526817,0 2px 3px #67465320;
+}
+.world-shell .p-ear {box-shadow:inset 1px 2px 0 #fff5}
+.world-shell .p-ear::after {content:"";position:absolute;inset:4px 4px 5px;border-radius:50%;background:#fff1dd90}
+.world-shell .p-face {
+  background:
+    radial-gradient(ellipse at 18% 64%,#f3a9a9,transparent 17%),
+    radial-gradient(ellipse at 82% 64%,#f3a9a9,transparent 17%),
+    linear-gradient(#fffdf4,#ffe6c9);
+  border-radius:50% 50% 44% 44%;
+}
+.world-shell .p-face b {background:radial-gradient(circle at 35% 27%,white .65px,transparent 1px),#4b3b50}
+.world-shell .p-face em {background:#9c5c59}
+.world-shell .p-face em::after {content:"";position:absolute;top:1px;left:-2px;width:9px;height:6px;border-radius:50%;border-bottom:1.5px solid #955b56}
+.pictorial-math .joining {background:linear-gradient(#fff3d2,#f8dba6)}
+.pictorial-math .bus-exit-picture svg {width:53px;height:32px;vertical-align:middle}

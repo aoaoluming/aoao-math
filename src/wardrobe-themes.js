@@ -480,50 +480,77 @@ function jewel(o) {
       return hat(o);
     case "ear":
       return (
-        path("M65 57L99 52", "none", ink, 10) +
-        path("M65 57L99 52", "none", a, 6) +
-        charm(81, 55, 0.95)
+        path("M61 43L94 38", "none", ink, 10) +
+        path("M61 43L94 38", "none", a, 6) +
+        charm(78, 41, 0.84)
       );
     case "neck":
       return (
-        path("M99 198Q126 226 160 198", "none", ink, 6) +
-        path("M99 198Q126 226 160 198", "none", c, 3) +
-        charm(125, 216, 0.64)
+        path("M97 196Q130 224 163 196", "none", "#b77e55", 3) +
+        [101, 108, 116, 123, 137, 144, 152, 159]
+          .map((x) => dot(x, 210 - (x - 130) ** 2 / 76, 3, cream, "#bc8565"))
+          .join("") +
+        dot(130, 212, 9, gold, ink) +
+        dot(130, 212, 7, c) +
+        charm(130, 212, 0.42)
       );
     case "chest":
       return (
-        path("M146 218L140 231L149 228L155 233L157 218", a) +
-        charm(151, 212, 0.67)
+        path("M150 220L145 231L152 228L157 232L160 220", a) +
+        dot(154, 215, 10, gold, ink) +
+        dot(154, 215, 8, cream) +
+        charm(154, 215, 0.46)
       );
     case "wrist":
       return (
         path("M67 218Q78 229 94 220", "none", ink, 11) +
         path("M67 218Q78 229 94 220", "none", c, 7) +
-        charm(79, 222, 0.62)
+        dot(79, 222, 12, gold, ink) +
+        charm(79, 222, 0.55)
       );
   }
 }
 function garment({ theme: t, cut, color: c, trim: a }) {
   const band = (d, w = 5) => path(d, "none", a, w);
-  const mark = (x, y, k) => place(x, y, k, t.icon);
-  const top = "M91 190Q128 211 169 190";
+  // Leave a band under the chin for a necklace and the right shoulder for a pin.
+  const mark = (x, y, k) =>
+    place(Math.min(x, 132), Math.max(y, 233), Math.min(k, 0.73), t.icon);
+  const top = "M82 196Q90 188 104 194Q130 210 156 194Q170 188 178 196";
+  const collar = path(
+    "M95 194Q112 199 130 200Q148 199 165 194C164 211 141 218 130 203C119 218 96 211 95 194Z",
+    cream,
+    ink,
+    1.4,
+  );
+  const pearls = [105, 117, 130, 143, 155]
+    .map((x, i) => dot(x, [216, 218, 219, 218, 216][i], 2, cream))
+    .join("");
   const bib = path("M102 194V216H158V194H148V208H112V194Z", a);
   const buttons = [110, 151].map((x) => dot(x, 211, 4, gold, ink)).join("");
-  const flared = path(top + "L184 253Q130 273 76 253Z", c);
-  const shirt = path(top + "L173 245Q130 257 87 245Z", c);
+  const flared = path(
+    top +
+      "L171 218Q183 233 193 248Q179 258 165 255Q149 264 130 259Q111 264 95 255Q81 258 67 248Q77 233 89 218Z",
+    c,
+  );
+  const folds =
+    '<g stroke="none" opacity=".23"><path fill="#78465a" d="M102 220L83 250L96 252ZM119 223L108 256L118 257ZM141 223L142 257L152 256ZM158 220L164 252L177 250Z"/><path fill="#fff" d="M108 222L98 252L105 253ZM131 224L124 255H136ZM152 222L155 253L162 252Z"/></g>';
+  const shirt = path(top + "Q184 222 183 245Q130 263 77 245Q76 222 82 196Z", c);
   switch (cut) {
     case 0:
       return (
         flared +
-        band("M94 217Q128 229 166 217") +
-        path("M105 224L96 256M155 224L164 256") +
-        band("M86 250Q130 267 174 250") +
-        mark(130, 237, 0.87)
+        folds +
+        collar +
+        band("M88 215Q128 224 172 215", 7) +
+        pearls +
+        band("M75 245Q130 264 185 245", 3) +
+        mark(130, 235, 0.78)
       );
     case 1:
       return (
         shirt +
-        band("M91 239Q130 252 169 239") +
+        band("M79 239Q130 256 181 239") +
+        band("M98 195Q130 225 162 195") +
         path("M116 199L119 245") +
         dot(111, 214, 3, cream) +
         dot(112, 226, 3, cream) +
@@ -531,7 +558,10 @@ function garment({ theme: t, cut, color: c, trim: a }) {
       );
     case 2:
       return (
-        path("M92 210H168L180 251L137 261L130 247L123 261L80 251Z", c) +
+        path(
+          "M80 210Q130 216 180 210L185 249L137 259L130 247L123 259L75 249Z",
+          c,
+        ) +
         bib +
         buttons +
         path("M109 219H151V235Q130 255 109 235Z", a) +
@@ -541,20 +571,23 @@ function garment({ theme: t, cut, color: c, trim: a }) {
       return (
         path(
           top +
-            "Q177 215 190 235Q171 250 145 248L130 235L115 248Q88 249 70 235Q85 219 91 190Z",
+            "Q183 215 195 235Q171 253 145 248L130 235L115 248Q88 253 65 235Q77 215 82 196Z",
           c,
         ) +
+        collar +
         band("M79 235Q94 244 112 242L130 228L148 242Q167 245 181 235") +
-        mark(130, 215, 1)
+        mark(130, 215, 0.56)
       );
     case 4:
       return (
         flared +
         path(
-          "M94 214Q130 226 166 214L183 247Q164 265 151 244Q131 269 109 244Q95 264 77 247Z",
+          "M88 214Q130 226 172 214L186 243Q164 263 151 239Q131 267 109 239Q95 263 74 243Z",
           a,
         ) +
-        mark(130, 233, 0.88)
+        collar +
+        pearls +
+        mark(130, 231, 0.78)
       );
     case 5:
       return (
@@ -565,13 +598,13 @@ function garment({ theme: t, cut, color: c, trim: a }) {
       );
     case 6:
       return (
-        path(top + "L176 251Q130 267 84 251Z", c) +
+        path(top + "L184 249Q130 267 76 249Z", c) +
         band("M103 195L158 254M157 195L129 224M91 231H169", 8) +
         mark(108, 231, 0.83)
       );
     case 7:
       return (
-        path("M97 210H163L184 254Q129 270 76 254Z", c) +
+        path("M84 210H176L191 249Q129 270 69 249Z", c) +
         bib +
         buttons +
         band("M86 249Q129 261 174 249") +
@@ -592,7 +625,9 @@ function garment({ theme: t, cut, color: c, trim: a }) {
           top + "L166 218Q200 243 169 257Q130 269 91 257Q60 243 94 218Z",
           c,
         ) +
+        collar +
         band("M96 216Q130 223 164 216") +
+        pearls +
         path("M100 224Q86 239 101 254M160 224Q174 239 159 254") +
         mark(130, 239, 0.95)
       );
@@ -601,16 +636,25 @@ function garment({ theme: t, cut, color: c, trim: a }) {
 function footwear({ theme: t, color: c, trim: a, cut }) {
   const stripe = (d, w = 4) => path(d, "none", a, w);
   const low = path(
-    "M-23 -8Q-10 -18 10 -10Q27 -10 28 3Q28 13 15 13H-19Q-31 10 -23 -8Z",
+    "M-24 -8Q-20 -17 -13 -12Q-8 -5 6 -11C19 -15 32 -2 27 9Q12 15 -23 10Q-29 6 -24 -8Z",
     c,
   );
-  const sole = path("M-22 10Q2 16 25 10", "none", ink, 4);
-  const boot = path("M-18 -33H16L17 -10Q33 -5 27 12H-22Q-26 3 -19 -8Z", c);
+  const sole = path(
+    "M-23 8Q2 12 27 7Q29 14 18 15H-17Q-24 15 -23 8Z",
+    cream,
+    ink,
+    1.6,
+  );
+  const glint = path("M17 -6Q21 -5 23 -2", "none", "#fff9e7", 2.2);
+  const boot = path(
+    "M-21 -27Q-3 -23 16 -27L15 -11Q33 -6 27 10H-24Q-28 3 -21 -8Z",
+    c,
+  );
   const lace = path("M-16 -13L2 -9M-17 -7L0 -3", "none", cream, 3);
   let shoe;
   switch (cut) {
     case 0:
-      shoe = boot + path("M-21 -33H19V-24H-21Z", a);
+      shoe = boot + path("M-23 -29Q-4 -25 19 -29V-21Q-5 -17 -23 -21Z", a);
       break;
     case 1:
       shoe = low + path("M-16 -11L-7 3L8 -10L1 -13L-5 -7L-9 -14Z", a);
@@ -626,11 +670,11 @@ function footwear({ theme: t, color: c, trim: a, cut }) {
     case 4:
       shoe =
         low +
-        stripe("M-16 -28L9 -8M-13 -9L7 -28") +
-        path("M-17 -26H9", "none", ink, 2);
+        stripe("M-16 -25L9 -8M-13 -9L7 -25") +
+        path("M-17 -26Q-3 -22 9 -26", "none", ink, 2);
       break;
     case 5:
-      shoe = boot + stripe("M-15 -26H14M-19 6H25");
+      shoe = boot + stripe("M-15 -22H14M-19 6H25");
       break;
     case 6:
       shoe = low + path("M-4 -9Q-30 -28 -20 -5L-4 -8Q7 4 8 -18Z", a);
@@ -670,7 +714,8 @@ function footwear({ theme: t, color: c, trim: a, cut }) {
         ' 1)">' +
         shoe +
         sole +
-        place(x, y, [0, 5].includes(cut) ? 0.69 : 0.54, t.icon) +
+        (cut === 9 ? "" : glint) +
+        place(x, y, [0, 5].includes(cut) ? 0.58 : 0.46, t.icon) +
         "</g>",
     )
     .join("");

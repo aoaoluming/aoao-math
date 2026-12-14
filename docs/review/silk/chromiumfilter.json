@@ -1,0 +1,109 @@
+[
+  {
+    "step": "shop",
+    "rack": [
+      "sky",
+      "clothes-bear-0",
+      "clothes-bear-1",
+      "clothes-bear-2",
+      "clothes-bear-3",
+      "clothes-bear-4"
+    ],
+    "chapters": 0,
+    "mine": "false",
+    "action": null
+  },
+  {
+    "step": "mine",
+    "rack": [
+      "berry"
+    ],
+    "chapters": 0,
+    "mine": "true",
+    "action": null
+  },
+  {
+    "step": "atlas",
+    "rack": [],
+    "chapters": 20,
+    "mine": "false",
+    "action": null
+  },
+  {
+    "step": "hat",
+    "rack": [
+      "jewelry-ribbon",
+      "jewelry-bear-0",
+      "jewelry-bear-1",
+      "jewelry-bear-2",
+      "jewelry-bear-3",
+      "jewelry-bear-4"
+    ],
+    "chapters": 0,
+    "mine": "false",
+    "action": "留下这一件 "
+  },
+  {
+    "step": "bought",
+    "rack": [
+      "jewelry-ribbon",
+      "jewelry-bear-1",
+      "jewelry-bear-2",
+      "jewelry-bear-3",
+      "jewelry-bear-4"
+    ],
+    "chapters": 0,
+    "mine": "false",
+    "action": null
+  },
+  {
+    "step": "owned",
+    "rack": [
+      "jewelry-bear-0",
+      "jewelry-pearl"
+    ],
+    "chapters": 0,
+    "mine": "true",
+    "action": "✓ 已穿上"
+  },
+  {
+    "step": "pair",
+    "rack": [
+      "jewelry-ribbon",
+      "jewelry-bear-1",
+      "jewelry-bear-2",
+      "jewelry-bear-3",
+      "jewelry-bear-4"
+    ],
+    "chapters": 0,
+    "mine": "false",
+    "action": "留下这一件 "
+  },
+  {
+    "step": "end",
+    "rack": [
+      "shoes-daisy-5",
+      "shoes-daisy-6",
+      "shoes-daisy-7",
+      "shoes-daisy-8",
+      "shoes-daisy-9"
+    ],
+    "chapters": 0,
+    "mine": "false",
+    "action": "留下这一件 "
+  },
+  {
+    "step": "complete",
+    "rack": [],
+    "chapters": 0,
+    "mine": "false",
+    "action": null
+  },
+  {
+    "step": "empty",
+    "rack": [],
+    "chapters": 0,
+    "mine": "true",
+    "action": null
+  }
+]

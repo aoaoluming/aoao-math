@@ -1,0 +1,46 @@
+[
+  {
+    "engine": "chromium",
+    "viewport": [
+      1024,
+      650
+    ],
+    "screens": 15,
+    "targetsAtLeast44": true,
+    "noOverflow": true,
+    "foodReserve": true
+  },
+  {
+    "engine": "chromium",
+    "viewport": [
+      1024,
+      768
+    ],
+    "screens": 15,
+    "targetsAtLeast44": true,
+    "noOverflow": true,
+    "foodReserve": true
+  },
+  {
+    "engine": "chromium",
+    "viewport": [
+      1180,
+      820
+    ],
+    "screens": 15,
+    "targetsAtLeast44": true,
+    "noOverflow": true,
+    "foodReserve": true
+  },
+  {
+    "engine": "chromium",
+    "viewport": [
+      1366,
+      1024
+    ],
+    "screens": 15,
+    "targetsAtLeast44": true,
+    "noOverflow": true,
+    "foodReserve": true
+  }
+]

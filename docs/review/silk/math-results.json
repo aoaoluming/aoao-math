@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "4+2 renders two countable groups",
+    "6-2 keeps departure visually separate",
+    "entry requests exact recorded Mandarin audio",
+    "repeat requests question audio",
+    "touch count highlights object",
+    "refresh preserves exact questions"
+  ],
+  "errors": []
+}

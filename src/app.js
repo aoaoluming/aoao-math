@@ -1,3 +1,4 @@
+import { storyLight } from "./story-light.js";
 import { trackStories } from "./track-model.js";
 import { windowStories } from "./window-model.js";
 import { dockStories } from "./dock-model.js";
@@ -56,6 +57,7 @@ let storageFailed = false;
 let destroyParty = () => {};
 let destroyAdventure = () => {};
 const app = document.querySelector("#app");
+app.insertAdjacentHTML("beforebegin", storyLight());
 // Keep system text and image gestures outside the play surface.
 for (const type of ["selectstart", "dragstart", "contextmenu"]) {
   document.addEventListener(type, (event) => {

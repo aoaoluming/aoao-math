@@ -107,12 +107,25 @@ export function dressRabbit(svg, pet) {
     svg
       .querySelector(`.bunny-arm.${side}`)
       ?.insertAdjacentHTML("beforeend", sleeveArt(wear.outfit, side));
-  add(svg, wear.shoes);
+  // Only adjust the fur behind the clothing. The touch hosts stay in place.
+  const clothing = wardrobeItems[wear.outfit];
+  svg.classList.toggle(
+    "tailored",
+    clothing?.category === "clothes" &&
+      !["scarf", "kerchief", "cape", "rainbow"].includes(clothing.shape),
+  );
+  const shoes = wardrobeItems[wear.shoes];
+  svg.classList.toggle("shod", shoes?.category === "shoes");
+  add(svg, wear.shoes, "data-pet-wear data-pet-shoes");
   for (const [slot, id] of Object.entries(wear.accessories || {}))
     add(
-      slot === "head" || slot === "ear"
-        ? svg.querySelector(".bunny-head")
-        : svg,
+      slot === "ear" && wardrobeItems[id]?.theme
+        ? svg.querySelector(".bunny-ear.left")
+        : slot === "head" || slot === "ear"
+          ? svg.querySelector(".bunny-head")
+          : slot === "wrist" && wardrobeItems[id]?.theme
+            ? svg.querySelector(".bunny-arm.left")
+            : svg,
       id,
     );
 }
@@ -124,11 +137,19 @@ const categoryIcon = {
   jewelry: itemIcon("jewelry-crown"),
   shoes: itemIcon("shoes-boots"),
 };
+const entryArt = {
+  clothes: itemIcon("berry"),
+  walk: '<svg viewBox="0 0 48 48"><path d="M5 39Q30 34 22 25Q14 17 29 12" fill="none" stroke="#dea271" stroke-width="6" stroke-linecap="round"/><path d="M33 37V17" stroke="#906053" stroke-width="4"/><path d="M33 4L20 21H25L17 29H46L40 21H45Z" fill="#74bea1" stroke="#47796a" stroke-width="2"/></svg>',
+  bubbles:
+    '<svg viewBox="0 0 48 48"><g stroke="#7573ab" stroke-width="2.5"><circle cx="18" cy="29" r="14" fill="#ade2fa"/><circle cx="34" cy="13" r="9" fill="#edbdde"/></g><path d="M10 27Q11 22 16 21M30 12L33 9" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>',
+  music:
+    '<svg viewBox="0 0 48 48"><path d="M13 33V9L39 4V30H34V15L18 18V33Z" fill="#815ea3"/><g fill="#ab72b0"><ellipse cx="10" cy="35" rx="9" ry="7"/><ellipse cx="31" cy="31" rx="9" ry="7"/></g></svg>',
+};
 export const companionEntries = () =>
   `<div class="companion-links">${Object.entries(modes)
     .map(
       ([id, m]) =>
-        `<button data-act="pet-${id}" aria-label="${m.title}"><span aria-hidden="true">${m.icon}</span> ${{ walk: "散步", clothes: "试衣", music: "合奏", bubbles: "泡泡" }[id]}</button>`,
+        `<button data-act="pet-${id}" aria-label="${m.title}"><span aria-hidden="true">${entryArt[id] || m.icon}</span> ${{ walk: "散步", clothes: "试衣", music: "合奏", bubbles: "泡泡" }[id]}</button>`,
     )
     .join("")}${boxEntry}</div>`;
 export function companionView(mode, state) {
@@ -181,7 +202,7 @@ export function mountCompanion(root, mode, state, options) {
     void save();
   }
   function bounce(mode = "contented") {
-    art.classList.remove("contented", "face-react", "ear-react");
+    art.classList.remove("contented", "face-react", "ear-react", "trying-on");
     void art.getBoundingClientRect();
     art.classList.add(mode);
   }
@@ -263,6 +284,7 @@ export function mountCompanion(root, mode, state, options) {
       changeView(ownedOnly ? 0 : shopPage, true);
     }
     function render() {
+      art.classList.remove("trying-on", "show-shoes");
       rollDay(state);
       const groups = wardrobePages(state, category, ownedOnly);
       page = Math.max(0, Math.min(page, groups.length - 1));
@@ -316,6 +338,11 @@ export function mountCompanion(root, mode, state, options) {
             selected = b.dataset.outfit;
             sound.effect("tap");
             render();
+            // Restart via a fresh animation name without forcing layout on every tap.
+            art.classList.remove("contented");
+            art.classList.toggle("show-shoes", category === "shoes");
+            art.classList.toggle("alternate-pose");
+            art.classList.add("trying-on");
             if (hint === lines.buy || hint === lines.wear)
               sound.say(hint, { preserveEffects: true });
             else sound.stopSpeech();

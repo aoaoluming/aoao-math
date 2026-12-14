@@ -1,4 +1,4 @@
-// Flat, outlined wardrobe art shares the rabbit's 260 × 290 coordinate space.
+// Mirror and catalog art shares the rabbit's 260 × 290 coordinate space.
 import { collection, themedArt } from "./wardrobe-themes.js";
 const ink = "#806b86";
 const path = (d, fill, extra = "") =>
@@ -107,21 +107,41 @@ export const wardrobeItems = Object.fromEntries(
     .flat()
     .map((o) => [o.id, o]),
 );
-const dressShape = "M96 191Q130 204 164 191L182 253Q130 276 78 253Z";
+const dressShape =
+  "M82 195Q130 207 178 195L170 219Q178 234 192 248Q130 275 68 248Q82 234 90 219Z";
 function clothes(o) {
   const c = o.color;
   let base = "",
     detail = "";
   switch (o.shape) {
     case "scarf":
-      return path(
-        "M88 190Q129 206 171 190L158 213L174 225L159 235L145 214Q129 222 101 213Z",
-        c,
+      return (
+        path("M145 206Q164 211 170 231L155 240Q151 225 135 215Z", c) +
+        path(
+          "M154 230L166 223M156 235L168 228",
+          "none",
+          'stroke="#fff3ce" stroke-width="3"',
+        ) +
+        path("M86 191Q129 204 174 191L170 207Q130 222 90 207Z", c) +
+        path(
+          "M92 202Q129 215 168 202",
+          "none",
+          'stroke="#fff2d6" stroke-width="3"',
+        ) +
+        star(148, 205, 9, "#f9d67c")
       );
     case "cape":
-      return path("M98 186Q130 205 162 186L177 235Q129 253 83 235Z", c);
+      return (
+        path("M80 194Q130 205 180 194L191 233Q130 261 69 233Z", c) +
+        path(
+          "M76 229Q130 252 184 229",
+          "none",
+          'stroke="#fff3dc" stroke-width="5"',
+        ) +
+        bow(130, 208, "#ffdec6", 0.45)
+      );
     case "kerchief":
-      return path("M91 192L130 203L171 192L154 216L130 235L104 216Z", c);
+      return path("M83 193Q130 204 177 193L154 216L130 235L104 216Z", c);
     case "overalls":
       base = path(
         "M98 190L111 195L110 210H150V195L164 190L172 263H137L130 235L123 263H88Z",
@@ -162,8 +182,11 @@ function clothes(o) {
       break;
     case "tutu":
       base =
-        path("M103 194L130 207L157 194L153 226H108Z", c) +
-        path("M108 225L79 250Q130 274 181 250L153 225Z", "#ead1e4");
+        path("M85 195Q116 196 130 207Q144 196 175 195L161 226H99Z", c) +
+        path(
+          "M99 225Q77 233 68 249Q130 275 192 249Q183 233 161 225Z",
+          "#ead1e4",
+        );
       detail =
         path(
           "M108 229L98 253M122 232L119 259M138 232L141 259M153 229L163 253",
@@ -258,9 +281,25 @@ function clothes(o) {
   if (o.id === "berry")
     detail =
       path(
-        "M81 252Q90 264 100 255Q110 270 121 260Q132 274 143 260Q155 270 165 255Q175 263 180 252",
-        "#fff0dc",
-      ) + [110, 150].map((x, i) => strawberry(x, 221 + i * 16, 0.55)).join("");
+        "M68 247Q130 270 192 247Q185 261 171 256Q160 267 148 261Q130 272 112 261Q100 267 89 256Q75 261 68 247Z",
+        "#fff6e4",
+      ) +
+      path(
+        "M93 194Q130 206 167 194Q156 217 130 201Q104 217 93 194Z",
+        "#fff6e4",
+      ) +
+      path(
+        "M89 218Q130 229 171 218",
+        "none",
+        'stroke="#fff5cd" stroke-width="5"',
+      ) +
+      path(
+        "M106 227L99 246M154 227L161 246",
+        "none",
+        'stroke="#b56782" stroke-width="2"',
+      ) +
+      strawberry(130, 236, 0.76) +
+      [94, 166].map((x) => flower(x, 237, "#fff8dd", 0.28)).join("");
   if (o.id === "sunflower")
     detail =
       path(
@@ -300,12 +339,20 @@ function clothes(o) {
   if (o.id === "moon")
     detail =
       path(
-        "M105 198L93 252Q130 269 168 252L154 198L190 258Q130 283 69 258Z",
+        "M89 214Q106 226 130 222Q154 226 171 214Q175 230 195 249Q159 267 130 225Q101 267 65 249Q85 230 89 214Z",
         "#d3c3e7",
       ) +
-      star(130, 221, 13) +
-      [102, 157, 121, 145]
-        .map((x, i) => star(x, 241 + (i % 2) * 14, 5, "#fff2c8"))
+      path(
+        "M77 245Q103 253 130 223Q157 253 183 245",
+        "none",
+        'stroke="#fff1ba" stroke-width="3"',
+      ) +
+      path(
+        "M124 225A13 13 0 1 0 140 241A13 13 0 0 1 124 225Z",
+        "url(#moon-gold) #ffd674",
+      ) +
+      [96, 164, 116, 144]
+        .map((x, i) => star(x, i < 2 ? 235 : 253, 4, "#fff2c8"))
         .join("");
   return base + detail;
 }
@@ -326,10 +373,21 @@ function jewelry(o) {
       );
     case "crown":
       return (
-        path("M91 100L86 72L110 84L130 60L150 84L175 72L169 100Z", o.color) +
-        [108, 130, 152]
-          .map((x) => star(x, 89, x === 130 ? 8 : 5, "#b194bf"))
-          .join("")
+        path(
+          "M91 99L86 72Q110 96 130 60Q150 96 175 72L169 99Q130 92 91 99Z",
+          o.color,
+        ) +
+        path(
+          "M93 94Q130 87 167 94",
+          "none",
+          'stroke="#fff1be" stroke-width="3"',
+        ) +
+        path("M130 70L139 82L130 94L121 82Z", "#ba83ce") +
+        path("M130 71L130 83L122 82Z", "#f9d8fc", 'stroke="none"') +
+        [86, 130, 175]
+          .map((x, i) => circle(x, i === 1 ? 60 : 72, 4, "#fff1cc"))
+          .join("") +
+        [106, 154].map((x) => star(x, 87, 5, "#fff3c7")).join("")
       );
     case "butterfly":
       return [
@@ -345,9 +403,9 @@ function jewelry(o) {
       return Array.from({ length: 9 }, (_, i) =>
         circle(
           96 + i * 8,
-          198 + Math.sin((i / 8) * Math.PI) * 15,
-          5,
-          "#fff7e4",
+          197 + Math.sin((i / 8) * Math.PI) * 12,
+          i === 4 ? 6 : 4.5,
+          "url(#moon-fur) #fff7e4",
         ),
       ).join("");
     case "pendant":
@@ -359,7 +417,7 @@ function jewelry(o) {
         ) + path("M133 209A12 12 0 1 0 145 223A12 12 0 0 1 133 209", o.color)
       );
     case "brooch":
-      return strawberry(148, 214, 0.8);
+      return strawberry(154, 217, 0.62);
     case "bracelet":
       return (
         `<ellipse cx="78" cy="222" rx="13" ry="7" fill="none" stroke="${o.color}" stroke-width="7"/>` +
@@ -696,7 +754,7 @@ function shoes(o) {
             : shape === "cloud"
               ? "M-22 11Q-13 18-4 12Q7 20 20 12"
               : "M-23 11H25";
-      return `<g transform="translate(${x} 262) scale(${dir} 1)">${upper}${path(sole, "none", 'stroke="#8e8094" stroke-width="3"')}${d}</g>`;
+      return `<g transform="translate(${x} 262) scale(${dir} 1)">${upper}${path(sole, "none", 'stroke="#826478" stroke-width="4"')}${d}</g>`;
     })
     .join("");
 }
@@ -704,8 +762,11 @@ export function sleeveArt(id, side) {
   const o = wardrobeItems[id];
   if (
     !o ||
-    (!(o.theme && o.category === "clothes" && [1, 6, 8].includes(o.cut)) &&
+    (!(o.theme && o.category === "clothes" && ![2, 7].includes(o.cut)) &&
       ![
+        "dress",
+        "gown",
+        "tutu",
         "pajamas",
         "sailor",
         "raincoat",
@@ -716,18 +777,25 @@ export function sleeveArt(id, side) {
       ].includes(o.shape))
   )
     return "";
+  if (
+    o.theme
+      ? ![1, 6, 8].includes(o.cut)
+      : ["dress", "gown", "tutu"].includes(o.shape)
+  ) {
+    return `<g data-pet-sleeve pointer-events="none" transform="${side === "left" ? "" : "translate(256 0) scale(-1 1)"}" stroke="${ink}" stroke-width="1.8">${path("M87 194C71 189 57 204 68 215Q80 219 92 210Z", o.color)}${path("M68 212Q80 216 90 207", "none", 'stroke="#fff3da" stroke-width="3"')}</g>`;
+  }
   const d =
     side === "left"
       ? "M73 197Q61 202 69 219Q81 228 92 216L88 200Z"
       : "M179 197Q193 203 186 219Q174 228 164 216L167 200Z";
   const cuff =
     side === "left" ? "M69 219Q80 227 92 216" : "M186 219Q176 227 164 216";
-  return `<g data-pet-sleeve pointer-events="none" stroke="${ink}" stroke-width="2.6">${path(d, o.color)}${path(cuff, "none", `stroke="${o.shape === "coat" ? "#fff7e7" : o.shape === "bee" ? "#85768b" : "#fff0d8"}" stroke-width="${o.shape === "coat" ? 7 : 4}"`)}</g>`;
+  return `<g data-pet-sleeve pointer-events="none" stroke="${ink}" stroke-width="2">${path(d, o.color)}${path(cuff, "none", `stroke="${o.shape === "coat" ? "#fff7e7" : o.shape === "bee" ? "#85768b" : "#fff0d8"}" stroke-width="${o.shape === "coat" ? 7 : 4}"`)}</g>`;
 }
 export function itemArt(id) {
   const o = Object.hasOwn(wardrobeItems, id) ? wardrobeItems[id] : null;
   return o
-    ? `<g data-wear-item="${id}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${o.theme ? themedArt(o) : o.category === "clothes" ? clothes(o) : o.category === "jewelry" ? jewelry(o) : shoes(o)}</g>`
+    ? `<g data-wear-item="${id}" stroke="${ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${o.theme ? themedArt(o) : o.category === "clothes" ? clothes(o) : o.category === "jewelry" ? jewelry(o) : shoes(o)}</g>`
     : "";
 }
 export function itemIcon(id) {
@@ -736,15 +804,15 @@ export function itemIcon(id) {
     o?.theme && o.slot === "head"
       ? "56 20 148 96"
       : o?.theme && o.slot === "ear"
-        ? "52 28 58 54"
+        ? "49 14 58 54"
         : o?.theme && o.slot === "wrist"
           ? "54 201 51 43"
           : o?.theme && o.slot === "chest"
             ? "127 192 48 48"
             : o?.category === "clothes"
-              ? "65 180 130 100"
+              ? "59 178 142 95"
               : o?.category === "shoes"
-                ? "48 220 165 63"
+                ? "49 217 158 68"
                 : o?.slot === "head"
                   ? "48 50 165 85"
                   : o?.slot === "ear"

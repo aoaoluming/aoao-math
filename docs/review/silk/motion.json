@@ -1,0 +1,13 @@
+{
+  "starts": {
+    "shoe-tap": 10,
+    "mirror-blink": 20,
+    "mirror-bob": 10,
+    "mirror-smile": 20,
+    "mirror-ear": 10,
+    "mirror-sway": 10,
+    "mirror-tilt": 10
+  },
+  "reducedMotion": true,
+  "noMutation": true
+}

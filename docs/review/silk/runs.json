@@ -1,0 +1,157 @@
+[
+  {
+    "round": "design",
+    "files": [
+      "plan.svg"
+    ],
+    "response": [
+      "gemini-4-neon"
+    ],
+    "session_id": "243a2b09-962f-4225-86d7-14223c9b6661",
+    "wall_seconds": 62.367,
+    "started_at": "2026-12-14T03:36:58.708815+00:00",
+    "init_model": "gemini-4-neon",
+    "requested_model": "gemini-4-neon",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "330e6df21428b71acb13b6e33d344519d578e8a78ddb7d1919d3e59b8af221dc"
+  },
+  {
+    "round": "default",
+    "files": [
+      "r1-diff.txt",
+      "r1-light.js",
+      "r1bear.png"
+    ],
+    "response": [
+      "deepseek-v4-flash[1m]"
+    ],
+    "session_id": "117ff871-07a5-4df3-92b9-848035a21b84",
+    "wall_seconds": 20.094,
+    "started_at": "2026-12-14T03:43:21.079409+00:00",
+    "init_model": "deepseek-v4-flash[1m]",
+    "requested_model": "haiku",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "b3f905999469ef3dc40ffb4960f662a0f83b07d482be16000cb44b51dcfcebb8"
+  },
+  {
+    "round": "r1-neon",
+    "files": [
+      "r1bear.png",
+      "r1shoes.png"
+    ],
+    "response": [
+      "gemini-4-neon"
+    ],
+    "session_id": "243a2b09-962f-4225-86d7-14223c9b6661",
+    "wall_seconds": 24.301,
+    "started_at": "2026-12-14T03:43:51.607184+00:00",
+    "init_model": "gemini-4-neon",
+    "requested_model": "gemini-4-neon",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "52e69ec1cfa6c0a4531abeb7c4f861220437931d6c8927f4e991641ee5bb6a26"
+  },
+  {
+    "round": "r1-tech",
+    "files": [
+      "r1-diff.txt",
+      "r1-light.js",
+      "r1bear.png"
+    ],
+    "response": [
+      "claude-opus-5-5"
+    ],
+    "session_id": "513d199c-dcb8-4152-81f0-7a6ef97be8eb",
+    "wall_seconds": 31.251,
+    "started_at": "2026-12-14T03:44:18.718743+00:00",
+    "init_model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "b3f905999469ef3dc40ffb4960f662a0f83b07d482be16000cb44b51dcfcebb8"
+  },
+  {
+    "round": "r2-tech",
+    "files": [
+      "r2-diff.txt",
+      "r2-light.js",
+      "r2bear.png",
+      "r2motion.png",
+      "r2shoes.png"
+    ],
+    "response": [
+      "claude-opus-5-5"
+    ],
+    "session_id": "513d199c-dcb8-4152-81f0-7a6ef97be8eb",
+    "wall_seconds": 44.282,
+    "started_at": "2026-12-14T03:47:32.287681+00:00",
+    "init_model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "2b1611e3812b48eb2034257c9cbb60750786fa2d883e7acf0f983355aaf54183"
+  },
+  {
+    "round": "r2-neon",
+    "files": [
+      "r2bear.png",
+      "r2motion.png",
+      "r2shoes.png"
+    ],
+    "response": [
+      "gemini-4-neon"
+    ],
+    "session_id": "243a2b09-962f-4225-86d7-14223c9b6661",
+    "wall_seconds": 26.762,
+    "started_at": "2026-12-14T03:47:32.425334+00:00",
+    "init_model": "gemini-4-neon",
+    "requested_model": "gemini-4-neon",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "4c8dc6f70012ebcdf8620ee7196b0b0f2726953c484dc09f83cdff32e0d297c7"
+  },
+  {
+    "round": "r3-neon",
+    "files": [
+      "r3bear.png",
+      "r3looks.png",
+      "r3motion.png",
+      "r3shoes.png"
+    ],
+    "response": [
+      "gemini-4-neon"
+    ],
+    "session_id": "243a2b09-962f-4225-86d7-14223c9b6661",
+    "wall_seconds": 32.901,
+    "started_at": "2026-12-14T03:50:54.953676+00:00",
+    "init_model": "gemini-4-neon",
+    "requested_model": "gemini-4-neon",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "720c0dd38ddfdf9e28148da95f77fa2e44ecec7b15007bc8822347ac6d03442a"
+  },
+  {
+    "round": "r3-tech",
+    "files": [
+      "r3-diff.txt",
+      "r3-light.js",
+      "r3bear.png",
+      "r3looks.png",
+      "r3motion.png",
+      "r3shoes.png"
+    ],
+    "response": [
+      "claude-opus-5-5"
+    ],
+    "session_id": "513d199c-dcb8-4152-81f0-7a6ef97be8eb",
+    "wall_seconds": 37.154,
+    "started_at": "2026-12-14T03:50:56.414098+00:00",
+    "init_model": "claude-opus-5-5",
+    "requested_model": "claude-opus-5-5",
+    "status": "completed",
+    "effort": "medium",
+    "input_sha256": "fc2a2b869ab66052d16717af7d4826e4d73a7785a1608737a0c9a92a1a6544d3"
+  }
+]

@@ -4,7 +4,7 @@ export function family() {
   return `<div class="family">${["dad", "chilli", "bluey", "bingo"].map((n) => `<div class="walker ${n}">${dog(n)}</div>`).join("")}</div>`;
 }
 export function tree(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="26" rx="42" ry="13" fill="#4b805c" opacity=".15"/><path d="M-7 18L-5-45H6L10 20" fill="#a98460"/><path d="M1-30L-21-50M1-20L22-41" stroke="#a98460" stroke-width="7"/><path d="M-47-47Q-60-77-32-83Q-30-114-4-105Q23-118 37-88Q65-84 53-56Q64-30 32-26Q13-11-9-29Q-45-14-47-47" fill="#71a66d"/><path d="M-37-73Q-23-95-5-82M5-90Q28-97 38-74" fill="none" stroke="#89bc7b" stroke-width="10" stroke-linecap="round"/></g>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="26" rx="42" ry="13" fill="#4b805c" opacity=".15"/><path d="M-7 18L-5-45H6L10 20" fill="#a98460"/><path d="M1-30L-21-50M1-20L22-41" stroke="#a98460" stroke-width="7"/><path d="M-47-47Q-60-77-32-83Q-30-114-4-105Q23-118 37-88Q65-84 53-56Q64-30 32-26Q13-11-9-29Q-45-14-47-47" fill="#71a66d"/><path d="M-37-73Q-25-91-11-82M-5-91Q17-105 31-85" fill="none" stroke="#abce82" stroke-width="7" stroke-linecap="round"/></g>`;
 }
 export function parkArt(theme = 1) {
   const night = theme === 3;
@@ -29,7 +29,12 @@ export function parkArt(theme = 1) {
  <g transform="translate(90 545)"><path d="M-45 40V-35H45V40" fill="none" stroke="#dba777" stroke-width="12"/><path d="M-55-30L0-55L55-30Z" fill="#ebc88e"/><text y="-24" text-anchor="middle" fill="#8b694f" font-size="15">公 园</text></g></svg>`;
 }
 export function picnicArt() {
-  return `<svg class="world-bg" viewBox="0 0 1000 620" preserveAspectRatio="none"><rect width="1000" height="620" fill="#c6e1dc"/><path d="M0 160Q250 80 500 160T1000 120V620H0" fill="#b4d399"/>${tree(100, 340, 2)}${tree(900, 350, 2)}<path d="M210 340L750 320L895 560L150 580Z" fill="#f0bc91"/><path d="M300 340L275 575M430 335L425 570M560 330L575 565M690 325L725 560M180 420L810 405M165 500L860 490" stroke="#ffe0b1" stroke-width="22" opacity=".65"/><path d="M160 85Q500 210 840 85" fill="none" stroke="#8d9a77" stroke-width="3"/>${Array.from({ length: 9 }, (_, i) => `<path d="M${180 + i * 78} ${100 + Math.sin((i / 8) * Math.PI) * 62}l28 10-15 36Z" fill="${["#db8a7f", "#f3d17f", "#77b9b2"][i % 3]}"/>`).join("")}<g transform="translate(805 300)"><path d="M-25 0L0-60L25 0Z" fill="#d7ac72"/><rect x="-35" width="70" height="55" rx="6" fill="#d7ac72"/></g></svg>`;
+  return `<svg class="world-bg" viewBox="0 0 1000 620" preserveAspectRatio="none"><rect width="1000" height="620" fill="#c6e1dc"/><g fill="#fffdf3" opacity=".76"><path d="M432 72Q438 46 470 53C477 8 550 12 558 53Q597 48 606 72Z"/><path d="M772 56Q779 34 799 41C818 8 853 14 861 38Q895 31 909 56Z"/></g><path d="M0 159Q140 72 315 154T665 135Q852 56 1000 147V206H0" fill="#98c6ab"/><path d="M0 160Q250 80 500 160T1000 120V620H0" fill="#b4d399"/>${tree(100, 340, 2)}${tree(900, 350, 2)}<path d="M215 340L733 320Q750 319 760 334L889 543Q900 560 876 561L171 580Q145 582 152 561L204 350Q207 341 215 340Z" fill="#f0bc91"/><path d="M300 340L275 575M430 335L425 570M560 330L575 565M690 325L725 560M180 420L810 405M165 500L860 490" stroke="#ffe6c5" stroke-width="22" opacity=".62"/><path d="M310 100Q565 213 850 85" fill="none" stroke="#8d9a77" stroke-width="3"/>${Array.from({ length: 7 }, (_, i) => {
+    const t = (i + .5) / 7;
+    const x = 310 + 510*t + 30*t*t;
+    const y = 100 + 226*t - 241*t*t;
+    return `<path transform="translate(${x} ${y}) rotate(${Math.atan2(226-482*t,510+60*t)*180/Math.PI})" d="M-14 0H14L0 36Z" fill="${["#db8a7f", "#f3d17f", "#77b9b2"][i % 3]}"/>`;
+  }).join("")}<g transform="translate(805 300)"><path d="M-25 0L0-60L25 0Z" fill="#d7ac72"/><rect x="-35" width="70" height="55" rx="6" fill="#d7ac72"/></g></svg>`;
 }
 export function busArt(count = 4) {
   return `<div class="toy-bus"><div class="bus-roof"></div><div class="bus-label">BINGO BUS <span>★</span></div><div class="bus-windows">${Array.from({ length: 8 }, (_, i) => `<div class="bus-window" data-seat="${i}">${i < count ? passenger(i) : ""}</div>`).join("")}</div><div class="bus-stripe"></div><div class="bus-wheel one"></div><div class="bus-wheel two"></div><div class="bus-light"></div></div>`;
