@@ -1,0 +1,1317 @@
+{
+  "base": "c7a427c",
+  "reviewed": false,
+  "files": {
+    "src/adventure-model.js": "687f5f1b8187db3eeded285f644cbeb417bbe2e83410593568319ea13030fcbb",
+    "src/app.js": "e610d3c67d11301c0fab178654ffb67c6f07efcb0c03c33dcf699d00784fba7c",
+    "src/content.js": "352140f5d24243f8190b98cada1eac1d391296218ab6c01a97ebc48c772b4ce1",
+    "src/economy.js": "e128f65db0afddeca1a228ec27ee076b2051183de3be0249312fdff3652860e7",
+    "src/home-art.js": "31f9627729d93095c27ec585f2d99ef499e4bafcb760b1d49c6111ac78ac38ed",
+    "assets/audio/lines.json": "c9b51b282c7d4675ef832226fd9c0d9e8f396fab963ce04ad4cef0dd9ea7a44c",
+    "assets/audio/manifest.json": "586cc403d6be9e16195ea323c0cc58fb8856f9554a301dd6ab1d0d61cae7c909",
+    "src/nest-model.js": "1be3a7debc625e78376364cd65e9d95290ea2bf70f52e1e00036bcd9af698f94",
+    "src/nest-art.js": "0cd83092baf56ac1d09a97fe2d57645c304524534b3b35e189d9bbab4b2bef73",
+    "src/nest.js": "b8d5c4f1cb799904187950394534b04d20dbf91f9dcea8718dccd57a072f5354",
+    "scripts/test-nest.py": "94b8d01690de6e612e0d724d45679610f0f82af261d06ae80f31b1a9d67f6dce",
+    "scripts/nest-audio.py": "6e9af841840ddb3f7b44b3439fd2d3b767fea7a999cf60f4a3b0df7a17e4df1c",
+    "tests/nest.test.mjs": "98d0180778cc9f30b5fd44f0eb3c85686ba80c5bd736be2aad937bc5136104d6",
+    "scripts/test-nest-preview.py": "74bc6a9b7c1bb9a8af1c478ab6f5b4fa9d4a3dd2f068c8c20a4582a28000390c",
+    "assets/audio/023adb5c30161d4e.mp3": "6c0006ece565d9f119fbc73c2c3d31064920005dfed6d4d7a337dbf08a423803",
+    "assets/audio/06a631a7907f77aa.mp3": "f5d106067850b9a0e6fc2d103f857a3ea104d49a5025778d59235988ede9488c",
+    "assets/audio/071b2bc089276c91.mp3": "fd18c35609746de356359efa92c839227baa8e108d353ada1056b9c80c041ad6",
+    "assets/audio/0d7fddd08cfa9651.mp3": "0d819a20755420abc9469428f5f64219356dd523c67db362e1e9a1c0ca9f4c52",
+    "assets/audio/10ae3b1dc52e21c0.mp3": "e915ae1be8199c31bbd9b392cbeb14ce5c483699122c9c10aa25f106d7f13d66",
+    "assets/audio/17389061a03bcc60.mp3": "6992afe2fb346c3c4d20059c32fa08e1537757b44c007cde684f5da3e49a52f1",
+    "assets/audio/1aae1e3b021f60d2.mp3": "47f2b6032ef5db6bf666372a9595e74c4cb73935014a49f80c35ed2936651175",
+    "assets/audio/2057031d7a49bdcc.mp3": "ec2a5dd6f76f9e7c200e3d7066738cdd66b23cc5315d4032e92097d679688776",
+    "assets/audio/2b2cdfcbe8531d87.mp3": "d70e5127183994b7c7cef4ddc54052528c66c20adeaa086d6df98ade52fd5215",
+    "assets/audio/35cc9c2dc4764120.mp3": "c49caf3e9efd3e26cb0d83f9a6af200f784fa2eca8c355f624d20adabb00d863",
+    "assets/audio/35ff1d8472374586.mp3": "52f487fc13f7db81a5639eaa1615793bbcdeae1a9d4edf3111b474cff37b78cf",
+    "assets/audio/40cfbf7d71e013c5.mp3": "fda01736545f52e39747f0153685b66004d63cbfc4c1b03098830053201fed0a",
+    "assets/audio/5109a477747e8210.mp3": "49388fca562d1edd489fdf0f34468c73b2577b2d2d513386bdaa1ebe553eba51",
+    "assets/audio/5b20e6fef77c12bb.mp3": "0f47dfc9827c2cc74d1b62686d4393e4542ce386cf25c9c469b70629da07d2ec",
+    "assets/audio/62618a6599f87073.mp3": "aa63aac967ead671a249e177ddc19c9fbea80a8ceed561f9637089c8a58f265e",
+    "assets/audio/6959b2ce7314122f.mp3": "96b4aacee0a777dc99e5d7d47bb192febb3b76bc06a58691ecc9d9328d98bf61",
+    "assets/audio/69e7003227fff0ee.mp3": "755d4f69ced8f5f405415158494efa7ed199dcce1d3efd111013860fd2a089e2",
+    "assets/audio/6eecd7dc601a8f26.mp3": "384ed5d42397d5d46753795c40774b217c1767ff59ecd04ffb6c3d9c07813e6c",
+    "assets/audio/70173eb50beff548.mp3": "8b2baa5c5eadadacf63e0f0cad55084eb220f34ec31fc660682c1b592bcbc8c9",
+    "assets/audio/70e249d1410fa941.mp3": "114f9f5812ba662ef04a01b73f79ab56a86ce8d6cbc8f21b85619adc6135fe9e",
+    "assets/audio/76dc058ed23f7696.mp3": "d522a4d98eb5437b66a5ad41a644a980f8412b452c52bd1e820ac9c97886ee5d",
+    "assets/audio/7c5a175dbd576b71.mp3": "f6da2d9c5edd6de9ab6e7f5c92f72e35147e67196ceb86143c5ea8dc5cb3561f",
+    "assets/audio/7f92ffbbab3339af.mp3": "5d8345846a5c9ce5afba4eccc57b94707065d2f5330fc5a91f402efa87601b33",
+    "assets/audio/9ac1f12f35a4c718.mp3": "51401e70d38b4411b98cca6789aed29d8ae3f79094c8a1b83b267d6179847d5c",
+    "assets/audio/9cfd96cfc6652f08.mp3": "3619d292b88b2b0fe800f730a39a78885b86fd0d52c8e4d442642694e436cfab",
+    "assets/audio/9ffc091c50517377.mp3": "8dca6f64b5962454bce3eefbb7067f088dff2b66241f6baf38b6919e633c7e12",
+    "assets/audio/b2f7bcbf5e698b76.mp3": "0d13467d169c43ceed5937ae9b964118e59f16058fc2c098d6dfd9bcdf6ac604",
+    "assets/audio/b7c8f8b468773f5d.mp3": "6bf4d1e6f4e34bfb03dbcb2fe341b2be4766f34b2b3e0f5f7f06ed85ccbd6717",
+    "assets/audio/c0bf63a1d55a9031.mp3": "6de66ed61faea4305839c897906470f1b17aa94aa664a2406f9e1e8aef4e5255",
+    "assets/audio/d49a3afc18c34623.mp3": "aed97a6289fd97f91cdb389429ac595aa5ccbd12467a280e26160b4d2a18a6a8",
+    "assets/audio/dfdbe1fae317173a.mp3": "bbae7ed4b6a60dff72221194cd748652d212bf180ef0292ce4c35b11671ed86f",
+    "assets/audio/e46bdac5da74876c.mp3": "ec52c9d039f222e9662db7ceb193f0b2ed0f20e7d1f9147a5738de3358f20ae5",
+    "assets/audio/e614ec6c551437c2.mp3": "135949e0b72b490c74215ad2dce17ab1a34e7133bf40c80f0999efe862abb9dd",
+    "assets/audio/fc735cb729641880.mp3": "16ca4c0fc03411782c206ae18663c6348ef3657bdc4a6c1de2593568ef6b1d1b",
+    "assets/audio/fcf00a1ba81fb397.mp3": "1abcde9f5078bcbd73dfd8d6b5f5df28967b632259675d986fb4d10aa113ca4c"
+  },
+  "checks": {
+    "current-variant0": [
+      {
+        "level": 102,
+        "variant": 0,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 103,
+        "variant": 0,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 104,
+        "variant": 0,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 105,
+        "variant": 0,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 106,
+        "variant": 0,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 107,
+        "variant": 0,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 108,
+        "variant": 0,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      }
+    ],
+    "current-variant1": [
+      {
+        "level": 102,
+        "variant": 1,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 103,
+        "variant": 1,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 104,
+        "variant": 1,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 105,
+        "variant": 1,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 106,
+        "variant": 1,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 107,
+        "variant": 1,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 108,
+        "variant": 1,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      }
+    ],
+    "local3": [
+      {
+        "level": 102,
+        "variant": 2,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 103,
+        "variant": 2,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 104,
+        "variant": 2,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 105,
+        "variant": 2,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 106,
+        "variant": 2,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 107,
+        "variant": 2,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 108,
+        "variant": 2,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      }
+    ],
+    "current-variant3": [
+      {
+        "level": 102,
+        "variant": 3,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 103,
+        "variant": 3,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 104,
+        "variant": 3,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 105,
+        "variant": 3,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 106,
+        "variant": 3,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 107,
+        "variant": 3,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 108,
+        "variant": 3,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      }
+    ],
+    "current-independent": [
+      {
+        "level": 102,
+        "edgeGrab": true,
+        "backgroundCancel": true,
+        "independent": true,
+        "doneHome": true
+      },
+      {
+        "level": 103,
+        "edgeGrab": true,
+        "backgroundCancel": true,
+        "independent": true,
+        "doneHome": true
+      },
+      {
+        "level": 104,
+        "edgeGrab": true,
+        "backgroundCancel": true,
+        "independent": true,
+        "doneHome": true
+      },
+      {
+        "level": 105,
+        "edgeGrab": true,
+        "backgroundCancel": true,
+        "independent": true,
+        "doneHome": true
+      },
+      {
+        "level": 106,
+        "edgeGrab": true,
+        "backgroundCancel": true,
+        "independent": true,
+        "doneHome": true
+      },
+      {
+        "level": 107,
+        "edgeGrab": true,
+        "backgroundCancel": true,
+        "independent": true,
+        "doneHome": true
+      },
+      {
+        "level": 108,
+        "edgeGrab": true,
+        "backgroundCancel": true,
+        "independent": true,
+        "doneHome": true
+      }
+    ],
+    "current-safety": [
+      {
+        "level": 102,
+        "failedSaveLocked": true,
+        "restored": true
+      },
+      {
+        "level": 103,
+        "failedSaveLocked": true,
+        "restored": true
+      },
+      {
+        "level": 104,
+        "failedSaveLocked": true,
+        "restored": true
+      },
+      {
+        "level": 105,
+        "failedSaveLocked": true,
+        "restored": true
+      },
+      {
+        "level": 106,
+        "failedSaveLocked": true,
+        "restored": true
+      },
+      {
+        "level": 107,
+        "failedSaveLocked": true,
+        "restored": true
+      },
+      {
+        "level": 108,
+        "failedSaveLocked": true,
+        "restored": true
+      }
+    ],
+    "current-settle": [
+      {
+        "level": 102,
+        "failedAction": true,
+        "abortDuringSettlement": true,
+        "resumedAction": true,
+        "oneRewardAfterReload": true
+      },
+      {
+        "level": 103,
+        "failedAction": true,
+        "abortDuringSettlement": true,
+        "resumedAction": true,
+        "oneRewardAfterReload": true
+      },
+      {
+        "level": 104,
+        "failedAction": true,
+        "abortDuringSettlement": true,
+        "resumedAction": true,
+        "oneRewardAfterReload": true
+      },
+      {
+        "level": 105,
+        "failedAction": true,
+        "abortDuringSettlement": true,
+        "resumedAction": true,
+        "oneRewardAfterReload": true
+      },
+      {
+        "level": 106,
+        "failedAction": true,
+        "abortDuringSettlement": true,
+        "resumedAction": true,
+        "oneRewardAfterReload": true
+      },
+      {
+        "level": 107,
+        "failedAction": true,
+        "abortDuringSettlement": true,
+        "resumedAction": true,
+        "oneRewardAfterReload": true
+      },
+      {
+        "level": 108,
+        "failedAction": true,
+        "abortDuringSettlement": true,
+        "resumedAction": true,
+        "oneRewardAfterReload": true
+      }
+    ],
+    "current-webkit": [
+      {
+        "level": 102,
+        "engine": "webkit",
+        "viewport": [
+          1024,
+          650
+        ],
+        "free": true,
+        "math": true,
+        "minTarget": 94.33111572265625,
+        "home": true
+      },
+      {
+        "level": 102,
+        "engine": "webkit",
+        "viewport": [
+          1180,
+          820
+        ],
+        "free": true,
+        "math": true,
+        "minTarget": 108.70343017578125,
+        "home": true
+      },
+      {
+        "level": 103,
+        "engine": "webkit",
+        "viewport": [
+          1024,
+          650
+        ],
+        "free": true,
+        "math": true,
+        "minTarget": 84.70550537109375,
+        "home": true
+      },
+      {
+        "level": 103,
+        "engine": "webkit",
+        "viewport": [
+          1180,
+          820
+        ],
+        "free": true,
+        "math": true,
+        "minTarget": 97.61126708984375,
+        "home": true
+      },
+      {
+        "level": 104,
+        "engine": "webkit",
+        "viewport": [
+          1024,
+          650
+        ],
+        "free": true,
+        "math": true,
+        "minTarget": 138.60894775390625,
+        "home": true
+      },
+      {
+        "level": 104,
+        "engine": "webkit",
+        "viewport": [
+          1180,
+          820
+        ],
+        "free": true,
+        "math": true,
+        "minTarget": 159.72747802734375,
+        "home": true
+      },
+      {
+        "level": 105,
+        "engine": "webkit",
+        "viewport": [
+          1024,
+          650
+        ],
+        "free": true,
+        "math": true,
+        "minTarget": 102.0316162109375,
+        "home": true
+      },
+      {
+        "level": 105,
+        "engine": "webkit",
+        "viewport": [
+          1180,
+          820
+        ],
+        "free": true,
+        "math": true,
+        "minTarget": 117.57720947265625,
+        "home": true
+      },
+      {
+        "level": 106,
+        "engine": "webkit",
+        "viewport": [
+          1024,
+          650
+        ],
+        "free": true,
+        "math": true,
+        "minTarget": 110.6947021484375,
+        "home": true
+      },
+      {
+        "level": 106,
+        "engine": "webkit",
+        "viewport": [
+          1180,
+          820
+        ],
+        "free": true,
+        "math": true,
+        "minTarget": 127.56011962890625,
+        "home": true
+      },
+      {
+        "level": 107,
+        "engine": "webkit",
+        "viewport": [
+          1024,
+          650
+        ],
+        "free": true,
+        "math": true,
+        "minTarget": 104.9193115234375,
+        "home": true
+      },
+      {
+        "level": 107,
+        "engine": "webkit",
+        "viewport": [
+          1180,
+          820
+        ],
+        "free": true,
+        "math": true,
+        "minTarget": 120.90484619140625,
+        "home": true
+      },
+      {
+        "level": 108,
+        "engine": "webkit",
+        "viewport": [
+          1024,
+          650
+        ],
+        "free": true,
+        "math": true,
+        "minTarget": 107.80697631835938,
+        "home": true
+      },
+      {
+        "level": 108,
+        "engine": "webkit",
+        "viewport": [
+          1180,
+          820
+        ],
+        "free": true,
+        "math": true,
+        "minTarget": 124.23248291015625,
+        "home": true
+      }
+    ],
+    "current-dist": [
+      {
+        "level": 102,
+        "variant": 3,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 103,
+        "variant": 1,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 104,
+        "variant": 3,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 105,
+        "variant": 2,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 106,
+        "variant": 1,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 107,
+        "variant": 0,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 108,
+        "variant": 3,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": true,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      }
+    ],
+    "current-release": [
+      {
+        "level": 102,
+        "variant": 3,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": false,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 103,
+        "variant": 3,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": false,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 104,
+        "variant": 0,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": false,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 105,
+        "variant": 2,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": false,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 106,
+        "variant": 0,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": false,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 107,
+        "variant": 2,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": false,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      },
+      {
+        "level": 108,
+        "variant": 0,
+        "viewport": [
+          1180,
+          820
+        ],
+        "freeReverse": true,
+        "firstFinger": true,
+        "cancel": true,
+        "undoAndAdjust": true,
+        "wrongThenCorrect": true,
+        "retainedDraftAndHint": true,
+        "explicitAttempts": 2,
+        "parentFilterAndExports": true,
+        "preventDefaults": true,
+        "mandarinRequests": false,
+        "reward": 4,
+        "replayChanged": true,
+        "errors": []
+      }
+    ],
+    "current-preview/results.json": {
+      "url": "http://localhost:34941",
+      "status": 200,
+      "freshContext": true,
+      "all108HomeEntries": true,
+      "petBirthdayRetained": true,
+      "touchEnter108AndReturn": true
+    },
+    "current-moon/build.json": [
+      {
+        "artifact": "source",
+        "catalog": 108,
+        "allNine": true,
+        "touchJump": true,
+        "parentJsonCsv": true,
+        "errors": []
+      },
+      {
+        "artifact": "dist/",
+        "catalog": 108,
+        "allNine": true,
+        "touchJump": true,
+        "parentJsonCsv": true,
+        "errors": []
+      },
+      {
+        "artifact": "release/",
+        "catalog": 108,
+        "allNine": true,
+        "touchJump": true,
+        "parentJsonCsv": true,
+        "errors": []
+      }
+    ],
+    "current-track/results.json": [
+      {
+        "level": 95,
+        "edgeGrab": true,
+        "backgroundCancel": true,
+        "independent": true,
+        "doneHome": true
+      },
+      {
+        "level": 98,
+        "edgeGrab": true,
+        "backgroundCancel": true,
+        "independent": true,
+        "doneHome": true
+      },
+      {
+        "level": 101,
+        "edgeGrab": true,
+        "backgroundCancel": true,
+        "independent": true,
+        "doneHome": true
+      }
+    ]
+  }
+}
