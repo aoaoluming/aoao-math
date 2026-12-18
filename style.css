@@ -1039,6 +1039,7 @@ th {
 #toast.show {
   transform: translateX(-50%) translateY(0);
 }
+#toast.show.above-caption { bottom: 74px; }
 .rotate {
   display: none;
 }

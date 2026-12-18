@@ -180,10 +180,17 @@ export async function say(text, { preserveEffects = false } = {}) {
         current = a;
         a.onended = resolve;
         a.onerror = resolve;
-        a.play().catch(() => {
+        a.play().catch((error) => {
           // A replaced clip can reject after the next instruction has begun.
-          if (id === token && current === a)
-            document.dispatchEvent(new CustomEvent("audio-blocked"));
+          if (id === token && current === a) {
+            // Repeating a tap can unlock autoplay, but cannot make a media
+            // engine support a data URL. Keep the gesture guide usable.
+            const unsupported =
+              file.startsWith("data:") && error?.name === "NotSupportedError";
+            document.dispatchEvent(
+              new CustomEvent(unsupported ? "embedded-audio-unavailable" : "audio-blocked"),
+            );
+          }
           resolve();
         });
         setTimeout(resolve, 20000);

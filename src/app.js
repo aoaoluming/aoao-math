@@ -99,9 +99,10 @@ const esc = (x) =>
 const run = () => state.runs[state.active];
 const level = () => levels.find((l) => l.id === run()?.level);
 const question = () => run()?.questions[run().step];
-function toast(t) {
+function toast(t, aboveCaption = false) {
   const e = document.querySelector("#toast");
   e.textContent = t;
+  e.classList.toggle("above-caption", aboveCaption);
   e.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => e.classList.remove("show"), 3000);
@@ -838,6 +839,11 @@ window.addEventListener("pagehide", () => {
 });
 document.addEventListener("audio-blocked", () =>
   toast("点右上角的小喇叭，再听一次"),
+);
+document.addEventListener(
+  "embedded-audio-unavailable",
+  () => toast("浏览器不支持内嵌语音，可用静态版播放", true),
+  { once: true },
 );
 async function boot() {
   try {
