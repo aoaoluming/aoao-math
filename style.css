@@ -5673,6 +5673,25 @@ canvas:focus-visible {
 }
 .home .adventure-page-dots i { width: 8px; height: 8px; }
 
+/* Every adventure can now occupy a short first-page card. Keep the check in
+   the number row and reserve enough space for two lines above the reward. */
+@media (min-width: 1000px) and (orientation: landscape) {
+  .home .section-label h2 { font-size: clamp(18px, 2vw, 23px); white-space: nowrap; }
+  .home .adventure { max-height: calc(100dvh - 124px); padding-bottom: 6px; }
+  .home .level-card { padding: 6px 10px 35px 14px; }
+  .home .level-card > div:first-child { flex: 1; min-width: 0; }
+  .home .level-no { line-height: 13px; margin-bottom: 2px; }
+  .home .level-card .level-title { line-height: 20px; }
+  .home .level-title .done {
+    position: absolute; top: -16px; right: 3px; margin: 0;
+    font-size: 14px; line-height: 15px;
+  }
+  .home .level-card .level-subtitle { max-width: none; margin-top: 2px; line-height: 12px; }
+}
+@media (min-width: 1000px) and (max-width: 1120px) and (orientation: landscape) {
+  .home .adventure-page span.adventure-page-dots { gap: 3px; }
+}
+
 .wardrobe-pages button[hidden]{display:none}
 .wardrobe-pages [data-atlas]{display:flex;align-items:center;gap:3px;font-size:14px}
 .wardrobe-pages [data-atlas] svg{width:33px;height:32px}

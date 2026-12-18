@@ -87,14 +87,17 @@ with sync_playwright() as playwright:
         page.locator('[data-world="home-final"]').wait_for()
         photo(f"{level}-ending")
         button("home-final")
-        page.locator(f'[data-level="{level}"]').wait_for()
+        page.locator('.adventure [data-level]').first.wait_for()
+        visible = page.locator('.adventure [data-level]').evaluate_all(
+            'buttons => buttons.map(b => Number(b.dataset.level))')
+        assert visible == list(range(level + 1, level + 9)), (level, visible)
         state = saved()
         assert state["completed"][str(level)] == 1
         run = next(run for run in state["runs"].values() if run["level"] == level)
         assert run["settled"] and run["reward"] == reward
         attempts = [row for row in state["events"]
                     if row["level"] == level and row["type"] == "attempt"]
-        results[str(level)] = {"reward": reward, "attempts": len(attempts),
+        results[str(level)] = {"reward": reward, "homeAfterReward": visible, "attempts": len(attempts),
                                "correct": sum(row["correct"] for row in attempts)}
         photo(f"{level}-home")
         print(f"Completed {level}: {results[str(level)]}", flush=True)

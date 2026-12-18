@@ -16,7 +16,10 @@ with sync_playwright() as p:
   pg.screenshot(path=out/f'{name}.png');(out/f'{name}.svg').write_text(pg.evaluate(Path('scripts/export-screen-vector.js').read_text('utf-8-sig')),encoding='utf-8')
  def resume():pg.reload();pg.locator('#welcome-start').tap();pg.locator('[data-level="63"]').tap();pg.locator('.garden-board, .garden-ending').wait_for()
  def seed():
-  pg.evaluate("""async()=>{const m=await import('./src/model.js'),am=await import('./src/adventure-model.js'),st=await import('./src/store.js');const s=m.initial();s.balance=40;s.muted=true;s.completed[35]=1;s.ledger.push({id:'old35',level:35,kind:'first',amount:4,reason:'旧补给首通'});const r={id:m.uid(),level:63,step:0,questions:am.adventureQuestions(63,[],()=>.2),startedAt:new Date().toISOString(),settled:false,adventure:am.newAdventure(63)};s.runs[r.id]=r;s.active=r.id;await st.write(s)}""");pg.reload();pg.locator('#welcome-start').tap();assert pg.locator('[data-level="63"] .level-no').inner_text().endswith('35');assert pg.locator('[data-level="35"] .level-no').inner_text().endswith('36');snap('home-inserted35');pg.locator('[data-level="63"]').tap();pg.locator('.garden-board').wait_for()
+  pg.evaluate("""async()=>{const m=await import('./src/model.js'),am=await import('./src/adventure-model.js'),st=await import('./src/store.js');const s=m.initial();s.balance=40;s.muted=true;s.completed[35]=1;s.ledger.push({id:'old35',level:35,kind:'first',amount:4,reason:'旧补给首通'});const r={id:m.uid(),level:63,step:0,questions:am.adventureQuestions(63,[],()=>.2),startedAt:new Date().toISOString(),settled:false,adventure:am.newAdventure(63)};s.runs[r.id]=r;s.active=r.id;await st.write(s)}""");pg.reload();pg.locator('#welcome-start').tap();assert pg.locator('[data-level="63"] .level-no').inner_text().endswith('35');assert pg.locator('[data-level="35"]').count()==0
+  snap('home-inserted35')
+  # Old ID 35 already paid, so only ID 63 stays near number 35.
+  pg.locator('[data-level="63"]').tap();pg.locator('.garden-board').wait_for()
  def answer(correct=True):
   q=question();n=q['answer'] if correct else next(v for v in q['options'] if v!=q['answer']);pg.locator(f'[data-garden-answer="{n}"]').tap()
  def throw(angle):
@@ -39,6 +42,10 @@ with sync_playwright() as p:
   pg.locator('[data-garden-answer]').first.wait_for(timeout=5000)
  pg.locator('.garden-ending').wait_for(timeout=5000);s=state();r=run();assert r['settled'] and r['reward']==4 and s['balance']==44;assert len([e for e in s['ledger'] if e['id']==r['id']])==1;assert s['completed']['35']==1;assert len([e for e in s['events'] if e['type']=='attempt'])==gs()['index']+1;snap('win-six-hits')
  pg.reload();pg.locator('#welcome-start').tap();assert state()['balance']==44
+ for _ in range(pg.locator('.adventure-page-dots i').count()-1):
+  pg.locator('[data-adventure-page]').tap()
+ assert pg.locator('.level-card').evaluate_all('cards=>cards.slice(-2).map(c=>+c.dataset.level)')==[63,35]
+ assert pg.locator('[data-level="35"] .level-no').inner_text().endswith('36')
  seed()
  for i in range(4):
   answer(False);pg.wait_for_function("()=>document.querySelector('[data-garden-stolen]')")
