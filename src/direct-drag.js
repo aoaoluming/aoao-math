@@ -92,11 +92,16 @@ export function directDrag(
 
 // Touch buttons commit on release. Chromium and iPad can omit a compatibility
 // click after a captured board drag, and may dispatch one on an ordinary tap.
-export function bindTap(button, action) {
+export function bindTap(button, action, { requireInside = false } = {}) {
   let finger = null;
   button.onpointerdown = (e) => {
-    if (e.pointerType === "touch" && e.isPrimary)
-      finger = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    if (e.pointerType === "touch" && e.isPrimary) {
+      // A coarse touch in a gutter can be retargeted to a neighbouring
+      // button. Still consume its compatibility click, but skip the action.
+      const inside = !requireInside ||
+        button.contains(document.elementFromPoint(e.clientX, e.clientY));
+      finger = { id: e.pointerId, x: e.clientX, y: e.clientY, inside };
+    }
   };
   button.onpointercancel = () => {
     finger = null;
@@ -122,7 +127,7 @@ export function bindTap(button, action) {
     document.addEventListener("click", suppress, true);
     document.addEventListener("pointerdown", clear, true);
     document.addEventListener("keydown", clear, true);
-    if (Math.hypot(e.clientX - p.x, e.clientY - p.y) <= 18) action();
+    if (p.inside && Math.hypot(e.clientX - p.x, e.clientY - p.y) <= 18) action();
   };
   button.onclick = () => action();
 }

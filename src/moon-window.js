@@ -21,6 +21,7 @@ const sail = (x, y, a = 0) =>
 const water = (x, y) =>
   group(x, y, line("M-68 0Q-36 25 0 0Q34 22 68 0", "none", "#dbfcfc", 9));
 export const boat = {
+  backdrop: sky,
   name: "月湖纸船",
   icon: group(0, 19, sail(0, 0) + water(0, 36), "scale(.77)"),
   voice: "在船后面划划水，推小船去荷叶边。",
@@ -47,7 +48,6 @@ export const boat = {
     const docked = boat.goal(s),
       y = 310 + 26 * clamp((176 - Math.abs(s.x - s.bank)) / 111, 0, 1);
     return (
-      sky +
       line("M0 317Q290 195 1000 270V520H0Z", "#65bacd", "#448da9") +
       r(147, 192, 0.9, (s.x - 445) / 54, (s.x - 320) / 85, docked) +
       [

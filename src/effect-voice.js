@@ -44,6 +44,7 @@ export const effectSpecs = {
     noise: 0.4,
     level: 0.038,
   },
+  duck: { duration: 0.31, voice: "squeak", level: 0.095, cooldown: 180 },
   "bunny-ear": { duration: 0.44, voice: "chirp", level: 0.11, cooldown: 600 },
   "bunny-face": {
     duration: 0.38,
@@ -84,7 +85,9 @@ export function renderEffect(ctx, destination, kind, at = ctx.currentTime) {
         previous = raw;
       } else {
         const pitch =
-          v === "burble"
+          v === "squeak"
+            ? 480 + 282 * Math.sin(u * Math.PI * 1.22)
+            : v === "burble"
             ? 215 + 32 * Math.sin(t * 35)
             : v === "coo"
               ? 320 - 100 * u

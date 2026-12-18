@@ -5405,21 +5405,7 @@ canvas:focus-visible {
 .companion-shell header span{background:#f1d9a0;border-radius:15px;padding:9px 14px;white-space:nowrap;}
 .companion-park,.companion-band,.companion-dress{position:relative;min-height:300px;border-radius:26px;background:#d5e1c4;overflow:hidden;}
 .companion-line{font-size:clamp(16px,2vw,23px);margin:0;padding:4px 7px 10px;}
-.companion-park>svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;}
-.companion-stop{position:absolute;left:var(--land-x);top:var(--land-y);transform:translate(-50%,-50%);width:clamp(65px,11vw,110px);aspect-ratio:1;border-radius:47%;background:#f5dfa6;border:4px solid #b19271;color:#7d6688;z-index:1;display:grid;place-items:center;padding:4px;}
-.companion-stop span{font-size:clamp(28px,6vw,61px);line-height:1;}
-.companion-stop svg{width:80%;height:75%;pointer-events:none;}
-.companion-scenery{position:absolute;left:var(--land-x);top:var(--land-y);width:clamp(86px,15vw,152px);height:clamp(68px,14vh,125px);transform:translate(-50%,-50%);border:0;background:transparent;padding:3px;z-index:1;touch-action:manipulation;}
-.companion-scenery.current{filter:drop-shadow(0 0 13px #fff2ab);}
-.companion-scenery svg{width:100%;height:100%;pointer-events:none;}
-.scenery-playing{animation:companion-scenery .75s ease-out;}
-@keyframes companion-scenery {45%{transform:translate(-50%,-61%) scale(1.22);filter:drop-shadow(0 0 10px #fff6c8);}}
-.companion-stop b{letter-spacing:.25em;color:#9a795e;line-height:.6;}
-.companion-stop.visited{animation:companion-stop .85s ease-out;}
-@keyframes companion-stop{35%{box-shadow:0 0 0 13px #fff1af9c;background:#fff4bc;}}
 .companion-rabbit svg{width:100%;height:100%;pointer-events:none;overflow:visible;}
-.companion-rabbit[data-walker]{position:absolute;left:12%;top:77%;transform:translate(-50%,-82%);z-index:2;width:clamp(82px,14vw,150px);touch-action:none;transition:left .46s ease-out,top .46s ease-out;}
-.companion-rabbit[data-walker].dragging{transition:none;}
 .companion-dress{display:grid;grid-template-columns:1fr 1fr minmax(185px,.7fr);gap:18px;align-items:center;padding:18px;}
 .companion-dress .companion-rabbit{max-height:100%;width:100%;max-width:185px;margin:auto;}
 .companion-dress .previewing{outline:3px dashed #a28791;outline-offset:3px;border-radius:24px;filter:drop-shadow(0 0 11px #fff4c1);}
@@ -5457,7 +5443,7 @@ canvas:focus-visible {
 @keyframes companion-beat{30%{transform:translateY(4px) scale(1.08);filter:brightness(1.18);}}
 @media(max-height:730px){.companion-shell{padding:9px 20px;gap:8px;}.companion-park,.companion-dress,.companion-band{min-height:275px;}}
 @media(max-width:640px){.companion-shell{padding:8px;}.companion-dress{grid-template-columns:1fr 1.2fr;gap:8px;padding:10px;}.outfit-action{grid-column:1/-1;border-left:0;grid-template-columns:1fr 1fr;}.outfit-action p{grid-column:1/-1;}}
-@media(prefers-reduced-motion:reduce){.companion-rabbit[data-walker]{transition:none;}.companion-stop.visited,.companion-keys .beat{animation-duration:.01ms;}}
+@media(prefers-reduced-motion:reduce){.companion-keys .beat{animation-duration:.01ms;}}
 
 .trail-next {transform-box: fill-box; transform-origin: center; animation: trail-next-pulse 1.4s ease-in-out infinite;}
 @keyframes trail-next-pulse {50% {transform: scale(1.12);}}
@@ -5477,12 +5463,50 @@ canvas:focus-visible {
 .moon-box header>svg{height:54px}
 .moon-box button svg{height:100%;width:100%;display:block;pointer-events:none}
 .moon-box p{font-size:21px;margin:0;text-align:center;color:inherit}
-.toy-board{width:100%;height:100%;touch-action:none;overflow:hidden}
+.toy-board{width:min(100%, (100dvh - 144px)*1000/520);aspect-ratio:1000/520;align-self:center;justify-self:center;min-height:0;touch-action:none;overflow:hidden;border-radius:30px;box-shadow:0 5px 0 #181b3a80,0 0 0 3px #fff5d0;cursor:pointer}
 .toy-board *{pointer-events:none!important}
-.toy-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:22px;padding:10px 4%}
-.toy-shelf button{min-height:0;padding:6px;border-radius:34px;background:#ffebc8}
-.toy-shelf button:nth-child(3n+2){background:#c3e4dc}
-.toy-shelf button:nth-child(3n){background:#f7d4d8}
+.toy-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:18px;padding:10px 3%}
+.toy-board[data-toy="skate"] .bunny-arm.left {transform:rotate(var(--spread))}
+.toy-board[data-toy="skate"] .bunny-arm.right {transform:rotate(calc(-1 * var(--spread)))}
+.toy-board[data-toy="skate"] .bunny-ear {transform:rotate(var(--flutter))}
+.toy-board[data-toy="skate"] .rabbit-shadow {opacity:0}
+.moon-box {
+  background:radial-gradient(ellipse at 28% 2%,#484579,#282850 65%,#171c3d);
+}
+.moon-box:has(.toy-shelf) {
+  background:radial-gradient(ellipse at 50% 100%,#635084,#393668 60%,#252645);
+}
+.toy-shelf button {
+  --air: #a3dae3;
+  --base: #ffeabe;
+  position:relative;
+  overflow:hidden;
+  min-height:0;
+  padding:0;
+  border:4px solid #fff0d0;
+  border-radius:clamp(24px,3vw,42px);
+  box-shadow:0 6px #997085,0 10px 15px #19163245;
+  background:linear-gradient(var(--air),var(--base));
+}
+.toy-shelf button::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  box-shadow:inset 0 6px #fff7db4d,inset 0 -6px #50427918;
+  pointer-events:none;
+}
+.toy-shelf button svg {overflow:visible}
+.toy-shelf [data-toy-action="skate"] {--air:#63558f;--base:#f1aeba}
+.toy-shelf [data-toy-action="swing"] {--air:#5d6d9c;--base:#d8b9ed}
+.toy-shelf [data-toy-action="bath"] {--air:#a0e3ce;--base:#ffe5b5}
+.toy-shelf [data-toy-action="fog"] {--air:#ffdda5;--base:#f0b38d}
+.toy-shelf [data-toy-action="light"] {--air:#4a477d;--base:#9671a2}
+.toy-shelf [data-toy-action="snow"] {--air:#7bb5da;--base:#d1eefa}
+.toy-shelf [data-toy-action="stamp"] {--air:#f1c1bc;--base:#ffe3ad}
+.toy-shelf [data-toy-action="clay"] {--air:#b2e7d8;--base:#fff4c8}
+.toy-shelf [data-toy-action="rain"] {--air:#91cde6;--base:#dff4ff}
+.toy-shelf button:active {box-shadow:0 3px #997085,0 5px 10px #24224850}
 .toy-bunny .bunny-eyes{animation:none;transform:translateX(var(--look))}
 .toy-bunny.sleeping .bunny-eyes,.toy-bunny.smiling .bunny-eyes{opacity:0}
 .toy-bunny.smiling .bunny-smile-eyes{opacity:1}
@@ -5986,3 +6010,132 @@ canvas:focus-visible {
     to {opacity:0;transform:scale(1.38)}
   }
 }
+
+/* Moon garden. The foreground uses a single 1000 × 520 touch coordinate space. */
+.companion-shell.walk-room {
+  --sky-top: #84d9ed;
+  --sky-end: #fff2c9;
+  --far: #8ecbc2;
+  --mid: #75bc99;
+  --window: #95dedc;
+  --grass-top: #bbdc88;
+  --grass-end: #76c391;
+  --road-edge: #dba775;
+  --path-top: #ffda92;
+  --path-end: #ffebb2;
+  --print-bg: #ffe8a9;
+  --pool-top: #46bad1;
+  --pool-end: #85e2db;
+  height: 100dvh;
+  max-width: none;
+  padding: 12px 2.5vw;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 60px minmax(0, 1fr) 34px;
+  gap: 9px;
+  color: #fff6de;
+  background: radial-gradient(ellipse at 25% 40%,#527d8a,#364b70 62%,#282d56);
+  touch-action: none;
+}
+.walk-room.is-night {
+  --sky-top: #27225e;
+  --sky-end: #8879b4;
+  --far: #685a9d;
+  --mid: #494780;
+  --window: #fff3a0;
+  --grass-top: #568b8f;
+  --grass-end: #376981;
+  --road-edge: #81576c;
+  --path-top: #c28684;
+  --path-end: #db9b85;
+  --print-bg: #ffdf9f;
+  --pool-top: #355aab;
+  --pool-end: #3d95b0;
+  background: radial-gradient(ellipse at 20% 90%,#473467,#1e2246);
+}
+.walk-room header {width:100%; margin:auto; justify-content:space-between}
+.walk-room header h1 {margin:0; color:inherit; letter-spacing: .04em}
+.walk-room header button {width:73px;height:56px;background:#fff2d5;border:3px solid #fee3b3;border-radius:20px;box-shadow:0 4px #24224b70;display:grid;place-items:center;padding:2px;}
+.walk-room .companion-line {text-align:center;font-size:clamp(18px,2.1vw,24px);padding:0;line-height:1.3}
+.walk-room .companion-park {
+  aspect-ratio: 1000 / 520;
+  width: min(100%, (100dvh - 136px) * 1000 / 520);
+  min-height: 0;
+  align-self: center;
+  justify-self:center;
+  border-radius:32px;
+  box-shadow:0 5px 0 #27204740, 0 0 0 3px #fff5d0;
+  touch-action:none;
+}
+.walk-room .companion-park>svg {display:block;width:100%;height:100%;touch-action:none;cursor:pointer;}
+.walk-room .companion-park>svg * {pointer-events:none}
+.walk-room .companion-park [role="button"]:focus-visible {outline:5px solid #fff7c2}
+.walk-room .night-sky, .walk-room.is-night .day-sky,
+.walk-room .walk-bloom, .walk-room .open .walk-bud,
+.walk-room .walk-float {display:none}
+.walk-room.is-night .night-sky, .walk-room .open .walk-bloom,
+.walk-room .floating .walk-float {display:inline}
+.walk-room.is-night .walk-verge {filter:brightness(.8) saturate(.92)}
+.walk-room.is-night :is(.walk-cap,.walk-bloom,.walk-bud,.walk-wing) {filter:drop-shadow(0 0 9px #ffdb86ad)}
+.walk-room [data-walker], .walk-room [data-scenery="1"] {transition:transform .46s cubic-bezier(.22,.66,.27,1)}
+.walk-room.guiding [data-walker],
+.walk-room.guiding .perched,.walk-room.leading-wing [data-scenery="1"] {transition:none}
+.walk-room .walk-butterfly {transform-origin:center;transform-box:fill-box;transition:transform .2s ease}
+.walk-room .perched .walk-butterfly {transform:rotate(19deg) scale(.57)}
+.walk-room .invited .walk-butterfly {filter:drop-shadow(0 0 10px white)}
+.walk-room [data-fish] {transition:transform .23s ease-out}
+.walk-room .flick {transform:scaleX(var(--dir,1))}
+.walk-room .walk-note {animation: walk-note .83s ease-out forwards}
+.walk-room .walk-print {animation:walk-print 1.65s forwards}
+.walk-room .walk-ripple {animation:walk-ripple .80s ease-out forwards;transform-box:fill-box;transform-origin:center}
+.walk-room :is(.walk-bloom,.walk-cap,.walk-sun) {transform-origin:center;transform-box:fill-box}
+.walk-room .taking-steps .bunny-head {transform:rotate(var(--tilt,0deg))}
+.walk-room :is(.hop,.taking-steps) .bunny-arm.left {transform:rotate(33deg)}
+.walk-room :is(.hop,.taking-steps) .bunny-arm.right {transform:rotate(-29deg)}
+.walk-room .hop .bunny-eyes {opacity:0}
+.walk-room .hop .bunny-smile-eyes {opacity:1}
+@media (prefers-reduced-motion:no-preference) {
+  .walk-room .taking-steps .walk-body {animation:walk-step .25s ease-in-out infinite}
+  .walk-room .taking-steps .bunny-ear.left {animation:ear-fold .52s infinite alternate}
+  .walk-room .leap .flick {animation:walk-leap .65s ease-out}
+  .walk-room .hop .walk-body {animation:walk-hop .48s ease-in-out}
+  .walk-room .playing .walk-cap {animation:walk-bop .38s ease-out}
+  .walk-room .walk-wing {animation:walk-fly .55s ease-in-out alternate infinite}
+  .walk-room .walk-sun {animation:walk-warm 3.4s ease-in-out alternate infinite}
+  .walk-room .walk-firefly {animation:walk-gleam 4s ease-in-out alternate infinite}
+  .walk-room .open .walk-bloom {animation:walk-flower .39s ease-out}
+}
+@media (prefers-reduced-motion:reduce) {
+  .walk-room :is([data-walker],[data-scenery="1"],[data-fish]) {transition:none}
+}
+@keyframes walk-step {50%{transform:translateY(-9px)}}
+@keyframes walk-hop {50%{transform:translateY(-36px)}}
+@keyframes walk-note {0%{opacity:0}18%{opacity:1}100%{opacity:0;transform:translateY(-87px)}}
+@keyframes walk-leap {40%{transform:translateY(-39px) scaleX(var(--dir)) rotate(-27deg)}78%{transform:translateY(3px) scaleX(var(--dir)) rotate(24deg)}}
+@keyframes walk-bop {24%{transform:translateY(10px) scale(1.08,.77)}63%{transform:translateY(-6px) scale(.95,1.12)}}
+@keyframes walk-fly {to{transform:scaleX(.63) rotate(-5deg)}}
+@keyframes walk-warm {to{transform:scale(1.08)}}
+@keyframes walk-gleam {0%{opacity:.2}44%{opacity:1}100%{transform:translate(24px,-29px);opacity:.34}}
+@keyframes walk-flower {0%{transform:scale(.45)}71%{transform:scale(1.17)}}
+@keyframes walk-ripple {0%{transform:scale(.5)}100%{transform:scale(1.19);opacity:0}}
+@keyframes walk-print {0%,48%{opacity:.75}100%{opacity:0}}
+
+.walk-room .companion-park [role="button"],
+.walk-room .companion-park [role="button"] * {pointer-events:all}
+.walk-room .companion-park [role="button"] .bunny-body * {pointer-events:visiblePainted}
+.walk-room .walk-landing {transform-box:fill-box; transform-origin:center;}
+@media (prefers-reduced-motion:no-preference) {
+  .walk-room .walk-landing {animation:walk-warm 2.1s ease-in-out alternate infinite}
+}
+
+.toy-board[data-toy="snow"]:not([data-phase="dress"]) .snow-rack {opacity:.46}
+@media (prefers-reduced-motion:no-preference) {
+  .bath-duck {animation:float-duck 2.35s ease-in-out infinite;transform-origin:0 30px}
+  .bath-wet {animation:drip-dance .94s ease-in-out infinite alternate}
+}
+@keyframes drip-dance {to{transform:translateY(9px)}}
+@keyframes float-duck {50%{transform:translateY(-6px) rotate(-8deg)}}
+
+@media (prefers-reduced-motion:no-preference) {
+  .bath-wave {animation:bath-wave 1.6s ease-out infinite}
+}
+@keyframes bath-wave {from{transform:scale(.83);opacity:0}30%{opacity:1}to{transform:scale(1.19);opacity:0}}

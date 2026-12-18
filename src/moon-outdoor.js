@@ -27,6 +27,7 @@ function cap(y, press = 0) {
   );
 }
 export const jump = {
+  backdrop: sky,
   name: "蘑菇蹦床",
   icon: group(-210, -91, cap(180), "scale(.42)"),
   goal: (s) => s.bloom,
@@ -57,7 +58,6 @@ export const jump = {
       up = s.lift || 0,
       bloom = s.bloom && (up >= 126 - s.height || s.landed);
     return (
-      sky +
       line("M547 0V" + s.height, "none", "#788667", 7) +
       flower(
         547 + s.press * 0.13,
@@ -105,6 +105,7 @@ export function segment(x, y, a, b, c, d) {
   return Math.hypot(x - a - dx * t, y - b - dy * t);
 }
 export const kite = {
+  backdrop: sky,
   name: "彩虹风筝",
   icon: group(0, -19, diamond(0, 0, -14), "scale(.56)"),
   goal: (s) => s.rainbow,
@@ -147,7 +148,6 @@ export const kite = {
   paint(s, r) {
     const { x, y, cx, cy, tilt, rainbow, trail } = s;
     return (
-      sky +
       oval(cx, cy - 13, 148, 97, "#fff9bb6e", "#fff4ad", 6) +
       cloud(cx, cy, 1.23) +
       line(
@@ -207,6 +207,7 @@ function bed(x, y, pillow, r, angle, nap) {
   );
 }
 export const swing = {
+  backdrop: sky,
   name: "摇摇吊床",
   icon: group(
     -138,
@@ -250,7 +251,6 @@ export const swing = {
   paint(s, r) {
     const a = (s.x - 500) / 10;
     return (
-      sky +
       [200, 800]
         .map((x) =>
           group(

@@ -23,6 +23,10 @@ with sync_playwright() as p:
   def open_room(id):
    page.locator(f'[data-act="pet-{id}"]').tap()
    page.locator(f'[data-companion="{id}"]').wait_for()
+  def original_rack(chapter):
+   # The ten new collections precede the original scarves in the shop.
+   page.locator('[data-atlas]').tap()
+   page.locator(f'[data-chapter="{chapter}"]').tap()
   open_room('walk')
   page.locator('[data-land="0"]').tap()
   page.wait_for_timeout(650)
@@ -41,6 +45,7 @@ with sync_playwright() as p:
   assert len([e for e in state()['events'] if e.get('part')=='outing' and e.get('action')=='look'])==2
   screenshot('outing')
   back();open_room('clothes')
+  original_rack(0)
   page.locator('[data-outfit="sky"]').tap()
   assert page.locator('[data-keep-outfit]').is_disabled()
   assert state()['balance']==3 and state()['pet'].get('outfit') is None
@@ -48,6 +53,7 @@ with sync_playwright() as p:
   back()
   page.evaluate("""async()=>{const db=await import('./src/store.js');const s=await db.openStore();const model=await import('./src/model.js');model.finish(s,{id:'fixture-first-clear',level:43});await db.write(s);}""")
   page.reload();page.locator('#welcome-start').tap();open_room('clothes')
+  original_rack(0)
   page.locator('[data-outfit="sky"]').tap()
   page.locator('[data-keep-outfit]').tap();page.wait_for_timeout(280)
   assert page.locator('[data-keep-outfit]').is_hidden() and not page.locator('[data-outfit="sky"]').count()
@@ -63,6 +69,10 @@ with sync_playwright() as p:
   screenshot('wardrobe')
   back()
   assert page.locator('.rabbit-button [data-pet-outfit]').count()==1
+  open_room('walk')
+  assert page.locator('[data-walker] [data-pet-outfit]').count()==1
+  assert state()['pet']['lastStop']==2
+  back()
   open_room('music')
   assert page.locator('.companion-rabbit [data-pet-outfit]').count()==1
   for i in range(3):page.locator(f'[data-note-pad="{i}"]').tap()
@@ -73,7 +83,7 @@ with sync_playwright() as p:
   back();page.wait_for_timeout(960)
   s=state();assert s['balance']==5 and not [e for e in s['events'] if e['type']=='attempt']
   open_room('clothes')
-  page.locator('[data-page="1"]').tap()
+  original_rack(1)
   page.locator('[data-outfit="peach"]').tap()
   page.evaluate("""()=>{const original=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(...a){IDBObjectStore.prototype.put=original;throw Error('synthetic wardrobe failure');};}""")
   page.locator('[data-keep-outfit]').tap()

@@ -48,6 +48,7 @@ const imprint = (x, y, k, alt) =>
       )
     : flower(x, y, k);
 export const stamp = {
+  backdrop: sky,
   name: "一对小印章",
   icon: group(-31, 52, seal(0, 0) + paw(79, -14, 0.8), "scale(.92)"),
   voice: "按住花印，松开，我也印一个！",
@@ -86,7 +87,6 @@ export const stamp = {
   paint(s, r) {
     const { x, y, alt, size, prints } = s;
     return (
-      sky +
       r(
         1000 - x,
         162 + 18 * (s.pat || 0),
@@ -233,6 +233,7 @@ const pot = (x, y) =>
 const drop = (x, y) =>
   group(x, y, line("M0 -17Q-23 11 0 13Q23 11 0 -17", "#498eda", "#3c78a6", 3));
 export const rain = {
+  backdrop: sky,
   name: "月亮花",
   icon:
     group(0, 20, pot(0, 0) + flower(0, -44), "scale(.48)") +
@@ -277,7 +278,6 @@ export const rain = {
     const { x, seed, growth, fall, color } = s;
     const y = 363 - 144 * growth;
     return (
-      sky +
       r(
         162,
         318,

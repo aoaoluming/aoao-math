@@ -1,5 +1,5 @@
 import { newStoryCards, outingCourse, outingLines } from "./outing-courses.js";
-import { companionLines } from "./companion-lines.js";
+import { companionLines, walkLines, bathLines, snowLines, skateLines } from "./companion-lines.js";
 
 const cards = [
   ["菜园萝卜保卫战", "看图合并 · 亲手投萝卜弹", "launch"],
@@ -242,6 +242,10 @@ export function allStoryMathLines() {
     ...new Set([
       ...Object.values(storyMathLines),
       ...Object.values(companionLines),
+      ...Object.values(walkLines),
+      ...Object.values(bathLines),
+      ...Object.values(snowLines),
+      ...Object.values(skateLines),
       ...Object.values(storyMathStories).map((s) => s.ending),
       ...Object.keys(storyMathStories).flatMap((level) =>
         storyMathVariants(+level).flatMap((pair) =>

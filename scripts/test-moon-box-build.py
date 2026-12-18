@@ -24,7 +24,12 @@ with sync_playwright() as pw:
    }""")
    p.reload();tap('#welcome-start')
   act('pet-toys')
-  assert p.locator('.toy-shelf button').count()==9
+  names=p.locator('.toy-shelf button').evaluate_all("es=>es.map(b=>b.dataset.toyAction)")
+  assert len(names)==12 and set(names)==set('skate jump kite swing bath fog light boat snow stamp clay rain'.split())
+  for name in ['skate','bath','snow']:
+   tap(f'[data-toy-action="{name}"]')
+   assert p.locator(f'.toy-board[data-toy="{name}"] .toy-hand').count()==1
+   tap('[data-toy-action="shelf"]')
   tap('[data-toy-action="jump"]')
   x,y,k=p.locator('.toy-board').evaluate("e=>{let t=e.getScreenCTM();return[t.e+500*t.a,t.f+312*t.a,t.a]}")
   for typ,dy in [('Start',0),('Move',88),('End',0)]:
@@ -49,7 +54,7 @@ with sync_playwright() as pw:
     assert len([e for e in data['events'] if e['type']=='attempt'])==int(not artifact)
    else:assert 'displayLevel' in body
   assert not errors,errors
-  results.append(dict(artifact=artifact or 'source',catalog=levels,allNine=True,touchJump=True,parentJsonCsv=True,errors=errors))
+  results.append(dict(artifact=artifact or 'source',catalog=levels,toys=names,touchJump=True,parentJsonCsv=True,errors=errors))
   ctx.close();print('PASS',artifact or 'source',flush=True)
  b.close()
 (out/'build.json').write_text(json.dumps(results,indent=2),'utf8')

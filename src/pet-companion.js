@@ -1,5 +1,6 @@
 import { fittingRoom, runway, fittingCue } from "./fitting-room.js";
 import { boxEntry, mountBox } from "./moon-box.js";
+import { walkView, mountWalk } from "./moon-walk.js";
 import { hangerIcon, basketIcon, bowlIcon } from "./wardrobe-ui-art.js";
 import { wandArt } from "./bubble-wand-art.js";
 import { BUBBLE_LINE } from "./pet-bubbles.js";
@@ -15,7 +16,7 @@ import {
 } from "./wardrobe-model.js";
 export { reserveForPet, hasOutfit, keepOutfit } from "./wardrobe-model.js";
 import { rabbit } from "./art.js";
-import { companionLines } from "./companion-lines.js";
+import { companionLines, walkLines } from "./companion-lines.js";
 import { actionArt, carrotArt } from "./interaction-art.js";
 import { rollDay } from "./model.js";
 import { bindTap } from "./direct-drag.js";
@@ -55,7 +56,7 @@ const modes = {
   walk: {
     title: "陪月团团去散步",
     icon: "👣",
-    words: companionLines.walk,
+    words: walkLines.walk,
   },
   clothes: {
     title: "月团团的衣柜",
@@ -69,25 +70,6 @@ const modes = {
     words: companionLines.music,
   },
 };
-const stops = [
-  { x: 25, y: 66, name: "给月团团看花" },
-  { x: 50, y: 43, name: "和月团团看蝴蝶" },
-  { x: 79, y: 61, name: "和月团团看湖" },
-];
-const scenery = [
-  '<path d="M50 74V43m0 18q-19-16-29-5m29 4q18-16 27-5" stroke="#598366" stroke-width="5" fill="none"/><g fill="#eaa4b2"><circle cx="50" cy="26" r="13"/><circle cx="34" cy="40" r="13"/><circle cx="66" cy="40" r="13"/><circle cx="50" cy="52" r="13"/></g><circle cx="50" cy="40" r="10" fill="#f8d179"/>',
-  '<path d="M50 40Q18 6 14 31Q9 56 50 49Q84 12 88 34Q95 58 50 49" fill="#d1a8dc" stroke="#9277a1" stroke-width="4"/><ellipse cx="50" cy="47" rx="6" ry="21" fill="#8f6c7e"/><circle cx="21" cy="18" r="4" fill="#ffd67a"/><circle cx="82" cy="17" r="4" fill="#ffd67a"/>',
-  '<ellipse cx="50" cy="50" rx="43" ry="23" fill="#9bc9d2" stroke="#759eab" stroke-width="4"/><path d="M21 54q11-6 22 0t22 0t18 0m-60 8q9-5 18 0" stroke="#e8f4df" stroke-width="4" fill="none"/><path d="M52 39q15-16 27-8l-13 13z" fill="#8ea86c"/>',
-];
-const attractionArt = (i) =>
-  `<svg viewBox="0 0 100 90" aria-hidden="true">${scenery[i]}</svg>`;
-const footprints =
-  '<svg viewBox="0 0 74 64" aria-hidden="true"><ellipse cx="23" cy="41" rx="11" ry="15" transform="rotate(-20 23 41)" fill="#99755f"/><ellipse cx="51" cy="28" rx="11" ry="15" transform="rotate(18 51 28)" fill="#99755f"/><circle cx="16" cy="23" r="4" fill="#99755f"/><circle cx="25" cy="21" r="4" fill="#99755f"/><circle cx="48" cy="10" r="4" fill="#99755f"/><circle cx="57" cy="12" r="4" fill="#99755f"/></svg>';
-const attractionButton = (p, i) => {
-  const y = [29, 18, 83][i];
-  return `<button class="companion-scenery" style="--land-x:${p.x + (i === 2 ? -4 : 4)}%;--land-y:${y}%" data-scenery="${i}" aria-label="${p.name}，再玩一次">${attractionArt(i)}</button>`;
-};
-
 const activeOutfit = (state) =>
   hasOutfit(state, state.pet.outfit) ? state.pet.outfit : "bare";
 export function dressRabbit(svg, pet) {
@@ -151,7 +133,7 @@ const categoryIcon = {
 };
 const entryArt = {
   clothes: itemIcon("berry"),
-  walk: '<svg viewBox="0 0 48 48"><path d="M5 39Q30 34 22 25Q14 17 29 12" fill="none" stroke="#dea271" stroke-width="6" stroke-linecap="round"/><path d="M33 37V17" stroke="#906053" stroke-width="4"/><path d="M33 4L20 21H25L17 29H46L40 21H45Z" fill="#74bea1" stroke="#47796a" stroke-width="2"/></svg>',
+  walk: '<svg viewBox="0 0 48 48"><path d="M3 42Q35 36 21 28T24 8" fill="none" stroke="#ce8956" stroke-width="5" stroke-linecap="round"/><path d="M12 23C-6 24 1 3 11 13C12-2 28 4 15 20C25 26 14 34 12 23Z" fill="#b689dc" stroke="#7d5091" stroke-width="2"/><circle cx="8" cy="18" r="3" fill="#ffefd7"/><path d="M28 26H40V43Q33 48 28 41Z" fill="#ffefc9" stroke="#986175" stroke-width="2"/><path d="M20 32C19 10 46 9 47 32Q42 35 35 32Q29 35 20 32Z" fill="#f57876" stroke="#9a5c65" stroke-width="2"/><g fill="#ffefd1"><circle cx="33" cy="21" r="3"/><circle cx="27" cy="27" r="2.5"/><circle cx="40" cy="26" r="2.5"/></g></svg>',
   bubbles:
     '<svg viewBox="0 0 48 48"><g stroke="#7573ab" stroke-width="2.5"><circle cx="18" cy="29" r="14" fill="#ade2fa"/><circle cx="34" cy="13" r="9" fill="#edbdde"/></g><path d="M10 27Q11 22 16 21M30 12L33 9" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>',
   music:
@@ -165,15 +147,14 @@ export const companionEntries = () =>
     )
     .join("")}${boxEntry}</div>`;
 export function companionView(mode, state) {
+  if (mode === "walk") return walkView();
   if (mode === "toys") return '<section class="moon-box"></section>';
   const m = modes[mode],
     equipped = activeOutfit(state);
   const rabbitAt = (tag) =>
     `<div class="companion-rabbit" ${tag}>${rabbit()}</div>`;
   const body =
-    mode === "walk"
-      ? `<div class="companion-park"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M12 77Q35 30 50 43T82 61" fill="none" stroke="#f7e3aa" stroke-width="13"/></svg>${stops.map((p, i) => `<button class="companion-stop" style="--land-x:${p.x}%;--land-y:${p.y}%" data-land="${i}" aria-label="${p.name}">${footprints}</button>`).join("")}${stops.map(attractionButton).join("")}${rabbitAt('data-walker role="img" aria-label="可拖动的月团团"')}</div>`
-      : mode === "clothes"
+    mode === "clothes"
         ? `<div class="companion-dress"><div class="dressing-mirror">${fittingRoom}<button data-pose aria-label="和月团团摆姿势">${runway}${rabbitAt("data-dress-rabbit")}</button><div class="wear-slots" aria-label="身上搭配"></div><div class="mirror-caption" data-preview-label></div></div><div class="wardrobe-browser"><nav class="wardrobe-tabs">${Object.keys(
             categories,
           )
@@ -191,6 +172,7 @@ export function companionView(mode, state) {
 }
 
 export function mountCompanion(root, mode, state, options) {
+  if (mode === "walk") return mountWalk(root, state, options, dressRabbit);
   if (mode === "toys") return mountBox(root, state, options, dressRabbit);
   const { save, savePurchase, log } = options;
   const board = root.querySelector(".companion-shell");
@@ -556,111 +538,6 @@ export function mountCompanion(root, mode, state, options) {
     mode === "bubbles"
       ? mountBubbles(board, state, { transaction, log })
       : () => {};
-  let held;
-  if (mode === "walk") {
-    const park = board.querySelector(".companion-park");
-    const place = (p) => {
-      bunny.style.left = p.x - (held ? 0 : 6) + "%";
-      bunny.style.top = p.y - (held ? 0 : 4) + "%";
-    };
-    const start = { x: 12, y: 77 };
-    let here =
-      (Number.isInteger(state.pet.lastStop) && stops[state.pet.lastStop]) ||
-      start;
-    place(here);
-    function focusScenery(i) {
-      park
-        .querySelectorAll("[data-scenery]")
-        .forEach((el) =>
-          el.classList.toggle("current", Number(el.dataset.scenery) === i),
-        );
-    }
-    focusScenery(state.pet.lastStop);
-    function visit(i) {
-      const p = stops[i];
-      if (!p || dead) return;
-      here = p;
-      place(p);
-      state.pet.lastStop = i;
-      focusScenery(i);
-      const target = park.querySelector(`[data-land="${i}"]`);
-      target.classList.remove("visited");
-      void target.getBoundingClientRect();
-      target.classList.add("visited");
-      animateScenery(i);
-      bounce(i === 1 ? "ear-react" : "face-react");
-      sound.effect(i === 2 ? "water" : "bunny-face");
-      log("pet_interact", { part: "outing", action: "visit", stop: i });
-      update();
-    }
-    function animateScenery(i) {
-      const object = park.querySelector(`[data-scenery="${i}"]`);
-      object.classList.remove("scenery-playing");
-      void object.getBoundingClientRect();
-      object.classList.add("scenery-playing");
-    }
-    park.querySelectorAll("[data-scenery]").forEach((b) =>
-      bindTap(b, () => {
-        sound.unlock();
-        const i = Number(b.dataset.scenery);
-        if (stops[state.pet.lastStop] !== stops[i]) {
-          visit(i);
-          return;
-        }
-        animateScenery(i);
-        bounce(i === 1 ? "ear-react" : "face-react");
-        sound.effect(i === 2 ? "water" : "pop");
-        log("pet_interact", { part: "outing", action: "look", stop: i });
-        update();
-      }),
-    );
-    park.querySelectorAll("[data-land]").forEach((b) =>
-      bindTap(b, () => {
-        sound.unlock();
-        visit(Number(b.dataset.land));
-      }),
-    );
-    const point = (e) => {
-      const r = park.getBoundingClientRect();
-      return {
-        x: (100 * (e.clientX - r.x)) / r.width,
-        y: (100 * (e.clientY - r.y)) / r.height,
-      };
-    };
-    bunny.onpointerdown = (e) => {
-      if (held || e.button !== 0 || !e.isPrimary) return;
-      e.preventDefault();
-      sound.unlock();
-      held = { id: e.pointerId, start: here };
-      bunny.setPointerCapture(e.pointerId);
-      bunny.classList.add("dragging");
-    };
-    bunny.onpointermove = (e) => {
-      if (e.pointerId === held?.id) {
-        const p = point(e);
-        place({
-          x: Math.min(92, Math.max(8, p.x)),
-          y: Math.min(85, Math.max(20, p.y)),
-        });
-      }
-    };
-    bunny.onpointerup = (e) => {
-      if (e.pointerId !== held?.id) return;
-      const p = point(e),
-        i = stops.findIndex((k) => Math.hypot(k.x - p.x, k.y - p.y) < 14);
-      bunny.classList.remove("dragging");
-      held = null;
-      if (i >= 0) visit(i);
-      else place(here);
-    };
-    bunny.onpointercancel = bunny.onlostpointercapture = (e) => {
-      if (e.pointerId !== held?.id) return;
-      held = null;
-      place(here);
-      void bunny.getBoundingClientRect();
-      bunny.classList.remove("dragging");
-    };
-  }
   function stopNotes() {
     clearTimeout(timer);
     beatTimers.forEach(clearTimeout);
@@ -715,7 +592,6 @@ export function mountCompanion(root, mode, state, options) {
       stopNotes();
       phrase = [];
       board.classList.remove("rabbit-turn");
-      if (held) bunny.onpointercancel({ pointerId: held.id });
     }
   };
   document.addEventListener("visibilitychange", visibility);
