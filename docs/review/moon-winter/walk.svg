@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 810">
+  <defs>
+    <g id="tiny" fill="#fff6de" stroke="#845877" stroke-width="3">
+      <ellipse cy="-21" rx="23" ry="23"/><ellipse cx="-14" cy="-69" rx="8" ry="25" transform="rotate(-8 -14 -69)"/><ellipse cx="13" cy="-69" rx="8" ry="25" transform="rotate(8 13 -69)"/><ellipse cy="-41" rx="30" ry="23"/><path d="M-12-46v5m24-5v5m-16 6q4 5 8 0" fill="none"/>
+      <ellipse cx="-13" rx="12" ry="5"/><ellipse cx="15" rx="12" ry="5"/>
+    </g>
+    <g id="blossom" stroke="#af586c" stroke-width="2">
+      <path d="M0 20C-38 26-25-13-13-12C-20-38 21-39 17-13C42-6 28 21 15 21Q8 34 0 20Z" fill="#fa8699"/><circle r="12" fill="#ffde86"/>
+    </g>
+    <g id="fly" fill="#c895f6" stroke="#704884" stroke-width="3">
+      <path d="M0 2C-39-62-59-5-25 2Q-46 31-6 19L0 6L7 19Q46 31 25 2C61-21 31-54 0 2Z"/><ellipse cy="4" rx="5" ry="14" fill="#66425e"/><path d="M0-9l-9-9M0-9l8-9"/>
+    </g>
+    <g id="fish" fill="#f68a47" stroke="#a15944" stroke-width="2"><path d="M-15-3L-29-14V12L-15 4"/><ellipse rx="20" ry="11"/><circle cx="11" cy="-2" r="3" fill="#442349"/></g>
+    <g id="touch"><circle r="23" fill="#fff8be" fill-opacity=".6" stroke="white" stroke-width="4"/><path d="M-4 16V0Q2-11 7 0V13L26 16L27 39H-2L-12 20Z" fill="#ffd49d" stroke="#ae6152" stroke-width="2"/></g>
+    <g id="field">
+      <rect width="587" height="336" fill="#99d8dd" rx="18"/><path d="M0 124Q149 11 310 96Q452 38 587 98V336H0Z" fill="#99c780"/>
+      <path d="M16 278Q252 114 451 208" fill="none" stroke="#f8d095" stroke-width="63" stroke-linecap="round"/>
+      <ellipse cx="485" cy="267" rx="96" ry="58" fill="#5bbfd4"/><ellipse cx="530" cy="254" rx="30" ry="14" fill="#4b937d"/>
+      <g fill="#87a752" stroke="#518555" stroke-width="3"><path d="M63 176V109M115 172V86M162 183V107"/><ellipse cx="63" cy="110" rx="14" ry="18"/><ellipse cx="115" cy="89" rx="14" ry="18"/><ellipse cx="162" cy="113" rx="14" ry="18"/></g>
+      <g fill="#ffefba" stroke="#955369" stroke-width="2"><path d="M241 262v42h19v-42M301 272v42h19v-42M358 255v42h19v-42"/></g>
+      <path d="M218 268q30-71 65 0Z" fill="#f77672"/><path d="M278 278q30-71 65 0Z" fill="#ffd568"/><path d="M335 261q30-71 65 0Z" fill="#7d7fd5"/>
+      <path d="M159 239l-4-10m16 3l-4-10M290 194l-4-10m16 3l-4-10M445 202l-4-10m16 3l-4-10" stroke="#9a6644" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="529" cy="48" r="30" fill="#ffe688"/>
+    </g>
+    <g id="flowers"><use href="#blossom" x="63" y="110"/><use href="#blossom" x="115" y="89"/><use href="#blossom" x="162" y="113"/></g>
+  </defs>
+  <rect width="1220" height="810" fill="#22395b"/>
+  <g transform="translate(14 12)">
+    <use href="#field"/><use href="#tiny" x="72" y="279"/><use href="#fly" x="318" y="103"/><use href="#fish" x="462" y="282"/>
+    <path d="M72 260Q111 274 152 216L165 156" stroke="white" stroke-width="5" stroke-dasharray="7 9" fill="none"/><use href="#touch" x="138" y="207"/>
+  </g>
+  <g transform="translate(618 12)">
+    <use href="#field"/><use href="#flowers"/><use href="#tiny" x="193" y="202"/><use href="#fly" x="318" y="103"/><use href="#fish" x="462" y="282"/>
+    <path d="M62 110Q98 67 166 107" stroke="white" stroke-width="5" stroke-dasharray="7 9" fill="none"/><use href="#touch" x="150" y="126"/>
+    <use href="#blossom" transform="translate(166 181) scale(.45)"/>
+  </g>
+  <g transform="translate(14 411)">
+    <use href="#field"/><use href="#flowers"/><use href="#tiny" x="310" y="266"/><path d="M310 116T187 128L287 167" stroke="#fffac9" stroke-width="5" stroke-dasharray="6 8" fill="none"/><use href="#fly" transform="translate(280 166) rotate(-19) scale(.72)"/><use href="#fish" x="459" y="287"/>
+    <use href="#touch" x="321" y="247"/><text x="224" y="189" fill="#6c4787" font-size="54">♪</text>
+  </g>
+  <g transform="translate(618 411)">
+    <use href="#field"/><use href="#flowers"/><path d="M0 0H587V336H0Z" fill="#282b68" opacity=".64"/><path d="M500 45A28 28 0 1 0 546 26Q545 70 500 45" fill="#ffeda9"/>
+    <use href="#tiny" x="384" y="207"/><use href="#fly" transform="translate(354 107) scale(.62)"/><use href="#fish" x="456" y="266"/><use href="#fish" x="411" y="287"/><use href="#fish" x="481" y="303"/>
+    <ellipse cx="509" cy="264" rx="43" ry="21" fill="none" stroke="#daf8ff" stroke-width="4"/><use href="#touch" x="509" y="264"/>
+  </g>
+  <g text-anchor="middle" font-size="22" fill="#fff6da" font-family="sans-serif">
+    <text x="307" y="385">点地、点脚印或拖小兔，随时停下</text>
+    <text x="912" y="385">轻拂花苞开花，带一朵在身边</text>
+    <text x="307" y="786">引蝴蝶到耳边，踩过蘑菇唱不同的音</text>
+    <text x="912" y="786">摸水带鱼游，点太阳会入夜</text>
+  </g>
+</svg>

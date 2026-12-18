@@ -1,0 +1,796 @@
+{
+  "date": "2026-12-18",
+  "scope": "Synthetic profiles only. No physical iPad or child playtest.",
+  "code": [
+    "afe757e",
+    "d81c431",
+    "4f4c348"
+  ],
+  "node": {
+    "passed": 160,
+    "failed": 0
+  },
+  "firstThree": {
+    "levels": {
+      "1": {
+        "reward": 3,
+        "homeAfterReward": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "attempts": 3,
+        "correct": 2
+      },
+      "2": {
+        "reward": 5,
+        "homeAfterReward": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "attempts": 3,
+        "correct": 3
+      },
+      "3": {
+        "reward": 8,
+        "homeAfterReward": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "attempts": 2,
+        "correct": 2
+      }
+    },
+    "balance": 19,
+    "errors": [],
+    "input": "Chromium touch",
+    "seeded_stages": false
+  },
+  "display35": {
+    "inserted35AndOldIDsIntact": true,
+    "slideOutAndCancelNoAttempt": true,
+    "wrongStealsOneLocalCarrot": true,
+    "sameQuestionAndLivesAfterRefresh": true,
+    "earnedBombSurvivesRefreshAndCancel": true,
+    "sixHitsSingleReward": true,
+    "fourWrongFailNoRewardNoRealInventoryLoss": true,
+    "retryStartsFreshRun": true,
+    "errors": []
+  },
+  "ordering": {
+    "pages": 20,
+    "unique": 101,
+    "mixedFirst": [
+      4,
+      6,
+      9,
+      10,
+      11,
+      15,
+      17,
+      18
+    ],
+    "mixedLastGroup": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      8,
+      12,
+      13,
+      14,
+      16,
+      20,
+      35,
+      36,
+      63,
+      72,
+      99
+    ],
+    "finalSix": [
+      24,
+      32,
+      35,
+      52,
+      95,
+      101,
+      1,
+      2
+    ],
+    "resume": 26,
+    "allPaidInOrder": true,
+    "rechecked": [
+      [
+        "source",
+        "chromium"
+      ],
+      [
+        "source",
+        "webkit"
+      ],
+      [
+        "dist",
+        "chromium"
+      ],
+      [
+        "dist",
+        "webkit"
+      ],
+      [
+        "release",
+        "chromium"
+      ],
+      [
+        "release",
+        "webkit"
+      ]
+    ]
+  },
+  "builds": [
+    {
+      "artifact": "source",
+      "catalog": 101,
+      "toys": [
+        "skate",
+        "jump",
+        "kite",
+        "swing",
+        "bath",
+        "fog",
+        "light",
+        "boat",
+        "snow",
+        "stamp",
+        "clay",
+        "rain"
+      ],
+      "touchJump": true,
+      "parentJsonCsv": true,
+      "errors": []
+    },
+    {
+      "artifact": "dist/",
+      "catalog": 101,
+      "toys": [
+        "skate",
+        "jump",
+        "kite",
+        "swing",
+        "bath",
+        "fog",
+        "light",
+        "boat",
+        "snow",
+        "stamp",
+        "clay",
+        "rain"
+      ],
+      "touchJump": true,
+      "parentJsonCsv": true,
+      "errors": []
+    },
+    {
+      "artifact": "release/",
+      "catalog": 101,
+      "toys": [
+        "skate",
+        "jump",
+        "kite",
+        "swing",
+        "bath",
+        "fog",
+        "light",
+        "boat",
+        "snow",
+        "stamp",
+        "clay",
+        "rain"
+      ],
+      "touchJump": true,
+      "parentJsonCsv": true,
+      "errors": []
+    }
+  ],
+  "touch": {
+    "source": [
+      {
+        "width": 1024,
+        "height": 650,
+        "engine": "chromium",
+        "errors": [],
+        "standalone": false,
+        "dressed": false,
+        "tile": [
+          59.59375,
+          96,
+          212.703125,
+          150
+        ],
+        "interactions": 26,
+        "audioRequested": 13,
+        "audioPlaying": 13,
+        "mediaErrorCodes": [],
+        "mute": true,
+        "saveFailureLock": true,
+        "restoredNight": true,
+        "untouchedRun": true,
+        "untouchedEconomy": true,
+        "touch": "CDP"
+      },
+      {
+        "width": 1024,
+        "height": 650,
+        "engine": "webkit",
+        "errors": [],
+        "standalone": false,
+        "dressed": false,
+        "tile": [
+          59.59375,
+          96,
+          212.703125,
+          150
+        ],
+        "interactions": 34,
+        "audioRequested": 13,
+        "audioPlaying": 13,
+        "mediaErrorCodes": [],
+        "mute": true,
+        "saveFailureLock": true,
+        "restoredNight": true,
+        "untouchedRun": true,
+        "untouchedEconomy": true,
+        "touch": "WebKit tap"
+      }
+    ],
+    "dist": [
+      {
+        "width": 1366,
+        "height": 1024,
+        "engine": "chromium",
+        "errors": [],
+        "standalone": false,
+        "dressed": false,
+        "tile": [
+          79.484375,
+          96,
+          288.25,
+          274.65625
+        ],
+        "interactions": 26,
+        "audioRequested": 13,
+        "audioPlaying": 13,
+        "mediaErrorCodes": [],
+        "mute": true,
+        "saveFailureLock": true,
+        "restoredNight": true,
+        "untouchedRun": true,
+        "untouchedEconomy": true,
+        "touch": "CDP"
+      },
+      {
+        "width": 1366,
+        "height": 1024,
+        "engine": "webkit",
+        "errors": [],
+        "standalone": false,
+        "dressed": false,
+        "tile": [
+          79.484375,
+          96,
+          288.25,
+          274.65625
+        ],
+        "interactions": 34,
+        "audioRequested": 13,
+        "audioPlaying": 13,
+        "mediaErrorCodes": [],
+        "mute": true,
+        "saveFailureLock": true,
+        "restoredNight": true,
+        "untouchedRun": true,
+        "untouchedEconomy": true,
+        "touch": "WebKit tap"
+      }
+    ],
+    "release": [
+      {
+        "width": 1180,
+        "height": 820,
+        "engine": "chromium",
+        "errors": [],
+        "standalone": true,
+        "dressed": false,
+        "tile": [
+          68.65625,
+          96,
+          247.171875,
+          206.65625
+        ],
+        "interactions": 26,
+        "audioRequested": 13,
+        "audioPlaying": 13,
+        "mediaErrorCodes": [],
+        "additionalRequests": 0,
+        "mute": true,
+        "saveFailureLock": true,
+        "restoredNight": true,
+        "untouchedRun": true,
+        "untouchedEconomy": true,
+        "touch": "CDP"
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "engine": "webkit",
+        "errors": [],
+        "standalone": true,
+        "dressed": false,
+        "tile": [
+          68.65625,
+          96,
+          247.171875,
+          206.65625
+        ],
+        "interactions": 34,
+        "audioRequested": 13,
+        "audioPlaying": 0,
+        "mediaErrorCodes": [
+          4
+        ],
+        "mediaLimitation": "embedded MP3 unsupported, touch only",
+        "additionalRequests": 0,
+        "mute": true,
+        "saveFailureLock": true,
+        "restoredNight": true,
+        "untouchedRun": true,
+        "untouchedEconomy": true,
+        "touch": "WebKit tap"
+      }
+    ]
+  },
+  "dressed": {
+    "width": 1180,
+    "height": 820,
+    "engine": "chromium",
+    "errors": [],
+    "standalone": false,
+    "dressed": true,
+    "tile": [
+      68.65625,
+      96,
+      247.171875,
+      206.65625
+    ],
+    "interactions": 26,
+    "audioRequested": 13,
+    "audioPlaying": 13,
+    "mediaErrorCodes": [],
+    "mute": true,
+    "saveFailureLock": true,
+    "restoredNight": true,
+    "untouchedRun": true,
+    "untouchedEconomy": true,
+    "touch": "CDP"
+  },
+  "layout": [
+    {
+      "engine": "chromium",
+      "viewport": [
+        1024,
+        650
+      ],
+      "toys": 12,
+      "minHeader": 60,
+      "tile": [
+        212.703125,
+        150
+      ]
+    },
+    {
+      "engine": "chromium",
+      "viewport": [
+        1024,
+        768
+      ],
+      "toys": 12,
+      "minHeader": 60,
+      "tile": [
+        212.703125,
+        189.328125
+      ]
+    },
+    {
+      "engine": "chromium",
+      "viewport": [
+        1180,
+        820
+      ],
+      "toys": 12,
+      "minHeader": 60,
+      "tile": [
+        247.171875,
+        206.65625
+      ]
+    },
+    {
+      "engine": "chromium",
+      "viewport": [
+        1366,
+        1024
+      ],
+      "toys": 12,
+      "minHeader": 60,
+      "tile": [
+        288.25,
+        274.65625
+      ]
+    },
+    {
+      "engine": "webkit",
+      "viewport": [
+        1024,
+        650
+      ],
+      "toys": 12,
+      "minHeader": 60,
+      "tile": [
+        212.703125,
+        150
+      ]
+    },
+    {
+      "engine": "webkit",
+      "viewport": [
+        1024,
+        768
+      ],
+      "toys": 12,
+      "minHeader": 60,
+      "tile": [
+        212.703125,
+        189.328125
+      ]
+    },
+    {
+      "engine": "webkit",
+      "viewport": [
+        1180,
+        820
+      ],
+      "toys": 12,
+      "minHeader": 60,
+      "tile": [
+        247.171875,
+        206.65625
+      ]
+    },
+    {
+      "engine": "webkit",
+      "viewport": [
+        1366,
+        1024
+      ],
+      "toys": 12,
+      "minHeader": 60,
+      "tile": [
+        288.25,
+        274.65625
+      ]
+    }
+  ],
+  "existingToys": {
+    "replay": [
+      {
+        "toy": "jump",
+        "result": "flower",
+        "reset": true,
+        "retainedEvents": 1
+      },
+      {
+        "toy": "kite",
+        "result": "rainbow",
+        "reset": true,
+        "retainedEvents": 1
+      },
+      {
+        "toy": "swing",
+        "result": "sleep",
+        "reset": true,
+        "retainedEvents": 1
+      },
+      {
+        "toy": "fog",
+        "result": "bird",
+        "reset": true,
+        "retainedEvents": 1
+      },
+      {
+        "toy": "light",
+        "result": "butterfly",
+        "reset": true,
+        "retainedEvents": 1
+      },
+      {
+        "toy": "boat",
+        "result": "shore",
+        "reset": true,
+        "retainedEvents": 1
+      },
+      {
+        "toy": "stamp",
+        "result": "pair",
+        "reset": true,
+        "retainedEvents": 1
+      },
+      {
+        "toy": "clay",
+        "result": "shape",
+        "reset": true,
+        "retainedEvents": 1
+      },
+      {
+        "toy": "rain",
+        "result": "flower",
+        "reset": true,
+        "retainedEvents": 1
+      }
+    ],
+    "safety": {
+      "synthetic": true,
+      "paidDinnerAndBirthdayPreserved": true,
+      "reloadResetsToy": true,
+      "failedWrites": 1,
+      "emergencyDownload": true
+    },
+    "nine-final": {
+      "toys": [
+        "jump",
+        "kite",
+        "swing",
+        "fog",
+        "light",
+        "boat",
+        "stamp",
+        "clay",
+        "rain"
+      ],
+      "errors": []
+    },
+    "nine-wide": {
+      "toys": [
+        "jump",
+        "kite",
+        "swing",
+        "fog",
+        "light",
+        "boat",
+        "stamp",
+        "clay",
+        "rain"
+      ],
+      "errors": []
+    }
+  },
+  "pet": [
+    {
+      "width": 1024,
+      "height": 650,
+      "tipReserve": true,
+      "touchWalkAndCancel": true,
+      "revisitScenery": true,
+      "oneClothesDebit": true,
+      "writeFailurePreservesWardrobe": true,
+      "musicInterrupt": true,
+      "errors": []
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "tipReserve": true,
+      "touchWalkAndCancel": true,
+      "revisitScenery": true,
+      "oneClothesDebit": true,
+      "writeFailurePreservesWardrobe": true,
+      "musicInterrupt": true,
+      "errors": []
+    }
+  ],
+  "comfort": [
+    {
+      "viewport": [
+        1180,
+        820
+      ],
+      "hide_reveal": true,
+      "two_pointer_cancel": true,
+      "stroke_vs_tap": true,
+      "old_wind_and_ear": true,
+      "feeding_delta": -1,
+      "errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "hide_reveal": true,
+      "two_pointer_cancel": true,
+      "stroke_vs_tap": true,
+      "old_wind_and_ear": true,
+      "feeding_delta": -1,
+      "errors": []
+    }
+  ],
+  "ball": [
+    {
+      "width": 1180,
+      "height": 820,
+      "ball_interceptions": 1,
+      "wind_cancel": true,
+      "free_pet_and_balance_preserved": true,
+      "ordinary_feeding_delta": -1,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 650,
+      "ball_interceptions": 1,
+      "wind_cancel": true,
+      "free_pet_and_balance_preserved": true,
+      "ordinary_feeding_delta": -1,
+      "errors": []
+    }
+  ],
+  "audio": {
+    "mappingCount": 1012,
+    "newClips": 20,
+    "effects": [
+      "carrot-launch",
+      "carrot-boom",
+      "carrot-thud",
+      "pickup",
+      "place",
+      "return",
+      "slide",
+      "rub",
+      "cut",
+      "press",
+      "rope",
+      "roll",
+      "unload",
+      "duck",
+      "bunny-ear",
+      "bunny-face",
+      "bunny-belly",
+      "bunny-munch",
+      "bunny-content"
+    ],
+    "arbitration": {
+      "burst": 1,
+      "silent": true,
+      "ducked": true,
+      "restored": true
+    },
+    "windowsWebKit": {
+      "audioSupported": false,
+      "limitation": "This Windows WebKit runtime exposes neither AudioContext nor OfflineAudioContext; audio correctness NOT verified",
+      "petTouchWithoutAudio": "passed",
+      "errors": []
+    },
+    "embeddedMP3Probe": [
+      [
+        "data",
+        "NotSupportedError: The operation is not supported.",
+        0,
+        4,
+        ""
+      ],
+      [
+        "data",
+        "error",
+        0,
+        4,
+        ""
+      ],
+      [
+        "blob",
+        "NotSupportedError: The operation is not supported.",
+        0,
+        4,
+        ""
+      ],
+      [
+        "blob",
+        "error",
+        0,
+        4,
+        ""
+      ],
+      [
+        "file",
+        "loadedmetadata",
+        0,
+        null,
+        null
+      ],
+      [
+        "file",
+        "canplay",
+        0,
+        null,
+        null
+      ],
+      [
+        "file",
+        "playing",
+        0,
+        null,
+        null
+      ],
+      [
+        "file",
+        "resolved",
+        0,
+        null,
+        null
+      ],
+      [
+        "file",
+        "timeupdate",
+        0.2575625,
+        null,
+        null
+      ]
+    ]
+  },
+  "startupSecondsOnWindowsWebKit": {
+    "base": {
+      "welcome": 0.226,
+      "garden": 0.78,
+      "embeddedClips": 0
+    },
+    "split": {
+      "welcome": 1.15,
+      "garden": 2.161,
+      "embeddedClips": 1012
+    },
+    "release": {
+      "welcome": 0.975,
+      "garden": 1.479,
+      "embeddedClips": 1012
+    },
+    "file": {
+      "welcome": 6.629,
+      "garden": 7.526,
+      "embeddedClips": 1012
+    }
+  },
+  "localBuilds": {
+    "index.html": {
+      "bytes": 54803025,
+      "sha256": "c54f1b08ecca80cab3e6561d71a84696ccbe92a884b51401c033a42a7c35be39"
+    },
+    "aoao-math-static-20261218.zip": {
+      "bytes": 35812072,
+      "sha256": "4a3e0eaed694a676da05b022915153307706fdee95b353b80188a7742ce0a321"
+    }
+  }
+}
