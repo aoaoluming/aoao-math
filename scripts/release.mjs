@@ -54,7 +54,7 @@ fs.writeFileSync(
 fs.copyFileSync("docs/economy.md", "release/ECONOMY.md");
 fs.writeFileSync(
   "release/README.md",
-  `# 月团团 · 数学小冒险\n\n可直接部署的家庭自用 iPad 横屏数学游戏。\n\n- index.html：完整游戏，包含程序、平涂矢量角色和本地普通话音频，无外部资源依赖。\n- ECONOMY.md：胡萝卜产出与消耗的数值方案。\n\n## 部署\n\n运行 \`docker compose up -d --build\`，访问 NAS 的8088端口，也可将 index.html 放到现有静态网页服务。建议固定 HTTPS 入口。\n\n## 玩法\n\n${levels.length}个情境数学关卡，含实物拼装、手控驾驶与触摸料理。首页先列从未拿过胡萝卜的关卡，再列已领过的，两组各按关号从小到大排。散步和十二件玩具都可以免费玩。月团团每天吃2根。复玩沿用每关次数限制与跨关每天8根总预算；朋友晚饭6根、生日会12根。衣服、首饰、鞋共${Object.keys(wardrobeItems).length}款。图册可跳转主题，默认只看没买的，点“我”换穿收藏。免费试穿、单件购买、永久收藏；花式泡泡棒2根。购买预留当天口粮，具体数值见ECONOMY.md。\n\n家长入口输入“家长”，可查看答题记录，导出JSON、CSV和完整备份。数据只在当前浏览器，换浏览器、地址或清空网站数据不会自动同步，请定期备份。\n\n浏览器若提示不支持内嵌语音，可将 npm run build 生成的 dist 目录放在固定的静态服务地址，使用独立 MP3。真 iPad 的声音与触摸仍需现场验收。\n`,
+  `# 月团团 · 数学小冒险\n\n可直接部署的家庭自用 iPad 横屏数学游戏。\n\n- index.html：完整游戏，包含程序、平涂矢量角色和本地普通话音频，无外部资源依赖。\n- ECONOMY.md：胡萝卜产出与消耗的数值方案。\n\n## 部署\n\n运行 \`docker compose up -d --build\`，访问 NAS 的8088端口，也可将 index.html 放到现有静态网页服务。建议固定 HTTPS 入口。\n\n## 玩法\n\n${levels.length}个情境数学关卡，含实物拼装、手控驾驶与触摸料理。首页先列从未拿过胡萝卜的关卡，再列已领过的，两组各按关号从小到大排。散步和 52 件玩具都可以免费玩。玩具每页至多 12 件，点箭头或左右划动翻页。动手玩过的放在末页，点小爪印直达，超过一屏可以继续翻组。月团团每天吃2根。复玩沿用每关次数限制与跨关每天8根总预算；朋友晚饭6根、生日会12根。衣服、首饰、鞋共${Object.keys(wardrobeItems).length}款。图册可跳转主题，默认只看没买的，点“我”换穿收藏。免费试穿、单件购买、永久收藏；花式泡泡棒2根。购买预留当天口粮，具体数值见ECONOMY.md。\n\n家长入口输入“家长”，可查看答题记录，导出JSON、CSV和完整备份。数据只在当前浏览器，换浏览器、地址或清空网站数据不会自动同步，请定期备份。\n\n浏览器若提示不支持内嵌语音，可将 npm run build 生成的 dist 目录放在固定的静态服务地址，使用独立 MP3。真 iPad 的声音与触摸仍需现场验收。\n`,
 );
 console.log(
   `Standalone HTML: ${Math.round(Buffer.byteLength(html) / 1024)} KiB`,

@@ -2,7 +2,7 @@
 from pathlib import Path
 import os,sys,json
 from playwright.sync_api import sync_playwright
-from moon_shelf import find_toy, browse
+from moon_shelf import find_toy
 out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
 engine=sys.argv[2]
 data=[]
@@ -26,8 +26,16 @@ with sync_playwright() as pw:
   assert len(controls)==5 and all(l[0]+l[2]<r[0] for l,r in zip(controls,controls[1:]))
   tap('[data-act="pet-toys"]')
   cards=measure('.toy-shelf button')
-  names=browse(p)
-  assert len(names)==52
+  names=[]
+  sheets=[]
+  while True:
+   view=measure('.moon-box button')
+   sheets.append(dict(page=len(sheets)+1,controls=len(view),lastCard=measure('.toy-shelf button')[-1]))
+   names.extend(p.locator('.toy-shelf button').evaluate_all('bs=>bs.map(b=>b.dataset.toyAction)'))
+   step=p.locator('[data-page=next]')
+   if step.is_disabled():break
+   step.tap()
+  assert len(names)==len(set(names))==52 and len(sheets)==5
   voices=[]
   for name in names:
    act(name)
@@ -45,7 +53,7 @@ with sync_playwright() as pw:
    act('again');act('shelf')
   tap('[data-act="home"]');p.locator('.pet-stage').wait_for()
   assert not errors,errors
-  data.append(dict(viewport=[w,h],toys=names,entry=controls[-1],card=cards[0],header=header,voiceRequests=voices,errors=errors))
+  data.append(dict(viewport=[w,h],toys=names,entry=controls[-1],card=cards[0],sheets=sheets,header=header,voiceRequests=voices,errors=errors))
   context.close();print('PASS',engine,w,h,flush=True)
  (out/(engine+'.json')).write_text(json.dumps(data,indent=2),'utf8')
  b.close()

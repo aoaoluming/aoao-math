@@ -6,11 +6,9 @@ import {
   cream,
   dot,
   flower,
-  glint,
   gradientSky,
   group,
   handle,
-  heart,
   ink,
   line,
   many,
@@ -20,14 +18,12 @@ import {
   path,
   playButton,
   rect,
-  ring,
   shadow,
   smile,
   soft,
   star,
   stroke,
   studio,
-  turn,
 } from "./art.js";
 
 const shades = ["#ef6f86", "#58b7bb", "#a67ad5", "#f08055"];
@@ -307,6 +303,7 @@ export const puppet = toy(
     eyeletSmall(48),
   {
     backdrop: stage,
+    playCaption: "木偶跳起来啦！点方块可以停下来。",
     init: (n) => ({
       pose: n % 2 ? [104, 131, 92, 79] : [96, 96, 96, 96],
       frames: [],

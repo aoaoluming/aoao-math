@@ -1,6 +1,7 @@
 import { box, dot, line, oval } from "./moon-art.js";
 import { star } from "./moon-winter-art.js";
 import { shelfArt } from "./moon-shelf.js";
+import { pageSize } from "./moon-pages.js";
 import { bindTap, suppressNextClick } from "./direct-drag.js";
 
 const paw =
@@ -24,6 +25,18 @@ const navButton = (key, title, image, count, current) =>
 
 export function shelfView(page, toys, home, hear) {
   const { fresh, played, keys, archive, index, count } = page;
+  // All played groups belong to the same final paw tab.
+  const newPages = Math.ceil(fresh / pageSize);
+  const playedGroups = Math.ceil(played / pageSize);
+  const totalPages = newPages + Number(played > 0);
+  // Once the paw tab spans multiple screens, count its groups separately so
+  // the numbers always match the corresponding row of star or paw buttons.
+  const label =
+    playedGroups <= 1
+      ? `${archive ? totalPages : index + 1} / ${totalPages}`
+      : archive
+        ? `${fresh ? "末页" : "玩过了"} · ${index + 1} / ${count} 组`
+        : `新玩具 · ${index + 1} / ${newPages} 页`;
   const card = (key) => {
     const t = toys[key];
     const style = t.colors
@@ -31,9 +44,14 @@ export function shelfView(page, toys, home, hear) {
       : "";
     return `<button data-toy-action="${key}" aria-label="${t.name}" ${style}>${shelfArt(key, t.icon)}${archive ? '<span class="toy-footprint">' + paw + "</span>" : ""}</button>`;
   };
-  const tab = (n) =>
-    `<button data-sheet="${n}" aria-label="${archive ? "玩过的第" : "第"}${n + 1}${archive ? "组" : "页"}" ${n === index ? 'aria-current="page"' : ""}>` +
-    `<svg viewBox="0 0 44 44" aria-hidden="true">${n === index ? star(22, 22, 0.53) : dot(22, 22, 8, "#aaa0ca", "#e4d7fc")}</svg></button>`;
+  const tab = (n, replay) => {
+    const current = replay === archive && n === index;
+    const mark = replay
+      ? paw
+      : `<svg viewBox="0 0 44 44" aria-hidden="true">${current ? star(22, 22, 0.53) : archive ? star(22, 22, 0.44, "#ffe393") : dot(22, 22, 8, "#aaa0ca", "#e4d7fc")}</svg>`;
+    const name = replay ? `玩过了，末页第${n + 1}组` : `新玩具，第${n + 1}页`;
+    return `<button data-sheet="${n}" data-group="${replay ? "played" : "fresh"}" aria-label="${name}" ${current ? 'aria-current="page"' : ""}>${mark}</button>`;
+  };
   return `<header>${home}<div class="toy-heading">${box}<h1>月亮玩具箱</h1></div>
     <nav class="toy-books" aria-label="选择玩具架">
       ${navButton("fresh", "新玩具", newStar, fresh, !archive)}
@@ -42,10 +60,10 @@ export function shelfView(page, toys, home, hear) {
     <div class="toy-shelf" data-archive="${archive}" data-index="${index}" data-count="${keys.length}">${keys.map(card).join("")}</div>
     <footer class="toy-pager">
       <button data-page="previous" aria-label="上一页" ${page.previous ? "" : "disabled"}>${chevron(true)}</button>
-      <div class="toy-tabs">${Array.from({ length: count }, (_, i) => tab(i)).join("")}
-        ${!archive && played ? `<button data-book="played" aria-label="末页，玩过的玩具">${paw}</button>` : ""}
+      <div class="toy-tabs">${Array.from({ length: newPages }, (_, i) => tab(i, false)).join("")}
+        ${Array.from({ length: playedGroups }, (_, i) => tab(i, true)).join("")}
       </div>
-      <span aria-live="polite">${archive ? "玩过了 · " : ""}${index + 1} / ${count}</span>
+      <span aria-live="polite">${label}</span>
       <button data-page="next" aria-label="${page.next?.archive && !archive ? "下一页，玩过的玩具" : "下一页"}" ${page.next ? "" : "disabled"}>${chevron(false)}</button>
     </footer>`;
 }
@@ -65,7 +83,8 @@ export function connectShelf(shell, page, go, select) {
         const { page: step, book, sheet } = b.dataset;
         if (step) go(page[step]);
         else if (book) go({ archive: book === "played", index: 0 });
-        else go({ archive: page.archive, index: Number(sheet) });
+        else
+          go({ archive: b.dataset.group === "played", index: Number(sheet) });
       },
       { requireInside: true },
     );

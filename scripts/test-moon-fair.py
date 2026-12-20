@@ -51,6 +51,8 @@ def snap(title, wait=100):
 
 def stroke(*points, hold=0, shot=None, pause=0, wait=60):
     send('Start',points[0])
+    if name=='train' and len(points)>1:
+        assert not board.locator('.toy-hand').count(), "guide still on top of train"
     for pt in points[1:]:
         send('Move',pt)
         if pause:
@@ -133,6 +135,10 @@ def train():
     stroke((118,345),(209,232),(317,152),(479,229),(592,328),(742,295),(850,238),shot="bend")
     mark('lay-track')
     done(False)
+    route = board.locator('.toy-hand.toy-route')
+    route.wait_for(state="attached")
+    assert route.evaluate("e=>e.style.getPropertyValue('--arc8')")=="translate(674px,-105px)"
+    assert route.evaluate("e=>parseInt(e.style.getPropertyValue('--arc2').split(',')[1]) < -115")
     stroke((118,343),(309,153),(588,321),(850,238),shot="station")
     done()
     mark('station')
@@ -200,7 +206,9 @@ def pudding():
 def peel():
     for x in [490,594,542]:
         stroke((x,132),(x,275),(x,376))
-    snap('peel-ready',400)
+    board.locator('.toy-hand').wait_for(state="attached")
+    assert not board.locator('.toy-grow').count()
+    snap('peel-ready',425)
     for i in range(3):
         hit(542,247)
     mark('bite')
@@ -364,6 +372,7 @@ def puppet():
     snap('puppet-poses',360)
     hit(911,408)
     mark('dance')
+    assert '方块' in p.locator('.moon-box p').inner_text()
     snap('puppet-dance',580)
     p.wait_for_timeout(840)
 
@@ -390,7 +399,9 @@ def score():
     assert saved==plays()
     hit(117,410)
     snap('score-sing',1160)
+    assert '方块' in p.locator('.moon-box p').inner_text()
     p.wait_for_timeout(1150)
+    assert '三角' in p.locator('.moon-box p').inner_text()
     mark('song')
 
 @game
@@ -398,7 +409,12 @@ def echo():
     hit(149,146)
     mark('show')
     snap('echo-glow',312)
+    before=plays()
+    hit(364,325)
+    assert not board.locator('.toy-hand').count()
+    assert plays()==before and '先看' in p.locator('.moon-box p').inner_text()
     p.wait_for_timeout(1460)
+    assert '照着' in p.locator('.moon-box p').inner_text()
     hit(598,211)
     mark('glow')
     done(False)
@@ -419,6 +435,7 @@ def band():
     assert saved==plays()
     hit(111,403)
     snap('band-music',562)
+    assert '方块' in p.locator('.moon-box p').inner_text()
     p.wait_for_timeout(2960)
     mark('band')
 
@@ -508,6 +525,46 @@ def rocket():
     mark("launch")
     p.wait_for_timeout(1467)
 
+@game
+def pinball():
+    stroke((897,355),(897,437),shot="pull")
+    mark("launch")
+    # Interrupt the launch with a second gesture, then cancel it. The
+    # original ball should still be in flight without a second play entry.
+    saved=plays()
+    send("Start",(701,429))
+    send("Cancel")
+    before=board.locator("[data-scene]").inner_html()
+    p.wait_for_timeout(170)
+    assert before!=board.locator("[data-scene]").inner_html(), "ball froze after cancel"
+    assert plays()==saved
+    stroke((897,355),(865,291))
+    assert plays()==saved
+    p.wait_for_timeout(130)
+    assert not board.locator('.toy-hand').count()
+    snap("pinball-flight",420)
+    hit(693,431,hold=160,shot="paddle")
+    mark("flip")
+    p.wait_for_timeout(3710)
+    hit(358,421,wait=650)
+    mark("flip")
+    stroke((897,355),(897,380))
+    mark("launch")
+    p.wait_for_timeout(2420)
+    snap("pinball-tray")
+    hit(356,437)
+    mark("flip")
+
+@game
+def keeper():
+    stroke((559,410),(838,407),wait=1480)
+    mark('return')
+    done(False)
+    stroke((838,407),(645,411),(319,398),hold=869,shot="left",wait=1305)
+    mark('save')
+    stroke((319,398),(635,411),(789,410),hold=1998,shot="right",wait=791)
+    mark('save')
+
 def run():
     global name, ox,oy,scale
     initial=state()
@@ -523,7 +580,8 @@ def run():
         line=p.locator('.moon-box p').inner_text()
         assert line in manifest,line
         press('hear')
-        assert p.evaluate('clips.at(-1)')==manifest[line] or 'release/' in url
+        assert p.evaluate('clips.at(-1)')==manifest[line], (name, line)
+        p.wait_for_function("played.at(-1) === clips.at(-1)")
         snap(name+'-start',482)
         guard()
         toys[name]()
@@ -534,6 +592,8 @@ def run():
             e['action']=='play' and all(e[k] is None for k in ('runId','level','displayLevel','questionIndex'))
             for e in inserted)
         press('undo')
+        if name=='pinball' and not board.locator('.toy-hand').count():
+            board.locator('.toy-hand').wait_for(state="attached",timeout=10000)
         assert board.locator('.toy-hand').count()==1
         press('again')
         done(False)
@@ -558,7 +618,11 @@ def run():
     assert not [e for e in after['events'] if e['type']=='attempt']
     assert all(initial.get(k)==after.get(k) for k in ('balance','pet','ledger','active','runs','completed','memories','party'))
     assert not errors,errors
-    (out/"play.json").write_text(json.dumps(dict(size=[w,h],scale=scale,games=results,archive=archive,errors=errors),indent=2),"utf8")
+    embedded = p.evaluate("!!window.__AOAO_AUDIO__")
+    if embedded:
+        assert not resources, resources
+    (out/"play.json").write_text(json.dumps(dict(size=[w,h],scale=scale,games=results,archive=archive,
+        embedded=embedded,externalResources=len(resources),errors=errors),indent=2),"utf8")
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
@@ -567,8 +631,24 @@ with sync_playwright() as pw:
     p.set_default_timeout(6000)
     p.on("pageerror",lambda e:errors.append(str(e)))
     p.on("console",lambda e:errors.append(e.text[:200]) if e.type=="error" else None)
-    p.add_init_script("""window.clips=[];let oldPlay=HTMLMediaElement.prototype.play;
-        HTMLMediaElement.prototype.play=function(){clips.push(this.src.slice(-20));return oldPlay.call(this)}""")
+    resources = set()
+    p.on("request",lambda req: resources.add(req.url) if
+         req.resource_type != 'document' and not req.url.startswith(('data:', 'blob:')) else None)
+    p.add_init_script("""
+        window.clips=[]; window.played=[];
+        const oldPlay=HTMLMediaElement.prototype.play, expected=__LOCAL_FILES__;
+        let embedded;
+        const file=e=>{
+          if (!e.src.startsWith('data:')) return e.src.split('/').at(-1);
+          embedded ??= new Map(Object.entries(window.__AOAO_AUDIO__).map(([line,src])=>[src,expected[line]]));
+          return embedded.get(e.src) || 'unknown';
+        };
+        HTMLMediaElement.prototype.play=function(){
+          clips.push(file(this));
+          this.addEventListener("playing",()=>played.push(file(this)),{once:true});
+          return oldPlay.call(this);
+        };
+    """.replace("__LOCAL_FILES__",json.dumps(manifest)))
     cdp=ctx.new_cdp_session(p)
     p.goto(url)
     p.locator('#welcome-start').tap()

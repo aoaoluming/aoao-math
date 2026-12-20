@@ -2,30 +2,23 @@ import { choose, clamp, near, segment, tap, toy } from "./play.js";
 import {
   at,
   arrow,
-  burst,
   cream,
   dot,
   flower,
   glint,
   group,
-  heart,
   ink,
   line,
   many,
   note,
   oval,
-  palette,
-  path,
   playButton,
   rect,
-  ring,
   shadow,
   smile,
-  soft,
   star,
   stroke,
   twilight,
-  turn,
 } from "./art.js";
 const music = (i) => "family-note-" + i;
 function stopMusic(s, g) {
@@ -230,6 +223,7 @@ export const score = toy(
       twilight +
       rect(221, 34, 733, 452, 37, "#342f5e", "#efb887", 8) +
       many(5, (i) => arrow(305 + i * 140, 30, 0, 0.57)),
+    playCaption: "小曲子响起来啦！点方块可以停下来。",
     init: (n) => ({
       grid: [],
       pitches: [
@@ -397,6 +391,7 @@ export const echo = toy(
   {
     backdrop: twilight,
     init: () => ({ cursor: 0, on: -1 }),
+    playCaption: "先看看，谁先亮起来？",
     deferPrompt: true,
     hit: (s, x, y) =>
       near(x, y, ...leader, 138, 142) ||
@@ -610,6 +605,7 @@ export const band = toy(
         ),
       ),
     init: (n) => ({ levels: [0, 0, 0], beat: -1, pitch: n % 3 }),
+    playCaption: "听听朋友们的声音。点方块可以停下来。",
     deferPrompt: true,
     hit: (s, x, y) =>
       choose(x, y, handles(s), 105, 87) >= 0 ||

@@ -1,22 +1,18 @@
 import { choose, clamp, ease, mix, near, tap, toy } from "./play.js";
 import {
   at,
-  arrow,
-  burst,
   cream,
   dot,
   fairground,
   flower,
   glint,
   group,
-  heart,
   ink,
   line,
   many,
   note,
   oval,
   palette,
-  path,
   rect,
   ring,
   shadow,
@@ -512,7 +508,7 @@ export const claw = toy(
         (s.carry ? prize(...s.carry, s.order[s.trip.slot]) : "") +
         (s.dragging && !s.complete
           ? stroke("M" + s.x + " 170V282", cream, 6) +
-            oval(s.x, 348, 81, 85, "none", cream, 6)
+            ring(s.x, 346, 81, cream, 6)
           : "") +
         stroke("M" + s.x + " 52V" + s.y, ink, 18) +
         stroke("M" + s.x + " 52V" + s.y, "#fff1c6", 9) +

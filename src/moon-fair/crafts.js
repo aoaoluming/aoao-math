@@ -1,14 +1,4 @@
-import {
-  choose,
-  clamp,
-  crossed,
-  near,
-  mix,
-  ease,
-  segment,
-  tap,
-  toy,
-} from "./play.js";
+import { choose, clamp, near, mix, tap, toy } from "./play.js";
 import {
   at,
   arrow,
@@ -16,21 +6,17 @@ import {
   cream,
   dot,
   flower,
-  glint,
   group,
   ink,
   line,
   many,
   oval,
-  palette,
   path,
   rect,
-  ring,
   shadow,
   soft,
   stroke,
   studio,
-  turn,
   workshop,
 } from "./art.js";
 

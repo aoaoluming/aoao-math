@@ -36,6 +36,16 @@ with sync_playwright() as pw:
   for typ,dy in [('Start',0),('Move',88),('End',0)]:
    cd.send('Input.dispatchTouchEvent',{'type':'touch'+typ,'touchPoints':[] if typ=='End' else [dict(x=x,y=y+k*dy,id=1)]})
   assert p.locator('.toy-board').get_attribute('data-done')=='true'
+  # Mix old and new games, then check the actual stored order in both exports and shelf.
+  tap('[data-toy-action=shelf]')
+  for name,points in [('cone',[(348,408),(501,408)]),('pinball',[(898,367),(696,435)])]:
+   find_toy(p,name).tap()
+   ox,oy,k=p.locator('.toy-board').evaluate("e=>{let t=e.getScreenCTM();return[t.e,t.f,t.a]}")
+   for x,y in points:p.touchscreen.tap(ox+x*k,oy+y*k)
+   assert p.locator('.toy-board').get_attribute('data-done')=='true',name
+   tap('[data-toy-action=shelf]')
+  tap('[data-book=played]')
+  assert browse(p)==['pinball','cone','jump']
   act('home');act('parent-gate');gate=p.locator('#gate-input');gate.fill('家长');gate.select_text()
   assert gate.evaluate("e=>e.selectionEnd-e.selectionStart")==2
   tap('#gate-enter')
@@ -53,9 +63,10 @@ with sync_playwright() as pw:
     assert len(data['levelCatalog'])==levels
     if not artifact:assert '合成记录' in body and '误触' in body
     assert len([e for e in data['events'] if e['type']=='attempt'])==int(not artifact)
+    assert [e['toy'] for e in data['events'] if e.get('part')=='moon-box']==['jump','cone','cone','pinball','pinball']
    else:assert 'displayLevel' in body
   assert not errors,errors
-  results.append(dict(artifact=artifact or 'source',catalog=levels,toys=names,touchJump=True,parentJsonCsv=True,errors=errors))
+  results.append(dict(artifact=artifact or 'source',catalog=levels,toys=names,touched=['jump','cone','pinball'],parentJsonCsv=True,errors=errors))
   ctx.close();print('PASS',artifact or 'source',flush=True)
  b.close()
 (out/'build.json').write_text(json.dumps(results,indent=2),'utf8')

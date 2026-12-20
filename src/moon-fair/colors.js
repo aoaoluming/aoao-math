@@ -1,17 +1,15 @@
-import { clamp, choose, near, tap, toy } from "./play.js";
+import { choose, near, tap, toy } from "./play.js";
 import {
   at,
   burst,
   cream,
   dot,
-  flower,
   glint,
   group,
   ink,
   line,
   many,
   oval,
-  palette,
   path,
   rect,
   ring,

@@ -1,0 +1,940 @@
+{
+  "date": "2026-12-20",
+  "baseline": "f25c2e6",
+  "firstPush": "5e5c39585adfe90bb4fe88c5b303eb1bc4c83152",
+  "scope": "Automated browser touch in disposable contexts and synthetic saves. No hardware iPad, family profile or child playtest.",
+  "node": {
+    "passed": 208,
+    "failed": 0,
+    "toysFollowingOwnGuide": 40,
+    "roundsPerToy": 6,
+    "exploratoryGestures": 2880,
+    "playedCountsInclusive": [
+      0,
+      52
+    ]
+  },
+  "inventory": {
+    "original": 12,
+    "added": 40,
+    "total": 52,
+    "perSheet": 12,
+    "order": [
+      "cone",
+      "train",
+      "pairs",
+      "dive",
+      "fireworks",
+      "prism",
+      "corn",
+      "claw",
+      "bee",
+      "salon",
+      "harp",
+      "roll",
+      "lily",
+      "soda",
+      "paint",
+      "camera",
+      "score",
+      "rocket",
+      "noodle",
+      "pinball",
+      "cable",
+      "weave",
+      "floss",
+      "puppet",
+      "pudding",
+      "magnet",
+      "keeper",
+      "pot",
+      "peel",
+      "dig",
+      "snip",
+      "echo",
+      "skip",
+      "band",
+      "leaf",
+      "gears",
+      "orbit",
+      "hoops",
+      "carousel",
+      "pipes",
+      "skate",
+      "jump",
+      "kite",
+      "swing",
+      "bath",
+      "fog",
+      "light",
+      "boat",
+      "snow",
+      "stamp",
+      "clay",
+      "rain"
+    ]
+  },
+  "neon": {
+    "model": "gemini-4-neon",
+    "rounds": 14,
+    "statusFile": "runs.json"
+  },
+  "shelf": {
+    "tests": [
+      {
+        "title": "fresh",
+        "fresh": 52,
+        "played": 0,
+        "sheets": 5,
+        "fixedArrows": true
+      },
+      {
+        "title": "reload",
+        "fresh": 50,
+        "played": 2,
+        "sheets": 6,
+        "fixedArrows": true
+      },
+      {
+        "title": "replay",
+        "fresh": 50,
+        "played": 2,
+        "sheets": 6,
+        "fixedArrows": true
+      },
+      {
+        "title": "old",
+        "fresh": 40,
+        "played": 12,
+        "sheets": 5,
+        "fixedArrows": true
+      },
+      {
+        "title": "mixed",
+        "fresh": 27,
+        "played": 25,
+        "sheets": 6,
+        "fixedArrows": true
+      },
+      {
+        "title": "boundary",
+        "fresh": 48,
+        "played": 4,
+        "sheets": 5,
+        "fixedArrows": true
+      },
+      {
+        "title": "last",
+        "fresh": 1,
+        "played": 51,
+        "sheets": 6,
+        "fixedArrows": true
+      },
+      {
+        "title": "all",
+        "fresh": 0,
+        "played": 52,
+        "sheets": 5,
+        "fixedArrows": true
+      },
+      {
+        "title": "restored",
+        "fresh": 50,
+        "played": 2,
+        "sheets": 6,
+        "fixedArrows": true
+      }
+    ],
+    "errors": []
+  },
+  "playthroughs": [
+    {
+      "source": "local HTTP",
+      "size": [
+        1024,
+        650
+      ],
+      "toys": 40,
+      "gestures": 163,
+      "errors": []
+    },
+    {
+      "source": "release/index.html via file URL",
+      "size": [
+        1180,
+        820
+      ],
+      "toys": 40,
+      "gestures": 163,
+      "embedded": true,
+      "extraRequests": 0,
+      "errors": []
+    },
+    {
+      "source": "on-screen guide in round 2",
+      "size": [
+        1366,
+        1024
+      ],
+      "toys": 40,
+      "gestures": 112,
+      "offsetCssPx": [
+        10,
+        -6
+      ],
+      "dressed": true,
+      "misses": 0,
+      "activeRunPreserved": true,
+      "errors": []
+    }
+  ],
+  "playSummary": [
+    {
+      "id": "cone",
+      "name": "彩球甜筒",
+      "scriptedEvents": 4,
+      "actions": [
+        "scoop",
+        "taste"
+      ],
+      "guideEvents": 2
+    },
+    {
+      "id": "train",
+      "name": "手绘小火车",
+      "scriptedEvents": 3,
+      "actions": [
+        "lay-track",
+        "station"
+      ],
+      "guideEvents": 2
+    },
+    {
+      "id": "pairs",
+      "name": "翻翻灯笼",
+      "scriptedEvents": 10,
+      "actions": [
+        "peek",
+        "pair"
+      ],
+      "guideEvents": 12
+    },
+    {
+      "id": "dive",
+      "name": "珊瑚潜艇",
+      "scriptedEvents": 3,
+      "actions": [
+        "pearl"
+      ],
+      "guideEvents": 5
+    },
+    {
+      "id": "fireworks",
+      "name": "画烟花",
+      "scriptedEvents": 2,
+      "actions": [
+        "spark",
+        "grand"
+      ],
+      "guideEvents": 1
+    },
+    {
+      "id": "prism",
+      "name": "万花镜",
+      "scriptedEvents": 5,
+      "actions": [
+        "petals",
+        "ink"
+      ],
+      "guideEvents": 1
+    },
+    {
+      "id": "corn",
+      "name": "爆米花锅",
+      "scriptedEvents": 1,
+      "actions": [
+        "popcorn"
+      ],
+      "guideEvents": 4
+    },
+    {
+      "id": "claw",
+      "name": "绒毛抓机",
+      "scriptedEvents": 5,
+      "actions": [
+        "lower",
+        "prize"
+      ],
+      "guideEvents": 4
+    },
+    {
+      "id": "bee",
+      "name": "蜜蜂调花",
+      "scriptedEvents": 2,
+      "actions": [
+        "pollen",
+        "mix"
+      ],
+      "guideEvents": 2
+    },
+    {
+      "id": "salon",
+      "name": "绵羊理发",
+      "scriptedEvents": 5,
+      "actions": [
+        "trim",
+        "grow"
+      ],
+      "guideEvents": 8
+    },
+    {
+      "id": "harp",
+      "name": "彩虹竖琴",
+      "scriptedEvents": 3,
+      "actions": [
+        "pluck",
+        "glissando"
+      ],
+      "guideEvents": 1
+    },
+    {
+      "id": "roll",
+      "name": "海苔饭卷",
+      "scriptedEvents": 4,
+      "actions": [
+        "roll",
+        "cut",
+        "slices"
+      ],
+      "guideEvents": 4
+    },
+    {
+      "id": "lily",
+      "name": "青蛙接力",
+      "scriptedEvents": 5,
+      "actions": [
+        "hop",
+        "garden"
+      ],
+      "guideEvents": 5
+    },
+    {
+      "id": "soda",
+      "name": "果汁泡泡",
+      "scriptedEvents": 13,
+      "actions": [
+        "squeeze",
+        "sip"
+      ],
+      "guideEvents": 1
+    },
+    {
+      "id": "paint",
+      "name": "玻璃花窗",
+      "scriptedEvents": 7,
+      "actions": [
+        "dip",
+        "blend",
+        "stain"
+      ],
+      "guideEvents": 2
+    },
+    {
+      "id": "camera",
+      "name": "森林小相机",
+      "scriptedEvents": 3,
+      "actions": [
+        "photo"
+      ],
+      "guideEvents": 3
+    },
+    {
+      "id": "score",
+      "name": "小小作曲家",
+      "scriptedEvents": 6,
+      "actions": [
+        "write",
+        "erase",
+        "song"
+      ],
+      "guideEvents": 2
+    },
+    {
+      "id": "rocket",
+      "name": "拼装火箭",
+      "scriptedEvents": 4,
+      "actions": [
+        "join",
+        "launch"
+      ],
+      "guideEvents": 4
+    },
+    {
+      "id": "noodle",
+      "name": "长长拉面",
+      "scriptedEvents": 2,
+      "actions": [
+        "stretch",
+        "slurp"
+      ],
+      "guideEvents": 2
+    },
+    {
+      "id": "pinball",
+      "name": "小弹珠台",
+      "scriptedEvents": 5,
+      "actions": [
+        "launch",
+        "flip"
+      ],
+      "guideEvents": 2
+    },
+    {
+      "id": "cable",
+      "name": "林间滑索",
+      "scriptedEvents": 2,
+      "actions": [
+        "ride"
+      ],
+      "guideEvents": 1
+    },
+    {
+      "id": "weave",
+      "name": "彩线织布",
+      "scriptedEvents": 7,
+      "actions": [
+        "pull",
+        "weave",
+        "thread",
+        "blanket"
+      ],
+      "guideEvents": 5
+    },
+    {
+      "id": "floss",
+      "name": "云朵棉花糖",
+      "scriptedEvents": 2,
+      "actions": [
+        "spin",
+        "cloud"
+      ],
+      "guideEvents": 2
+    },
+    {
+      "id": "puppet",
+      "name": "兔偶剧场",
+      "scriptedEvents": 6,
+      "actions": [
+        "pose",
+        "record",
+        "dance"
+      ],
+      "guideEvents": 3
+    },
+    {
+      "id": "pudding",
+      "name": "弹弹布丁",
+      "scriptedEvents": 1,
+      "actions": [
+        "cherry"
+      ],
+      "guideEvents": 1
+    },
+    {
+      "id": "magnet",
+      "name": "星尘磁铁",
+      "scriptedEvents": 3,
+      "actions": [
+        "gather",
+        "scatter"
+      ],
+      "guideEvents": 1
+    },
+    {
+      "id": "keeper",
+      "name": "兔兔门将",
+      "scriptedEvents": 3,
+      "actions": [
+        "return",
+        "save"
+      ],
+      "guideEvents": 1
+    },
+    {
+      "id": "pot",
+      "name": "旋转花瓶",
+      "scriptedEvents": 3,
+      "actions": [
+        "shape",
+        "decorate"
+      ],
+      "guideEvents": 1
+    },
+    {
+      "id": "peel",
+      "name": "香蕉外套",
+      "scriptedEvents": 6,
+      "actions": [
+        "peel",
+        "bite"
+      ],
+      "guideEvents": 6
+    },
+    {
+      "id": "dig",
+      "name": "沙滩城堡",
+      "scriptedEvents": 4,
+      "actions": [
+        "dig",
+        "pour",
+        "castle"
+      ],
+      "guideEvents": 5
+    },
+    {
+      "id": "snip",
+      "name": "折纸剪花",
+      "scriptedEvents": 6,
+      "actions": [
+        "notch",
+        "open",
+        "fold"
+      ],
+      "guideEvents": 2
+    },
+    {
+      "id": "echo",
+      "name": "萤火回声",
+      "scriptedEvents": 5,
+      "actions": [
+        "show",
+        "glow",
+        "echo",
+        "chorus"
+      ],
+      "guideEvents": 4
+    },
+    {
+      "id": "skip",
+      "name": "水上跳石",
+      "scriptedEvents": 1,
+      "actions": [
+        "lotus"
+      ],
+      "guideEvents": 1
+    },
+    {
+      "id": "band",
+      "name": "小小乐队",
+      "scriptedEvents": 4,
+      "actions": [
+        "solo",
+        "band"
+      ],
+      "guideEvents": 2
+    },
+    {
+      "id": "leaf",
+      "name": "蒲公英伞",
+      "scriptedEvents": 1,
+      "actions": [
+        "land"
+      ],
+      "guideEvents": 1
+    },
+    {
+      "id": "gears",
+      "name": "齿轮工坊",
+      "scriptedEvents": 2,
+      "actions": [
+        "fit",
+        "hatch"
+      ],
+      "guideEvents": 2
+    },
+    {
+      "id": "orbit",
+      "name": "月亮捉光",
+      "scriptedEvents": 3,
+      "actions": [
+        "phase",
+        "orbit"
+      ],
+      "guideEvents": 1
+    },
+    {
+      "id": "hoops",
+      "name": "花园套圈",
+      "scriptedEvents": 4,
+      "actions": [
+        "bounce",
+        "ring"
+      ],
+      "guideEvents": 3
+    },
+    {
+      "id": "carousel",
+      "name": "旋转木马",
+      "scriptedEvents": 2,
+      "actions": [
+        "spin",
+        "reverse"
+      ],
+      "guideEvents": 1
+    },
+    {
+      "id": "pipes",
+      "name": "小水车",
+      "scriptedEvents": 6,
+      "actions": [
+        "bend",
+        "wheel"
+      ],
+      "guideEvents": 2
+    }
+  ],
+  "layout": {
+    "chromium": [
+      {
+        "size": [
+          1024,
+          650
+        ],
+        "opened": 52,
+        "freshPages": 5,
+        "card": [
+          212.703125,
+          143.65625
+        ],
+        "hearRequests": 52
+      },
+      {
+        "size": [
+          1024,
+          768
+        ],
+        "opened": 52,
+        "freshPages": 5,
+        "card": [
+          212.703125,
+          183
+        ],
+        "hearRequests": 52
+      },
+      {
+        "size": [
+          1180,
+          820
+        ],
+        "opened": 52,
+        "freshPages": 5,
+        "card": [
+          247.171875,
+          200.328125
+        ],
+        "hearRequests": 52
+      },
+      {
+        "size": [
+          1366,
+          1024
+        ],
+        "opened": 52,
+        "freshPages": 5,
+        "card": [
+          288.25,
+          268.328125
+        ],
+        "hearRequests": 52
+      }
+    ],
+    "webkit": [
+      {
+        "size": [
+          1024,
+          650
+        ],
+        "opened": 52,
+        "freshPages": 5,
+        "card": [
+          212.703125,
+          143.65625
+        ],
+        "hearRequests": 52
+      },
+      {
+        "size": [
+          1024,
+          768
+        ],
+        "opened": 52,
+        "freshPages": 5,
+        "card": [
+          212.703125,
+          183
+        ],
+        "hearRequests": 52
+      },
+      {
+        "size": [
+          1180,
+          820
+        ],
+        "opened": 52,
+        "freshPages": 5,
+        "card": [
+          247.171875,
+          200.328125
+        ],
+        "hearRequests": 52
+      },
+      {
+        "size": [
+          1366,
+          1024
+        ],
+        "opened": 52,
+        "freshPages": 5,
+        "card": [
+          288.25,
+          268.328125
+        ],
+        "hearRequests": 52
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "artifact": "source",
+      "catalog": 101,
+      "touched": [
+        "jump",
+        "cone",
+        "pinball"
+      ],
+      "parentJsonCsv": true,
+      "errors": [],
+      "toyCount": 52
+    },
+    {
+      "artifact": "dist/",
+      "catalog": 101,
+      "touched": [
+        "jump",
+        "cone",
+        "pinball"
+      ],
+      "parentJsonCsv": true,
+      "errors": [],
+      "toyCount": 52
+    },
+    {
+      "artifact": "release/",
+      "catalog": 101,
+      "touched": [
+        "jump",
+        "cone",
+        "pinball"
+      ],
+      "parentJsonCsv": true,
+      "errors": [],
+      "toyCount": 52
+    }
+  ],
+  "audio": {
+    "added": 100,
+    "total": 1112,
+    "voice": "Microsoft Huihui Desktop",
+    "chromium": {
+      "httpPlaying": 100,
+      "seconds": [
+        1.8808,
+        5.2767
+      ],
+      "peak": [
+        0.6059,
+        0.8441
+      ],
+      "rms": [
+        0.0526,
+        0.0961
+      ],
+      "clippedSamples": 0,
+      "echo": {
+        "notes": 2,
+        "afterDemonstration": true
+      },
+      "scoreHz": [
+        392,
+        523,
+        262,
+        392,
+        523
+      ],
+      "mute": true,
+      "stopsOnExit": true,
+      "renderedEffects": 19
+    },
+    "windowsWebKit": {
+      "httpPlaying": 100,
+      "webAudio": false,
+      "mute": true,
+      "limitation": "No Web Audio. HTTP MP3 playing events do not certify embedded playback, speaker quality or iPad compatibility."
+    }
+  },
+  "standalone": {
+    "bytes": 58736085,
+    "sha256": "c910bcbd8ff8356ff3d9d915e0b2c507b4e053617588a1356fdd986ea948521e",
+    "embeddedMatchingClips": 1112
+  },
+  "regression": {
+    "original": [
+      "clay",
+      "rain",
+      "stamp",
+      "fog",
+      "light",
+      "boat",
+      "jump",
+      "kite",
+      "swing"
+    ],
+    "replayed": 9,
+    "winter": [
+      {
+        "width": 1024,
+        "height": 650,
+        "engine": "chromium",
+        "errors": [],
+        "standalone": false,
+        "dressed": false,
+        "tile": [
+          59.59375,
+          90,
+          212.703125,
+          143.65625
+        ],
+        "interactions": 26,
+        "audioRequested": 14,
+        "audioPlaying": 14,
+        "mediaErrorCodes": [],
+        "mute": true,
+        "saveFailureLock": true,
+        "restoredNight": true,
+        "untouchedRun": true,
+        "untouchedEconomy": true,
+        "touch": "CDP"
+      },
+      {
+        "width": 1024,
+        "height": 650,
+        "engine": "webkit",
+        "errors": [],
+        "standalone": false,
+        "dressed": false,
+        "tile": [
+          59.59375,
+          90,
+          212.703125,
+          143.65625
+        ],
+        "interactions": 34,
+        "audioRequested": 14,
+        "audioPlaying": 14,
+        "mediaErrorCodes": [],
+        "mute": true,
+        "saveFailureLock": true,
+        "restoredNight": true,
+        "untouchedRun": true,
+        "untouchedEconomy": true,
+        "touch": "WebKit tap"
+      }
+    ],
+    "faultAndExit": {
+      "synthetic": true,
+      "homeReturns": 52,
+      "paidDinnerAndBirthdayPreserved": true,
+      "reloadResetsToy": true,
+      "failedWrites": 1,
+      "emergencyDownload": true
+    },
+    "pet": [
+      {
+        "width": 1024,
+        "height": 650,
+        "tipReserve": true,
+        "touchWalkAndCancel": true,
+        "revisitScenery": true,
+        "oneClothesDebit": true,
+        "writeFailurePreservesWardrobe": true,
+        "musicInterrupt": true,
+        "errors": []
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "tipReserve": true,
+        "touchWalkAndCancel": true,
+        "revisitScenery": true,
+        "oneClothesDebit": true,
+        "writeFailurePreservesWardrobe": true,
+        "musicInterrupt": true,
+        "errors": []
+      }
+    ],
+    "home": {
+      "imported": true,
+      "pages": 20,
+      "cards": 101,
+      "resumed": 26,
+      "allPaid": true
+    },
+    "math": {
+      "1": {
+        "reward": 3,
+        "homeAfterReward": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "attempts": 3,
+        "correct": 2
+      },
+      "2": {
+        "reward": 5,
+        "homeAfterReward": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "attempts": 3,
+        "correct": 3
+      },
+      "3": {
+        "reward": 8,
+        "homeAfterReward": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "attempts": 2,
+        "correct": 2
+      }
+    }
+  }
+}

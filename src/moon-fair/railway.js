@@ -2,14 +2,10 @@ import {
   at,
   line,
   stroke,
-  soft,
   dot,
-  oval,
   rect,
   group,
-  many,
   path,
-  palette,
   ink,
   cream,
   glint,
@@ -83,7 +79,7 @@ function drive(s, g, index) {
   s.spin += dir * delta * 16;
   s.ride += delta;
   s.pos = next;
-  s.reverse = s.pos === s.rail.length - 1;
+  s.reverse = s.pos === s.rail.length - 1 || (s.pos > 0 && dir < 0);
   g.sound?.("roll");
 }
 export const train = toy(
@@ -108,8 +104,14 @@ export const train = toy(
       const [x, y] = s.rail[s.pos];
       if (s.rail.length === 1)
         return [x, y, s.station[0] - x, s.station[1] - y];
-      const [a, b] = s.rail[s.reverse ? 0 : s.rail.length - 1];
-      return [x, y, a - x, b - y, true];
+      // Trace the child's route, including a partial return trip. The rail
+      // has already been sampled at close to equal distances.
+      const end = s.reverse ? 0 : s.rail.length - 1;
+      const turns = Array.from({ length: 8 }, (_, i) => {
+        const [a, b] = s.rail[Math.round(mix(s.pos, end, (i + 1) / 8))];
+        return [a - x, b - y];
+      });
+      return [x, y, ...turns.at(-1), true, turns];
     },
     begin(s, g) {
       const [x, y] = s.rail[s.pos];

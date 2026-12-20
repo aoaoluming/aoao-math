@@ -87,9 +87,13 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
         ? `<header>${home}${button("shelf", "玩具箱", box)}<h1>${toy.name}</h1>${button("undo", "上一步", arrow(false))}${button("again", "换一轮", arrow(true))}${hear}</header>
          <svg class="toy-board" data-toy="${name}" viewBox="0 0 1000 520" aria-label="${toy.name}">${toy.backdrop || ""}<g data-scene></g></svg>`
         : shelfView(page, toys, home, hear)) + '<p aria-live="polite"></p>';
-    bindTap(shell.querySelector('[data-act="home"]'), () => {
-      if (!gesture && !dead) homeAction();
-    });
+    bindTap(
+      shell.querySelector('[data-act="home"]'),
+      () => {
+        if (!gesture && !dead) homeAction();
+      },
+      { requireInside: !toy },
+    );
     for (const b of shell.querySelectorAll("header [data-toy-action]"))
       bindTap(b, () => act(b.dataset.toyAction), { requireInside: !toy });
     board = shell.querySelector(".toy-board");
@@ -156,8 +160,7 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
     if (key === "undo") {
       stop();
       audio.stop();
-      s = history.pop() || s;
-      teach(false);
+      restore(history.pop() || s);
       return;
     }
     round = key === "again" ? (s?.round ?? round) + 1 : 0;
@@ -175,7 +178,7 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
     e.preventDefault();
     const [x, y] = point(e);
     if (!toy.hit(s, x, y)) {
-      teach(false);
+      if (s.landed !== false) teach(false);
       return;
     }
     stop();
@@ -207,10 +210,12 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
     if (toy.hold) {
       const current = gesture;
       toy.move(s, current);
-      function hold() {
+      function hold(frameTime) {
         if (gesture !== current || dead) return;
         const more = toy.hold(s, current, performance.now());
-        if (more !== "idle") paint();
+        // The first call is synchronous. Hide the guide on contact even
+        // when a hold has a short delay before it starts moving the toy.
+        if (frameTime === undefined || more !== "idle") paint();
         if (more) frame = requestAnimationFrame(hold);
       }
       hold();
@@ -240,8 +245,7 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
     const g = gesture;
     gesture = null;
     if (!toy.release(s, g)) {
-      s = g.base;
-      teach(false);
+      restore(g.base);
       return;
     }
     if (!g.preview) {
@@ -282,10 +286,16 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
           toy.response?.(s, g) || (s.done ? "bunny-content" : "tap"),
         );
     }
-    const line = instruction();
-    shell.querySelector("p").textContent = line;
     const tell =
-      (toy.prompt && line !== toy.prompt(g.base)) || (toy.autoAfter && s.done);
+      (toy.prompt && instruction() !== toy.prompt(g.base)) ||
+      (toy.autoAfter && s.done);
+    playback(tell);
+  }
+  function playback(tell) {
+    const line = instruction();
+    const caption = shell.querySelector("p");
+    const performing = toy.playCaption && (s.playing || s.showing);
+    caption.textContent = performing ? toy.playCaption : line;
     if (tell && !toy.deferPrompt) audio.say(line, { preserveEffects: true });
     const start = performance.now();
     function tick(t) {
@@ -293,6 +303,7 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
       const more = toy.animate?.(s, t - start, audio.effect);
       s.landed = !more;
       paint();
+      if (!more && performing) caption.textContent = line;
       if (!more && tell && toy.deferPrompt)
         audio.say(line, { preserveEffects: true });
       if (more) frame = requestAnimationFrame(tick);
@@ -301,14 +312,21 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
     }
     tick(start);
   }
+  function restore(base) {
+    s = base;
+    if (dead) return;
+    // A cancelled touch or undo can put a moving ball back in flight.
+    // Resume the previous movement without logging a second action.
+    if (toy.inMotion?.(s)) playback(false);
+    else teach(false);
+  }
   function cancel() {
     if (!gesture) return;
     cancelAnimationFrame(frame);
     const g = gesture;
     gesture = null;
-    s = g.base;
     if (board.hasPointerCapture(g.id)) board.releasePointerCapture(g.id);
-    teach(false);
+    restore(g.base);
   }
   function hide() {
     resetShelf?.();

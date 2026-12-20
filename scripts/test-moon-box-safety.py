@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,sys,os
 from playwright.sync_api import sync_playwright
-from moon_shelf import find_toy
+from moon_shelf import find_toy, browse
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as pw:
  b=pw.chromium.launch();ctx=b.new_context(has_touch=True,is_mobile=True,viewport={'width':1180,'height':820})
@@ -21,7 +21,9 @@ with sync_playwright() as pw:
  p.reload();tap('#welcome-start')
  # Only one app surface and no stale ball/curtain listeners after leaving it.
  tap('[data-act="pet-toys"]')
- for name in p.locator('.toy-shelf button').evaluate_all('bs=>bs.map(b=>b.dataset.toyAction)'):
+ names=browse(p)
+ assert len(names)==52
+ for name in names:
   toy(name)
   assert p.locator('.pet-stage').count()==0
   tap('[data-act="home"]');p.locator('.pet-stage').wait_for()
@@ -50,5 +52,5 @@ with sync_playwright() as pw:
  p.screenshot(path=out/'failure.png')
  with p.expect_download() as dl:tap('#emergency')
  assert json.loads(dl.value.path().read_text('utf-8-sig'))['memories']==before['memories']
- (out/'safety.json').write_text(json.dumps(dict(synthetic=True,paidDinnerAndBirthdayPreserved=True,reloadResetsToy=True,failedWrites=1,emergencyDownload=True),indent=2),'utf8')
+ (out/'safety.json').write_text(json.dumps(dict(synthetic=True,homeReturns=len(names),paidDinnerAndBirthdayPreserved=True,reloadResetsToy=True,failedWrites=1,emergencyDownload=True),indent=2),'utf8')
  b.close();print('PASS safety')

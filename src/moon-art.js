@@ -132,19 +132,30 @@ export function guide([
   ry = 100,
   angle = 0,
 ]) {
-  const steps =
+  const route =
     shape === "circle"
-      ? Array.from({ length: 7 }, (_, i) => {
+      ? Array.from({ length: 8 }, (_, i) => {
           const t = angle + ((i + 1) * Math.PI) / 4;
-          const a = Math.round(rx * (Math.cos(t) - Math.cos(angle)));
-          const b = Math.round(ry * (Math.sin(t) - Math.sin(angle)));
-          return `--arc${i + 1}:translate(${a}px,${b}px)`;
-        }).join(";")
-      : `--tx:${dx}px;--ty:${dy}px`;
+          return [
+            rx * (Math.cos(t) - Math.cos(angle)),
+            ry * (Math.sin(t) - Math.sin(angle)),
+          ];
+        })
+      : Array.isArray(shape)
+        ? shape
+        : null;
+  const steps = route
+    ? route
+        .map(
+          ([a, b], i) =>
+            `--arc${i + 1}:translate(${Math.round(a)}px,${Math.round(b)}px)`,
+        )
+        .join(";")
+    : `--tx:${dx}px;--ty:${dy}px`;
   return group(
     x,
     y,
-    `<g class="toy-hand${shape === "circle" ? " toy-circle" : ""}" style="${steps}">${dot(0, 0, 24, "#fff5be80", "#fff")}${group(-6, 0, hand, "scale(.84)")}${press ? '<circle class="toy-grow" r="42" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 7"/>' : ""}</g>`,
+    `<g class="toy-hand${route ? " toy-route" : ""}" style="${steps}">${dot(0, 0, 24, "#fff5be80", "#fff")}${group(-6, 0, hand, "scale(.84)")}${press ? '<circle class="toy-grow" r="42" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 7"/>' : ""}</g>`,
   );
 }
 export const spark = (x, y) =>

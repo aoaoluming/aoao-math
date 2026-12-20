@@ -12,6 +12,8 @@ import { harp, score, echo, band } from "./songs.js";
 import { fireworks, magnet, orbit } from "./sky.js";
 import { hoops, carousel, claw } from "./rides.js";
 import { pipes, rocket } from "./builders.js";
+import { pinball } from "./pinball.js";
+import { keeper } from "./keeper.js";
 export const fair = {
   cone,
   train,
@@ -32,12 +34,14 @@ export const fair = {
   score,
   rocket,
   noodle,
+  pinball,
   cable,
   weave,
   floss,
   puppet,
   pudding,
   magnet,
+  keeper,
   pot,
   peel,
   dig,

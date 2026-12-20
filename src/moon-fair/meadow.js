@@ -16,29 +16,17 @@ import {
   shadow,
   ring,
   burst,
-  arrow,
   heart,
   star,
   leafShape,
   palette,
   gradientSky,
-  lake,
   cloud,
   flower,
   turn,
   handle,
 } from "./art.js";
-import {
-  toy,
-  near,
-  tap,
-  crossed,
-  mix,
-  sec,
-  choose,
-  segment,
-  ease,
-} from "./play.js";
+import { toy, near, tap, mix, sec, choose, segment } from "./play.js";
 
 const meadow =
   gradientSky("fair-hills", ["#86cced", "#ffedc6"]) +

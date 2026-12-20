@@ -4,7 +4,6 @@ import {
   dot,
   oval,
   rect,
-  many,
   group,
   at,
   star,
@@ -15,7 +14,6 @@ import {
   ink,
   cream,
   glint,
-  ring,
   burst,
   twilight,
 } from "./art.js";
@@ -81,9 +79,15 @@ const decks = [
   [3, 0, 1, 3, 2, 1, 0, 2],
 ];
 function next(s) {
-  return places.findIndex(
-    (_, i) => !s.paired.includes(i) && !s.open.includes(i),
-  );
+  // Help a child remember pictures they've already uncovered. Never point
+  // at a hidden match just because the game knows the deck.
+  const seen = s.seen.filter((i) => !s.paired.includes(i));
+  const mateOf = (i) => seen.find((j) => i !== j && s.deck[i] === s.deck[j]);
+  const known =
+    s.open.length === 1
+      ? mateOf(s.open[0])
+      : seen.find((i) => mateOf(i) !== undefined);
+  return known ?? places.findIndex((_, i) => !s.seen.includes(i));
 }
 export const pairs = toy(
   "pairs",
@@ -93,9 +97,16 @@ export const pairs = toy(
     at(36, -3, 0.68, lantern(0, 0, 1, true, true, star(0, 0)), 7),
   {
     backdrop: twilight,
-    init: (n) => ({ deck: decks[n % decks.length], open: [], paired: [] }),
+    init: (n) => ({
+      deck: decks[n % decks.length],
+      open: [],
+      paired: [],
+      seen: [],
+      last: -1,
+      match: false,
+    }),
     hint(s) {
-      return [...places[s.complete ? 0 : Math.max(0, next(s))], 0, 0, true];
+      return [...places[s.complete ? 0 : Math.max(0, next(s))], 0, 0];
     },
     hit(s, x, y) {
       const i = choose(x, y, places, 90, 108);
@@ -121,6 +132,7 @@ export const pairs = toy(
         return true;
       }
       if (s.open.length === 2) s.open = [];
+      if (!s.seen.includes(i)) s.seen.push(i);
       s.open.push(i);
       s.match = false;
       s.last = i;

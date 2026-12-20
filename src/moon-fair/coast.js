@@ -19,25 +19,13 @@ import {
   heart,
   star,
   leafShape,
-  palette,
   gradientSky,
   lake,
   cloud,
   flower,
   turn,
 } from "./art.js";
-import {
-  toy,
-  clamp,
-  near,
-  tap,
-  crossed,
-  mix,
-  sec,
-  choose,
-  segment,
-  ease,
-} from "./play.js";
+import { toy, clamp, near, tap, mix, choose, segment } from "./play.js";
 
 const kelp = (x, y, k, a) =>
   at(
@@ -331,7 +319,7 @@ export const dig = toy(
         : near(x, y, s.x + 27, s.y - 31, 168, 168) ||
           (near(x, y, 761, 310, 136, 160) && s.full),
     hint(s) {
-      if (s.cue === 3) return [771, 344, 0, 0, true];
+      if (s.cue === 3) return [771, 344, 0, 0];
       if (s.cue === 2) return [771, 310, 0, -179];
       if (s.full) return [s.x, s.y, 765 - s.x, 255 - s.y];
       return [s.x + 35, s.y - 60, 0, 83];

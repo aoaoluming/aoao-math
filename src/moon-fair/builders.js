@@ -5,11 +5,9 @@ import {
   burst,
   cream,
   dot,
-  flower,
   glint,
   gradientSky,
   group,
-  heart,
   ink,
   lake,
   line,
@@ -19,8 +17,6 @@ import {
   palette,
   path,
   rect,
-  ring,
-  shadow,
   smile,
   soft,
   star,
@@ -113,7 +109,8 @@ export const pipes = toy(
     },
     hit: (s, x, y) => choose(x, y, tiles, 122, 122) >= 0,
     hint(s) {
-      return [...tiles[Math.max(0, nextBend(s))], 0, 0];
+      const [x, y] = tiles[Math.max(0, nextBend(s))];
+      return [x - 31, y - 24, 0, 0];
     },
     begin(s, g) {
       g.i = choose(g.x, g.y, tiles, 122);

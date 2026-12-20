@@ -1,17 +1,6 @@
-import {
-  angleStep,
-  choose,
-  clamp,
-  crossed,
-  ease,
-  mix,
-  near,
-  tap,
-  toy,
-} from "./play.js";
+import { angleStep, clamp, crossed, ease, near, tap, toy } from "./play.js";
 import {
   at,
-  arrow,
   burst,
   cream,
   dot,
@@ -30,9 +19,7 @@ import {
   shadow,
   smile,
   soft,
-  star,
   stroke,
-  studio,
   turn,
   workshop,
 } from "./art.js";

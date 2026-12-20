@@ -8,6 +8,7 @@ import {
   rect,
   group,
   many,
+  turn,
   palette,
   ink,
   cream,
@@ -80,7 +81,7 @@ export const cone = toy(
     backdrop: cafe,
     init: (n) => ({ stack: [], flavors: [n % 5, (n + 1) % 5, (n + 2) % 5] }),
     hint(s) {
-      if (s.stack.length) return [165, 323, 0, 0, true];
+      if (s.stack.length) return [165, 323, 0, 0];
       const [x, y] = flavorsAt[(s.round + s.stack.length) % 3],
         [cx, cy] = top(s);
       return [x, y, cx - x, cy - y + 32];
@@ -248,7 +249,7 @@ export const floss = toy(
     }),
     hint: (s) =>
       s.complete
-        ? [606, 169, 0, 0, true]
+        ? [606, 169, 0, 0]
         : s.cue
           ? [s.x, s.y, 600 - s.x, 111 - s.y]
           : [s.x, s.y, 0, 0, false, "circle", 178, 91, s.theta],
@@ -400,8 +401,7 @@ export const pudding = toy(
       fruit: n % 2 ? 384 : 830,
       hue: ["#ffcf64", "#f7a2b5", "#91d8bf"][n % 3],
     }),
-    hint: (s) =>
-      s.complete ? [s.x, 257, 0, 0, true] : [s.fruit, 361, 0, 33, true],
+    hint: (s) => (s.complete ? [s.x, 257, 0, 0] : [s.fruit, 361, 0, 33, true]),
     hit: (s, x, y) => x >= 251 && x <= 965 && y >= 147 && y < 480,
     begin(s, g) {
       g.reset = s.topped && near(g.x, g.y, s.x, 262, 107, 107);
@@ -476,15 +476,22 @@ export const pudding = toy(
   },
 );
 
+// Keep the crescent of the fruit anchored at the plate. Each bite changes the
+// top edge only, so the bite marks don't shrink along with the whole fruit.
+const flesh = [
+  "M-51 1C15-115-22-190-70-242Q-102-282-48-290C59-296 151-117 51 1Z",
+  "M-51 1Q6-110-27-200Q-2-170 18-202Q43-176 64-206C99-159 111-73 51 1Z",
+  "M-51 1Q-26-50-21-106Q-1-80 15-109Q40-83 60-108Q69-96 86-101Q75-26 51 1Z",
+];
 const banana = (s) => {
   const tabs = [-1, 1, 0]
     .map((side) => {
       const i = side + 1,
         p = s.skin[i],
         d = side || 0.25;
-      const a = side * 43 + d * 149 * p,
+      const a = side * 43 + d * 149 * p - 18 * (1 - p),
         b = -220 + p * 304;
-      const ctr = a * 0.5 + d * 104 * p;
+      const ctr = a * 0.5 + d * 104 * p + 93 * (1 - p);
       return (
         line(
           `M${side * 32 - 21} 8 Q${ctr - 54} ${b - 41 * p} ${a - 18} ${b} Q${a} ${b - 48} ${a + 18} ${b} Q${ctr + 54} ${b - 41 * p} ${side * 32 + 21} 8Z`,
@@ -499,13 +506,22 @@ const banana = (s) => {
     .join("");
   return (
     (s.bites < 3
-      ? group(
-          0,
-          0,
-          line("M-49 0Q-108-276 3-287Q77-286 49 0Z", "#fff5c4", "#b97f50", 6) +
-            stroke("M-28-95Q-44-180-17-248", "#f9db90", 8),
-          `scale(1 ${1 - s.bites * 0.27})`,
+      ? line(flesh[s.bites], "#fff5c4", "#b97f50", 6) +
+        stroke(
+          ["M-16-58Q33-157-49-256", "M-16-58Q10-122-5-164", "M-16-46L-9-73"][
+            s.bites
+          ],
+          "#f9db90",
+          8,
         )
+      : "") +
+    (s.skin.every((v) => v === 0)
+      ? line(
+          "M-77-235Q-78-278-112-293L-89-315Q-76-309-51-289Q-9-292 37-224Q-37-194-77-235Z",
+          "#ffd455",
+          "#ac6b4f",
+          5,
+        ) + line("M-110-293L-88-314L-72-304L-96-282Z", "#9dbb5b", "#916445", 4)
       : "") +
     tabs +
     line(
@@ -532,23 +548,24 @@ export const peel = toy(
     backdrop: mint,
     init: freshPeel,
     hint(s) {
-      if (s.complete) return [s.base, 426, 0, 0, true];
-      if (s.cue) return [s.base, 234 + s.bites * 38, 0, 0, true];
+      if (s.complete) return [s.base, 426, 0, 0];
+      if (s.cue) return [s.base + 23, 222 + s.bites * 41, 0, 0];
       const i = s.skin.indexOf(0);
-      return [s.base + (i - 1) * 49, 137, (i - 1) * 108, 214];
+      return [s.base - 18 + (i - 1) * 43, 137, (i - 1) * 108, 214];
     },
     hit: (s, x, y) =>
       s.complete
         ? near(x, y, s.base, 428, 293, 77)
-        : near(x, y, s.base, 239, 163, 191),
+        : near(x, y, s.base, 239, 163, 191) ||
+          (s.skin.every((v) => v === 0) && near(x, y, s.base - 71, 70, 78, 69)),
     begin(s, g) {
       if (s.cue) return;
       g.i = [0, 1, 2]
         .filter((i) => !s.skin[i])
         .sort(
           (i, j) =>
-            Math.abs(s.base + 47 * (i - 1) - g.x) -
-            Math.abs(s.base + 47 * (j - 1) - g.x),
+            Math.abs(s.base - 18 + 43 * (i - 1) - g.x) -
+            Math.abs(s.base - 18 + 43 * (j - 1) - g.x),
         )[0];
       g.sound?.("pickup");
     },
@@ -588,6 +605,16 @@ export const peel = toy(
         oval(x, 424, 275, 60, "#fbf6e5", ink, 5) +
         oval(x, 421, 227, 37, "#B3DBDD", "#76a7b4", 4) +
         group(x, 349, banana(s)) +
+        (s.result === "bite" && s.p < 1
+          ? at(
+              mix(x + 16, 166, s.p),
+              mix(12 + 86 * s.bites, 316, s.p) - Math.sin(s.p * Math.PI) * 73,
+              1 - s.p * 0.8,
+              oval(0, 0, 46, 34, "#fff6c9", "#ca884c", 5) +
+                many(3, (i) => turn(i * 120, oval(0, 10, 4, 7, "#f6c272"))),
+              s.p * 120,
+            )
+          : "") +
         (!s.cue
           ? arrow(x + 129, 236, 90, 0.89)
           : s.complete

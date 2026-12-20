@@ -11,7 +11,6 @@ import {
   ink,
   cream,
   smile,
-  glint,
   shadow,
   ring,
   burst,
@@ -19,9 +18,7 @@ import {
   heart,
   cafe,
   mint,
-  star,
   leafShape,
-  palette,
 } from "./art.js";
 import { toy, clamp, near, tap, crossed, mix, sec, choose } from "./play.js";
 
@@ -73,7 +70,7 @@ export const corn = toy(
     init: (n) => ({ energy: 0, popped: 0, x: 600, angle: 0, seed: n * 7 }),
     hint: (s) =>
       s.complete
-        ? [s.x, 311, 0, 0, true]
+        ? [s.x, 311, 0, 0]
         : [s.x + 85, 307, s.x > 565 ? -198 : 198, 0],
     hit: (s, x, y) => near(x, y, s.x + 23, 311, 262, 150),
     begin(s, g) {
@@ -190,7 +187,7 @@ export const roll = toy(
     backdrop: mint,
     init: (n) => ({ edge: 365, cuts: [], flavor: n % 3 }),
     hint(s) {
-      if (s.complete) return [620, 268, 0, 0, true];
+      if (s.complete) return [620, 268, 0, 0];
       return s.edge < 854
         ? [s.edge, 265, 875 - s.edge, 0]
         : [cuts.find((x) => !s.cuts.includes(x)), 160, 0, 210];

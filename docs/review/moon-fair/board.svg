@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#4f4265">
+<defs>
+ <g id="hare" stroke="#866077" stroke-width="3" fill="#fffaed"><ellipse cy="24" rx="24" ry="26"/><ellipse cx="-12" cy="-22" rx="8" ry="25" transform="rotate(-11)"/><ellipse cx="12" cy="-22" rx="8" ry="25" transform="rotate(11)"/><ellipse rx="29" ry="23"/><path d="M-11-2v5m22-5v5M-4 9q4 5 8 0" fill="none" stroke-linecap="round"/></g>
+ <g id="paw" fill="#f9988b"><ellipse cy="5" rx="12" ry="9"/><circle cx="-12" cy="-6" r="5"/><circle cy="-10" r="5"/><circle cx="12" cy="-6" r="5"/></g>
+ <g id="finger"><circle r="14" fill="#fff9c6" stroke="#bc6260" stroke-width="3"/><path d="M-5 17v-16q5-11 10 0v8q27-1 13 26H-3l-11-16q-4-12 9-2" fill="#ffcb99" stroke="#8f514d" stroke-width="2"/></g>
+ <g id="cone"><path d="M-31 0H31L0 68Z" fill="#f4b76c" stroke="#ad7957" stroke-width="4"/><path d="M-17 0L10 32M0 0L18 18M17 0L-10 32" stroke="#fff2b4" stroke-width="5"/></g>
+ <g id="cart"><rect x="-22" y="-17" width="47" height="31" rx="8" fill="#fa8473" stroke="#815177" stroke-width="3"/><circle cx="-10" cy="14" r="8" fill="#543f6a"/><circle cx="13" cy="14" r="8" fill="#543f6a"/></g>
+ <g id="tile"><rect width="68" height="44" rx="10" fill="#a0dae2" stroke="#fff7db" stroke-width="3"/><circle cx="35" cy="21" r="14" fill="#ffb18e"/></g>
+ <g id="row"><use href="#tile"/><use href="#tile" x="76"/><use href="#tile" x="152"/><use href="#tile" x="228"/></g>
+ <g id="arrow" fill="none" stroke="#885771" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M-6-13L8 0-6 13"/></g>
+ <g id="shade"><rect width="372" height="164" rx="22" fill="#ffefd2"/></g>
+</defs>
+<rect width="1200" height="900" fill="#fff9ee"/>
+<g fill="#464473"><rect x="10" y="10" width="380" height="216" rx="20"/><rect x="410" y="10" width="380" height="216" rx="20"/><rect x="810" y="10" width="380" height="216" rx="20"/></g>
+<g fill="white"><text x="104" y="40">1 · 先挑新玩具</text><text x="477" y="40">2 · 翻到最后一页</text><text x="876" y="40">3 · 玩过的也能再玩</text></g>
+<use href="#row" x="52" y="52"/><use href="#row" x="52" y="102"/><use href="#row" x="52" y="152"/>
+<use href="#finger" x="84" y="127"/><use href="#arrow" x="369" y="126"/><use href="#paw" x="341" y="31"/>
+<use href="#row" x="452" y="52"/><use href="#tile" x="452" y="102"/><use href="#arrow" x="769" y="126"/><use href="#paw" x="741" y="31"/><use href="#finger" x="758" y="129"/>
+<use href="#row" x="852" y="52"/><use href="#tile" x="852" y="102"/><use href="#paw" x="905" y="62"/><use href="#paw" x="981" y="62"/><use href="#paw" x="1057" y="62"/><use href="#paw" x="1133" y="62"/><use href="#paw" x="905" y="112"/>
+<use href="#arrow" transform="translate(830 126) scale(-1 1)"/>
+<g transform="translate(14 264)">
+ <text y="-10">彩球甜筒 · 选味道</text><use href="#shade"/><use href="#hare" x="66" y="78"/><use href="#cone" x="289" y="78"/>
+ <circle cx="145" cy="95" r="28" fill="#fa87a8"/><circle cx="210" cy="95" r="28" fill="#78caba"/><use href="#finger" x="143" y="93"/>
+ <g transform="translate(400)"><text y="-10">拖起 · 看落点，放偏就回盘</text><use href="#shade"/><use href="#hare" x="66" y="78"/><use href="#cone" x="289" y="78"/><circle cx="289" cy="56" r="31" fill="none" stroke="#c97a81" stroke-dasharray="7 6" stroke-width="4"/><circle cx="205" cy="42" r="28" fill="#fa87a8"/><use href="#finger" x="204" y="71"/></g>
+ <g transform="translate(800)"><text y="-10">可以再叠，点兔子吃掉一层</text><use href="#shade"/><use href="#hare" x="66" y="78"/><use href="#cone" x="289" y="86"/><circle cx="289" cy="71" r="28" fill="#fa87a8"/><circle cx="289" cy="32" r="28" fill="#78caba"/><use href="#finger" x="74" y="100"/></g>
+</g>
+<g transform="translate(14 472)">
+ <text y="-10">自己铺轨 · 从小车出发</text><use href="#shade"/><use href="#cart" x="48" y="104"/><use href="#finger" x="49" y="106"/><use href="#hare" x="307" y="78"/>
+ <g transform="translate(400)"><text y="-10">手指画弯 · 画错能重来</text><use href="#shade"/><path d="M48 104Q120-44 178 74T252 96" fill="none" stroke="#679098" stroke-width="12"/><use href="#cart" x="48" y="104"/><use href="#finger" x="252" y="96"/><use href="#hare" x="307" y="78"/></g>
+ <g transform="translate(800)"><text y="-10">按住行驶，松开停，能倒回去</text><use href="#shade"/><path d="M48 104Q120-44 178 74T252 96L342 115" fill="none" stroke="#679098" stroke-width="12"/><use href="#cart" x="178" y="74"/><use href="#finger" x="184" y="90"/><use href="#hare" x="307" y="58"/></g>
+</g>
+<g transform="translate(14 687)">
+ <text y="-10">翻翻灯笼 · 轻点亮一盏</text><use href="#shade"/><use href="#row" x="40" y="27"/><use href="#row" x="40" y="85"/><use href="#finger" x="70" y="54"/>
+ <g transform="translate(400)"><text y="-10">不同也能看够，下一次再合上</text><use href="#shade"/><use href="#row" x="40" y="27"/><use href="#row" x="40" y="85"/><use href="#hare" transform="translate(74 49) scale(.46)"/><use href="#paw" x="226" y="108"/></g>
+ <g transform="translate(800)"><text y="-10">一样的一对亮起来，换局重排</text><use href="#shade"/><use href="#row" x="40" y="27"/><use href="#row" x="40" y="85"/><use href="#hare" transform="translate(74 49) scale(.46)"/><use href="#hare" transform="translate(150 108) scale(.46)"/><use href="#finger" x="156" y="106"/></g>
+</g>
+</svg>

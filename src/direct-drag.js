@@ -118,20 +118,35 @@ export function bindTap(button, action, { requireInside = false } = {}) {
     if (e.pointerType === "touch" && e.isPrimary) {
       // A coarse touch in a gutter can be retargeted to a neighbouring
       // button. Still consume its compatibility click, but skip the action.
-      const inside = !requireInside ||
+      const inside =
+        !requireInside ||
         button.contains(document.elementFromPoint(e.clientX, e.clientY));
       finger = { id: e.pointerId, x: e.clientX, y: e.clientY, inside };
     }
   };
-  button.onpointercancel = () => {
-    finger = null;
+  if (requireInside)
+    button.onpointermove = (e) => {
+      if (
+        finger?.id === e.pointerId &&
+        Math.hypot(e.clientX - finger.x, e.clientY - finger.y) > 18
+      )
+        finger.inside = false;
+    };
+  button.onpointercancel = button.onlostpointercapture = (e) => {
+    if (finger?.id === e.pointerId) finger = null;
   };
   button.onpointerup = (e) => {
     if (finger?.id !== e.pointerId) return;
     const p = finger;
     finger = null;
     suppressNextClick();
-    if (p.inside && Math.hypot(e.clientX - p.x, e.clientY - p.y) <= 18) action();
+    if (
+      p.inside &&
+      Math.hypot(e.clientX - p.x, e.clientY - p.y) <= 18 &&
+      (!requireInside ||
+        button.contains(document.elementFromPoint(e.clientX, e.clientY)))
+    )
+      action();
   };
   button.onclick = () => action();
 }
