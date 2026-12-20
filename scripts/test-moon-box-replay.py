@@ -3,6 +3,7 @@ import json
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from moon_shelf import find_toy
 
 out = Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)
@@ -29,7 +30,7 @@ with sync_playwright() as pw:
     p.goto("http://127.0.0.1:4174/")
 
     def act(name):
-        p.locator(f'[data-toy-action="{name}"]').tap()
+        find_toy(p, name).tap()
 
     def read():
         return p.evaluate("async()=>await(await import('./src/store.js')).openStore()")

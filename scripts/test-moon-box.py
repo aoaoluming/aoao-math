@@ -2,6 +2,7 @@
 import json,sys,os,math
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from moon_shelf import find_toy
 out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
 url=os.environ.get('MOON_URL','http://127.0.0.1:4174/')
 width=int(os.getenv('MOON_WIDTH','1024'))
@@ -13,7 +14,7 @@ with sync_playwright() as pw:
  cd=ctx.new_cdp_session(p)
  def tap(sel):
   p.locator(sel).tap(timeout=4000)
- def act(k):tap('[data-toy-action="'+k+'"]')
+ def act(k):find_toy(p,k).tap(timeout=4000)
  def send(t,*pts):
   cd.send('Input.dispatchTouchEvent',{'type':'touch'+t,'touchPoints':[dict(x=x,y=y,id=i+1) for i,(x,y) in enumerate(pts)]})
  def point(x,y):
@@ -59,7 +60,8 @@ with sync_playwright() as pw:
     return '<rect rx="20" fill="#fff3da" x="'+r.x+'" y="'+r.y+'" width="'+r.width+'" height="'+r.height+'"/>'+s.outerHTML
    }).join('')""")
    (out/(name+'-bar.svg')).write_text(nav,'utf8')
- for name in sys.argv[2:]:
+ names=sys.argv[2:] or list(paths)
+ for name in names:
   act(name)
   board=p.locator('.toy-board')
   k,ox,oy=board.evaluate('e=>{let t=e.getScreenCTM();return[t.a,t.e,t.f]}')
@@ -169,5 +171,5 @@ with sync_playwright() as pw:
  after=state()
  assert all(before.get(key)==after.get(key) for key in ['ledger','memories','pet','balance'])
  assert not [e for e in after['events'] if e['type']=='attempt']
- (out/'results.json').write_text(json.dumps(dict(toys=sys.argv[2:],scale=k,errors=errors,events=[e for e in after['events'] if e.get('part')=='moon-box']),indent=2),'utf8')
+ (out/'results.json').write_text(json.dumps(dict(toys=names,scale=k,errors=errors,events=[e for e in after['events'] if e.get('part')=='moon-box']),indent=2),'utf8')
  b.close()

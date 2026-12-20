@@ -121,11 +121,30 @@ export const hand =
   ) +
   line("M10 76H54V89H10Z", "#f89376") +
   line("M18 27V37M32 25V35M47 29V38", "none", "#ce8e69", 3);
-export function guide([x, y, dx, dy, press]) {
+export function guide([
+  x,
+  y,
+  dx,
+  dy,
+  press,
+  shape,
+  rx = 100,
+  ry = 100,
+  angle = 0,
+]) {
+  const steps =
+    shape === "circle"
+      ? Array.from({ length: 7 }, (_, i) => {
+          const t = angle + ((i + 1) * Math.PI) / 4;
+          const a = Math.round(rx * (Math.cos(t) - Math.cos(angle)));
+          const b = Math.round(ry * (Math.sin(t) - Math.sin(angle)));
+          return `--arc${i + 1}:translate(${a}px,${b}px)`;
+        }).join(";")
+      : `--tx:${dx}px;--ty:${dy}px`;
   return group(
     x,
     y,
-    `<g class="toy-hand" style="--tx:${dx}px;--ty:${dy}px">${dot(0, 0, 24, "#fff5be80", "#fff")}${group(-6, 0, hand, "scale(.84)")}${press ? '<circle class="toy-grow" r="42" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 7"/>' : ""}</g>`,
+    `<g class="toy-hand${shape === "circle" ? " toy-circle" : ""}" style="${steps}">${dot(0, 0, 24, "#fff5be80", "#fff")}${group(-6, 0, hand, "scale(.84)")}${press ? '<circle class="toy-grow" r="42" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 7"/>' : ""}</g>`,
   );
 }
 export const spark = (x, y) =>

@@ -90,6 +90,26 @@ export function directDrag(
   };
 }
 
+export function suppressNextClick() {
+  // The action can replace its button before the compatibility click arrives.
+  // Block that click on the document, including when it would hit a new card.
+  const clear = () => {
+    document.removeEventListener("click", suppress, true);
+    document.removeEventListener("pointerdown", clear, true);
+    document.removeEventListener("keydown", clear, true);
+    clearTimeout(expiry);
+  };
+  const suppress = (click) => {
+    click.preventDefault();
+    click.stopImmediatePropagation();
+    clear();
+  };
+  const expiry = setTimeout(clear, 500);
+  document.addEventListener("click", suppress, true);
+  document.addEventListener("pointerdown", clear, true);
+  document.addEventListener("keydown", clear, true);
+}
+
 // Touch buttons commit on release. Chromium and iPad can omit a compatibility
 // click after a captured board drag, and may dispatch one on an ordinary tap.
 export function bindTap(button, action, { requireInside = false } = {}) {
@@ -110,23 +130,7 @@ export function bindTap(button, action, { requireInside = false } = {}) {
     if (finger?.id !== e.pointerId) return;
     const p = finger;
     finger = null;
-    // The action can replace its button before the compatibility click arrives.
-    // Block that click on the document, including when it would hit a new card.
-    const clear = () => {
-      document.removeEventListener("click", suppress, true);
-      document.removeEventListener("pointerdown", clear, true);
-      document.removeEventListener("keydown", clear, true);
-      clearTimeout(expiry);
-    };
-    const suppress = (click) => {
-      click.preventDefault();
-      click.stopImmediatePropagation();
-      clear();
-    };
-    const expiry = setTimeout(clear, 500);
-    document.addEventListener("click", suppress, true);
-    document.addEventListener("pointerdown", clear, true);
-    document.addEventListener("keydown", clear, true);
+    suppressNextClick();
     if (p.inside && Math.hypot(e.clientX - p.x, e.clientY - p.y) <= 18) action();
   };
   button.onclick = () => action();

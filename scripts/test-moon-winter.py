@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from moon_shelf import find_toy
 
 out = Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)
@@ -56,7 +57,7 @@ with sync_playwright() as pw:
         page.locator(selector).tap()
 
     def press(key):
-        tap(f'[data-toy-action="{key}"]')
+        find_toy(page, key).tap()
 
     def snap(name, wait=160):
         page.wait_for_timeout(wait)

@@ -149,7 +149,7 @@ const miniature = {
 export function shelfArt(key, icon) {
   return (
     '<svg viewBox="-108 -72 216 144" aria-hidden="true">' +
-    miniature[key](icon) +
+    (miniature[key] ? miniature[key](icon) : icon) +
     (key === "skate"
       ? group(34, 2, '<g class="shelf-hand">' + hand + "</g>", "scale(.62)")
       : "") +

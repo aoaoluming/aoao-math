@@ -2,6 +2,7 @@
 from pathlib import Path
 import json,sys,os
 from playwright.sync_api import sync_playwright
+from moon_shelf import find_toy
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as pw:
  b=pw.chromium.launch();ctx=b.new_context(has_touch=True,is_mobile=True,viewport={'width':1180,'height':820})
@@ -10,7 +11,7 @@ with sync_playwright() as pw:
  p.goto(os.environ.get('MOON_URL','http://127.0.0.1:4174/'))
  def tap(sel):p.locator(sel).tap()
  def read():return p.evaluate("async()=>await (await import('./src/store.js')).openStore()")
- def toy(k):tap('[data-toy-action="'+k+'"]')
+ def toy(k):find_toy(p,k).tap()
  def play():
   x,y=p.locator('.toy-board').evaluate("e=>{let t=e.getScreenCTM();return [t.e+500*t.a,t.f+310*t.a]}")
   for ev,d in [('Start',0),('Move',77),('End',0)]:

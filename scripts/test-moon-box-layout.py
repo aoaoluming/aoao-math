@@ -2,6 +2,7 @@
 from pathlib import Path
 import os,sys,json
 from playwright.sync_api import sync_playwright
+from moon_shelf import find_toy, browse
 out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
 engine=sys.argv[2]
 data=[]
@@ -14,7 +15,7 @@ with sync_playwright() as pw:
   p.add_init_script("""window.speech=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.speech.push(this.src.slice(-22));return play.call(this)}""")
   p.goto(os.environ.get('MOON_URL','http://127.0.0.1:4174/'))
   def tap(sel):p.locator(sel).tap()
-  def act(key):tap('[data-toy-action="'+key+'"]')
+  def act(key):find_toy(p,key).tap()
   def measure(sel):
    boxes=p.locator(sel).evaluate_all("""es=>es.map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]})""")
    for x,y,a,c in boxes:
@@ -25,7 +26,8 @@ with sync_playwright() as pw:
   assert len(controls)==5 and all(l[0]+l[2]<r[0] for l,r in zip(controls,controls[1:]))
   tap('[data-act="pet-toys"]')
   cards=measure('.toy-shelf button')
-  names=p.locator('.toy-shelf button').evaluate_all('es=>es.map(e=>e.dataset.toyAction)')
+  names=browse(p)
+  assert len(names)==52
   voices=[]
   for name in names:
    act(name)

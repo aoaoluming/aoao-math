@@ -2,6 +2,7 @@
 import json, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from moon_shelf import find_toy, browse
 out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
 results=[]
 with sync_playwright() as pw:
@@ -24,13 +25,13 @@ with sync_playwright() as pw:
    }""")
    p.reload();tap('#welcome-start')
   act('pet-toys')
-  names=p.locator('.toy-shelf button').evaluate_all("es=>es.map(b=>b.dataset.toyAction)")
-  assert len(names)==12 and set(names)==set('skate jump kite swing bath fog light boat snow stamp clay rain'.split())
+  names=browse(p)
+  assert len(names)==52 and set('skate jump kite swing bath fog light boat snow stamp clay rain'.split())<=set(names)
   for name in ['skate','bath','snow']:
-   tap(f'[data-toy-action="{name}"]')
+   find_toy(p,name).tap()
    assert p.locator(f'.toy-board[data-toy="{name}"] .toy-hand').count()==1
    tap('[data-toy-action="shelf"]')
-  tap('[data-toy-action="jump"]')
+  find_toy(p,'jump').tap()
   x,y,k=p.locator('.toy-board').evaluate("e=>{let t=e.getScreenCTM();return[t.e+500*t.a,t.f+312*t.a,t.a]}")
   for typ,dy in [('Start',0),('Move',88),('End',0)]:
    cd.send('Input.dispatchTouchEvent',{'type':'touch'+typ,'touchPoints':[] if typ=='End' else [dict(x=x,y=y+k*dy,id=1)]})

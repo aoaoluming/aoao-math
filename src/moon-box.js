@@ -2,7 +2,10 @@ import { rabbit } from "./art.js";
 import { actionArt } from "./interaction-art.js";
 import { bindTap } from "./direct-drag.js";
 import * as audio from "./audio.js";
-import { shelfArt } from "./moon-shelf.js";
+import { shelfPage, toyGroups } from "./moon-pages.js";
+import { connectShelf, shelfView } from "./moon-shelf-ui.js";
+import { fair } from "./moon-fair/index.js";
+import { pages } from "./moon-fair/lines.js";
 import { box, group, line, guide, clamp } from "./moon-art.js";
 import { jump, kite, swing } from "./moon-outdoor.js";
 import { fog, light, boat } from "./moon-window.js";
@@ -11,6 +14,7 @@ import { skate } from "./moon-skate.js";
 import { bath } from "./moon-bath.js";
 import { snow } from "./moon-snow.js";
 const toys = {
+  ...fair,
   skate,
   jump,
   kite,
@@ -29,7 +33,6 @@ const arrow = (again) =>
   `<svg viewBox="0 0 80 80">${line(again ? "M20 23A26 26 0 1 1 17 52M17 10L17 29L36 29" : "M11 35H47Q70 35 68 61M29 15L10 35L29 54", "none", "#4c7473", 9)}</svg>`;
 const button = (id, label, art) =>
   `<button data-toy-action="${id}" aria-label="${label}">${art}</button>`;
-const intro = "挑一件玩具，和我一起玩吧！";
 export function mountBox(root, state, { save, log, home: homeAction }, dress) {
   const shell = root.querySelector(".moon-box");
   const temp = document.createElement("div");
@@ -48,7 +51,9 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
       `<g class="toy-bunny ${fitting} ${smile === "nap" ? "sleeping" : smile ? "smiling" : ""}" style="--look:${look}px" transform="translate(-130 -145)">${tap ? tapping : bunny}${smile === "nap" ? line("M81 146q12 13 24 0M154 146q12 13 24 0", "none", "#554863", 5) : ""}</g>`,
       `rotate(${angle}) scale(${k})`,
     );
-  let name,
+  let page,
+    resetShelf,
+    name,
     toy,
     s,
     board,
@@ -63,26 +68,29 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
     cancelAnimationFrame(frame);
     clearTimeout(idle);
   };
-  function show(which) {
+  function show(which, location = page, speak = true) {
     stop();
+    resetShelf?.();
+    resetShelf = null;
     audio.stop();
     name = which;
     toy = toys[name];
     history = [];
     s = null;
     const home = `<button data-act="home" aria-label="回家">${actionArt("home")}</button>`;
+    const hear = button("hear", "再听再看", actionArt("listen"));
+    shell.classList.toggle("browsing", !toy);
+    if (!toy)
+      page = shelfPage(toyGroups(Object.keys(toys), state.events), location);
     shell.innerHTML =
-      `<header>${home}${toy ? button("shelf", "玩具箱", box) : box}<h1>${toy?.name || "月亮玩具箱"}</h1>${toy ? button("undo", "上一步", arrow(false)) + button("again", "换一轮", arrow(true)) : ""}${button("hear", "再听再看", actionArt("listen"))}</header>` +
       (toy
-        ? `<svg class="toy-board" data-toy="${name}" viewBox="0 0 1000 520" aria-label="${toy.name}">${toy.backdrop || ""}<g data-scene></g></svg>`
-        : `<div class="toy-shelf">${Object.entries(toys)
-            .map(([key, t]) => button(key, t.name, shelfArt(key, t.icon)))
-            .join("")}</div>`) +
-      `<p aria-live="polite"></p>`;
+        ? `<header>${home}${button("shelf", "玩具箱", box)}<h1>${toy.name}</h1>${button("undo", "上一步", arrow(false))}${button("again", "换一轮", arrow(true))}${hear}</header>
+         <svg class="toy-board" data-toy="${name}" viewBox="0 0 1000 520" aria-label="${toy.name}">${toy.backdrop || ""}<g data-scene></g></svg>`
+        : shelfView(page, toys, home, hear)) + '<p aria-live="polite"></p>';
     bindTap(shell.querySelector('[data-act="home"]'), () => {
       if (!gesture && !dead) homeAction();
     });
-    for (const b of shell.querySelectorAll("[data-toy-action]"))
+    for (const b of shell.querySelectorAll("header [data-toy-action]"))
       bindTap(b, () => act(b.dataset.toyAction), { requireInside: !toy });
     board = shell.querySelector(".toy-board");
     if (toy) {
@@ -94,8 +102,20 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
       board.onlostpointercapture = board.onpointercancel = (e) => {
         if (e.pointerId === gesture?.id) cancel();
       };
+    } else {
+      resetShelf = connectShelf(
+        shell,
+        page,
+        (next) => {
+          if (dead || !next || document.hidden) return;
+          const changeBook = page.archive !== next.archive;
+          show("shelf", next, changeBook);
+          if (!changeBook) audio.effect("slide");
+        },
+        act,
+      );
     }
-    teach();
+    teach(speak);
   }
 
   function paint(help = false) {
@@ -106,7 +126,10 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
     shell.querySelector('[data-toy-action="undo"]').disabled = !history.length;
   }
   const instruction = () =>
-    toy?.prompt?.(s) || (s?.done && toy?.after) || toy?.voice || intro;
+    toy?.prompt?.(s) ||
+    (s?.done && toy?.after) ||
+    toy?.voice ||
+    (page.archive ? pages.played : page.played ? pages.fresh : pages.first);
   function teach(talk = true) {
     clearTimeout(idle);
     if (dead || gesture || document.hidden) return;
@@ -122,10 +145,7 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
   function act(key) {
     if (dead || gesture || document.hidden) return;
     if (key === "hear") {
-      if (!toy) {
-        show("shelf");
-        return;
-      }
+      if (!toy) return teach();
       stop();
       if (s?.landed === false && toy) {
         toy.animate?.(s, 10000);
@@ -161,12 +181,17 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
     stop();
     audio.stopSpeech();
     board.setPointerCapture(e.pointerId);
-    if (s.landed === false && toy.begin) toy.animate?.(s, 10000);
+    const wasPlaying = !!s.playing;
+    if (s.landed === false && toy.begin) {
+      if (toy.interrupt) toy.interrupt(s);
+      else toy.animate?.(s, 10000);
+    }
     if (s.pat || s.pending) toy.animate(s, 1000);
     s.lift = 0;
     s.landed = true;
     gesture = {
       id: e.pointerId,
+      wasPlaying,
       x,
       y,
       startX: x,
@@ -252,21 +277,24 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
       });
       save();
       if (dead) return;
-      audio.effect(toy.response?.(s, g) || (s.done ? "bunny-content" : "tap"));
+      if (!s.silent)
+        audio.effect(
+          toy.response?.(s, g) || (s.done ? "bunny-content" : "tap"),
+        );
     }
     const line = instruction();
     shell.querySelector("p").textContent = line;
-    if (
-      (toy.prompt && line !== toy.prompt(g.base)) ||
-      (toy.autoAfter && s.done)
-    )
-      audio.say(line, { preserveEffects: true });
+    const tell =
+      (toy.prompt && line !== toy.prompt(g.base)) || (toy.autoAfter && s.done);
+    if (tell && !toy.deferPrompt) audio.say(line, { preserveEffects: true });
     const start = performance.now();
     function tick(t) {
       if (dead) return;
-      const more = toy.animate?.(s, t - start);
+      const more = toy.animate?.(s, t - start, audio.effect);
       s.landed = !more;
       paint();
+      if (!more && tell && toy.deferPrompt)
+        audio.say(line, { preserveEffects: true });
       if (more) frame = requestAnimationFrame(tick);
       else if (!s.done) teach(false);
       else later();
@@ -283,6 +311,7 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
     teach(false);
   }
   function hide() {
+    resetShelf?.();
     cancel();
     stop();
     audio.stop();
