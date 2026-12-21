@@ -8,7 +8,7 @@ export async function openStore() {
     r.onsuccess = () => resolve(r.result);
     r.onerror = () => reject(r.error);
   });
-  let s = await read();
+  let s = await readKey("main");
   if (!s) {
     s = initial();
     await write(s);
@@ -16,22 +16,26 @@ export async function openStore() {
   if (!validBackup(s)) throw Error("存档格式不兼容，请先保留浏览器数据。");
   return s;
 }
-function read() {
+export async function readKey(key) {
+  await queue;
   return new Promise((resolve, reject) => {
-    const r = db.transaction("save").objectStore("save").get("main");
+    const r = db.transaction("save").objectStore("save").get(key);
     r.onsuccess = () => resolve(r.result);
     r.onerror = () => reject(r.error);
   });
 }
 export function write(s) {
-  const snapshot = structuredClone(s);
+  return writeKeys([["main", s]]);
+}
+export function writeKeys(entries) {
+  const snapshot = structuredClone(entries);
   // A rejected write freezes this page, including snapshots already queued
   // by pagehide. Only a new page may reopen the last committed save.
   queue = queue.then(
     () =>
       new Promise((resolve, reject) => {
         const tx = db.transaction("save", "readwrite");
-        tx.objectStore("save").put(snapshot, "main");
+        for (const [key, value] of snapshot) tx.objectStore("save").put(value, key);
         tx.oncomplete = resolve;
         tx.onerror = () => reject(tx.error);
         tx.onabort = () => reject(tx.error || Error("存档写入中断"));

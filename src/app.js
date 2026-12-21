@@ -36,7 +36,9 @@ import {
   serveParty,
 } from "./model.js";
 import { ECONOMY, quoteReward } from "./economy.js";
-import { openStore, write } from "./store.js";
+import { openStore } from "./store.js";
+import { createSync, request, hasPlay, summary } from "./cloud.js";
+import { accountDialog, parentGate, choose } from "./account-ui.js";
 import { levels, questions, choices } from "./content.js";
 import { character, storyProp } from "./art.js";
 import * as sound from "./audio.js";
@@ -107,10 +109,33 @@ function toast(t, aboveCaption = false) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => e.classList.remove("show"), 3000);
 }
-async function persist() {
+let parentRoom, parentTimer, openingGate = false;
+const sync = createSync({
+  choose,
+  notify(text, issue) {
+    document.querySelectorAll("[data-sync-message]").forEach(b => b.textContent = text);
+    document.querySelectorAll(".player-pill").forEach(b => b.classList.toggle("attention", !!issue));
+  },
+});
+function account() {
+  accountDialog(sync, state, (next) => {
+    state = next;
+    rollDay(state);
+    homePage = resumePage(levels, state);
+    sound.mute(state.muted);
+    document.querySelector("#welcome-start")?.remove();
+    transition("home");
+    toast(`欢迎，${sync.user.name} · ${sync.message}`);
+  }, download);
+}
+function playerEntry() {
+  if (!sync.available) return "";
+  return `<button class="pill player-pill ${sync.issue?"attention":""}" data-act="account"><b>${esc(sync.user?.name || "登录账号")}</b>${sync.user || sync.issue?`<small data-sync-message>${esc(sync.message)}</small>`:""}</button>${sync.lan?'<button class="pill" data-act="parent-gate">家长</button>':""}`;
+}
+async function persist(passive = false) {
   if (storageFailed) return false;
   try {
-    await write(state);
+    await sync.save(state, passive === true);
     return true;
   } catch (e) {
     if (storageFailed) return false;
@@ -171,6 +196,11 @@ function saveQuestionDraft() {
   }
 }
 function transition(v) {
+  if (view === "parent" && v !== "parent") {
+    clearTimeout(parentTimer);
+    parentRoom = null;
+    request("/manage/close", {}).catch(() => {});
+  }
   if (v === "home" && (view === "adventure" || view === "finish"))
     homePage = resumePage(levels, state);
   destroyCompanion();
@@ -205,8 +235,9 @@ function render() {
             ? finishView()
             : view === "party"
               ? partyView()
-              : view === "companion" ? companionView(companionMode,state) : parent();
+              : view === "companion" ? companionView(companionMode,state) : parentRoom.parent({state, parentFilter, levels, displayLevel, esc, ECONOMY, account:sync.user?.name});
   bind();
+  if (view === "parent") parentRoom.mountManager(app.querySelector(".account-manager"), {request, esc, expired:lockParent});
   if (view === "party") {
     if (!state.party.version) bindPartyExtras();
     else destroyParty = mountPartyPlay(app.querySelector(".party-play-host"), { state, save: persist, log: event, canPlay: () => !busy });
@@ -233,7 +264,7 @@ function home() {
     adventurePages[homePage],
     adventurePages[homePage + 1],
   );
-  return `<section class="home animate-in"><div class="stars"></div><header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button><button class="pill" data-act="parent-gate">家长</button></div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage"><div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button><span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><div class="home-party-links"><button class="birthday-link" data-act="birthday" aria-label="月团团生日会，装饰蛋糕和吹蜡烛">${partyEntryArt("birthday")}<span>生日会</span></button><button class="party-link" data-act="party-menu">${partyEntryArt("dinner")}<span>兔子聚会</span></button></div>${companionEntries()}</div></section><section class="adventure"><div class="section-label"><h2>今天，去哪儿玩？</h2>${adventurePager()}</div>${visible.map((l) => `<button class="level-card ${l.color}" data-level="${l.id}"><div><span class="level-no">小冒险 ${String(displayLevel(l.id)).padStart(2,"0")}</span><span class="level-title">${l.title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span><span class="level-subtitle">${state.active && run()?.level === l.id && !run().settled ? "继续上次的小冒险" : l.subtitle}</span></div><span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span><div class="level-art">${homeCover(l.id)}</div></button>`).join("")}</section></div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
+  return `<section class="home animate-in"><div class="stars"></div><header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button>${playerEntry()}</div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage"><div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button><span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><div class="home-party-links"><button class="birthday-link" data-act="birthday" aria-label="月团团生日会，装饰蛋糕和吹蜡烛">${partyEntryArt("birthday")}<span>生日会</span></button><button class="party-link" data-act="party-menu">${partyEntryArt("dinner")}<span>兔子聚会</span></button></div>${companionEntries()}</div></section><section class="adventure"><div class="section-label"><h2>今天，去哪儿玩？</h2>${adventurePager()}</div>${visible.map((l) => `<button class="level-card ${l.color}" data-level="${l.id}"><div><span class="level-no">小冒险 ${String(displayLevel(l.id)).padStart(2,"0")}</span><span class="level-title">${l.title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span><span class="level-subtitle">${state.active && run()?.level === l.id && !run().settled ? "继续上次的小冒险" : l.subtitle}</span></div><span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span><div class="level-art">${homeCover(l.id)}</div></button>`).join("")}</section></div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
 }
 function top() {
   return `<header class="game-top"><button class="back" data-act="home" aria-label="保存并返回月亮">⌂</button><div class="game-name">${level().title}<small>布鲁伊家的周末 · 第 ${level().id} 个故事</small></div><div class="game-tools"><button class="icon-btn" data-act="repeat" aria-label="再听一遍">🔊</button><span class="pill" style="color:#997340">🥕 ${state.balance}</span></div></header>`;
@@ -481,56 +512,25 @@ function modal(html) {
   document.body.append(e);
   return e;
 }
-function gate() {
-  const e = modal(
-    '<h2>家长的小门</h2><p>请大人输入 <b>家长</b> 两个字，查看学习记录。</p><input id="gate-input" aria-label="输入家长" style="font-size:22px;padding:12px;width:100%;margin-bottom:20px"><div class="actions"><button class="primary" id="gate-enter">进入</button><button class="secondary" id="gate-cancel">回去玩</button></div>',
-  );
-  e.querySelector("#gate-enter").onclick = () => {
-    if (e.querySelector("input").value.trim() === "家长") {
-      e.remove();
-      transition("parent");
-    } else toast("请大人输入“家长”");
-  };
-  e.querySelector("#gate-cancel").onclick = () => e.remove();
+function lockParent() {
+  if (view !== "parent") return;
+  transition("home");
+  toast("家长页面已锁定");
 }
-function parent() {
-  const at = state.events.filter((e) => e.type === "attempt");
-  const first = at.filter((e) => e.attemptNumber === 1 && e.hintLevel === 0);
-  const filter =
-    parentFilter === "all"
-      ? at
-      : at.filter((e) => e.level === Number(parentFilter));
-  const skills = [...new Set(at.map((e) => e.question.tag))];
-  return `<section class="parent"><header class="topbar"><div><p class="overline" style="color:#9c89ac">家长观察室</p><h1>每一次尝试，都值得看见</h1></div><button class="secondary" data-act="home">回到月亮</button></header><div class="stats"><div class="stat"><b>${Object.values(state.completed).reduce((a, b) => a + b, 0)}</b><span>完成的冒险</span></div><div class="stat"><b>${at.length}</b><span>答题尝试次数</span></div><div class="stat"><b>${first.length ? Math.round((first.filter((e) => e.correct).length / first.length) * 100) + "%" : "—"}</b><span>无提示首次正确 · ${first.length} 次</span></div><div class="stat"><b>${at.filter((e) => e.correct && e.hintLevel > 0).length}</b><span>提示后完成</span></div></div><p class="parent-note">数据只保存在当前浏览器。首次正确率仅统计未使用提示的第一次提交；重玩单独保留，不能等同于独立新题掌握率。单次答错不代表理解偏差。第4～8关提供操作示范；分饼干在错答后会提示检查是否一样多，后续答对记录为提示后完成。不同玩法的样本不可直接比较。</p><div class="parent-actions"><button data-act="export-json">导出完整记录 JSON</button><button data-act="export-csv">导出答题 CSV</button><button data-act="analysis">下载大模型分析说明</button><button data-act="backup">导出完整备份</button><button data-act="import">恢复备份</button><button data-act="boarding">${state.pet.boarding ? "结束外出托管" : "开启外出托管"}</button></div><p class="parent-note">${state.pet.boarding ? "托管中：不会因跨日缺粮而虚弱。" : "每天按北京时间计算，最多喂 2 根；长期未登录不累计欠饭。"} · 胡萝卜 ${state.balance} 根 · 今天已喂 ${Math.min(state.pet.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</p><details open><summary>知识点观察</summary><div class="table-wrap"><table><thead><tr><th>知识点</th><th>无提示首次正确 / 样本</th><th>提示后完成</th></tr></thead><tbody>${
-    skills
-      .map((t) => {
-        const a = first.filter((e) => e.question.tag === t),
-          h = at.filter(
-            (e) => e.question.tag === t && e.correct && e.hintLevel > 0,
-          );
-        return `<tr><td>${esc(t)}</td><td>${a.filter((e) => e.correct).length} / ${a.length}</td><td>${h.length}</td></tr>`;
-      })
-      .join("") || '<tr><td colspan="3">玩过关卡后，这里会出现记录。</td></tr>'
-  }</tbody></table></div></details><details open><summary>逐次答题记录</summary><div style="margin-top:15px"><select id="filter" aria-label="筛选关卡"><option value="all">全部关卡</option>${levels.map((l) => `<option value="${l.id}" ${parentFilter == l.id ? "selected" : ""}>第${displayLevel(l.id)}关 · ${l.title}</option>`).join("")}</select></div><div class="table-wrap"><table><thead><tr><th>时间 / 题目</th><th>答案</th><th>结果</th><th>尝试 / 提示</th><th>有效时长</th><th>家长标记</th></tr></thead><tbody>${
-    filter
-      .slice(-100)
-      .reverse()
-      .map(
-        (e) =>
-          `<tr><td>${new Date(e.at).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" })}<br>${esc(e.question.prompt)}</td><td>${esc(e.answer)}<br><small>正确：${esc(e.question.answer)}</small></td><td><span class="tag">${esc(e.outcome)}</span></td><td>第 ${e.attemptNumber} 次<br>提示 ${e.hintLevel} 级</td><td>${(e.activeMs / 1000).toFixed(1)} 秒</td><td><select data-note="${e.id}" aria-label="家长标记"><option value="">未标记</option>${["我提示了", "误触", "口头答对了", "注意力分散"].map((n) => `<option ${e.parentNote === n ? "selected" : ""}>${n}</option>`).join("")}</select></td></tr>`,
-      )
-      .join("") ||
-    '<tr><td colspan="6">暂无记录，去完成一个小任务吧。</td></tr>'
-  }</tbody></table></div></details><details><summary>胡萝卜收支记录</summary><div class="table-wrap"><table>${state.ledger
-    .slice(-100)
-    .reverse()
-    .map(
-      (e) =>
-        `<tr><td>${esc(e.reason)}</td><td>${e.amount > 0 ? "+" : ""}${e.amount}</td><td>${new Date(e.at).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" })}</td></tr>`,
-    )
-    .join(
-      "",
-    )}</table></div></details><details><summary>数据与分析约定</summary><p class="parent-note">JSON 包含题目原貌、选项、每次尝试、提示、关键操作和家长标记。时长从进入题目开始累计，排除页面隐藏时间，但仍可能包含走神、听题及家长交谈。分析时请保留证据和不确定性，不根据少量样本给孩子贴标签。导出文件由家长自行决定是否提交给大模型。</p></details><input id="import-file" type="file" accept="application/json,.json" hidden></section>`;
+async function gate() {
+  if (!sync.lan || openingGate) return;
+  openingGate = true;
+  try {
+    await parentGate((room, ttl) => {
+      parentRoom = room;
+      parentTimer = setTimeout(lockParent, ttl * 1000);
+      transition("parent");
+    });
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    openingGate = false;
+  }
 }
 function download(name, content, type = "application/json") {
   const url = URL.createObjectURL(new Blob([content], { type })),
@@ -645,6 +645,7 @@ async function act(a) {
     companionMode = a.slice(4);
     return transition("companion");
   }
+  if (a === "account") return account();
   if (a === "parent-gate") return gate();
   if (a === "pet") {
     const b = app.querySelector(".rabbit-button");
@@ -735,6 +736,7 @@ async function act(a) {
   }
   if (a === "party-menu") return partyMenu();
   if (a === "birthday") return partyMenu("birthday");
+  if (view !== "parent" || !parentRoom) return;
   if (a === "backup")
     return download(
       `aoao-backup-${dayKey()}.json`,
@@ -819,7 +821,7 @@ document.addEventListener("visibilitychange", () => {
     stopTimer();
     saveQuestionDraft();
     event("page_hidden");
-    if (!savingCompanionPurchase) persist();
+    if (!savingCompanionPurchase) persist(view === "home" || view === "parent").then(() => sync.flush());
     clearTimeout(storyTimer);
     storyGeneration++;
     sound.stop();
@@ -827,16 +829,25 @@ document.addEventListener("visibilitychange", () => {
     rollDay(state);
     if (view === "game" && !solved) tickStart = performance.now();
     event("page_visible");
-    if (!savingCompanionPurchase) persist();
-    if (view === "home") render();
+    if (!savingCompanionPurchase) persist(true);
+    if (view === "home") {
+      render();
+      checkForProgress();
+    }
   }
 });
 window.addEventListener("pagehide", () => {
   if (state && !storageFailed && !savingCompanionPurchase) {
     saveQuestionDraft();
-    persist();
+    persist(view === "home" || view === "parent").then(() => sync.flush());
   }
 });
+async function checkForProgress() {
+  if (await sync.check() && view === "home" && !sync.dirty && !document.querySelector("dialog, .overlay:not(.welcome-entry)")) {
+    location.reload();
+  }
+}
+window.addEventListener("online", () => sync.flush().then(checkForProgress));
 document.addEventListener("audio-blocked", () =>
   toast("点右上角的小喇叭，再听一次"),
 );
@@ -868,22 +879,30 @@ async function boot() {
         return;
       }
     }
-    state = await openStore();
+    state = await sync.boot(await openStore());
     homePage = resumePage(levels, state);
     rollDay(state);
     sound.mute(state.muted);
-    if (!(await persist())) return;
+    if (!(await persist(true))) return;
     render();
+    const subtitle = sync.user ? `${esc(sync.user.name)} · <span data-sync-message>${esc(sync.message)}</span>` :
+      sync.issue ? "暂时离线 · 以游客身份玩" : hasPlay(state) ? `本机游客 · ${summary(state)}` : "游客进度保存在这台设备";
     const w = modal(
-      `<div class="welcome">${character("rabbit")}<h2>月团团的数学小冒险</h2><p>和布鲁伊一起动动脑，<br>带胡萝卜回月亮，照顾小兔子。</p><p class="welcome-hint">轻点任意位置，开始玩</p></div>`,
+      `<div class="welcome">${character("rabbit")}<h2>月团团的数学小冒险</h2><p>和布鲁伊一起动动脑，<br>带胡萝卜回月亮，照顾小兔子。</p><div class="welcome-buttons"><button class="sun-btn" data-start><i aria-hidden="true"></i>${sync.user || hasPlay(state)?"继续玩":"直接开始"}</button>${sync.available?`<button class="soft-btn" data-account><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a8 7 0 0 1 16 0v1"/></svg>${sync.user?"我的账号":"登录账号"}</button>`:""}</div><p class="welcome-hint">${subtitle}</p></div>`,
     );
     w.id = "welcome-start";
     w.classList.add("welcome-entry");
-    w.setAttribute("role", "button");
-    w.setAttribute("aria-label", "轻点任意位置，进入游戏并打开声音");
+    w.setAttribute("role", "dialog");
+    w.setAttribute("aria-label", "开始游戏或登录账号");
+    const login = w.querySelector("[data-account]");
+    if (login) bindTap(login, () => {
+      sound.unlock();
+      account();
+    });
     w.tabIndex = 0;
     let entered = false;
     const enter = (e) => {
+      if (e.target.closest("[data-account]")) return;
       e.preventDefault();
       e.stopPropagation();
       if (entered) return;
@@ -911,7 +930,7 @@ async function boot() {
     // Consume the down event so removing the overlay on release cannot tap through.
     let welcomePointer = null;
     w.addEventListener("pointerdown", (e) => {
-      if (welcomePointer || !e.isPrimary) return;
+      if (welcomePointer || !e.isPrimary || e.target.closest("[data-account]")) return;
       e.preventDefault();
       welcomePointer = { id: e.pointerId, x: e.clientX, y: e.clientY };
       w.setPointerCapture(e.pointerId);

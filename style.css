@@ -6228,3 +6228,97 @@ canvas:focus-visible {
   .bath-wave {animation:bath-wave 1.6s ease-out infinite}
 }
 @keyframes bath-wave {from{transform:scale(.83);opacity:0}30%{opacity:1}to{transform:scale(1.19);opacity:0}}
+
+/* The rabbit and background still accept a single tap. Keep login out of that gesture. */
+.welcome-entry .modal {
+  width: min(570px, 100%);
+  max-height: calc(100dvh - 28px);
+  padding: clamp(18px, 3.4vh, 34px) clamp(22px, 5vw, 46px);
+  overflow: auto;
+}
+.welcome .sprite { width: clamp(105px, 22vh, 180px); height: clamp(105px, 22vh, 180px); }
+.welcome h2 { margin: 8px 0 10px; letter-spacing: .02em; }
+.welcome p { margin: 0; color: #79647f; line-height: 1.65; }
+.welcome .welcome-hint { margin: 15px 0 0; font-size: 14px; color: #86674f; }
+.welcome-buttons, .account-actions, .profile-options { display: flex; gap: 14px; }
+.welcome-buttons { justify-content: center; margin: 25px auto 0; }
+.sun-btn, .soft-btn, .save-options button {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 16px; line-height: 1.35; letter-spacing: .02em; font-weight: 700;
+  min-height: 48px; border-radius: 17px; padding: 12px 23px;
+}
+.sun-btn {
+  background: linear-gradient(#ffdf88, #ffbf60); border: 2px solid #eea649;
+  color: #6a3d2c; box-shadow: inset 0 3px #fff1bb, 0 4px 0 #d98e4c, 0 6px 10px #ac693424;
+}
+.soft-btn {
+  background: linear-gradient(#fffcff, #eee5fe); border: 2px solid #d2bce8;
+  color: #614981; box-shadow: inset 0 3px white, 0 3px #c4aedf;
+}
+.welcome-buttons button { gap: 10px; font-size: 19px; min-height: 58px; min-width: 164px; border-radius: 28px; }
+.welcome-buttons .sun-btn { min-width: 190px; }
+.welcome-buttons i { width: 0; height: 0; border-block: 9px solid transparent; border-left: 14px solid #8d512a; }
+.welcome-buttons svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.player-pill { display: grid; padding: 7px 17px; gap: 2px; min-height: 46px; align-items: center; justify-items: center; }
+.player-pill b { max-width: 9em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.player-pill small { font-size: 12px; color: #daf0e5; line-height: 1.2; }
+.player-pill.attention { border-color: #ffd184; }
+.player-pill.attention small { color: #ffe49a; }
+.account-dialog {
+  width: min(446px, 92vw); max-height: calc(100dvh - 30px); padding: 28px 32px 34px;
+  border: 3px solid #ffe4b2; border-radius: 32px; color: #494161; background: #fff9ed;
+  box-shadow: 0 27px 80px #160d364f; overscroll-behavior: contain;
+}
+.account-dialog::backdrop { background: #1c15377a; backdrop-filter: blur(7px); }
+.account-dialog .login-kicker { font-weight: bold; color: #866199; margin-bottom: 7px; font-size: 14px; }
+.account-dialog h2, .account-manager h2, .records-title { font-size: 24px; margin: 0; overflow-wrap: anywhere; }
+.account-dialog p, .account-manager p { color: #726479; font-size: 15px; line-height: 1.65; margin: 9px 0 18px; }
+.account-dialog label, .account-manager label { display: grid; gap: 7px; font-size: 15px; font-weight: 600; text-align: left; }
+.account-dialog label + label { margin-top: 14px; }
+.account-dialog input, .account-manager input {
+  min-width: 0; width: 100%; background: #fff; color: #493b61; font-size: 17px;
+  border: 2px solid #e6ddec; border-radius: 14px; height: 49px; padding: 0 13px;
+  font-weight: normal; -webkit-user-select: text; user-select: text;
+}
+.account-dialog input:focus, .account-manager input:focus { outline: 3px solid #ffdd95; border-color: #efb15d; }
+.account-dialog .login-error, .account-manager .manage-notice { color: #a34741; line-height: 1.6; min-height: 25px; font-size: 15px; margin: 10px 0; }
+.account-actions { justify-content: flex-end; }
+.account-actions .sun-btn { flex: 1; }
+.profile-options, .save-options { display: grid; grid-template-columns: 1fr; gap: 13px; }
+.save-options button { flex-direction: column; align-items: flex-start; gap: 5px; text-align: left; padding: 16px; color: #50416b; background: #ede6fb; border: 2px solid #d8c8ed; }
+.save-options button + button { background: #fff1cd; border-color: #f3cc79; }
+.save-options button span { font-size: 14px; font-weight: 400; }
+.account-manager { background: #fffaf1; border: 2px solid #f3e4cc; padding: 24px; border-radius: 24px; margin: 24px 0; }
+.manager-heading, .player-row, .register-form, .reset-form { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; }
+.manager-heading { justify-content: space-between; }
+.manager-heading span { font-size: 14px; color: #706489; }
+.register-form, .reset-form { align-items: flex-end; }
+.register-form label, .reset-form label { flex: 1; min-width: 185px; }
+.account-manager .manage-notice { color: #347153; }
+.account-manager .bad { color: #963e3c; }
+.player-row { padding: 14px 0; border-top: 1px solid #ece3db; }
+.player-row:last-child { padding-bottom: 0; }
+.player-summary { flex: 1; display: grid; gap: 5px; min-width: 210px; overflow-wrap: anywhere; }
+.player-summary small { color: #756a80; }
+.player-row button { min-height: 44px; padding: 10px 18px; }
+.reset-form { width: 100%; }
+:is(.account-dialog,.account-manager) [hidden] { display: none; }
+.account-manager .empty-players { margin: 0; }
+.records-title { margin: 28px 0 16px; }
+@media (max-height: 540px) {
+  .welcome-entry { padding: 10px; }
+  .welcome-entry .modal { padding-block: 12px; }
+  .welcome .sprite { width: 24vh; height: 24vh; }
+  .welcome h2 { font-size: 22px; margin-block: 4px; }
+  .welcome p { font-size: 14px; }
+  .welcome-buttons { margin-top: 12px; }
+  .welcome-buttons button { min-height: 46px; }
+  .welcome .welcome-hint { margin-top: 10px; }
+}
+@media (max-width: 800px) {
+  .top-actions { gap: 6px; }
+  .top-actions .pill { padding: 8px 11px; }
+  .player-pill b { max-width: 6em; }
+  .brand small { display: none; }
+  .welcome-buttons button, .welcome-buttons .sun-btn { min-width: 0; padding-inline: 15px; font-size: 16px; }
+}

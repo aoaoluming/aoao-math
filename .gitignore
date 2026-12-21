@@ -9,3 +9,7 @@ release/
 
 # Local Python verification caches
 __pycache__/
+
+.local/
+.env
+*.sqlite*

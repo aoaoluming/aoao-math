@@ -1,0 +1,144 @@
+"""Local touch checks. Only uses a disposable server, credentials and browser profiles."""
+import hashlib
+import os
+import secrets
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright, expect
+
+engine = sys.argv[1] if len(sys.argv) > 1 else 'chromium'
+if engine == 'webkit':
+    os.environ['PLAYWRIGHT_BROWSERS_PATH'] = str(Path('.tools/pw-browsers').resolve())
+out = Path('test-results') / ('accounts-' + engine)
+out.mkdir(parents=True, exist_ok=True)
+password, setup, parent_pass = [secrets.token_hex(9) for _ in range(3)]
+errors = []
+
+
+def device(browser, width=1024, height=768):
+    c = browser.new_context(viewport={'width': width, 'height': height}, is_mobile=True, has_touch=True)
+    page = c.new_page()
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.set_default_timeout(9000)
+    page.goto(base)
+    expect(page.locator('#welcome-start')).to_be_visible()
+    return page
+
+
+def shot(page, name):
+    page.screenshot(path=str(out / (name + '.png')))
+
+
+def login(p, name='月月'):
+    p.locator('#welcome-start [data-account]').tap()
+    expect(p.locator('#welcome-start')).to_be_visible()
+    p.locator('dialog [name=name]').fill(name)
+    p.locator('dialog [name=password]').fill(password)
+    p.locator('dialog button[type=submit]').tap()
+
+
+def run(browser):
+    p = device(browser)
+    shot(p, 'welcome')
+    p.locator('[data-account]').tap()
+    expect(p.locator('dialog input[name=name]')).to_be_visible()
+    shot(p, 'login')
+    p.locator('dialog [data-cancel]').tap()
+    p.locator('#welcome-start .sprite').first.tap()
+    expect(p.locator('#welcome-start')).to_have_count(0)
+    p.locator('[data-act=parent-gate]').tap()
+    p.locator('dialog [name=setup]').fill(setup)
+    p.locator('dialog [name=password]').fill(parent_pass)
+    p.locator('dialog [name=again]').fill(parent_pass)
+    p.locator('dialog button[type=submit]').tap()
+    expect(p.locator('.empty-players')).to_be_visible()
+    for name in ['月月', '团团']:
+        p.locator('.register-form [name=name]').fill(name)
+        p.locator('.register-form [name=password]').fill(password)
+        p.locator('.register-form button').tap()
+        expect(p.locator('.players-list')).to_contain_text(name)
+    shot(p, 'parent')
+    p.locator('[data-act=home]').tap()
+    p.locator('.pet-carrot-basket').tap()
+    expect(p.locator('.balance')).to_contain_text('2')
+    p.reload()
+    expect(p.locator('.welcome-hint')).to_contain_text('2 根')
+    login(p)
+    expect(p.locator('.player-pill')).to_contain_text('已同步')
+    expect(p.locator('.balance')).to_contain_text('2')
+    shot(p, 'after-login')
+    q = device(browser, 1180, 820)
+    login(q)
+    expect(q.locator('.player-pill')).to_contain_text('月月')
+    expect(q.locator('.balance')).to_contain_text('2')
+    q.locator('.pet-carrot-basket').tap()
+    expect(q.locator('.balance')).to_contain_text('1')
+    expect(q.locator('.player-pill')).to_contain_text('已同步')
+    p.locator('[data-act=mute]').tap()
+    expect(p.locator('.player-pill')).to_contain_text('核对')
+    p.reload()
+    expect(p.locator('dialog [data-cloud]')).to_be_visible()
+    shot(p, 'conflict')
+    p.locator('dialog [data-cloud]').tap()
+    expect(p.locator('.welcome-hint')).to_contain_text('已同步')
+    p.locator('[data-start]').tap()
+    expect(p.locator('.balance')).to_contain_text('1')
+    p.context.set_offline(True)
+    p.locator('[data-act=mute]').tap()
+    expect(p.locator('.player-pill')).to_contain_text('等待联网')
+    p.context.set_offline(False)
+    expect(p.locator('.player-pill')).to_contain_text('已同步')
+    p.locator('.player-pill').tap()
+    expect(p.locator('[data-other]')).to_be_visible()
+    expect(p.locator('[data-original]')).to_be_visible()
+    p.locator('dialog [data-exit]').tap()
+    expect(p.locator('#welcome-start [data-account]')).to_have_text('登录账号')
+    expect(p.locator('.balance')).to_contain_text('3')
+    login(p, '团团')
+    expect(p.locator('.player-pill')).to_contain_text('团团')
+    expect(p.locator('.balance')).to_contain_text('3')
+    p.locator('button[data-level]').first.tap()
+    expect(p.locator('.home')).to_have_count(0)
+    p.wait_for_timeout(1600)
+    p.reload()
+    expect(p.locator('.welcome-hint')).to_contain_text('已同步')
+    expect(p.locator('.level-subtitle').first).to_have_text('继续上次的小冒险')
+    third = device(browser, 844, 390)
+    shot(third, 'compact')
+    third.locator('[data-start]').tap()
+    third.locator('.pet-carrot-basket').tap()
+    expect(third.locator('.balance')).to_contain_text('2')
+    third.reload()
+    login(third)
+    expect(third.locator('dialog [data-local]')).to_contain_text('游客进度')
+    third.locator('dialog [data-cloud]').tap()
+    expect(third.locator('.balance')).to_contain_text('1')
+    assert not errors, errors
+    print(engine, 'OK: guest, LAN setup, register, login, sync, conflict, offline, logout, isolation, adventure, small view')
+
+
+with tempfile.TemporaryDirectory(prefix='aoao-qa-') as directory:
+    env = dict(os.environ, PORT='0', AOAO_PREVIEW_HOST='127.0.0.1', AOAO_DATA=directory,
+               AOAO_SETUP_SHA256=hashlib.sha256(setup.encode()).hexdigest())
+    server = subprocess.Popen(['node', 'scripts/serve.mjs'], env=env, stdout=subprocess.PIPE, text=True)
+    try:
+        base = 'http://' + server.stdout.readline().strip().split(' ')[-1]
+        assert base.startswith('http://127.0.0.1:')
+        with sync_playwright() as pw:
+            b = getattr(pw, engine).launch(headless=True)
+            try:
+                run(b)
+            except Exception:
+                print('Browser errors:', errors)
+                for i, context in enumerate(b.contexts):
+                    if context.pages:
+                        shot(context.pages[0], 'last-' + str(i))
+                raise
+            finally:
+                b.close()
+    finally:
+        server.terminate()
+        server.wait(timeout=10)

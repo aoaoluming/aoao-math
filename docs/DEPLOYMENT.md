@@ -1,146 +1,54 @@
-# 部署到 Linux / 飞牛 NAS
+# 月团团 NAS 部署与回退
 
-本项目是纯静态网页。推荐从 GitHub 拉取源码，用仓库自带的 Docker Compose 部署。容器内只有 Nginx，不需要 Node.js、Python、数据库或在线大模型服务；普通话配音随源码一起部署。
+## 家里怎么用
 
-仓库：https://github.com/aoaoluming/aoao-math ，部署分支 `main`。
+- 完整版本在 NAS Docker 运行。外网游戏入口是 https://aoao-nas.pages.dev/ 。无需自有域名，电脑关机不影响 NAS。
+- 家中连接可信的家庭 Wi-Fi，直接打开 NAS 内网 IP 的 8088 端口。进入游戏，在右上角选择“家长”。第一次需要在本机生成的家庭设置码，之后只需家长密码。家长会话有效期 15 分钟。退出家长页面后会主动关闭会话。
+- 在“注册管理”中给每个孩子单独创建账号。密码至少 8 位。内网直连使用 HTTP，请使用专用密码，避免在公共 Wi-Fi 下使用。重设密码和停用都会撤销该玩家已有会话，不会删除存档。
+- 用原浏览器、原网址登录新账号，首次自动上传游客进度。两份进度同时存在时先选一份。登录后每个账号有独立的本机缓存，首次绑定的原始游客数据可在“我的账号”下载。后续换设备前确认“已同步”。掉线时请保留原设备的浏览器数据，联网后等待同步。
+- 家长观察室显示当前设备正在使用的账号或游客记录。查看指定孩子的记录时，先在内网地址登录这个孩子的账号。其他网址、浏览器和旧的离线版不会共享 IndexedDB。迁移旧版可在原来地址导出完整备份，再从内网登录目标账号，在家长页使用“恢复备份”。恢复前核对目标账号，保留两边原文件。
+- 纯静态 `dist/` 和单文件版只支持游客。不要把 NAS 根目录、个人共享或照片库映射为网站资源。
 
-## 一、准备
+## 服务器和数据边界
 
-- NAS 已开启 Docker，终端可执行 `docker compose version`；也可使用飞牛 Docker 的 Compose 项目管理界面。
-- 找一个长期保存项目的目录。以下命令用 `~/apps` 举例，也可换成 NAS 数据盘上的目录。
-- 当前仓库为家庭自用项目。若仓库为私有，NAS 需有读取权限：推荐在 GitHub 仓库 Settings → Deploy keys 配置只读 SSH 部署密钥，再使用 SSH 地址克隆。不要把令牌写入 compose.yaml、网页或提交到仓库。
-- 宿主机端口 `8088` 未占用。游戏使用独立端口，不替换 NAS 管理页面 https://aoaoluming.fnos.net/ 。
+应用镜像使用 Node.js 24 和 SQLite。容器以普通用户运行，根文件系统只读，只有独立卷 `aoao-player-data` 挂到 `/data`。没有 Docker 控制接口、主机个人目录或其他 NAS 文件共享的挂载。主机只发布 TCP 8088。无需在路由器做端口映射。
 
-## 二、首次部署（终端）
+家长页面的 JS、注册和管理接口要求直连请求的来源 IP 与配置的内网地址同一 IPv4 /24 网段、Host 完全匹配、没有转发标记，并通过独立的家长口令验证。回环地址供本机开发和自检。公网代理不提供任何管理路径。不要将不可信代理伪装成直连内网请求。更改家庭网段时同步调整 `AOAO_LAN_HOST`、Cloudflare VPC Service 和访问地址。
 
-以下命令在 **NAS 的 Linux 终端**执行，不是在 Windows 项目终端执行。
+登录会话由服务器签发，使用 HttpOnly、SameSite=Strict Cookie，外网启用 Secure。密码使用随机盐和 scrypt。每个账号在 NAS 只读写自己的进度。保存时检查账号、当前版本和操作标识，保留最近 8 版。版本冲突时先人工选择。单份存档上限 20 MiB。整个 NAS 的网络、用户权限和其他容器仍需独立管理。
 
-```bash
-mkdir -p ~/apps
-cd ~/apps
-git clone git@github.com:aoaoluming/aoao-math.git
-cd aoao-math
-git switch main
-docker compose up -d --build
-docker compose ps
-```
+## 首次配置和发布
 
-如果 NAS 已配置 HTTPS Git 凭据，也可用 `git clone https://github.com/aoaoluming/aoao-math.git` 代替 SSH 克隆。
+在装有 Python 3.9+ 的开发机运行 `python scripts/prepare-gateway.py`。私有文件 `release/family-setup.txt` 保存首次设置码，`release/setup.env` 只有一次性设置码的 SHA-256 校验值。将校验值那一行配置在 NAS 游戏工程的 `.env`，已有其他设置请合并保留。首次设置后数据库中家长密码生效，设置码失效。生产环境缺少校验值且未设置密码时禁止首次注册。请勿提交这些文件。
 
-容器端口绑定 `0.0.0.0:8088`，允许从 NAS 的局域网网卡访问；浏览器中填写 **NAS 实际局域网 IP**，打开 `http://NAS的局域网IP:8088/`。`0.0.0.0` 是监听地址，不是浏览器访问地址。容器会按 `restart: unless-stopped` 策略在 NAS 重启后恢复运行。
+在 NAS 的原游戏 Git 仓库操作。工作区有未提交改动时先核实，保留原版本和备份。若仓库尚未克隆，先使用只读权限克隆 `https://github.com/aoaoluming/aoao-math.git` 的 main 分支。Docker 可直接构建，不必在 NAS 安装 npm 依赖。
 
-仓库现有 compose.yaml：
-
-```yaml
-services:
-  aoao-math:
-    build: .
-    ports:
-      - "0.0.0.0:8088:80"
-    restart: unless-stopped
-```
-
-若 8088 已占用，将宿主机端口改成其他空闲端口，例如 `"0.0.0.0:8090:80"`，然后重新执行 `docker compose up -d --build`。右侧容器端口仍保持 80。
-
-## 三、用飞牛图形界面部署
-
-1. 把仓库文件下载或同步到 NAS 的项目目录，保持 index.html、style.css、src/、assets/、Dockerfile、nginx.conf 和 compose.yaml 的相对位置。
-2. 在 Docker 的 Compose 项目管理中创建项目，选择该目录里的 compose.yaml，项目工作目录设为仓库根目录。
-3. 构建并启动项目，检查端口映射是宿主机 8088 → 容器 80。
-4. 使用浏览器打开 `http://NAS的局域网IP:8088/`。
-
-如果使用“从 Git 仓库部署”的工具，仓库分支选择 `main`，构建上下文 `.`，Dockerfile 路径 `Dockerfile`，Compose 路径 `compose.yaml`。私有仓库的读取凭据在部署工具中配置。
-
-本仓库没有配置 NAS 自动拉取或 webhook；**GitHub 推送后，NAS 不会仅凭此 Compose 文件自动更新**。需要手动更新，或由你使用的部署工具触发重新拉取和构建。
-
-## 四、固定 HTTPS 地址（推荐）
-
-可为游戏分配一个独立域名或子域名，然后在 NAS 的反向代理中配置：
-
-- 来源：游戏专用域名，HTTPS，使用该域名的证书。
-- 目标：HTTP，填写 **NAS 实际局域网 IP**，端口 8088。代理所在主机或容器须能访问这个地址。
-- 转发路径：根路径 `/`；不需要 WebSocket。
-
-先确认所选域名确实有 DNS 解析和证书，再使用它。已有的 `aoaoluming.fnos.net` 是 NAS 管理入口，不要直接覆盖其代理规则。只在家里使用也可以保留局域网 IP＋端口访问。
-
-同一台 iPad 尽量始终从同一个地址打开游戏。HTTP/HTTPS、域名、IP、端口的任何变化，都会被浏览器视为不同存档位置。
-
-## 五、更新版本
-
-更新前，在游戏的家长入口导出一份完整备份；记录当前代码提交号，方便回退。
-
-```bash
-cd ~/apps/aoao-math
-git rev-parse --short HEAD
-git switch main
+```sh
+git status --short --branch
+git rev-parse HEAD
 git pull --ff-only origin main
-docker compose up -d --build
+docker compose config --quiet
+docker compose build aoao-game
+docker compose run --rm --no-deps aoao-game node scripts/preflight.mjs
+```
+
+首次由旧静态版切换时，完成预检后停止旧游戏容器，保留旧镜像和容器。不要移除孤立容器。后续同一服务升级也应先备份数据库，再切换。
+
+```sh
+docker compose up -d --no-deps aoao-game
 docker compose ps
 ```
 
-随后刷新 iPad 页面。源码是构建时复制进镜像的，所以只执行 `docker compose restart` 不会更新游戏代码，必须带 `--build` 重建。
+## Cloudflare
 
-如果 `git pull --ff-only` 提示本地修改或分支分叉，先核对修改内容；不要直接用强制覆盖命令丢弃 NAS 上的配置。改过宿主机端口的 compose.yaml 也属于本地修改。
+正式 Pages 项目以 `deploy/cloudflare/gateway.js` 为 `_worker.js`。生成的 Pages 压缩包只有入口和占位页。Pages 生产服务绑定 `NAS` 指向同名 Worker。Worker 部署同一份代码，生产变量 `GAME` 绑定 VPC HTTP 服务，固定指向 NAS 的游戏 IP 和 8088 端口。两层都校验正式域名、静态路径和方法，只转发会话、登录、退出、读取版本和本人进度。仅转发玩家 Cookie。接口禁止缓存。
 
-### 回退到已验证版本
+保留原隧道，凭据只存放在 NAS 的连接器项目。不要把凭据放在游戏仓库、网页、截图和备份说明里。部署后检查首页、语音分段、登录退出、未登录存档拒绝、家长页面及管理接口拒绝。只有入口策略变化时才更新 Cloudflare，普通游戏改动只更新 NAS 仓库和镜像。
 
-```bash
-git log --oneline -8
-git switch --detach 已验证的提交号
-docker compose up -d --build
-```
+## 备份和回退
 
-需要恢复跟随最新版时，再执行 `git switch main`、`git pull --ff-only origin main` 和重建命令。回退代码不等于回退浏览器存档；使用旧版本前先保留备份，不要清除网站数据。
-
-## 六、存档和学习记录
-
-- 数据存放在 **iPad 当前浏览器的 IndexedDB**，不是 NAS 容器。现在没有跨设备自动同步。
-- 代码更新、重建容器通常不会清除同一地址下的浏览器存档；清除网站数据、换浏览器或换地址则不会自动带上原记录。
-- 家长入口输入“家长”，可导出 JSON、CSV 和完整备份。备份应单独保存，不上传到源码仓库。
-- 从 Windows 本地预览迁移到 NAS：先在旧地址导出完整备份，再在 NAS 游戏地址的家长入口导入。导入前保留目标地址已有备份。
-- 不需要为容器挂载“存档卷”；挂载 Nginx 目录不能备份孩子的浏览器数据。
-
-## 七、部署后验收和排查
-
-先将下面的 `NAS_IP` 替换为 NAS 的实际局域网 IP。HTTP 检查命令也可在局域网内另一台电脑执行：
-
-```bash
-docker compose ps
-docker compose logs --tail=80 aoao-math
-NAS_IP="你的NAS局域网IP"
-curl -I "http://${NAS_IP}:8088/"
-curl -I "http://${NAS_IP}:8088/assets/audio/manifest.json"
-```
-
-网页和音频清单应返回 HTTP 200。再在 iPad 上检查：
-
-1. 横屏打开，点“开始玩”后能听到普通话；Safari/iPad 浏览器需要用户操作解锁声音。
-2. 第二关能拖动零件和控制巴士；第三关能抹奶油、切水果、拖水果。
-3. 中途回首页或刷新，关卡进度仍在；喂食与通关奖励没有重复扣发。
-4. 家长入口能导出备份；切到后台再回来能继续。
-
-常见情况：
-
-| 现象 | 检查 |
-| --- | --- |
-| NAS 本机能打开，iPad 打不开 | iPad 与 NAS 网络互通、防火墙、宿主机端口映射；访问地址必须是 NAS 的局域网 IP |
-| 更新后仍是旧画面 | 确认拉到了新提交、执行了 `--build`、访问的是正确端口/代理目标；刷新页面，不要为此清存档 |
-| 图片或声音 404 | src/、assets/ 是否完整；反向代理路径是否正确；浏览器网络面板检查具体资源 |
-| 没声音 | 点击页面解锁音频、检查游戏静音开关和设备音量；确认 MP3 请求成功 |
-| 进度像被清空 | 是否换了域名、协议、端口或浏览器；先回旧地址检查，必要时导出再导入 |
-
-## 八、没有 Docker 时
-
-把 index.html、style.css、src/ 和 assets/ 原样放入现有静态站点目录即可。开发机也可执行 `npm ci`、`npm run build`，将 dist/ 的内容部署到静态服务器。不要只上传 index.html 而遗漏依赖。
-
-如需单文件版，在开发机运行：
-
-```bash
-npm ci
-node scripts/release.mjs
-node scripts/check-release.mjs
-```
-
-生成的 release/index.html 内含程序、样式和音频，可作为单页静态站点部署。dist/ 和 release/ 是本地产物，不随 Git 提交；NAS 使用上面的 Docker 源码部署不需要先生成它们。
-
-本说明提供可执行部署步骤；仓库提交完成不代表已经登录 NAS 或完成 NAS 部署。
+- 旧静态版的进度只在每个原浏览器。不要清除网站数据。登录后的进度可下载个人备份。家长页可导出完整 JSON 和答题 CSV。
+- 服务器备份请在可信存储中保存。可以使用 SQLite 的在线备份功能，或停游戏后将独立卷内容完整冷备份，包括 SQLite WAL 和 SHM 文件。备份含个人记录和密码摘要，按私密数据保存。不要把数据库放进静态目录或 Git。
+- 首次切换遇到故障，先停止新版的 `aoao-game`，再启动保留的旧版 `aoao-math-aoao-math-1`。两者不能同时占用 8088。旧版恢复游客玩法，账号数据仍在独立卷中。若旧容器已不在，可从切换前记录的提交建立独立 Git worktree 并按原 compose.yaml 恢复旧静态版。
+- 入口出现异常时，在 Worker 和 Pages 的部署历史分别回滚到此次改动前的版本，保留原生产绑定。仅需紧急暂停外网时可以暂停游戏的连接器，避免误停其他服务。
+- 日常回退保留上个镜像标签及数据库备份，确认回退版本能读取当前数据库再切换。不要执行 `docker compose down -v`，不要清空存档卷，不要强制覆盖 NAS 上的本地修改。
