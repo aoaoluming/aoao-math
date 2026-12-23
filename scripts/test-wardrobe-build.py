@@ -86,6 +86,76 @@ def check(browser, artifact, port):
     print('PASS',rows[-1],flush=True)
 
 
+def check_file(browser):
+    # WebKit's network emulation also blocks file: navigation on Windows.
+    # Block HTTP(S) explicitly in both browsers and never launch a server here.
+    ctx = browser.new_context(viewport={"width":1024, "height":650}, is_mobile=True,
+                              has_touch=True, offline=engine == "chromium")
+    quiet_playback(ctx)
+    blocked, errors = [], []
+
+    def deny(route):
+        blocked.append(route.request.resource_type)
+        route.abort()
+
+    ctx.route(re.compile(r"^https?://"), deny)
+    page = ctx.new_page()
+    page.set_default_timeout(9000)
+    page.on("pageerror", lambda err: errors.append(str(err)))
+    page.add_init_script("""(() => {
+      window.filePlayback=[];
+      const play=HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play=function(...args) {
+        const record={embedded:this.src.startsWith("data:audio/mpeg;base64,")};
+        filePlayback.push(record);
+        this.addEventListener("playing",()=>record.playing=true,{once:true});
+        this.addEventListener("error",()=>record.error=this.error?.code,{once:true});
+        const result=play.apply(this,args);
+        record.muted=this.muted;
+        return result;
+      };
+    })()""")
+    page.goto(Path("release/index.html").resolve().as_uri(), timeout=60000)
+
+    def tap(sel):
+        page.locator(sel).tap()
+
+    tap("#welcome-start")
+    tap("[data-act=pet-clothes]")
+    tap("[data-studio]")
+    tap('[data-trial="look-clothes-chime-deer-0"]')
+    tap("[data-studio-tab=scarves]")
+    tap('[data-trial="scarves-chime-deer-0"]')
+    assert page.locator("[data-trial-slot]").count() == 4
+    count = page.evaluate("filePlayback.length")
+    tap("[data-companion-repeat]")
+    page.wait_for_function("""n => filePlayback.length > n &&
+        (filePlayback.at(-1).playing || filePlayback.at(-1).error)""", arg=count)
+    media = page.evaluate("filePlayback")
+    assert all(row["embedded"] and row["muted"] for row in media)
+    # Record unsupported embedded MP3 separately from the interaction result.
+    assert media[-1].get("playing") or (engine == "webkit" and media[-1].get("error") == 4)
+    tap("[data-find-piece]")
+    tap("[data-keep-outfit]")
+    page.locator("[data-remove-slot=scarf]").wait_for()
+    tap("[data-act=home]")
+    owned = page.locator('.rabbit-button [data-wear-item="scarves-chime-deer-0"]')
+    owned.wait_for(state="attached")
+    page.reload(timeout=60000)
+    tap("#welcome-start")
+    owned.wait_for(state="attached")
+    assert page.locator(".rabbit-button [data-wear-item]").count() == 1
+    assert "2" in page.locator(".balance").inner_text()
+    assert not errors and not blocked, (errors, blocked)
+    report = dict(engine=engine, source="file", networkRequests=blocked, trial=4,
+                  wornAfterReload=1, balance=2, errors=errors, requests=len(media),
+                  playing=sum(bool(row.get("playing")) for row in media),
+                  replay=media[-1], mediaErrors=[r["error"] for r in media if r.get("error")])
+    (out/"file.json").write_text(json.dumps(report, indent=2), encoding="utf8")
+    print("PASS offline purchase and reload", report, flush=True)
+    ctx.close()
+
+
 with sync_playwright() as pw:
     browser = getattr(pw,engine).launch()
     for artifact in ['dist','release']:
@@ -99,5 +169,6 @@ with sync_playwright() as pw:
             finally:
                 server.shutdown()
                 thread.join()
+    check_file(browser)
     browser.close()
 (out/'results.json').write_text(json.dumps(rows,indent=2),encoding='utf-8')

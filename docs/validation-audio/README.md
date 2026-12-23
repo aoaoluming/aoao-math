@@ -54,4 +54,6 @@ python -X utf8 scripts/test-action-audio.py chromium test-results/effects
 python -X utf8 scripts/test-rabbit-completion-audio.py
 ```
 
-第一条命令只读本地文件，其余命令使用 4174 本机预览。[换装复跑步骤](../review/starlight/README.md) · [逐项结果](../review/starlight/checks.json)
+第一条命令只读本地文件，其余命令使用 4174 本机预览。
+
+另用 `scripts/test-wardrobe-build.py` 分别检查经 HTTP 打开的静态版和单文件版，再直接从磁盘加载 `release/index.html`，拦截网络请求。磁盘版在 Chromium 能播放内嵌语音，Windows WebKit 对同一组操作报 `MEDIA_ERR_SRC_NOT_SUPPORTED`（错误 4），包括按喇叭重听。在这个环境中使用本机 HTTP 预览能播放独立 MP3。此项与快速连点造成的重复起播分开记录。[换装复跑步骤](../review/starlight/README.md) · [逐项结果](../review/starlight/checks.json)

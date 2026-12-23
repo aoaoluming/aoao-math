@@ -264,6 +264,23 @@
           "errors": []
         }
       ],
+      "directFile": {
+        "engine": "chromium",
+        "source": "file",
+        "networkRequests": [],
+        "trial": 4,
+        "wornAfterReload": 1,
+        "balance": 2,
+        "errors": [],
+        "requests": 7,
+        "playing": 7,
+        "replay": {
+          "embedded": true,
+          "muted": true,
+          "playing": true
+        },
+        "mediaErrors": []
+      },
       "accounts": {
         "type": "Temporary SQLite store and two fresh browser contexts",
         "durableWardrobe": [
@@ -759,6 +776,31 @@
           "errors": []
         }
       ],
+      "directFile": {
+        "engine": "webkit",
+        "source": "file",
+        "networkRequests": [],
+        "trial": 4,
+        "wornAfterReload": 1,
+        "balance": 2,
+        "errors": [],
+        "requests": 7,
+        "playing": 0,
+        "replay": {
+          "embedded": true,
+          "muted": true,
+          "error": 4
+        },
+        "mediaErrors": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
       "accounts": {
         "type": "Temporary SQLite store and two fresh browser contexts",
         "durableWardrobe": [
