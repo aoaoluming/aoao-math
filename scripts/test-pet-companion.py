@@ -1,6 +1,7 @@
 """Isolated touch coverage for newly added Moon companion toys."""
 import json,sys
 from pathlib import Path
+from quiet_playback import quiet_playback
 from playwright.sync_api import sync_playwright
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
@@ -8,6 +9,7 @@ with sync_playwright() as p:
  rows=[]
  for w,h in [(1024,650),(1180,820)]:
   c=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True)
+  quiet_playback(c)
   page=c.new_page();cdp=c.new_cdp_session(page);errors=[]
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto('http://127.0.0.1:4174');page.locator('#welcome-start').tap()
@@ -24,8 +26,9 @@ with sync_playwright() as p:
    page.locator(f'[data-act="pet-{id}"]').tap()
    page.locator(f'[data-companion="{id}"]').wait_for()
   def original_rack(chapter):
-   # The ten new collections precede the original scarves in the shop.
+   # Ten favourites and forty new themes precede the original racks.
    page.locator('[data-atlas]').tap()
+   for _ in range((50+chapter)//20):page.locator('[data-page="1"]').tap()
    page.locator(f'[data-chapter="{chapter}"]').tap()
   open_room('walk')
   page.locator('[data-land="0"]').tap()
@@ -89,6 +92,9 @@ with sync_playwright() as p:
   page.locator('[data-keep-outfit]').tap()
   page.locator('.saving-error').wait_for()
   assert page.locator('[data-keep-outfit]').is_disabled()
+  assert '5' in page.locator('[data-companion-balance]').inner_text()
+  # The failed queue rejects reads until a fresh page opens the committed save.
+  page.reload();page.locator('#welcome-start').tap()
   assert state()['balance']==5 and state()['pet']['outfit']=='sky'
   assert len([e for e in state()['ledger'] if e.get('kind')=='outfit'])==1
   assert not errors,errors

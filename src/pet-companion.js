@@ -1,3 +1,12 @@
+import { studioEntry, mountStudio, windLines } from "./starlight/studio.js";
+import { fittingGestures } from "./starlight/gestures.js";
+import { fittingLines } from "./starlight/lines.js";
+import {
+  createStudio,
+  studioLook,
+  tryPiece,
+  wornLook,
+} from "./starlight/studio-model.js";
 import { fittingRoom, runway, fittingCue } from "./fitting-room.js";
 import { boxEntry, mountBox } from "./moon-box.js";
 import { walkView, mountWalk } from "./moon-walk.js";
@@ -37,7 +46,7 @@ const goArrow =
 const bookIcon =
   '<svg viewBox="0 0 52 40" aria-hidden="true"><path d="M26 8Q17 1 3 4V33Q14 30 26 37Q38 30 49 33V4Q36 1 26 8V37" fill="#fff8e3" stroke="#876980" stroke-width="3"/><path d="M9 12H19M9 19H17" stroke="#e98a88" stroke-width="4"/><circle cx="37" cy="18" r="6" fill="#86bbac"/></svg>';
 const lines = {
-  shop: "选一件试试。点小兔头像，看买过的。点小书，翻图册。",
+  shop: fittingLines.shop,
   mine: "这是你的衣柜，穿上不花胡萝卜。再点小兔头像，回去逛逛。",
   complete: "这一类都收好啦！点小兔头像，换一件吧。",
   noOwned: "这里还没有。点小兔头像，回去逛逛。",
@@ -88,6 +97,16 @@ export function dressRabbit(svg, pet) {
       );
   };
   add(svg.querySelector(".bunny-body"), wear.outfit, "data-pet-outfit");
+  // The original blue scarf is a clothing purchase. When both layers are
+  // worn, tuck its striped end across the opposite shoulder, below the knot.
+  if (
+    wear.outfit === "sky" &&
+    wardrobeItems[wear.accessories?.scarf]?.slot === "scarf"
+  ) {
+    svg
+      .querySelector("[data-pet-outfit] > [data-wear-item]")
+      ?.setAttribute("transform", "translate(258 7) scale(-1 1)");
+  }
   for (const side of ["left", "right"])
     svg
       .querySelector(`.bunny-arm.${side}`)
@@ -111,7 +130,10 @@ export function dressRabbit(svg, pet) {
         '<g data-pet-ankles pointer-events="none" fill="url(#moon-fur) #fff5df" stroke="#926f7b" stroke-width="2"><path d="M77 232Q71 243 76 262H101L109 234Z"/><path d="M179 232Q185 243 180 262H155L147 234Z"/></g>',
       );
   add(svg, wear.shoes, "data-pet-wear data-pet-shoes");
-  for (const [slot, id] of Object.entries(wear.accessories || {}))
+  // The scarf always rests under the necklace, regardless of purchase order.
+  add(svg, wear.accessories?.scarf, "data-pet-wear data-pet-scarf");
+  for (const [slot, id] of Object.entries(wear.accessories || {})) {
+    if (slot === "scarf") continue;
     add(
       slot === "ear" && wardrobeItems[id]?.theme
         ? svg.querySelector(".bunny-ear.left")
@@ -122,14 +144,21 @@ export function dressRabbit(svg, pet) {
             : svg,
       id,
     );
+  }
 }
 
 const bubbleWand = wandArt();
-const categories = { clothes: "衣服", jewelry: "首饰", shoes: "鞋子" };
+const categories = {
+  clothes: "衣服",
+  jewelry: "首饰",
+  shoes: "鞋子",
+  scarves: "围巾",
+};
 const categoryIcon = {
   clothes: itemIcon("berry"),
   jewelry: itemIcon("jewelry-crown"),
   shoes: itemIcon("shoes-boots"),
+  scarves: itemIcon("scarves-chime-deer-0"),
 };
 const entryArt = {
   clothes: itemIcon("berry"),
@@ -155,20 +184,20 @@ export function companionView(mode, state) {
     `<div class="companion-rabbit" ${tag}>${rabbit()}</div>`;
   const body =
     mode === "clothes"
-        ? `<div class="companion-dress"><div class="dressing-mirror">${fittingRoom}<button data-pose aria-label="和月团团摆姿势">${runway}${rabbitAt("data-dress-rabbit")}</button><div class="wear-slots" aria-label="身上搭配"></div><div class="mirror-caption" data-preview-label></div></div><div class="wardrobe-browser"><nav class="wardrobe-tabs">${Object.keys(
-            categories,
+      ? `<div class="companion-dress"><div class="dressing-mirror">${fittingRoom}<button data-pose aria-label="和月团团摆姿势">${runway}${rabbitAt("data-dress-rabbit")}${windLines}</button><div class="wear-slots" aria-label="身上搭配"></div><div class="mirror-caption" data-preview-label></div></div><div class="wardrobe-browser"><nav class="wardrobe-tabs">${Object.keys(
+          categories,
+        )
+          .map(
+            (c) =>
+              `<button data-category="${c}" aria-label="${categories[c]}">${categoryIcon[c]}<span>${categories[c]}</span></button>`,
           )
-            .map(
-              (c) =>
-                `<button data-category="${c}" aria-label="${categories[c]}">${categoryIcon[c]}<span>${categories[c]}</span></button>`,
-            )
-            .join(
-              "",
-            )}<button data-owned-only aria-label="我，切换已买和未买">${faceIcon}<span>我</span></button></nav><div class="outfit-rack"></div><nav class="wardrobe-pages"><button data-page="-1" aria-label="前一页">◀</button><button data-bare data-outfit="bare" aria-label="取消试穿">${hangerIcon()}<span>放回</span></button><button data-atlas aria-label="打开或收起图册">${bookIcon}<span>图册</span></button><span data-page-label></span><button data-page="1" aria-label="后一页">▶</button></nav></div><aside class="outfit-action"><div class="food-reserve"></div><div class="spending-basket"></div><button data-keep-outfit></button><p data-outfit-hint aria-live="polite"></p></aside></div>`
-        : mode === "bubbles"
-          ? `<div class="bubble-garden"><div class="bubble-field"></div>${rabbitAt("data-bubble-rabbit")}<button data-wand aria-label="拿起泡泡棒，按住挥动">${bubbleWand}<span class="wand-hand" aria-hidden="true">☝</span></button><nav class="bubble-shapes"><button data-bubble-shape="round" aria-label="圆泡泡">○</button><button data-bubble-shape="heart" aria-label="爱心泡泡">♡</button><button data-bubble-shape="flower" aria-label="花朵泡泡">✿</button><button data-bubble-shape="star" aria-label="星星泡泡">☆</button></nav><aside class="bubble-shop"><button data-buy-bubbles></button><p data-bubble-hint></p></aside><div class="bubble-trail" aria-hidden="true"></div></div>`
-          : `<div class="companion-band">${rabbitAt("data-music-rabbit")}<span class="companion-echo-mark" aria-hidden="true">♫</span><div class="companion-keys">${["低鼓", "中鼓", "高鼓"].map((n, i) => `<button data-note-pad="${i}" aria-label="${n}"><span aria-hidden="true">${["●", "✿", "✦"][i]}</span></button>`).join("")}</div><div class="companion-phrase" aria-hidden="true"></div></div>`;
-  return `<section class="companion-shell" data-companion="${mode}" data-equipped="${equipped}"><header><button data-act="home" aria-label="回家">${actionArt("home")}</button><h1>${m.title}</h1><span data-companion-balance aria-label="胡萝卜库存">🥕 ${state.balance}</span><button data-companion-repeat aria-label="重听玩法">${actionArt("listen")}</button></header>${body}<p class="companion-line">${m.words}</p></section>`;
+          .join(
+            "",
+          )}<button data-owned-only aria-label="我，切换已买和未买">${faceIcon}<span>我</span></button></nav><div class="outfit-rack"></div><nav class="wardrobe-pages"><button data-page="-1" aria-label="前一页">◀</button><button data-bare data-outfit="bare" aria-label="取消试穿">${hangerIcon()}<span>放回</span></button><button data-atlas aria-label="打开或收起图册">${bookIcon}<span>图册</span></button><span data-page-label></span><button data-page="1" aria-label="后一页">▶</button></nav></div><aside class="outfit-action"><div class="food-reserve"></div><div class="spending-basket"></div><button data-keep-outfit></button><p data-outfit-hint aria-live="polite"></p></aside></div>`
+      : mode === "bubbles"
+        ? `<div class="bubble-garden"><div class="bubble-field"></div>${rabbitAt("data-bubble-rabbit")}<button data-wand aria-label="拿起泡泡棒，按住挥动">${bubbleWand}<span class="wand-hand" aria-hidden="true">☝</span></button><nav class="bubble-shapes"><button data-bubble-shape="round" aria-label="圆泡泡">○</button><button data-bubble-shape="heart" aria-label="爱心泡泡">♡</button><button data-bubble-shape="flower" aria-label="花朵泡泡">✿</button><button data-bubble-shape="star" aria-label="星星泡泡">☆</button></nav><aside class="bubble-shop"><button data-buy-bubbles></button><p data-bubble-hint></p></aside><div class="bubble-trail" aria-hidden="true"></div></div>`
+        : `<div class="companion-band">${rabbitAt("data-music-rabbit")}<span class="companion-echo-mark" aria-hidden="true">♫</span><div class="companion-keys">${["低鼓", "中鼓", "高鼓"].map((n, i) => `<button data-note-pad="${i}" aria-label="${n}"><span aria-hidden="true">${["●", "✿", "✦"][i]}</span></button>`).join("")}</div><div class="companion-phrase" aria-hidden="true"></div></div>`;
+  return `<section class="companion-shell" data-companion="${mode}" data-equipped="${equipped}"><header><button data-act="home" aria-label="回家">${actionArt("home")}</button><h1>${m.title}</h1>${mode === "clothes" ? studioEntry : ""}<span data-companion-balance aria-label="胡萝卜库存">🥕 ${state.balance}</span><button data-companion-repeat aria-label="重听玩法">${actionArt("listen")}</button></header>${body}<p class="companion-line">${m.words}</p></section>`;
 }
 
 export function mountCompanion(root, mode, state, options) {
@@ -186,9 +215,14 @@ export function mountCompanion(root, mode, state, options) {
     selected = null,
     hint = modes[mode].words,
     buying = false;
+  let studio = null,
+    releaseFitting,
+    repeatFitting;
   function repeat() {
+    studio?.repeat();
     sound.unlock();
-    sound.say(hint);
+    if (repeatFitting) repeatFitting();
+    else sound.say(hint);
   }
   bindTap(board.querySelector("[data-companion-repeat]"), repeat);
   if (mode !== "clothes") sound.say(hint);
@@ -267,8 +301,7 @@ export function mountCompanion(root, mode, state, options) {
       selected = null;
       page = next;
       render();
-      if (talk || rack.querySelector(".empty-wardrobe")) sound.say(hint);
-      else sound.stopSpeech();
+      say(hint, talk || !!rack.querySelector(".empty-wardrobe"));
     }
     function toggleMine() {
       if (buying || failed) return;
@@ -332,29 +365,6 @@ export function mountCompanion(root, mode, state, options) {
               `<button data-outfit="${o.id}" class="outfit-swatch ${ownedOnly ? "owned" : ""}" aria-label="试穿${o.name}" aria-pressed="${selected === o.id}" style="--cloth:${o.color}">${itemIcon(o.id)}<i class="outfit-owned" aria-hidden="true">✓</i><strong>${o.name}</strong></button>`,
           )
           .join("");
-        rack.querySelectorAll("[data-outfit]").forEach((b) =>
-          bindTap(b, () => {
-            if (buying || failed) return;
-            const chosen = current.find((o) => o.id === b.dataset.outfit);
-            if (!chosen) return;
-            selected = chosen.id;
-            sound.effect("tap");
-            render();
-            // Restart via a fresh animation name without forcing layout on every tap.
-            art.classList.remove("contented");
-            art.dataset.fit = chosen.slot;
-            art.insertAdjacentHTML("beforeend", fittingCue(chosen.slot));
-            art
-              .querySelector(`[data-wear-item="${selected}"]`)
-              ?.setAttribute("data-spotlight", "");
-            art.classList.toggle("show-shoes", category === "shoes");
-            art.classList.toggle("alternate-pose");
-            art.classList.add("trying-on");
-            if (hint === lines.buy || hint === lines.wear)
-              sound.say(hint, { preserveEffects: true });
-            else sound.stopSpeech();
-          }),
-        );
       }
       board
         .querySelectorAll("[data-category]")
@@ -431,9 +441,11 @@ export function mountCompanion(root, mode, state, options) {
             ? trying
               ? lines.wear
               : lines.mine
-            : item && !limited
-              ? lines.buy
-              : lines.shop;
+            : limited
+              ? fittingLines.locked
+              : item
+                ? lines.buy
+                : lines.shop;
       board.querySelector(".companion-line").textContent = hint;
       bunny.classList.toggle("previewing", trying);
       board.querySelector("[data-preview-label]").innerHTML = trying
@@ -444,13 +456,10 @@ export function mountCompanion(root, mode, state, options) {
             ? ""
             : hangerIcon() + " 挑一件试试";
       if (trying) bindTap(board.querySelector("[data-cancel-preview]"), cancel);
-      const look = structuredClone(state.pet);
-      if (trying) {
-        if (item.category === "clothes") look.outfit = selected;
-        else if (item.category === "shoes") look.shoes = selected;
-        else look.accessories = { ...look.accessories, [item.slot]: selected };
-      }
-      dressRabbit(art, look);
+      dressRabbit(
+        art,
+        trying ? wornLook(tryPiece(studioLook(state.pet), item)) : state.pet,
+      );
       board.querySelector(".wear-slots").innerHTML = slots
         .map(
           ([slot, id]) =>
@@ -458,7 +467,7 @@ export function mountCompanion(root, mode, state, options) {
         )
         .join("");
       async function remove(slot) {
-        if (buying || failed) return;
+        if (studio || buying || failed) return;
         await transaction(
           () => {
             removeWear(state, slot);
@@ -470,7 +479,11 @@ export function mountCompanion(root, mode, state, options) {
       }
       board
         .querySelectorAll("[data-remove-slot]")
-        .forEach((b) => bindTap(b, () => remove(b.dataset.removeSlot)));
+        .forEach((b) =>
+          bindTap(b, () => remove(b.dataset.removeSlot), {
+            requireInside: true,
+          }),
+        );
     }
     board.querySelectorAll("[data-category]").forEach((b) =>
       bindTap(b, () => {
@@ -495,44 +508,187 @@ export function mountCompanion(root, mode, state, options) {
       sheet = Math.floor(page / 20);
       changeView(page, album);
     });
-    bindTap(board.querySelector("[data-pose]"), () => {
-      bounce("contented");
-      sound.effect("bunny-face");
-    });
-    bindTap(confirm, async () => {
-      if (confirm.disabled || !selected || buying || failed) return;
-      const id = selected;
-      const purchase = !hasOutfit(state, id);
-      if (purchase === ownedOnly) return;
-      confirm.disabled = true;
-      const ok = await transaction(() => keepOutfit(state, id), {
-        part: "wardrobe",
-        action: purchase ? "buy" : "wear",
-        outfit: id,
-      });
-      if (dead) return;
-      sound.stopSpeech();
-      if (ok && purchase) {
-        selected = null;
-        fresh.add(category);
+    function present(chosen) {
+      art.classList.remove("contented", "trying-on");
+      art.querySelector(".fitting-cue")?.remove();
+      art.dataset.fit = chosen.slot;
+      art.insertAdjacentHTML("beforeend", fittingCue(chosen.slot));
+      for (const o of chosen.pieces || [chosen]) {
+        art
+          .querySelector(`[data-wear-item="${o.id}"]`)
+          ?.setAttribute("data-spotlight", "");
       }
+      art.classList.toggle(
+        "show-shoes",
+        chosen.category === "shoes" || !!chosen.pieces,
+      );
+      art.classList.toggle("alternate-pose");
+      // Feet and face stay mounted when the outfit changes. End the last
+      // animation before triggering another tap on those same elements.
+      void art.getBoundingClientRect();
+      art.classList.add("trying-on");
+    }
+    const room = board.querySelector(".companion-dress");
+    const door = board.querySelector("[data-studio]");
+    const title = board.querySelector("h1");
+    const entrance = door.innerHTML;
+    // A trip to inspect just one piece may return to this fitting. It lasts
+    // only inside this room and is never part of a purchase or a save.
+    let draft = null;
+    // Keep the first spoken instruction playing through a run of taps.
+    // A changed instruction, a long pause, or an explicit replay can speak.
+    let spoken = null;
+    let lastAction = 0;
+    function say(words, speak = true, replay = false) {
+      hint = words;
+      board.querySelector(".companion-line").textContent = hint;
+      if (!speak) {
+        if (spoken !== null && spoken !== words) {
+          sound.stopSpeech();
+          spoken = null;
+        }
+        return;
+      }
+      const now = performance.now();
+      if (replay || words !== spoken || now - lastAction > 12000) {
+        if (words === lines.shop)
+          door
+            .querySelector(".fitting-demo")
+            ?.setAttribute("data-gesture", "tap");
+        sound.say(words, { preserveEffects: true });
+      }
+      spoken = words;
+      lastAction = now;
+    }
+    repeatFitting = () => say(hint, true, true);
+    function preview(look) {
+      art.classList.remove("trying-on", "show-shoes", "contented");
+      art.querySelector(".fitting-cue")?.remove();
+      delete art.dataset.fit;
+      dressRabbit(art, look);
+    }
+    function exitStudio(piece) {
+      if (!piece) draft = null;
+      studio.destroy();
+      studio = null;
+      room.classList.remove("in-studio");
+      door.innerHTML = entrance;
+      door.setAttribute("aria-pressed", "false");
+      title.textContent = modes.clothes.title;
+      board.querySelector("[data-companion-balance]").hidden = false;
+      if (!piece) return changeView(page, true);
+      category = piece.category;
+      ownedOnly = hasOutfit(state, piece.id);
+      const groups = wardrobePages(state, category, ownedOnly);
+      page = groups.findIndex((g) => g.some((o) => o.id === piece.id));
+      shopPage = ownedOnly ? 0 : page;
+      selected = piece.id;
       render();
-      if (ok && purchase) {
-        mineButton.animate(
-          [
-            { transform: "scale(1)" },
-            { transform: "scale(1.1)", background: "#ffe18c" },
-            { transform: "scale(1)" },
-          ],
-          { duration: 680 },
+      present(piece);
+      say(hint);
+    }
+    bindTap(
+      door,
+      () => {
+        if (buying || failed || dead) return;
+        if (studio) return exitStudio();
+        const piece = wardrobeItems[selected];
+        album = false;
+        changeView(page);
+        room.classList.add("in-studio");
+        title.textContent = "月团团的搭配间";
+        door.innerHTML = hangerIcon() + "<b>回衣柜</b>";
+        door.setAttribute("aria-pressed", "true");
+        board.querySelector("[data-companion-balance]").hidden = true;
+        if (!draft) draft = createStudio(state.pet, piece);
+        else if (piece && draft.look[piece.slot] !== piece.id)
+          draft.choose(piece);
+        studio = mountStudio(room, draft, {
+          categories,
+          icons: categoryIcon,
+          book: bookIcon,
+          dress: preview,
+          present,
+          say,
+          find: exitStudio,
+        });
+      },
+      { requireInside: true },
+    );
+    releaseFitting = fittingGestures(board, {
+      blocked: () => buying || failed || dead,
+      start: () => {
+        door.querySelector(".fitting-demo")?.removeAttribute("data-gesture");
+        studio?.stopDemo();
+      },
+      finish: () => studio?.showDemo(5500),
+      pose: () => {
+        bounce("contented");
+        sound.effect("bunny-face");
+        studio?.pose();
+      },
+      hover: (b) => {
+        if (studio) return studio.hover(b);
+        const item = wardrobeItems[b?.dataset.outfit ?? selected];
+        preview(
+          item ? wornLook(tryPiece(studioLook(state.pet), item)) : state.pet,
         );
-        if (rack.querySelector(".outfit-swatch")) hint = lines.saved;
-        board.querySelector(".companion-line").textContent = hint;
-        sound.say(hint, { preserveEffects: true });
-      }
+      },
+      choose: (b, dragged) => {
+        sound.effect(dragged ? "place" : "tap");
+        if (studio) return studio.choose(b);
+        const piece = wardrobeItems[b.dataset.outfit];
+        if (!piece) return;
+        selected = piece.id;
+        render();
+        present(piece);
+        say(
+          hint,
+          hint === lines.buy ||
+            hint === lines.wear ||
+            hint === fittingLines.locked,
+        );
+      },
     });
+    bindTap(
+      confirm,
+      async () => {
+        if (studio || confirm.disabled || !selected || buying || failed || dead)
+          return;
+        const id = selected;
+        const purchase = !hasOutfit(state, id);
+        if (purchase === ownedOnly) return;
+        confirm.disabled = true;
+        const ok = await transaction(() => keepOutfit(state, id), {
+          part: "wardrobe",
+          action: purchase ? "buy" : "wear",
+          outfit: id,
+        });
+        if (dead) return;
+        sound.stopSpeech();
+        spoken = null;
+        if (ok && purchase) {
+          selected = null;
+          fresh.add(category);
+        }
+        render();
+        if (ok && purchase) {
+          mineButton.animate(
+            [
+              { transform: "scale(1)" },
+              { transform: "scale(1.1)", background: "#ffe18c" },
+              { transform: "scale(1)" },
+            ],
+            { duration: 680 },
+          );
+          if (rack.querySelector(".outfit-swatch")) hint = lines.saved;
+          say(hint);
+        }
+      },
+      { requireInside: true },
+    );
     render();
-    sound.say(hint);
+    say(hint);
   }
   const destroyBubbles =
     mode === "bubbles"
@@ -597,6 +753,8 @@ export function mountCompanion(root, mode, state, options) {
   document.addEventListener("visibilitychange", visibility);
   return () => {
     dead = true;
+    releaseFitting?.();
+    studio?.destroy();
     destroyBubbles();
     stopNotes();
     document.removeEventListener("visibilitychange", visibility);

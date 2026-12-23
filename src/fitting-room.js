@@ -50,11 +50,13 @@ const glintAnchors = {
   wrist: [58, 222],
   chest: [165, 215],
   shoes: [48, 256],
+  scarf: [222, 208],
+  set: [48, 205],
 };
 export function fittingCue(slot) {
   const [x, y] = glintAnchors[slot];
   return `<g class="fitting-cue" aria-hidden="true" pointer-events="none">
-    ${slot === "shoes" ? '<ellipse class="shoe-ripple" cx="85" cy="277" rx="33" ry="5" fill="none" stroke="#fff9c9" stroke-width="2"/>' : ""}
+    ${slot === "shoes" || slot === "set" ? '<ellipse class="shoe-ripple" cx="85" cy="277" rx="33" ry="5" fill="none" stroke="#fff9c9" stroke-width="2"/>' : ""}
     <g transform="translate(${x} ${y})">
       <path class="fit-spark" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11Z" stroke="#fff" stroke-width="1.3" fill="#ffd668"/>
     </g>

@@ -26,3 +26,32 @@
 新增 100 条本地普通话，其中翻页 3 条、40 件玩具合计 97 条。共 1,112 条映射。使用本机 Windows Microsoft Huihui Desktop，语速 −1、音调 +1。未替换旧音频，与原晓晓的音色可能有差异。合成脚本 `scripts/moon-fair-audio.py` 只补缺失的词条。演奏时的简短状态文字不会盖过音乐，萤火虫演示结束才念跟点提示。
 
 Chromium 逐条解码新增文件，时长 1.88 到 5.28 秒，最大绝对峰值 0.8442，未测到削波。编曲实测音高依次为 392、523、262、392、523 Hz，另查跟奏顺序、退出和静音。Chromium 与 Windows WebKit 的 HTTP 独立 MP3 各有 100 条开始播放。单文件实际内嵌字节校验通过，Chromium 直接打开时验证了每件新玩具的开场重听。Windows WebKit 缺少 Web Audio，不能据此确认合成音效或真机表现。真人实听待补。[测试入口与范围](../review/moon-fair/README.md) · [测量摘要](../review/moon-fair/checks.json)
+
+## 2026-12-23 衣柜连点和自动测试的沙沙声
+
+家长报告，自动语音测试时有时听起来像收音机受干扰。没有对应的外放录音。这次用临时浏览器静音记录播放事件，分开查原文件、游戏触发顺序与测试输出。
+
+| 检查 | Chromium | Windows WebKit |
+| --- | --- | --- |
+| 刚领养后连续轮点衣柜第一排所在页的 5 件衣服，共 20 次，每次另等 135 毫秒 | 同句起播 20 次，打断 19 次，打断时播放进度 81～112 毫秒 | 同句起播 20 次，打断 19 次，播放进度 46～96 毫秒 |
+| 合并重复提示后，重复上述手势 | 起播 1 次，中断 0 次 | 起播 1 次，中断 0 次 |
+| 连换 5 条围巾，另测主动重听 | 自动提示 1 次，重听有效 | 自动提示 1 次，重听有效 |
+| 8 条新普通话提示 | HTTP 200，8 条均收到 playing，解码后 4.336～7.158 秒，峰值 0.821～0.834 | HTTP 200，8 条均收到 playing。此环境不提供 Web Audio |
+
+同一句刚起音就被切掉再起播，密集的小段声音可能听成断续的沙沙声。衣柜遇到相同自动提示时让当前一句继续，提示变化、相隔超过 12 秒或主动按喇叭时可再播。抚动衣料用一次短促、柔和的有音高滑音，避免来回摩擦连续出声。Chromium 离线渲染的 20 种音效都通过，衣料短音峰值 0.0225。静音、语音期间压低音效和恢复、快速触发限频均另验。
+
+8 条由本机 Microsoft Huihui Desktop 生成。总计 1120 条普通话。用空白页的 OfflineAudioContext 逐条解码到 48000 Hz，最大绝对峰值 0.98458，没有缺失、无效、空白或达到满幅的样本。这个检查只能缩小排查范围，不能排除个别原音中的底噪、设备缓冲、输出驱动或扬声器问题。
+
+本轮换装、账号、陪玩和专门的语音测试使用 `scripts/quiet_playback.py`。它只在临时测试页面静音媒体并把实时音效接到零增益输出，关闭系统朗读后备路径。保留播放、暂停和结束事件，离线渲染器照常输出样本。家庭存档、游戏音量与系统音量都保持原状。以后新增连点或连续起播脚本，在导航前调用 `quiet_playback(context)`。不要用这些静音结果判断真机外放音质。
+
+静音复查覆盖玩具箱 100 条、20 道故事题的自动朗读和重听、音效打断规则。发现晚餐盛完汤会误播生日会的拆礼物提示，现按场景选用原有录音。用合成存档完成最后一勺汤、吹蜡烛和拉开丝带，三次都核对了画面文字与实际 MP3 请求。
+
+```powershell
+python -X utf8 scripts/check-voice-clips.py test-results/voice
+python -X utf8 scripts/test-starlight.py test-results/dress-audio chromium --only audio
+python -X utf8 scripts/test-starlight.py test-results/dress-audio-webkit webkit --only audio
+python -X utf8 scripts/test-action-audio.py chromium test-results/effects
+python -X utf8 scripts/test-rabbit-completion-audio.py
+```
+
+第一条命令只读本地文件，其余命令使用 4174 本机预览。[换装复跑步骤](../review/starlight/README.md) · [逐项结果](../review/starlight/checks.json)

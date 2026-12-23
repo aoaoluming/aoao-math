@@ -7,6 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from quiet_playback import quiet_playback
 from playwright.sync_api import sync_playwright, expect
 
 engine = sys.argv[1] if len(sys.argv) > 1 else 'chromium'
@@ -20,6 +21,7 @@ errors = []
 
 def device(browser, width=1024, height=768):
     c = browser.new_context(viewport={'width': width, 'height': height}, is_mobile=True, has_touch=True)
+    quiet_playback(c)
     page = c.new_page()
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.set_default_timeout(9000)
@@ -55,7 +57,7 @@ def run(browser):
     p.locator('dialog [name=again]').fill(parent_pass)
     p.locator('dialog button[type=submit]').tap()
     expect(p.locator('.empty-players')).to_be_visible()
-    for name in ['月月', '团团']:
+    for name in ['月月', '团团', '围巾']:
         p.locator('.register-form [name=name]').fill(name)
         p.locator('.register-form [name=password]').fill(password)
         p.locator('.register-form button').tap()
@@ -116,8 +118,43 @@ def run(browser):
     expect(third.locator('dialog [data-local]')).to_contain_text('游客进度')
     third.locator('dialog [data-cloud]').tap()
     expect(third.locator('.balance')).to_contain_text('1')
+    # A draft never reaches a second device. Only the one confirmed scarf
+    # and its single debit migrate, even after more free mixing and undo.
+    wardrobe = device(browser)
+    login(wardrobe, '围巾')
+    expect(wardrobe.locator('.player-pill')).to_contain_text('围巾')
+    wardrobe.locator('[data-act=pet-clothes]').tap()
+    wardrobe.locator('[data-studio]').tap()
+    wardrobe.locator('[data-trial]:first-child').tap()
+    wardrobe.locator('[data-studio-tab=scarves]').tap()
+    wardrobe.locator('[data-trial]:first-child').tap()
+    wardrobe.locator('[data-find-piece]').tap()
+    wardrobe.locator('[data-keep-outfit]').tap()
+    expect(wardrobe.locator('[data-remove-slot=scarf]')).to_be_visible()
+    wardrobe.locator('[data-studio]').tap()
+    wardrobe.locator('[data-trial]:nth-child(2)').tap()
+    wardrobe.locator('[data-back-one]').tap()
+    wardrobe.locator('[data-act=home]').tap()
+    expect(wardrobe.locator('.player-pill')).to_contain_text('已同步')
+    other = device(browser, 1180, 820)
+    with other.expect_response(lambda r: r.url == base + '/api/save' and r.request.method == 'GET') as synced:
+        login(other, '围巾')
+    saved = synced.value.json()['state']
+    scarf = 'scarves-chime-deer-0'
+    assert [e['amount'] for e in saved['ledger']] == [3, -1]
+    assert saved['ledger'][-1]['item'] == scarf
+    assert saved['pet']['wardrobe'] == [scarf] and saved['pet']['accessories'] == {'scarf':scarf}
+    assert not any(event['type'] == 'attempt' for event in saved['events'])
+    expect(other.locator('.balance')).to_contain_text('2')
+    expect(other.locator('.rabbit-button [data-wear-item]')).to_have_count(1)
+    expect(other.locator('.rabbit-button [data-wear-item]')).to_have_attribute('data-wear-item','scarves-chime-deer-0')
+    other.locator('[data-act=pet-clothes]').tap()
+    other.locator('[data-category=scarves]').tap()
+    other.locator('[data-owned-only]').tap()
+    expect(other.locator('.outfit-rack [data-outfit]')).to_have_count(1)
+    expect(other.locator('.outfit-rack [data-outfit]')).to_have_attribute('data-outfit','scarves-chime-deer-0')
     assert not errors, errors
-    print(engine, 'OK: guest, LAN setup, register, login, sync, conflict, offline, logout, isolation, adventure, small view')
+    print(engine, 'OK: guest, LAN setup, register, login, sync, conflict, offline, logout, isolation, adventure, small view, wardrobe sync')
 
 
 with tempfile.TemporaryDirectory(prefix='aoao-qa-') as directory:

@@ -8,9 +8,9 @@ import {
   removeWear,
   wardrobePages,
 } from "../src/wardrobe-model.js";
-test("810 distinct wardrobe objects preserve old purchases and independent body parts", () => {
-  for (const items of Object.values(wardrobe)) {
-    assert.equal(items.length, 270);
+test("1450 distinct wardrobe objects preserve old purchases and independent body parts", () => {
+  for (const [category, items] of Object.entries(wardrobe)) {
+    assert.equal(items.length, category === "scarves" ? 40 : 470);
     assert.equal(
       new Set(
         items.map((o) =>
@@ -19,7 +19,7 @@ test("810 distinct wardrobe objects preserve old purchases and independent body 
             .replace(/#[0-9a-f]{6}/gi, "COLOR"),
         ),
       ).size,
-      270,
+      items.length,
     );
   }
   const s = initial();
@@ -111,7 +111,7 @@ test("legacy learning, party, pet feeding and reward data survive optional wardr
   assert.deepEqual(backup.pet, s.pet);
   assert.deepEqual(backup.ledger, s.ledger);
 });
-test("new clothes, shoes and the five independent accessory slots have stable prices and themes", () => {
+test("the original 50 themed collections of clothes, shoes and the five independent accessory slots have stable prices and themes", () => {
   const state = initial();
   state.balance = 5000;
   for (const [category, expected] of Object.entries({
@@ -119,7 +119,7 @@ test("new clothes, shoes and the five independent accessory slots have stable pr
     jewelry: 650,
     shoes: 850,
   })) {
-    const added = wardrobe[category].filter((o) => o.theme);
+    const added = wardrobe[category].filter((o) => o.theme && !o.starlight);
     assert.equal(added.length, 250);
     assert.equal(new Set(added.map((o) => o.name)).size, 250);
     assert.equal(new Set(added.map((o) => o.theme.key)).size, 50);
@@ -151,7 +151,7 @@ test("new clothes, shoes and the five independent accessory slots have stable pr
   assert.ok(validBackup(JSON.parse(JSON.stringify(state))));
 });
 
-test("shop and closet stay disjoint through all 810 purchases, old saves and empty pages", () => {
+test("shop and closet stay disjoint through all 1450 purchases, old saves and empty pages", () => {
   const state = initial();
   state.balance = 5000;
   state.pet.wardrobe = ["future-unknown", "sky", "sky"];
@@ -160,12 +160,15 @@ test("shop and closet stay disjoint through all 810 purchases, old saves and emp
       wardrobePages(state, category, mine)
         .flat()
         .map((o) => o.id);
-    assert.equal(wardrobePages(state, category, false).length, 50);
+    assert.equal(
+      wardrobePages(state, category, false).length,
+      category === "scarves" ? 8 : 90,
+    );
     for (const o of items) {
       const shop = ids(false),
         owned = ids(true);
-      assert.equal(new Set([...shop, ...owned]).size, 270);
-      assert.equal(shop.length + owned.length, 270);
+      assert.equal(new Set([...shop, ...owned]).size, items.length);
+      assert.equal(shop.length + owned.length, items.length);
       assert.equal(owned.includes(o.id), !shop.includes(o.id));
       const n = state.ledger.length;
       assert.ok(keepOutfit(state, o.id));
@@ -174,7 +177,10 @@ test("shop and closet stay disjoint through all 810 purchases, old saves and emp
       assert.ok(!ids(false).includes(o.id));
     }
     assert.equal(wardrobePages(state, category, false).length, 0);
-    assert.equal(wardrobePages(state, category, true).length, 45);
+    assert.equal(
+      wardrobePages(state, category, true).length,
+      Math.ceil(items.length / 6),
+    );
     assert.ok(wardrobePages(state, category, true).every((p) => p.length <= 6));
   }
   assert.ok(state.pet.wardrobe.includes("future-unknown"));
@@ -183,11 +189,11 @@ test("shop and closet stay disjoint through all 810 purchases, old saves and emp
 test("all ten front collections cover every slot and never reorder owned items", () => {
   const s = initial();
   s.balance = 1000;
-  for (const category of Object.keys(wardrobe)) {
+  for (const category of ["clothes", "jewelry", "shoes"]) {
     const pages = wardrobePages(s, category, false);
     assert.deepEqual(
       pages.slice(0, 11).map((p) => p[0].chapter),
-      [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 0],
+      [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50],
     );
     for (const [index, key] of [
       "milk-bun",
@@ -210,10 +216,7 @@ test("all ten front collections cover every slot and never reorder owned items",
           ["head", "ear", "neck", "chest", "wrist"],
         );
       for (const o of pack) assert.ok(keepOutfit(s, o.id));
-      assert.equal(
-        wardrobePages(s, category, false)[0][0].chapter,
-        index === 9 ? 0 : 41 + index,
-      );
+      assert.equal(wardrobePages(s, category, false)[0][0].chapter, 41 + index);
     }
     const ids = pages
       .slice(0, 10)

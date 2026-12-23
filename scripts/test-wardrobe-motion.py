@@ -2,6 +2,7 @@
 import json
 import sys
 from pathlib import Path
+from quiet_playback import quiet_playback
 from playwright.sync_api import sync_playwright
 
 out = Path(sys.argv[1])
@@ -10,6 +11,7 @@ url = sys.argv[2] if len(sys.argv)>2 else "http://127.0.0.1:4174/"
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     p = browser.new_page(viewport={"width": 1024, "height": 768}, has_touch=True, is_mobile=True)
+    quiet_playback(p)
     errors = []
     p.on("pageerror", lambda e: errors.append(str(e)))
     p.goto(url)

@@ -1,0 +1,1034 @@
+{
+  "date": "2026-12-23",
+  "base": "5824da1d5e2e403c570bda6848e7f15aa7082101",
+  "scope": "Windows desktop, disposable profiles and synthetic saves. The measured audio events were muted. No child or physical iPad observations.",
+  "node": {
+    "passed": 222,
+    "failed": 0
+  },
+  "build": {
+    "static": true,
+    "singleHTMLKiB": 57939,
+    "inlineFiles": 1120
+  },
+  "catalog": {
+    "unchanged": 810,
+    "added": {
+      "clothes": 200,
+      "jewelry": 200,
+      "shoes": 200,
+      "scarves": 40
+    },
+    "costBefore": 2800,
+    "costAfter": 4952,
+    "newThemes": 40,
+    "uniqueNewIconsIgnoringIdAndHexColours": 640,
+    "newLookCards": 200,
+    "total": 1450
+  },
+  "mp3Offline": {
+    "lines": 1120,
+    "manifest": 1120,
+    "decoded": 1120,
+    "sampleRate": 48000,
+    "peak": 0.98458,
+    "filesReachingFullScale": 0,
+    "longestRunAtFullScale": 0
+  },
+  "browsers": {
+    "chromium": {
+      "studio": {
+        "case": "sets",
+        "sets": 450,
+        "new": 200,
+        "pieces": 1350,
+        "free": true,
+        "leaveClearsDraft": true
+      },
+      "gestures": [
+        {
+          "case": "interaction",
+          "viewport": [
+            1024,
+            650
+          ],
+          "targetMin": 50,
+          "layouts": 9,
+          "slots": 8,
+          "drag": "CDP touch",
+          "cancel": true,
+          "wind": true,
+          "undo": true,
+          "noCharge": true,
+          "legacy": true,
+          "reducedMotion": true
+        },
+        {
+          "case": "interaction",
+          "viewport": [
+            1024,
+            768
+          ],
+          "targetMin": 50,
+          "layouts": 9,
+          "slots": 8,
+          "drag": "CDP touch",
+          "cancel": true,
+          "wind": true,
+          "undo": true,
+          "noCharge": true,
+          "legacy": true,
+          "reducedMotion": true
+        },
+        {
+          "case": "interaction",
+          "viewport": [
+            1180,
+            820
+          ],
+          "targetMin": 50,
+          "layouts": 9,
+          "slots": 8,
+          "drag": "CDP touch",
+          "cancel": true,
+          "wind": true,
+          "undo": true,
+          "noCharge": true,
+          "legacy": true,
+          "reducedMotion": true
+        },
+        {
+          "case": "interaction",
+          "viewport": [
+            1366,
+            1024
+          ],
+          "targetMin": 50,
+          "layouts": 9,
+          "slots": 8,
+          "drag": "CDP touch",
+          "cancel": true,
+          "wind": true,
+          "undo": true,
+          "noCharge": true,
+          "legacy": true,
+          "reducedMotion": true
+        }
+      ],
+      "edgeTestAt1024x650": {
+        "buttonGap": 14,
+        "gapTapIgnored": true,
+        "removeUndoCycles": 4
+      },
+      "shopTouch": [
+        {
+          "width": 1024,
+          "height": 650,
+          "engine": "chromium",
+          "catalog": [
+            470,
+            470,
+            470,
+            40
+          ],
+          "independentLayers": true,
+          "freePreview": true,
+          "repeatDebit": false,
+          "failureRollback": true,
+          "noMathAttempts": true,
+          "errors": []
+        },
+        {
+          "width": 1180,
+          "height": 820,
+          "engine": "chromium",
+          "catalog": [
+            470,
+            470,
+            470,
+            40
+          ],
+          "independentLayers": true,
+          "freePreview": true,
+          "repeatDebit": false,
+          "failureRollback": true,
+          "noMathAttempts": true,
+          "errors": []
+        }
+      ],
+      "shopGeometry": [
+        {
+          "engine": "chromium",
+          "viewport": [
+            1024,
+            650
+          ],
+          "screens": 24,
+          "targetsAtLeast44": true,
+          "noOverflow": true,
+          "foodReserve": true
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            1024,
+            768
+          ],
+          "screens": 24,
+          "targetsAtLeast44": true,
+          "noOverflow": true,
+          "foodReserve": true
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            1180,
+            820
+          ],
+          "screens": 24,
+          "targetsAtLeast44": true,
+          "noOverflow": true,
+          "foodReserve": true
+        },
+        {
+          "engine": "chromium",
+          "viewport": [
+            1366,
+            1024
+          ],
+          "screens": 24,
+          "targetsAtLeast44": true,
+          "noOverflow": true,
+          "foodReserve": true
+        }
+      ],
+      "shopFilterSteps": 10,
+      "wallet": {
+        "case": "wallet",
+        "minTarget": 48,
+        "inspectionFree": true,
+        "confirmedDebit": 1,
+        "reserved": 2,
+        "doubleTap": true,
+        "freeRewear": true,
+        "loadEight": true,
+        "failedSaveRestored": true,
+        "soldOut": true
+      },
+      "thumbnailBounds": {
+        "engine": "chromium",
+        "measured": 1450,
+        "underOnePixel": [
+          {
+            "id": "jewelry-butterfly",
+            "newItem": false,
+            "pad": [
+              22.333335876464844,
+              0,
+              32.93750762939453,
+              96.76470947265625
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "artifacts": [
+        {
+          "artifact": "dist",
+          "engine": "chromium",
+          "catalog": {
+            "clothes": 470,
+            "jewelry": 470,
+            "shoes": 470,
+            "scarves": 40
+          },
+          "studio": true,
+          "oneDebit": true,
+          "touchNewGarden": true,
+          "oldLevel4Entry": true,
+          "errors": []
+        },
+        {
+          "artifact": "release",
+          "engine": "chromium",
+          "catalog": {
+            "clothes": 470,
+            "jewelry": 470,
+            "shoes": 470,
+            "scarves": 40
+          },
+          "studio": true,
+          "oneDebit": true,
+          "touchNewGarden": true,
+          "oldLevel4Entry": true,
+          "errors": []
+        }
+      ],
+      "accounts": {
+        "type": "Temporary SQLite store and two fresh browser contexts",
+        "durableWardrobe": [
+          "scarves-chime-deer-0"
+        ],
+        "remoteAmounts": [
+          3,
+          -1
+        ],
+        "balance": 2,
+        "mathAttempts": 0
+      },
+      "newVoice": {
+        "case": "audio",
+        "played": 8,
+        "files": [
+          {
+            "file": "d1470f585b9aa7fd.mp3",
+            "status": 200,
+            "size": 57260,
+            "playing": true,
+            "seconds": 7.158,
+            "peak": 0.823,
+            "clipped": 0,
+            "rms": 0.0552
+          },
+          {
+            "file": "b3db3ff2bf5f2c25.mp3",
+            "status": 200,
+            "size": 44512,
+            "playing": true,
+            "seconds": 5.564,
+            "peak": 0.832,
+            "clipped": 0,
+            "rms": 0.0598
+          },
+          {
+            "file": "2a1851c40d9d747d.mp3",
+            "status": 200,
+            "size": 47229,
+            "playing": true,
+            "seconds": 5.904,
+            "peak": 0.828,
+            "clipped": 0,
+            "rms": 0.0603
+          },
+          {
+            "file": "4bd71b1638c94345.mp3",
+            "status": 200,
+            "size": 34690,
+            "playing": true,
+            "seconds": 4.336,
+            "peak": 0.821,
+            "clipped": 0,
+            "rms": 0.0708
+          },
+          {
+            "file": "cce58c91eecad854.mp3",
+            "status": 200,
+            "size": 42422,
+            "playing": true,
+            "seconds": 5.303,
+            "peak": 0.826,
+            "clipped": 0,
+            "rms": 0.0736
+          },
+          {
+            "file": "a70ebb1cbdb41930.mp3",
+            "status": 200,
+            "size": 51200,
+            "playing": true,
+            "seconds": 6.4,
+            "peak": 0.822,
+            "clipped": 0,
+            "rms": 0.0592
+          },
+          {
+            "file": "c77621ad0b0b2d0b.mp3",
+            "status": 200,
+            "size": 42004,
+            "playing": true,
+            "seconds": 5.251,
+            "peak": 0.834,
+            "clipped": 0,
+            "rms": 0.073
+          },
+          {
+            "file": "e876a374c7bdb540.mp3",
+            "status": 200,
+            "size": 38034,
+            "playing": true,
+            "seconds": 4.754,
+            "peak": 0.823,
+            "clipped": 0,
+            "rms": 0.0604
+          }
+        ],
+        "rapidTaps": 20,
+        "autoStarts": 1,
+        "manualReplay": true,
+        "scarfChanges": 5,
+        "scarfStarts": 1,
+        "silent": true,
+        "decoded": 8
+      },
+      "fittingBurst": {
+        "taps": 20,
+        "extraWaitMs": 135,
+        "before": {
+          "engine": "chromium",
+          "n": 20,
+          "interrupted": 19,
+          "started": 20,
+          "stopTimeMs": [
+            112,
+            100,
+            99,
+            99,
+            99,
+            83,
+            99,
+            100,
+            97,
+            96,
+            98,
+            81,
+            100,
+            100,
+            101,
+            97,
+            96,
+            81,
+            83,
+            null
+          ],
+          "muted": true
+        },
+        "after": {
+          "engine": "chromium",
+          "n": 1,
+          "interrupted": 0,
+          "started": 1,
+          "stopTimeMs": [
+            null
+          ],
+          "muted": true
+        }
+      },
+      "otherAudio": {
+        "toyBox": {
+          "webAudio": true,
+          "playing": 100,
+          "echo": {
+            "notes": 2,
+            "afterDemonstration": true
+          },
+          "scoreNotes": [
+            392,
+            523,
+            262,
+            392,
+            523
+          ],
+          "engine": "chromium",
+          "mute": true,
+          "stopsOnExit": true,
+          "errors": []
+        },
+        "effects": {
+          "rendered": {
+            "carrot-launch": {
+              "peak": 0.1179,
+              "rms": 0.0123
+            },
+            "carrot-boom": {
+              "peak": 0.3148,
+              "rms": 0.0647
+            },
+            "carrot-thud": {
+              "peak": 0.0876,
+              "rms": 0.0144
+            },
+            "pickup": {
+              "peak": 0.0256,
+              "rms": 0.0042
+            },
+            "place": {
+              "peak": 0.0397,
+              "rms": 0.0053
+            },
+            "return": {
+              "peak": 0.0252,
+              "rms": 0.0047
+            },
+            "silk": {
+              "peak": 0.0225,
+              "rms": 0.0049
+            },
+            "slide": {
+              "peak": 0.0183,
+              "rms": 0.0014
+            },
+            "rub": {
+              "peak": 0.0282,
+              "rms": 0.0025
+            },
+            "cut": {
+              "peak": 0.0244,
+              "rms": 0.0022
+            },
+            "press": {
+              "peak": 0.0414,
+              "rms": 0.005
+            },
+            "rope": {
+              "peak": 0.0294,
+              "rms": 0.0045
+            },
+            "roll": {
+              "peak": 0.0204,
+              "rms": 0.0019
+            },
+            "unload": {
+              "peak": 0.0429,
+              "rms": 0.0058
+            },
+            "duck": {
+              "peak": 0.0823,
+              "rms": 0.0166
+            },
+            "bunny-ear": {
+              "peak": 0.086,
+              "rms": 0.0175
+            },
+            "bunny-face": {
+              "peak": 0.0999,
+              "rms": 0.0229
+            },
+            "bunny-belly": {
+              "peak": 0.0838,
+              "rms": 0.0172
+            },
+            "bunny-munch": {
+              "peak": 0.0276,
+              "rms": 0.0019
+            },
+            "bunny-content": {
+              "peak": 0.0857,
+              "rms": 0.0241
+            }
+          },
+          "petTouchVoiceDurations": [
+            0.44,
+            0.38,
+            0.62
+          ],
+          "arbitration": {
+            "burst": 1,
+            "silent": true,
+            "ducked": true,
+            "restored": true
+          },
+          "errors": [],
+          "scope": "waveform and touch triggering, not a claim of human listening or real iPad"
+        }
+      }
+    },
+    "webkit": {
+      "studio": {
+        "case": "sets",
+        "sets": 450,
+        "new": 200,
+        "pieces": 1350,
+        "free": true,
+        "leaveClearsDraft": true
+      },
+      "gestures": [
+        {
+          "case": "interaction",
+          "viewport": [
+            1024,
+            650
+          ],
+          "targetMin": 50,
+          "layouts": 9,
+          "slots": 8,
+          "drag": "mouse",
+          "cancel": true,
+          "wind": true,
+          "undo": true,
+          "noCharge": true,
+          "legacy": true,
+          "reducedMotion": true
+        },
+        {
+          "case": "interaction",
+          "viewport": [
+            1024,
+            768
+          ],
+          "targetMin": 50,
+          "layouts": 9,
+          "slots": 8,
+          "drag": "mouse",
+          "cancel": true,
+          "wind": true,
+          "undo": true,
+          "noCharge": true,
+          "legacy": true,
+          "reducedMotion": true
+        },
+        {
+          "case": "interaction",
+          "viewport": [
+            1180,
+            820
+          ],
+          "targetMin": 50,
+          "layouts": 9,
+          "slots": 8,
+          "drag": "mouse",
+          "cancel": true,
+          "wind": true,
+          "undo": true,
+          "noCharge": true,
+          "legacy": true,
+          "reducedMotion": true
+        },
+        {
+          "case": "interaction",
+          "viewport": [
+            1366,
+            1024
+          ],
+          "targetMin": 50,
+          "layouts": 9,
+          "slots": 8,
+          "drag": "mouse",
+          "cancel": true,
+          "wind": true,
+          "undo": true,
+          "noCharge": true,
+          "legacy": true,
+          "reducedMotion": true
+        }
+      ],
+      "edgeTestAt1024x650": {
+        "buttonGap": 14,
+        "gapTapIgnored": true,
+        "removeUndoCycles": 4
+      },
+      "shopTouch": [
+        {
+          "width": 1024,
+          "height": 650,
+          "engine": "webkit",
+          "catalog": [
+            470,
+            470,
+            470,
+            40
+          ],
+          "independentLayers": true,
+          "freePreview": true,
+          "repeatDebit": false,
+          "failureRollback": true,
+          "noMathAttempts": true,
+          "errors": []
+        },
+        {
+          "width": 1180,
+          "height": 820,
+          "engine": "webkit",
+          "catalog": [
+            470,
+            470,
+            470,
+            40
+          ],
+          "independentLayers": true,
+          "freePreview": true,
+          "repeatDebit": false,
+          "failureRollback": true,
+          "noMathAttempts": true,
+          "errors": []
+        }
+      ],
+      "shopGeometry": [
+        {
+          "engine": "webkit",
+          "viewport": [
+            1024,
+            650
+          ],
+          "screens": 24,
+          "targetsAtLeast44": true,
+          "noOverflow": true,
+          "foodReserve": true
+        },
+        {
+          "engine": "webkit",
+          "viewport": [
+            1024,
+            768
+          ],
+          "screens": 24,
+          "targetsAtLeast44": true,
+          "noOverflow": true,
+          "foodReserve": true
+        },
+        {
+          "engine": "webkit",
+          "viewport": [
+            1180,
+            820
+          ],
+          "screens": 24,
+          "targetsAtLeast44": true,
+          "noOverflow": true,
+          "foodReserve": true
+        },
+        {
+          "engine": "webkit",
+          "viewport": [
+            1366,
+            1024
+          ],
+          "screens": 24,
+          "targetsAtLeast44": true,
+          "noOverflow": true,
+          "foodReserve": true
+        }
+      ],
+      "shopFilterSteps": 10,
+      "wallet": {
+        "case": "wallet",
+        "minTarget": 48,
+        "inspectionFree": true,
+        "confirmedDebit": 1,
+        "reserved": 2,
+        "doubleTap": true,
+        "freeRewear": true,
+        "loadEight": true,
+        "failedSaveRestored": true,
+        "soldOut": true
+      },
+      "thumbnailBounds": {
+        "engine": "webkit",
+        "measured": 1450,
+        "underOnePixel": [
+          {
+            "id": "jewelry-butterfly",
+            "newItem": false,
+            "pad": [
+              22.333332061767578,
+              0,
+              32.937496185302734,
+              96.76470947265625
+            ]
+          }
+        ],
+        "errors": []
+      },
+      "artifacts": [
+        {
+          "artifact": "dist",
+          "engine": "webkit",
+          "catalog": {
+            "clothes": 470,
+            "jewelry": 470,
+            "shoes": 470,
+            "scarves": 40
+          },
+          "studio": true,
+          "oneDebit": true,
+          "touchNewGarden": true,
+          "oldLevel4Entry": true,
+          "errors": []
+        },
+        {
+          "artifact": "release",
+          "engine": "webkit",
+          "catalog": {
+            "clothes": 470,
+            "jewelry": 470,
+            "shoes": 470,
+            "scarves": 40
+          },
+          "studio": true,
+          "oneDebit": true,
+          "touchNewGarden": true,
+          "oldLevel4Entry": true,
+          "errors": []
+        }
+      ],
+      "accounts": {
+        "type": "Temporary SQLite store and two fresh browser contexts",
+        "durableWardrobe": [
+          "scarves-chime-deer-0"
+        ],
+        "remoteAmounts": [
+          3,
+          -1
+        ],
+        "balance": 2,
+        "mathAttempts": 0
+      },
+      "newVoice": {
+        "case": "audio",
+        "played": 8,
+        "files": [
+          {
+            "file": "d1470f585b9aa7fd.mp3",
+            "status": 200,
+            "size": 57260,
+            "playing": true
+          },
+          {
+            "file": "b3db3ff2bf5f2c25.mp3",
+            "status": 200,
+            "size": 44512,
+            "playing": true
+          },
+          {
+            "file": "2a1851c40d9d747d.mp3",
+            "status": 200,
+            "size": 47229,
+            "playing": true
+          },
+          {
+            "file": "4bd71b1638c94345.mp3",
+            "status": 200,
+            "size": 34690,
+            "playing": true
+          },
+          {
+            "file": "cce58c91eecad854.mp3",
+            "status": 200,
+            "size": 42422,
+            "playing": true
+          },
+          {
+            "file": "a70ebb1cbdb41930.mp3",
+            "status": 200,
+            "size": 51200,
+            "playing": true
+          },
+          {
+            "file": "c77621ad0b0b2d0b.mp3",
+            "status": 200,
+            "size": 42004,
+            "playing": true
+          },
+          {
+            "file": "e876a374c7bdb540.mp3",
+            "status": 200,
+            "size": 38034,
+            "playing": true
+          }
+        ],
+        "rapidTaps": 20,
+        "autoStarts": 1,
+        "manualReplay": true,
+        "scarfChanges": 5,
+        "scarfStarts": 1,
+        "silent": true,
+        "decoded": 0
+      },
+      "fittingBurst": {
+        "taps": 20,
+        "extraWaitMs": 135,
+        "before": {
+          "engine": "webkit",
+          "n": 20,
+          "interrupted": 19,
+          "started": 20,
+          "stopTimeMs": [
+            90,
+            69,
+            82,
+            70,
+            73,
+            68,
+            76,
+            90,
+            46,
+            75,
+            82,
+            79,
+            87,
+            96,
+            85,
+            94,
+            84,
+            80,
+            78,
+            null
+          ],
+          "muted": true
+        },
+        "after": {
+          "engine": "webkit",
+          "n": 1,
+          "interrupted": 0,
+          "started": 1,
+          "stopTimeMs": [
+            null
+          ],
+          "muted": true
+        }
+      },
+      "otherAudio": {
+        "toyBox": {
+          "webAudio": false,
+          "playing": 100,
+          "echo": {
+            "notes": 0,
+            "afterDemonstration": true
+          },
+          "scoreNotes": [],
+          "engine": "webkit",
+          "mute": true,
+          "stopsOnExit": true,
+          "errors": []
+        },
+        "effects": {
+          "audioSupported": false,
+          "limitation": "This Windows WebKit runtime exposes neither AudioContext nor OfflineAudioContext; audio correctness NOT verified",
+          "petTouchWithoutAudio": "passed",
+          "errors": []
+        }
+      }
+    }
+  },
+  "otherChromium": {
+    "legacyFeatured": [
+      {
+        "theme": "milk-bun",
+        "slots": 7,
+        "persisted": true,
+        "removed": 7,
+        "spent": 22
+      },
+      {
+        "theme": "plum-wings",
+        "slots": 7,
+        "persisted": true,
+        "removed": 7,
+        "spent": 22
+      },
+      {
+        "theme": "berry-bun",
+        "slots": 7,
+        "persisted": true,
+        "removed": 7,
+        "spent": 22
+      },
+      {
+        "theme": "wish-moon",
+        "slots": 7,
+        "persisted": true,
+        "removed": 7,
+        "spent": 22
+      },
+      {
+        "theme": "tide-bun",
+        "slots": 7,
+        "persisted": true,
+        "removed": 7,
+        "spent": 22
+      },
+      {
+        "theme": "ruby-rose",
+        "slots": 7,
+        "persisted": true,
+        "removed": 7,
+        "spent": 22
+      },
+      {
+        "theme": "honey-bun",
+        "slots": 7,
+        "persisted": true,
+        "removed": 7,
+        "spent": 22
+      },
+      {
+        "theme": "spark-band",
+        "slots": 7,
+        "persisted": true,
+        "removed": 7,
+        "spent": 22
+      },
+      {
+        "theme": "petal-bun",
+        "slots": 7,
+        "persisted": true,
+        "removed": 7,
+        "spent": 22
+      },
+      {
+        "theme": "polar-moth",
+        "slots": 7,
+        "persisted": true,
+        "removed": 7,
+        "spent": 22
+      }
+    ],
+    "rapidMotion": {
+      "starts": {
+        "fit-shine": 20,
+        "mirror-sway": 10,
+        "mirror-bob": 10,
+        "mirror-tilt": 10,
+        "sole-light": 1,
+        "mirror-smile": 20,
+        "shoe-tap": 10,
+        "unfold-silk": 10,
+        "mirror-ear": 10,
+        "foot-lift": 10,
+        "mirror-blink": 20
+      },
+      "reducedMotion": true,
+      "noMutation": true
+    },
+    "companion": [
+      {
+        "width": 1024,
+        "height": 650,
+        "tipReserve": true,
+        "touchWalkAndCancel": true,
+        "revisitScenery": true,
+        "oneClothesDebit": true,
+        "writeFailurePreservesWardrobe": true,
+        "musicInterrupt": true,
+        "errors": []
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "tipReserve": true,
+        "touchWalkAndCancel": true,
+        "revisitScenery": true,
+        "oneClothesDebit": true,
+        "writeFailurePreservesWardrobe": true,
+        "musicInterrupt": true,
+        "errors": []
+      }
+    ],
+    "party": {
+      "completionLine": "谢谢你！一起拍张照片吧！还可以再玩一次哦！",
+      "requestedFile": "966ddeaff4c2c768.mp3",
+      "birthday": "1c4a1317a2cbff48.mp3",
+      "opened": "fbbe3c157f4ce28e.mp3",
+      "birthdayScarf": true,
+      "homeHatRestored": true
+    },
+    "stories": 20,
+    "wolf": {
+      "boom": true,
+      "preserved": true,
+      "mutedStops": true,
+      "mutedNoNew": true,
+      "defaultSayStillStops": true,
+      "throttled": true,
+      "backgroundStops": true
+    }
+  }
+}

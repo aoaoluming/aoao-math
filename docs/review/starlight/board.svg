@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 704" width="1040" height="704">
+<defs>
+ <g id="hanger" fill="none" stroke="#67465c" stroke-linecap="round" stroke-width="4">
+  <path d="M-7-13a8 8 0 1 1 9 8V0L-24 14Q-28 18-20 18H20Q28 18 23 14L2 0"/>
+  <path fill="#ffcf56" d="M18-27L21-18L31-16L22-11L20-3L15-11L7-14L15-18Z"/>
+ </g>
+ <g id="bun" fill="#fff5de" stroke="#845869" stroke-width="3">
+  <ellipse cy="54" rx="48" ry="40"/><ellipse cy="89" cx="-26" rx="24" ry="10"/><ellipse cy="89" cx="26" rx="24" ry="10"/>
+  <ellipse cx="-29" cy="-60" rx="16" ry="45" transform="rotate(-9 -29 -60)"/><ellipse cx="32" cy="-60" rx="16" ry="45" transform="rotate(9 32 -60)"/>
+  <ellipse rx="63" ry="50" cy="-4"/><path d="M-24-7v6M24-7v6M-9 10Q0 20 9 10" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <g fill="#f7929e" stroke="none"><circle cx="-39" cy="7" r="7"/><circle cx="39" cy="7" r="7"/></g>
+ </g>
+ <g id="dress" stroke="#5e4a79" stroke-width="3">
+  <path d="M-40 36Q0 55 40 36L58 77Q0 96-58 77Z" fill="#7a82d8"/>
+  <path d="M-46 65Q0 89 46 65M-28 45Q0 65 28 45" fill="none" stroke="#b7f3df" stroke-width="6"/>
+  <path d="M0 47L6 57L19 58L10 67L11 78L0 71L-11 78L-10 67L-19 58L-6 57Z" fill="#ffce60"/>
+ </g>
+ <g id="look">
+  <use href="#bun"/><use href="#dress"/>
+  <g fill="#7a82d8" stroke="#5e4a79" stroke-width="3">
+   <path d="M-39-41Q-23-78 19-69L37-36Q0-51-39-41Z"/><path fill="#ffcf56" d="M-22-57L-12-79L-1-66L17-78L21-55Z"/>
+   <ellipse cx="-28" cy="90" rx="23" ry="11"/><ellipse cx="28" cy="90" rx="23" ry="11"/>
+  </g>
+ </g>
+ <g id="scarf" stroke="#a4495f" stroke-width="3">
+  <path d="M-40 41Q-61 60-96 45L-103 61Q-55 81-31 50" fill="#f07784"/>
+  <path d="M-50 33Q0 51 48 33L47 47Q0 67-48 47Z" fill="#f07784"/>
+  <path d="M-87 49L-92 64M-79 50L-85 68" stroke="#fff5e6" stroke-width="5"/>
+  <circle cx="-46" cy="43" r="11" fill="#ffbe77"/>
+ </g>
+ <g id="finger" fill="#ffdcaf" stroke="#754653" stroke-width="3" stroke-linecap="round">
+  <path d="M0 25V0Q7-10 12 0V15Q25 12 33 21Q48 21 40 49L36 63H6L-11 38Q-18 23 0 30Z"/>
+ </g>
+ <g id="room">
+  <rect width="500" height="328" rx="28" fill="#fcf0e7" stroke="#d7a7bd" stroke-width="2"/>
+  <rect x="12" y="58" width="194" height="254" rx="52" fill="#e1dffb"/>
+  <circle cx="108" cy="165" r="88" fill="#fff4cc"/>
+  <ellipse cx="107" cy="277" rx="86" ry="16" fill="#ffdb9f"/>
+  <rect x="221" y="71" width="246" height="53" rx="16" fill="#e8d3e8"/>
+  <g fill="#fffdf5" stroke="#bb93aa" stroke-width="2">
+   <rect x="222" y="132" width="114" height="132" rx="17"/><rect x="344" y="132" width="123" height="132" rx="17"/>
+  </g>
+  <path d="M240 279L223 291L240 303M445 279L462 291L445 303" fill="none" stroke="#6c417a" stroke-width="6"/>
+ </g>
+</defs>
+<rect width="1040" height="704" fill="#fff"/>
+<g font-family="Microsoft YaHei,sans-serif" fill="#513958" font-size="18">
+<g transform="translate(12 12)">
+ <use href="#room"/><text x="22" y="36">① 衣柜</text><use href="#bun" transform="translate(110 178) scale(.9)"/>
+ <rect x="155" y="6" width="185" height="46" rx="20" fill="#9ddaca"/><use href="#hanger" transform="translate(194 29) scale(.73)"/><text x="225" y="35">新款搭配</text>
+ <text x="232" y="104">衣服　首饰　鞋　围巾　我</text>
+ <use href="#dress" transform="translate(280 148) scale(.8)"/><use href="#dress" transform="translate(407 126) scale(.85 1.2)"/>
+ <use href="#finger" transform="translate(276 38) rotate(-17)"/>
+</g>
+<g transform="translate(528 12)">
+ <use href="#room"/><text x="22" y="36">② 搭配间　点整套或拖给小兔试穿</text>
+ <use href="#bun" transform="translate(110 178) scale(.9)"/>
+ <text x="233" y="104">整套　衣服　首饰　鞋　围巾</text>
+ <use href="#look" transform="translate(277 194) scale(.53)" opacity=".4"/><use href="#look" transform="translate(405 195) scale(.53)"/>
+ <path d="M294 198Q226 86 117 166L128 146M117 166H144" stroke="#5c7a84" stroke-width="6" fill="none" stroke-dasharray="9 5"/>
+ <use href="#look" transform="translate(211 159) scale(.5)"/><use href="#finger" transform="translate(210 204)"/>
+</g>
+<g transform="translate(12 360)">
+ <use href="#room"/><text x="22" y="36">③ 换围巾，衣服、帽子和鞋都留着</text>
+ <use href="#look" transform="translate(110 178) scale(.9)"/><use href="#scarf" transform="translate(110 178) scale(.9)"/>
+ <text x="233" y="104">整套　衣服　首饰　鞋　围巾</text>
+ <use href="#scarf" transform="translate(297 156) scale(.68)"/><use href="#scarf" transform="translate(389 150) scale(-.66 .83)"/>
+ <use href="#finger" transform="translate(285 199)"/>
+</g>
+<g transform="translate(528 360)">
+ <use href="#room"/><text x="22" y="36">④ 摸一摸，衣摆和围巾跟着手摇起来</text>
+ <use href="#look" transform="translate(110 178) rotate(5) scale(.9)"/>
+ <use href="#scarf" transform="translate(110 178) rotate(5) scale(.9)"/>
+ <path d="M66 213Q33 217 21 189L9 199Q22 233 66 221Z" fill="#f07784" stroke="#a4495f" stroke-width="2"/>
+ <path d="M44 248Q122 208 186 241L175 219M186 241L166 249" stroke="#438877" stroke-width="6" stroke-linecap="round" fill="none"/>
+ <use href="#finger" transform="translate(160 225)"/>
+ <text x="236" y="104">脱一件　　　　退一步</text>
+ <use href="#scarf" transform="translate(298 168) scale(.7)"/>
+ <path d="M306 143L325 162M325 143L306 162" stroke="#8c5173" stroke-width="6"/>
+ <path d="M375 183L394 163M375 183L394 203M375 183Q464 168 424 225" stroke="#438877" stroke-width="8" fill="none"/>
+ <text x="274" y="300">回衣柜找单件</text>
+</g>
+</g></svg>

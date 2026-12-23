@@ -2,6 +2,7 @@
 import json
 import sys
 from pathlib import Path
+from quiet_playback import quiet_playback
 from playwright.sync_api import sync_playwright
 
 out = Path(sys.argv[1])
@@ -12,6 +13,7 @@ with sync_playwright() as pw:
     for index,theme in enumerate(['milk-bun','plum-wings','berry-bun','wish-moon','tide-bun','ruby-rose','honey-bun','spark-band','petal-bun','polar-moth']):
         cut = 5*(index%2)
         page = browser.new_page(viewport={'width':1024, 'height':650},has_touch=True,is_mobile=True)
+        quiet_playback(page)
         page.set_default_timeout(5000)
         errors = []
         page.on('pageerror',lambda e:errors.append(str(e)))

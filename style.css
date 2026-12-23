@@ -6322,3 +6322,149 @@ canvas:focus-visible {
   .brand small { display: none; }
   .welcome-buttons button, .welcome-buttons .sun-btn { min-width: 0; padding-inline: 15px; font-size: 16px; }
 }
+
+/* Moon Rabbit • free mixing room and the single-piece shop. */
+.companion-shell[data-companion=clothes] {height:100dvh;grid-template-rows:auto minmax(0,1fr) auto}
+.companion-dress .wardrobe-browser,.companion-dress .outfit-rack {min-height:0}
+.companion-dress .outfit-rack {contain:size}
+.companion-shell[data-companion=clothes] header button {min-width:64px;min-height:54px}
+.companion-shell [data-studio] {
+  position:relative;display:flex;align-items:center;gap:9px;padding:2px 21px 2px 10px;
+  border:2px solid #fffaf0;background:linear-gradient(#d9fff0,#8bdece);
+  color:#27555e;font-size:19px;box-shadow:0 3px 0 #75aeac,0 4px 8px #5838551a;
+}
+.companion-shell [data-studio] svg {width:67px;height:46px}
+.companion-shell [data-studio][aria-pressed=true] {margin-right:48px;background:linear-gradient(#fff2db,#f6c9c9);box-shadow:0 3px 0 #c0899d;color:#784f69}
+.companion-dress .wardrobe-tabs {grid-template-columns:repeat(5,minmax(0,1fr))}
+.companion-dress .wardrobe-tabs button {padding-inline:1px}
+.companion-dress .outfit-swatch,.companion-dress [data-pose] {touch-action:none;cursor:grab}
+.companion-dress .outfit-swatch *,.companion-dress [data-pose] * {pointer-events:none}
+.companion-dress .outfit-swatch strong {max-width:100%;line-height:1.25}
+.companion-dress .outfit-swatch.picked-up {opacity:.5}
+.companion-dress.carrying .dressing-mirror {border-color:#fff1ad}
+.companion-dress.can-fit .dressing-mirror {
+  border-color:#55c5aa;box-shadow:inset 0 0 0 4px #f9ffcf,0 0 0 3px #fff9d9;
+}
+.fitting-sample {
+  position:fixed;z-index:1500;inset:0 auto auto 0;width:116px;height:100px;padding:6px;
+  border-radius:25px;background:#fffaf2e0;border:3px solid #fff;
+  box-shadow:0 7px 18px #5339674d;pointer-events:none;
+}
+.fitting-sample svg {width:100%;height:100%;pointer-events:none}
+.fitting-sample > svg {transform:rotate(-6deg)}
+.can-fit ~ .fitting-sample {opacity:.08}
+.fitting-wind {position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.breezy .fitting-wind {opacity:1;transform:scaleX(clamp(-1,calc(var(--gust,1) * 40),1))}
+.companion-dress.in-studio {
+  grid-template-rows:minmax(0,1fr);
+  background:linear-gradient(135deg,#daf3e6,#c4ebeb 45%,#c9d9f5);
+  box-shadow:inset 0 2px 0 #ffffff8c,inset 0 -4px 0 #81b9cc42;
+}
+.in-studio > .wardrobe-browser:not(.studio-browser),.in-studio > .outfit-action,.in-studio .wear-slots {display:none}
+.in-studio .fitting-sky {filter:hue-rotate(-38deg)}
+.in-studio .dressing-mirror {border-color:#fff4c6;background:#eafff4}
+.in-studio .mirror-caption {display:flex;align-items:center;margin:0;color:#325773;font-size:17px}
+.in-studio .mirror-caption > svg {width:49px;height:44px}
+.in-studio .studio-browser {min-height:0}
+.studio-browser .wardrobe-tabs button {background:linear-gradient(#fdfffb,#eef7fb);border-color:#fff7;color:#346872}
+.companion-dress .studio-browser .wardrobe-tabs [aria-pressed=true],
+.companion-dress .studio-browser [data-studio-book][aria-pressed=true] {
+  background:linear-gradient(#50aba8,#357383);color:white;box-shadow:0 3px 0 #236879;
+}
+.studio-browser .outfit-swatch {background:#fffcf3;border:2px solid #fffaf7;box-shadow:0 4px 0 #88b1c050;color:#514566}
+.companion-dress .studio-browser .outfit-swatch:not([aria-pressed=true]) {
+  background:radial-gradient(ellipse,#fffefa 30%,#fffcf0b5),var(--cloth);
+}
+.companion-dress .studio-browser .outfit-swatch[aria-pressed=true] {border:3px solid #2a847f;background:#edffeb;box-shadow:0 4px 0 #68baaa}
+.studio-browser .outfit-swatch[aria-pressed=true]::before {color:#398479}
+.companion-dress .studio-browser .whole-looks .outfit-swatch > svg {
+  width:100%;height:100%;max-width:190px;overflow:visible;
+}
+.companion-dress .whole-looks .outfit-swatch strong {font-size:14px}
+.studio-browser .wardrobe-pages {color:#41607a}
+.studio-browser .wardrobe-pages [data-step] {min-width:68px}
+.studio-browser .wardrobe-pages [data-page-label] {color:inherit}
+.companion-dress .studio-browser .showcase {grid-template-columns:repeat(6,minmax(0,1fr))}
+.companion-dress .studio-browser .showcase .outfit-swatch {grid-column:span 2}
+.companion-dress .studio-browser .showcase .outfit-swatch:nth-child(-n+2) {grid-column:span 3}
+.companion-dress .studio-browser .showcase:not(.whole-looks) .outfit-swatch:nth-child(2) > svg {height:clamp(92px,15vh,165px)}
+.studio-browser [data-studio-book] {display:flex;align-items:center;gap:5px;font-size:15px}
+.studio-browser [data-studio-book] svg {width:40px;height:32px}
+.studio-rail {
+  display:flex;min-height:0;flex-direction:column;gap:13px;padding:12px 8px;
+  border-radius:24px;background:#e7f8faab;box-shadow:inset 0 2px 0 #fff9;
+}
+.studio-rail button {
+  border-radius:17px;border:2px solid #fffeed;background:#fff8e8;
+  box-shadow:0 3px 0 #729ba450;color:#375671;font-size:16px;font-weight:700;min-height:50px;
+}
+.studio-rail > button {display:flex;align-items:center;justify-content:center;gap:4px;padding:5px}
+.studio-rail > button:disabled {opacity:.46}
+.studio-rail > button svg {width:40px;height:36px}
+.piece-actions {display:grid;grid-template-columns:4fr 5fr;gap:14px;height:82px}
+.piece-actions[hidden] {display:grid;visibility:hidden}
+.piece-actions button {display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1px;font-size:14px}
+.piece-actions [data-take-off] {background:#ffe5e5;color:#913f5a;border-color:#edb3bd}
+.piece-actions [data-take-off] svg {height:39px;width:39px}
+.piece-actions [data-find-piece] {background:#fff4c7;border-color:#e8b05a;color:#74517c}
+.piece-actions [data-find-piece] span {display:flex;width:100%;align-items:center;justify-content:center}
+.piece-actions [data-find-piece] svg:first-child {width:65%;height:39px}
+.piece-actions [data-find-piece] svg+svg {width:25%;height:25px}
+.trial-rail {
+  align-self:stretch;display:grid;flex:1;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(4,minmax(48px,1fr));gap:14px 12px;padding:4px;
+}
+.trial-rail .empty-rail {grid-column:1/-1;text-align:center;color:#51758e;margin-top:23px}
+.empty-rail svg {display:block;margin:0 auto 8px;width:66%;opacity:.72}
+.trial-rail > button {position:relative;background:#fffdf6;padding:1px;min-height:0}
+.trial-rail > button[aria-pressed=true] {background:#fff4c7;border-color:#e8b05a;box-shadow:0 3px 0 #e8b05a}
+.trial-rail > button svg {width:100%;height:100%;display:block}
+.fitting-demo {
+  position:absolute;pointer-events:none;width:52px;height:65px;
+  z-index:3;display:none;filter:drop-shadow(1px 3px 2px #7147526b);
+}
+.fitting-demo svg {width:100%;height:100%}
+@media(prefers-reduced-motion:no-preference) {
+  .fitting-demo[data-gesture] {display:block;animation:give-costume 1.95s ease-in-out both}
+  .fitting-demo[data-gesture=stroke] {animation-name:show-breeze}
+  .fitting-demo[data-gesture=tap] {animation-name:show-tap}
+  .companion-shell [data-studio] .fitting-demo[data-gesture] {
+    left:46px;top:21px;animation-delay:4.45s;
+  }
+  .companion-shell [data-studio] .fitting-demo svg {width:100%;height:100%}
+  @keyframes show-tap {
+    0%,100% {opacity:0}
+    15%,80% {opacity:1;transform:translate(-12px,-4px)}
+    34%,66% {transform:translate(-17px,5px) scale(.82)}
+  }
+  @keyframes give-costume {
+    0%,100% {opacity:0} 12%,80% {opacity:1}
+    0%,28% {transform:translate(-16px,-4px) rotate(-15deg)}
+    72%,100% {transform:translate(var(--dx),var(--dy)) rotate(-9deg)}
+  }
+  @keyframes show-breeze {
+    0%,100% {opacity:0} 16%,77% {opacity:1}
+    0%,20%,88%,100% {transform:translate(-12px,-15px) rotate(-20deg)}
+    49% {transform:translate(var(--dx),-15px) rotate(10deg)}
+  }
+  .dressing-mirror .scarf-tail {transform-origin:181px 201px;transition:transform .55s cubic-bezier(.19,1.6,.46,1)}
+  .trying-on[data-fit=scarf] .scarf-tail {animation:lift-scarf .85s ease-out}
+  @keyframes lift-scarf {0%,100%{transform:rotate(0)} 36%{transform:rotate(-49deg)} 74%{transform:rotate(11deg)}}
+  .dressing-mirror [data-pet-outfit] {transform-origin:130px 199px}
+  .dressing-mirror :is(.bunny-ear,[data-pet-outfit],.bunny-head) {transition:transform .46s cubic-bezier(.2,1.4,.5,1)}
+  .breezy .dressing-mirror :is(.bunny-ear,[data-pet-outfit],.bunny-head,.scarf-tail) {transition-duration:.09s;transition-timing-function:linear}
+  .breezy .bunny-ear {transform:rotate(calc(var(--gust,0)*14deg))}
+  .breezy .bunny-head {transform:rotate(calc(var(--gust,0)*4deg))}
+  .breezy [data-pet-outfit] {transform:skewX(calc(var(--gust,0)*12deg))}
+  .breezy .scarf-tail {transform:rotate(calc(var(--gust,0)*-39deg - 16deg))}
+  .breezy .fitting-wind path {animation:dancing-wind .72s linear infinite;stroke-dasharray:46 10}
+  @keyframes dancing-wind {to{stroke-dashoffset:-56}}
+  .trying-on[data-fit=set] [data-pet-outfit] {animation:unfold-silk .76s ease-out}
+  .trying-on[data-fit=set] .bunny-arm.left {animation:present-sleeve .86s ease-out}
+  .trying-on[data-fit=set] .bunny-arm.right {animation:present-sleeve .86s ease-out;--spread:-1}
+}
+@media (max-height:700px) {
+  .studio-rail {padding:8px 6px;gap:9px}
+  .trial-rail {gap:14px 12px}
+  .piece-actions {height:72px}
+}

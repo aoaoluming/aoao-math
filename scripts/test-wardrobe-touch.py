@@ -1,6 +1,7 @@
 """Isolated wardrobe/garden touch exploration; no real profile access."""
 import json,sys
 from pathlib import Path
+from quiet_playback import quiet_playback
 from playwright.sync_api import sync_playwright
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 engine=sys.argv[2] if len(sys.argv)>2 else 'chromium'
@@ -8,7 +9,8 @@ with sync_playwright() as p:
  b=getattr(p,engine).launch();rows=[]
  for w,h in [(1024,650),(1180,820)]:
   c=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True);pg=c.new_page();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
-  pg.goto('http://127.0.0.1:4174');pg.locator('#welcome-start').tap()
+  quiet_playback(c)
+  pg.set_default_timeout(8000);pg.goto('http://127.0.0.1:4174');pg.locator('#welcome-start').tap()
   def state():return pg.evaluate("async()=>await(await import('./src/store.js')).openStore()")
   def shot(n):
    pg.screenshot(path=out/f'{w}-{n}.png')
@@ -17,24 +19,33 @@ with sync_playwright() as p:
   pg.evaluate("async()=>{const d=await import('./src/store.js'),s=await d.openStore();s.balance=500;await d.write(s);}")
   pg.reload();pg.locator('#welcome-start').tap();pg.locator('[data-act="pet-clothes"]').tap()
   shot('entry')
-  for cat in ['clothes','jewelry','shoes']:
+  for cat,total,groups in [('clothes',470,90),('jewelry',470,90),('shoes',470,90),('scarves',40,8)]:
    pg.locator(f'[data-category="{cat}"]').tap();ids=[]
-   for n in range(50):
-    cards=pg.locator('.outfit-rack [data-outfit]');ids+=cards.evaluate_all('(es)=>es.map(e=>e.dataset.outfit)')
-    for i in range(cards.count()):
-     card=cards.nth(i);item=card.get_attribute('data-outfit');card.tap()
-     assert pg.locator(f'.companion-rabbit [data-wear-item="{item}"]').count()==1,item
-     assert pg.locator(f'[data-keep-outfit] [data-wear-item="{item}"]').count()==1,item
-    if n in (0,19,39):shot(f'{cat}-page{n+1}')
-    if n<49:pg.locator('[data-page="1"]').tap()
-   assert len(ids)==270 and len(set(ids))==270,(cat,ids)
+   for n in range(groups):
+    points=pg.locator('.outfit-rack [data-outfit]').evaluate_all("""cards=>cards.map(card=>{
+      const r=card.getBoundingClientRect();
+      return [card.dataset.outfit,r.left+r.width/2,r.top+r.height/2];
+    })""")
+    for item,x,y in points:
+     ids.append(item)
+     pg.touchscreen.tap(x,y)
+     assert pg.evaluate("""id=>['.companion-rabbit','[data-keep-outfit]'].every(selector=>
+       document.querySelectorAll(selector+' [data-wear-item="'+id+'"]').length===1)""",item),item
+    if n in (0,10,groups-1):shot(f'{cat}-page{n+1}')
+    if n+1<groups:pg.locator('[data-page="1"]').tap()
+   assert len(ids)==total and len(set(ids))==total,(cat,ids)
    assert state()['balance']==500
+   print(engine,w,cat,len(ids),flush=True)
   # Three categories remain independently equipped, and head + necklace coexist.
   def select(cat,id):
    pg.locator(f'[data-category="{cat}"]').tap()
-   for _ in range(50):
-    if pg.locator(f'.outfit-rack [data-outfit="{id}"]').count():break
-    pg.locator('[data-page="1"]').tap()
+   if not pg.locator(f'.outfit-rack [data-outfit="{id}"]').count():
+    chapter=pg.evaluate("async id=>(await import('./src/wardrobe-art.js')).wardrobeItems[id].chapter",id)
+    pg.locator('[data-atlas]').tap()
+    for _ in range(5):
+     if pg.locator(f'[data-chapter="{chapter}"]').count():break
+     pg.locator('[data-page="1"]').tap()
+    pg.locator(f'[data-chapter="{chapter}"]').tap()
    pg.locator(f'.outfit-rack [data-outfit="{id}"]').tap()
   def buy(cat,id):select(cat,id);pg.locator('[data-keep-outfit]').tap();pg.wait_for_timeout(160)
   for cat,id in [('clothes','berry'),('jewelry','jewelry-crown'),('jewelry','jewelry-pearl'),('shoes','shoes-mary')]:buy(cat,id)
@@ -63,7 +74,13 @@ with sync_playwright() as p:
   for cat,id in [('jewelry','jewelry-butterfly'),('jewelry','jewelry-brooch'),('jewelry','jewelry-bracelet')]:buy(cat,id)
   assert pg.locator('.wear-slots button').count()==7;shot('all-seven-slots');old=state();select('clothes','moon');assert pg.locator('.temporarily-stored').count()==1;shot('temporary-preview');pg.locator('[data-cancel-preview]').tap();assert state()['pet']==old['pet'] and state()['balance']==old['balance'];assert pg.locator('.companion-rabbit [data-pet-outfit] [data-wear-item]').get_attribute('data-wear-item')=='berry';select('clothes','moon')
   before=state();pg.evaluate("()=>{const old=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(...a){IDBObjectStore.prototype.put=old;throw Error('synthetic wardrobe failure');};}")
-  pg.locator('[data-keep-outfit]').tap();pg.locator('.saving-error').wait_for();assert state()['balance']==before['balance'];assert state()['pet']==before['pet'];assert pg.locator('[data-keep-outfit]').is_disabled();shot('save-error')
+  pg.locator('[data-keep-outfit]').tap();pg.locator('.saving-error').wait_for();assert pg.locator('[data-keep-outfit]').is_disabled();shot('save-error')
+  # A failed store deliberately rejects all reads/writes on this page.
+  # Confirm the visible rollback first, then reopen the committed snapshot.
+  assert str(before['balance']) in pg.locator('[data-companion-balance]').inner_text()
+  pg.reload();pg.locator('#welcome-start').tap()
+  after=state()
+  for field in ('pet','balance','ledger'):assert after[field]==before[field],field
   assert not errors,errors
-  rows.append({'width':w,'height':h,'engine':engine,'catalog':[270,270,270],'independentLayers':True,'freePreview':True,'repeatDebit':False,'failureRollback':True,'noMathAttempts':True,'errors':errors});c.close()
+  rows.append({'width':w,'height':h,'engine':engine,'catalog':[470,470,470,40],'independentLayers':True,'freePreview':True,'repeatDebit':False,'failureRollback':True,'noMathAttempts':True,'errors':errors});c.close()
  b.close();(out/'results.json').write_text(json.dumps(rows,indent=2),encoding='utf-8');print('PASS',rows)

@@ -49,6 +49,7 @@ export const PARTY_LINES = {
   decorate:
     "拿奶油袋画奶油，也可以直接点蛋糕挤一朵。水果能拖回来，海绵能擦掉奶油。想吹蜡烛，就拉铃铛。",
   candles: "手指划过小火苗，帮月团团吹蜡烛吧！没吹灭的，还可以再划。",
+  dinnerDone: "谢谢你！一起拍张照片吧！还可以再玩一次哦！",
   done: "谢谢你！拉开礼物的丝带，送给兔子，还可以拍照和再吹蜡烛！",
 };
 
@@ -72,10 +73,11 @@ export function mountPartyPlay(
       y: (e.clientY - r.top - (r.height - 540 * scale) / 2) / scale,
     };
   };
-  const phaseLine = () =>
-    birthday && d.phase === "done" && d.giftOpen
-      ? PARTY_LINES.gift
-      : PARTY_LINES[d.phase];
+  const phaseLine = () => {
+    if (d.phase !== "done") return PARTY_LINES[d.phase];
+    if (!birthday) return PARTY_LINES.dinnerDone;
+    return d.giftOpen ? PARTY_LINES.gift : PARTY_LINES.done;
+  };
   const tap = (el, action) =>
     bindTap(el, () => {
       if (!dead && canPlay()) action();

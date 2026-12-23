@@ -31,6 +31,15 @@ export const effectSpecs = {
   pickup: { duration: 0.12, frequency: 520, end: 760, level: 0.025 },
   place: { duration: 0.13, frequency: 260, end: 170, noise: 0.22, level: 0.04 },
   return: { duration: 0.16, frequency: 390, end: 260, level: 0.025 },
+  // A single soft pitched sweep for fabric, without the friction noise
+  // used when dragging objects along a hard surface.
+  silk: {
+    duration: 0.22,
+    frequency: 465,
+    end: 700,
+    level: 0.022,
+    cooldown: 320,
+  },
   slide: { duration: 0.09, noise: 1, filter: 620, level: 0.024, cooldown: 190 },
   rub: { duration: 0.14, noise: 1, filter: 1250, level: 0.033, cooldown: 125 },
   cut: { duration: 0.12, noise: 1, filter: 2200, level: 0.035, cooldown: 100 },
@@ -88,12 +97,12 @@ export function renderEffect(ctx, destination, kind, at = ctx.currentTime) {
           v === "squeak"
             ? 480 + 282 * Math.sin(u * Math.PI * 1.22)
             : v === "burble"
-            ? 215 + 32 * Math.sin(t * 35)
-            : v === "coo"
-              ? 320 - 100 * u
-              : v === "snuffle"
-                ? 440 + 95 * Math.sin(u * Math.PI)
-                : 480 + 180 * Math.sin(u * Math.PI * 1.3);
+              ? 215 + 32 * Math.sin(t * 35)
+              : v === "coo"
+                ? 320 - 100 * u
+                : v === "snuffle"
+                  ? 440 + 95 * Math.sin(u * Math.PI)
+                  : 480 + 180 * Math.sin(u * Math.PI * 1.3);
         phase +=
           (2 *
             Math.PI *

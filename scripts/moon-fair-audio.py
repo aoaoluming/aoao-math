@@ -24,6 +24,9 @@ CACHE.mkdir(parents=True, exist_ok=True)
 def prompts():
     source = """import {pages,lines} from './src/moon-fair/lines.js';
     console.log(JSON.stringify([...Object.values(pages),...Object.values(lines).flat()]))"""
+    if "--wardrobe" in sys.argv:
+        source = """import {fittingLines} from './src/starlight/lines.js';
+        console.log(JSON.stringify(Object.values(fittingLines)))"""
     return json.loads(subprocess.check_output(
         ["node", "--input-type=module", "-e", source], encoding="utf8", cwd=ROOT))
 

@@ -1,11 +1,13 @@
 """Render the actual in-game foley for listening; touch-check triggering and audio arbitration."""
 import pathlib,json,wave,struct,math,sys
+from quiet_playback import quiet_playback
 from playwright.sync_api import sync_playwright
 out=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else 'docs/validation-audio')
 out.mkdir(parents=True,exist_ok=True)
 engine=sys.argv[1] if len(sys.argv)>1 else 'chromium'
 with sync_playwright() as p:
  b=getattr(p,engine).launch(headless=True);c=b.new_context(viewport={'width':1180,'height':820},has_touch=True);pg=c.new_page();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
+ quiet_playback(pg)
  pg.add_init_script('''(()=>{window.fxStarts=[];window.fxLevels=[];if(typeof AudioBufferSourceNode==='undefined')return;const start=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){window.fxStarts.push(this.buffer?.duration);return start.apply(this,a)};const target=AudioParam.prototype.setTargetAtTime;AudioParam.prototype.setTargetAtTime=function(v,...a){window.fxLevels.push(v);return target.call(this,v,...a)};})();''')
  pg.goto('http://127.0.0.1:4174');pg.locator('#welcome-start').tap();pg.locator('#welcome-start').wait_for(state='detached')
  if not pg.evaluate('typeof AudioContext!=="undefined" && typeof OfflineAudioContext!=="undefined"'):
@@ -38,7 +40,7 @@ with sync_playwright() as p:
   }""")
   assert all(0.5<clip['seconds']<12 and clip['rms']>.005 and clip['peak']<1.01 for clip in winter),winter
   (out/'moon-lines.json').write_text(json.dumps(winter,ensure_ascii=False,indent=2),encoding='utf8')
-  for name,kinds in [('tuantuan-listening',['bunny-ear','bunny-face','bunny-belly','bunny-munch','bunny-content']),('actions-listening',['pickup','slide','place','return','rub','cut','press']),('winter-listening',['slide','rub','duck','roll','bunny-content'])]:
+  for name,kinds in [('tuantuan-listening',['bunny-ear','bunny-face','bunny-belly','bunny-munch','bunny-content']),('actions-listening',['pickup','slide','place','return','rub','cut','press','silk']),('winter-listening',['slide','rub','duck','roll','bunny-content'])]:
    samples=[]
    for kind in kinds:samples+=rendered[kind]+[0]*5512
    with wave.open(str(out/(name+'.wav')),'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(22050);w.writeframes(struct.pack('<'+'h'*len(samples),*[round(v*32767) for v in samples]))

@@ -1,5 +1,7 @@
 // Mirror and catalog art shares the rabbit's 260 × 290 coordinate space.
 import { collection, themedArt } from "./wardrobe-themes.js";
+import { starlightCollection } from "./starlight/catalog.js";
+import { foldedScarf, starlightArt, sleeve } from "./starlight/tailoring.js";
 const ink = "#806b86";
 const path = (d, fill, extra = "") =>
   `<path d="${d}" fill="${fill}" ${extra}/>`;
@@ -99,9 +101,10 @@ export const wardrobe = Object.fromEntries(
         category,
         slot: category === "jewelry" ? shape : category,
       }))
-      .concat(collection(category)),
+      .concat(collection(category), starlightCollection(category)),
   ]),
 );
+wardrobe.scarves = starlightCollection("scarves");
 export const wardrobeItems = Object.fromEntries(
   Object.values(wardrobe)
     .flat()
@@ -760,6 +763,7 @@ function shoes(o) {
 }
 export function sleeveArt(id, side) {
   const o = wardrobeItems[id];
+  if (o?.starlight) return o.category === "clothes" ? sleeve(o, side) : "";
   if (
     !o ||
     (!(o.theme && o.category === "clothes" && ![2, 7].includes(o.cut)) &&
@@ -795,11 +799,12 @@ export function sleeveArt(id, side) {
 export function itemArt(id) {
   const o = Object.hasOwn(wardrobeItems, id) ? wardrobeItems[id] : null;
   return o
-    ? `<g data-wear-item="${id}" stroke="${ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${o.theme ? themedArt(o) : o.category === "clothes" ? clothes(o) : o.category === "jewelry" ? jewelry(o) : shoes(o)}</g>`
+    ? `<g data-wear-item="${id}" stroke="${ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${o.starlight ? starlightArt(o) : o.theme ? themedArt(o) : o.category === "clothes" ? clothes(o) : o.category === "jewelry" ? jewelry(o) : shoes(o)}</g>`
     : "";
 }
 export function itemIcon(id) {
   const o = Object.hasOwn(wardrobeItems, id) ? wardrobeItems[id] : null;
+  if (o?.slot === "scarf") return foldedScarf(o);
   const box =
     o?.theme && o.slot === "head"
       ? "56 20 148 96"

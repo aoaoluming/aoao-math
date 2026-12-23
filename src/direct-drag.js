@@ -115,13 +115,20 @@ export function suppressNextClick() {
 export function bindTap(button, action, { requireInside = false } = {}) {
   let finger = null;
   button.onpointerdown = (e) => {
-    if (e.pointerType === "touch" && e.isPrimary) {
+    // A mouse or pen can leave and re-enter a purchase button before the
+    // native click. Track the entire press on guarded controls, just as on touch.
+    if (
+      e.isPrimary &&
+      (e.pointerType === "touch" || (requireInside && e.button === 0))
+    ) {
       // A coarse touch in a gutter can be retargeted to a neighbouring
       // button. Still consume its compatibility click, but skip the action.
       const inside =
         !requireInside ||
         button.contains(document.elementFromPoint(e.clientX, e.clientY));
       finger = { id: e.pointerId, x: e.clientX, y: e.clientY, inside };
+      if (requireInside && e.pointerType !== "touch")
+        button.setPointerCapture(e.pointerId);
     }
   };
   if (requireInside)
@@ -133,7 +140,10 @@ export function bindTap(button, action, { requireInside = false } = {}) {
         finger.inside = false;
     };
   button.onpointercancel = button.onlostpointercapture = (e) => {
-    if (finger?.id === e.pointerId) finger = null;
+    if (finger?.id === e.pointerId) {
+      finger = null;
+      if (requireInside) suppressNextClick();
+    }
   };
   button.onpointerup = (e) => {
     if (finger?.id !== e.pointerId) return;

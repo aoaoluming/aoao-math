@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import sys
 
+from quiet_playback import quiet_playback
 from playwright.sync_api import sync_playwright
 from moon_shelf import find_toy
 
@@ -74,6 +75,19 @@ decode = """async()=>{
 }"""
 
 
+def wait_for_voice(file):
+    # Poll an observed media event without page-side string evaluation. The
+    # preview disallows unsafe-eval on the same routes as the production game.
+    p.evaluate("""async file => {
+        const until = performance.now() + 4700;
+        while (voices.at(-1)?.clip !== file || !voices.at(-1)?.start) {
+            if (performance.now() > until)
+                throw Error(JSON.stringify({file,last:voices.at(-1),mediaProblems}));
+            await new Promise(resolve => setTimeout(resolve, 16));
+        }
+    }""", file)
+
+
 def tap(key):
     find_toy(p,key).tap()
 
@@ -97,21 +111,21 @@ def run():
         if result['webAudio']:
             assert 0.5<c['seconds']<9 and .025<c['rms']<.25 and c['peak']<1.01 and not c['clips'],c
         p.evaluate("async text=>{const m=await import('./src/audio.js');void m.say(text)}",c['line'])
-        p.wait_for_function("file=>voices.at(-1)?.clip===file&&!!voices.at(-1)?.start",arg=c['file'])
+        wait_for_voice(c['file'])
     result['playing']=p.evaluate("voices.filter(v=>v.start).length")
     assert result['playing']==len(result['rows'])
     p.evaluate("async()=>{(await import('./src/audio.js')).stop();voices=[];noteStarts=[]}")
     p.locator('[data-act=pet-toys]').tap()
     tap('echo')
     tap('hear')
-    p.wait_for_function('voices.at(-1)?.start>0')
+    wait_for_voice(manifest[p.locator('.moon-box p').inner_text()])
     assert p.evaluate("voices.at(-1).clip")==manifest[p.locator('.moon-box p').inner_text()]
     p.evaluate("noteStarts=[]")
     board_tap(149,146)
     p.wait_for_timeout(915)
-    p.wait_for_function("voices.at(-1).clip==="+json.dumps(manifest['点大萤火虫，看看谁先亮。']))
+    wait_for_voice(manifest['点大萤火虫，看看谁先亮。'])
     p.wait_for_timeout(970)
-    p.wait_for_function("voices.at(-1).clip==="+json.dumps(manifest['照着刚才的顺序，点小萤火虫。']))
+    wait_for_voice(manifest['照着刚才的顺序，点小萤火虫。'])
     result['echo']=p.evaluate("({notes:noteStarts.length,afterDemonstration:noteStarts.every(n=>n[1]<voices.at(-1).at)})")
     if result['webAudio']:
         assert result['echo']['notes']>=2 and result['echo']['afterDemonstration']
@@ -153,6 +167,7 @@ def run():
 with sync_playwright() as pw:
     browser=getattr(pw,engine).launch()
     ctx=browser.new_context(has_touch=True,is_mobile=True,viewport=dict(width=1024,height=650))
+    quiet_playback(ctx)
     p=ctx.new_page()
     p.set_default_timeout(4700)
     p.on("pageerror",lambda e:errors.append(str(e)))

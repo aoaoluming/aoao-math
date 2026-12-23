@@ -1,0 +1,102 @@
+[
+  {
+    "id": "f0f03130ef71",
+    "round": 1,
+    "status": "completed",
+    "model": "gemini-4-neon",
+    "reported_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "tools": "none",
+    "session_id": "5c3fd0b8-02dd-4fa9-9733-a81a805f8681",
+    "elapsed": 89.667,
+    "sha256": "651968b4a54f0af5ac89cb7120777a2cbbf15d76cb713bb8012fefc02a95907c",
+    "started_at": "2026-12-23T02:08:45.622495+00:00",
+    "stage": "design",
+    "report": "design.md",
+    "frames": [
+      "board.svg"
+    ]
+  },
+  {
+    "id": "f0f03130ef71",
+    "round": 2,
+    "status": "completed",
+    "model": "gemini-4-neon",
+    "reported_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "tools": "none",
+    "session_id": "5c3fd0b8-02dd-4fa9-9733-a81a805f8681",
+    "elapsed": 95.35,
+    "sha256": "bce3777642eb500b0d8cf4da0f4ea8401ee91c3aa57254167bea3cfdca29e971",
+    "started_at": "2026-12-23T02:21:19.947810+00:00",
+    "stage": "review-1",
+    "report": "review-1.md",
+    "frames": [
+      "frames/review-1-studio1.svg",
+      "frames/review-1-look1.svg",
+      "frames/review-1-drag1.svg"
+    ]
+  },
+  {
+    "id": "f0f03130ef71",
+    "round": 3,
+    "status": "completed",
+    "model": "gemini-4-neon",
+    "reported_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "tools": "none",
+    "session_id": "5c3fd0b8-02dd-4fa9-9733-a81a805f8681",
+    "elapsed": 71.005,
+    "sha256": "c3652fe3fd68f569c9399415bdd23d4752a86971569334f726ba749b550860a7",
+    "started_at": "2026-12-23T02:25:27.031670+00:00",
+    "stage": "review-2",
+    "report": "review-2.md",
+    "frames": [
+      "frames/review-2-studio1.svg",
+      "frames/review-2-look1.svg",
+      "frames/review-2-drag1.svg",
+      "frames/review-2-all1.svg"
+    ]
+  },
+  {
+    "id": "f0f03130ef71",
+    "round": 4,
+    "status": "completed",
+    "model": "gemini-4-neon",
+    "reported_model": "gemini-4-neon",
+    "init_model": "gemini-4-neon",
+    "effort": "medium",
+    "tools": "none",
+    "session_id": "5c3fd0b8-02dd-4fa9-9733-a81a805f8681",
+    "elapsed": 49.207,
+    "sha256": "e9974daaaea493fe01cbf2d0997fc0d8566f733f4a94fddc1523a280608c9a38",
+    "started_at": "2026-12-23T02:29:35.657616+00:00",
+    "stage": "review-3",
+    "report": "review-3.md",
+    "frames": [
+      "frames/review-3-studio1.svg",
+      "frames/review-3-look1.svg",
+      "frames/review-3-picked1.svg"
+    ]
+  },
+  {
+    "id": "907e870d47ff",
+    "round": 1,
+    "status": "agent_failed",
+    "model": "claude-opus-5-5",
+    "reported_model": "<synthetic>",
+    "init_model": "claude-opus-5-5",
+    "effort": "medium",
+    "tools": "none",
+    "session_id": "d7985c90-b5c5-45dd-aef4-127389e688ed",
+    "elapsed": 11.638,
+    "sha256": "36da687e513c79b4227c8d0e3354d620d59dcfb1b3fd7742bc2899f9b00d1e49",
+    "started_at": "2026-12-23T02:29:23.904008+00:00",
+    "stage": "technical",
+    "reason": "HTTP 400 model_not_supported",
+    "scope": "Initial gesture handler and temporary mixing model"
+  }
+]

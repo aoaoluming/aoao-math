@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import sys
 
+from quiet_playback import quiet_playback
 from playwright.sync_api import sync_playwright
 
 out = Path(sys.argv[1])
@@ -14,6 +15,7 @@ rows = []
 with sync_playwright() as pw:
     browser = getattr(pw, engine).launch()
     ctx = browser.new_context(viewport=dict(width=1024, height=650), has_touch=True, is_mobile=True)
+    quiet_playback(ctx)
     p = ctx.new_page()
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
@@ -25,6 +27,10 @@ with sync_playwright() as pw:
 
     def state():
         return p.evaluate("async()=>await(await import('./src/store.js')).openStore()")
+
+    def next_sheet(count=1):
+        for _ in range(count):
+            tap('[data-page="1"]')
 
     def enter():
         p.reload()
@@ -73,10 +79,12 @@ with sync_playwright() as pw:
     assert p.locator(keep).is_hidden()
     tap('[data-atlas]')
     snap('atlas')
+    next_sheet(2)
     tap('[data-chapter="3"]')
     assert 'berry' not in ids() and len(ids()) == 5
     tap('[data-category="jewelry"]')
     tap('[data-atlas]')
+    next_sheet(2)
     tap('[data-chapter="0"]')
     tap('[data-outfit="jewelry-bear-0"]')
     tap('[data-bare]')
@@ -110,14 +118,14 @@ with sync_playwright() as pw:
     enter()
     tap('[data-category="jewelry"]')
     tap('[data-atlas]')
+    next_sheet(2)
     tap('[data-chapter="0"]')
     assert 'jewelry-bear-0' not in ids() and 'jewelry-bear-1' in ids()
     tap('[data-outfit="jewelry-bear-1"]')
     snap('pair')
     tap('[data-category="shoes"]')
     tap('[data-atlas]')
-    tap('[data-page="1"]')
-    tap('[data-page="1"]')
+    next_sheet(4)
     tap('[data-chapter="39"]')
     assert len(ids()) == 5
     tap('.outfit-swatch:first-child')
@@ -136,10 +144,11 @@ with sync_playwright() as pw:
         tap(f'[data-category="{cat}"]')
         tap('[data-atlas]')
         chapters = lambda: p.locator('[data-chapter]').evaluate_all('bs=>bs.map(b=>+b.dataset.chapter)')
-        assert chapters()==list(range(40,50))+list(range(10))
+        assert chapters()==list(range(40,60))
         tap('[data-page="1"]')
-        assert chapters()==list(range(10,30))
-        tap('[data-page="-1"]')
+        assert chapters()==list(range(60,80))
+        next_sheet()
+        assert chapters()==list(range(80,90))+list(range(10))
         tap('[data-chapter="0"]')
         assert all('-bear-' in id for id in ids())
     # Seed all but one piece to exercise a disappearing chapter and a sold-out category.
