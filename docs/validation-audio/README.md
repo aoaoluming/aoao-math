@@ -62,3 +62,7 @@ python -X utf8 scripts/test-rabbit-completion-audio.py
 家长说音乐相对引导特别小。对同一套 9 个游戏音和 20 句音乐场景本地普通话做 Web Audio 离线测量，单音窗口 230 毫秒，语音为整句均方根中位数。单音原先比引导低 16.45 dB，同时朗读时低 29.59 dB。演奏单独走增益和软限幅后，分别低 1.48 和 5.22 dB，朗读后回到 1.48 dB 差值。普通动作、动物回应、爆炸与语音没有整体调响。原第 17、73、85、87 关（分章后为第 81、82、22、84 关）和合奏、散步、滑冰、玩具箱共用原素材和音高。
 
 [原始数值](../review/longer-play/audio-before.json) · [调整后数值](../review/longer-play/audio-after.json) · `python -X utf8 scripts/test-instrument-balance.py test-results/balance.json`。另测玩具箱 100 条 MP3、乐器顺序、静音、离场、20 种拟音和炸狼打断策略。测量不代表真实 iPad 的声压或听感，未改设备音量。
+
+## 2026-12-24 七键合奏
+
+逐键单独送入离线混音通道，用正向过零点实测频率。Do、Re、Mi、Fa、Sol、La、Si 分别为 262、294、330、349、392、440、494 Hz，230 毫秒窗口的均方根电平均为 -23.99 dBFS。原有点击防抖不再吞掉快速连续的琴键输入。相同乐器通道的响度和叠加保护保持原设置。Chromium 静音页面中 28 次触摸发声请求与回放 28 次逐项相同。Windows WebKit 仅测界面与交互。[测量数据](../review/duet24/checks.json)和[方法](../review/duet24/README.md)。

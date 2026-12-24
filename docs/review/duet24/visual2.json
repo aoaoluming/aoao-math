@@ -1,0 +1,27 @@
+{
+  "id": "6271c3d5d0a1",
+  "backend": "claude",
+  "model": "gemini-4-neon",
+  "auth": "hub",
+  "effort": "medium",
+  "status": "completed",
+  "round": 2,
+  "session_id": "9164db4b-d35e-481b-9c80-73284bd81487",
+  "elapsed": 66.748,
+  "reported_model": "gemini-4-neon",
+  "report_path": "visual2.md",
+  "inputs": [
+    {
+      "file": "r2/continued.png",
+      "sha256": "3dae6ca998e7d02adaf6d6f6c55ce921ac6cf2f2d5039c366d508984946e964c"
+    },
+    {
+      "file": "r2/intro.png",
+      "sha256": "2a4f4d9b4f1aa4016149d952b53b0ba99a4b390df5dc137cbebdc7e29830b079"
+    },
+    {
+      "file": "r2/restore.png",
+      "sha256": "9d7e1a5c90d33c96bbf4b27a428445c36c6bc0f953469d7b1255f18b74229ced"
+    }
+  ]
+}

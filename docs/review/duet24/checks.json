@@ -1,0 +1,333 @@
+{
+  "baseline": {
+    "input": 8,
+    "pads": 3,
+    "displayed": 3,
+    "echo": 3
+  },
+  "node": {
+    "pass": 391,
+    "failed": 0,
+    "longInputAndResponse": 100000
+  },
+  "measurements": [
+    {
+      "name": "Do",
+      "hz": 262,
+      "rmsDb": -23.99,
+      "peak": 0.248
+    },
+    {
+      "name": "Re",
+      "hz": 294,
+      "rmsDb": -23.99,
+      "peak": 0.248
+    },
+    {
+      "name": "Mi",
+      "hz": 330,
+      "rmsDb": -23.99,
+      "peak": 0.249
+    },
+    {
+      "name": "Fa",
+      "hz": 349,
+      "rmsDb": -23.99,
+      "peak": 0.249
+    },
+    {
+      "name": "Sol",
+      "hz": 392,
+      "rmsDb": -23.99,
+      "peak": 0.249
+    },
+    {
+      "name": "La",
+      "hz": 440,
+      "rmsDb": -23.99,
+      "peak": 0.25
+    },
+    {
+      "name": "Si",
+      "hz": 494,
+      "rmsDb": -23.99,
+      "peak": 0.25
+    }
+  ],
+  "voice": {
+    "solo": -1.48,
+    "guidance": -5.22,
+    "after": -1.48
+  },
+  "browser": {
+    "chromium": [
+      {
+        "width": 1024,
+        "height": 650,
+        "engine": "chromium",
+        "keys": 7,
+        "minKey": 101,
+        "length": 28,
+        "heardByProbe": 28,
+        "sameOrder": true,
+        "manualExtra": 29,
+        "restore": true,
+        "repeat": true,
+        "interrupt": true,
+        "cancelAndHold": true,
+        "silentOnExit": true,
+        "muted": true,
+        "noDebit": true,
+        "noMathEvent": true
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "engine": "chromium",
+        "keys": 7,
+        "minKey": 128,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "engine": "chromium",
+        "keys": 7,
+        "minKey": 120,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      },
+      {
+        "width": 1366,
+        "height": 1024,
+        "engine": "chromium",
+        "keys": 7,
+        "minKey": 129,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "engine": "chromium",
+        "keys": 7,
+        "minKey": 58,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      },
+      {
+        "width": 912,
+        "height": 815,
+        "engine": "chromium",
+        "keys": 7,
+        "minKey": 106,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      }
+    ],
+    "webkit-static": [
+      {
+        "width": 1024,
+        "height": 650,
+        "engine": "webkit",
+        "keys": 7,
+        "minKey": 101,
+        "length": 28,
+        "heardByProbe": null,
+        "sameOrder": null,
+        "manualExtra": 29,
+        "restore": true,
+        "repeat": true,
+        "interrupt": true,
+        "cancelAndHold": false,
+        "silentOnExit": true,
+        "muted": true,
+        "noDebit": true,
+        "noMathEvent": true
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "engine": "webkit",
+        "keys": 7,
+        "minKey": 128,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "engine": "webkit",
+        "keys": 7,
+        "minKey": 120,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      },
+      {
+        "width": 1366,
+        "height": 1024,
+        "engine": "webkit",
+        "keys": 7,
+        "minKey": 129,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "engine": "webkit",
+        "keys": 7,
+        "minKey": 58,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      },
+      {
+        "width": 912,
+        "height": 815,
+        "engine": "webkit",
+        "keys": 7,
+        "minKey": 106,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      }
+    ],
+    "chromium-single": [
+      {
+        "width": 1024,
+        "height": 650,
+        "engine": "chromium",
+        "keys": 7,
+        "minKey": 101,
+        "length": 28,
+        "heardByProbe": 28,
+        "sameOrder": true,
+        "manualExtra": 29,
+        "restore": true,
+        "repeat": true,
+        "interrupt": true,
+        "cancelAndHold": true,
+        "silentOnExit": true,
+        "muted": true,
+        "noDebit": true,
+        "noMathEvent": true
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "engine": "chromium",
+        "keys": 7,
+        "minKey": 128,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "engine": "chromium",
+        "keys": 7,
+        "minKey": 120,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      },
+      {
+        "width": 1366,
+        "height": 1024,
+        "engine": "chromium",
+        "keys": 7,
+        "minKey": 129,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "engine": "chromium",
+        "keys": 7,
+        "minKey": 58,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      },
+      {
+        "width": 912,
+        "height": 815,
+        "engine": "chromium",
+        "keys": 7,
+        "minKey": 106,
+        "length": 29,
+        "restore": true,
+        "interrupted": true
+      }
+    ]
+  },
+  "companion": [
+    {
+      "width": 1024,
+      "height": 650,
+      "tipReserve": true,
+      "touchWalkAndCancel": true,
+      "revisitScenery": true,
+      "oneClothesDebit": true,
+      "writeFailurePreservesWardrobe": true,
+      "musicInterrupt": true,
+      "errors": []
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "tipReserve": true,
+      "touchWalkAndCancel": true,
+      "revisitScenery": true,
+      "oneClothesDebit": true,
+      "writeFailurePreservesWardrobe": true,
+      "musicInterrupt": true,
+      "errors": []
+    }
+  ],
+  "reviews": [
+    {
+      "file": "design.json",
+      "status": "completed",
+      "seconds": 43.228
+    },
+    {
+      "file": "extension-design.json",
+      "status": "completed",
+      "seconds": 27.65
+    },
+    {
+      "file": "visual1.json",
+      "status": "completed",
+      "seconds": 69.792
+    },
+    {
+      "file": "visual2.json",
+      "status": "completed",
+      "seconds": 66.748
+    },
+    {
+      "file": "visual3.json",
+      "status": "completed",
+      "seconds": 30.027
+    },
+    {
+      "file": "technical.json",
+      "status": "agent_failed",
+      "seconds": 11.503
+    }
+  ]
+}

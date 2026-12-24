@@ -1,3 +1,4 @@
+import { duetView, mountDuet } from "./companion-duet.js";
 import { studioEntry, mountStudio, windLines } from "./starlight/studio.js";
 import { fittingGestures } from "./starlight/gestures.js";
 import { fittingLines } from "./starlight/lines.js";
@@ -196,7 +197,7 @@ export function companionView(mode, state) {
           )}<button data-owned-only aria-label="我，切换已买和未买">${faceIcon}<span>我</span></button></nav><div class="outfit-rack"></div><nav class="wardrobe-pages"><button data-page="-1" aria-label="前一页">◀</button><button data-bare data-outfit="bare" aria-label="取消试穿">${hangerIcon()}<span>放回</span></button><button data-atlas aria-label="打开或收起图册">${bookIcon}<span>图册</span></button><span data-page-label></span><button data-page="1" aria-label="后一页">▶</button></nav></div><aside class="outfit-action"><div class="food-reserve"></div><div class="spending-basket"></div><button data-keep-outfit></button><p data-outfit-hint aria-live="polite"></p></aside></div>`
       : mode === "bubbles"
         ? `<div class="bubble-garden"><div class="bubble-field"></div>${rabbitAt("data-bubble-rabbit")}<button data-wand aria-label="拿起泡泡棒，按住挥动">${bubbleWand}<span class="wand-hand" aria-hidden="true">☝</span></button><nav class="bubble-shapes"><button data-bubble-shape="round" aria-label="圆泡泡">○</button><button data-bubble-shape="heart" aria-label="爱心泡泡">♡</button><button data-bubble-shape="flower" aria-label="花朵泡泡">✿</button><button data-bubble-shape="star" aria-label="星星泡泡">☆</button></nav><aside class="bubble-shop"><button data-buy-bubbles></button><p data-bubble-hint></p></aside><div class="bubble-trail" aria-hidden="true"></div></div>`
-        : `<div class="companion-band">${rabbitAt("data-music-rabbit")}<span class="companion-echo-mark" aria-hidden="true">♫</span><div class="companion-keys">${["低鼓", "中鼓", "高鼓"].map((n, i) => `<button data-note-pad="${i}" aria-label="${n}"><span aria-hidden="true">${["●", "✿", "✦"][i]}</span></button>`).join("")}</div><div class="companion-phrase" aria-hidden="true"></div></div>`;
+        : duetView(rabbitAt("data-music-rabbit"));
   return `<section class="companion-shell" data-companion="${mode}" data-equipped="${equipped}"><header><button data-act="home" aria-label="回家">${actionArt("home")}</button><h1>${m.title}</h1>${mode === "clothes" ? studioEntry : ""}<span data-companion-balance aria-label="胡萝卜库存">🥕 ${state.balance}</span><button data-companion-repeat aria-label="重听玩法">${actionArt("listen")}</button></header>${body}<p class="companion-line">${m.words}</p></section>`;
 }
 
@@ -209,9 +210,6 @@ export function mountCompanion(root, mode, state, options) {
   const art = bunny.querySelector("svg");
   dressRabbit(art, state.pet);
   let dead = false,
-    timer,
-    phrase = [],
-    beatTimers = [],
     selected = null,
     hint = modes[mode].words,
     buying = false;
@@ -224,11 +222,9 @@ export function mountCompanion(root, mode, state, options) {
     if (repeatFitting) repeatFitting();
     else sound.say(hint);
   }
+  if (mode === "music") return mountDuet(board, { bounce, log, save, hint });
   bindTap(board.querySelector("[data-companion-repeat]"), repeat);
   if (mode !== "clothes") sound.say(hint);
-  function update() {
-    void save();
-  }
   function bounce(mode = "contented") {
     art.classList.remove("contented", "face-react", "ear-react", "trying-on");
     void art.getBoundingClientRect();
@@ -694,70 +690,10 @@ export function mountCompanion(root, mode, state, options) {
     mode === "bubbles"
       ? mountBubbles(board, state, { transaction, log })
       : () => {};
-  function stopNotes() {
-    clearTimeout(timer);
-    beatTimers.forEach(clearTimeout);
-    beatTimers = [];
-  }
-  if (mode === "music") {
-    const pads = [...board.querySelectorAll("[data-note-pad]")];
-    function play(i, echo) {
-      const pad = pads[i];
-      pad.classList.remove("beat");
-      void pad.getBoundingClientRect();
-      pad.classList.add("beat");
-      sound.effect(`moon-note-${i}`);
-      if (echo) bounce("ear-react");
-    }
-    pads.forEach((pad, i) =>
-      bindTap(pad, () => {
-        sound.unlock();
-        stopNotes();
-        sound.stopSpeech();
-        board.classList.remove("rabbit-turn");
-        play(i, false);
-        phrase.push(i);
-        if (phrase.length > 3) phrase.shift();
-        board.querySelector(".companion-phrase").innerHTML = phrase
-          .map((n) => `<i data-pitch="${n}"></i>`)
-          .join("");
-        timer = setTimeout(() => {
-          const reply = phrase.slice();
-          phrase = [];
-          board.classList.add("rabbit-turn");
-          log("pet_interact", {
-            part: "music",
-            action: "reply",
-            notes: reply.length,
-          });
-          update();
-          beatTimers = reply.map((note, n) =>
-            setTimeout(() => play(note, true), n * 260),
-          );
-          beatTimers.push(
-            setTimeout(
-              () => board.classList.remove("rabbit-turn"),
-              reply.length * 260 + 180,
-            ),
-          );
-        }, 850);
-      }),
-    );
-  }
-  const visibility = () => {
-    if (document.hidden) {
-      stopNotes();
-      phrase = [];
-      board.classList.remove("rabbit-turn");
-    }
-  };
-  document.addEventListener("visibilitychange", visibility);
   return () => {
     dead = true;
     releaseFitting?.();
     studio?.destroy();
     destroyBubbles();
-    stopNotes();
-    document.removeEventListener("visibilitychange", visibility);
   };
 }

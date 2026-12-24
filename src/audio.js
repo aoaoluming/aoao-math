@@ -9,6 +9,7 @@ let manifest = window.__AOAO_AUDIO__ || {},
   performanceLevel,
   speaking = false;
 const playingEffects = new Set(),
+  pressedDrums = new Set(),
   lastEffect = new Map();
 // Dedicated path for the player's sounds. A single existing note measures
 // -39 dBFS over its 230 ms lifetime; median instruction level is -22.5 dBFS.
@@ -58,6 +59,7 @@ function stopEffects() {
     } catch {}
   }
   playingEffects.clear();
+  pressedDrums.clear();
   lastEffect.clear();
 }
 document.addEventListener("visibilitychange", () => {
@@ -136,19 +138,34 @@ export function effect(kind = "tap") {
 export function instrument(kind) {
   return playEffect(kind, ["press", "cut", "pop", "pickup"].includes(kind));
 }
-function playEffect(kind, percussion) {
+// Direct finger taps can be closer together than the normal effect
+// cooldown. Use the same instrument path and keep the eight-voice limit.
+export function playDrum(kind) {
+  if (!/^(?:moon-note-[0-2]|family-note-[0-5]|duet-fa)$/.test(kind)) return false;
+  return playEffect(kind, false, true);
+}
+function playEffect(kind, percussion, drum = false) {
   if (muted || document.hidden) return false;
   const now = performance.now(),
     spec = effectSpecs[kind],
     cooldownKey = percussion ? "kit-" + kind : kind.startsWith("bunny-") ? "bunny" : kind;
-  if (now - (lastEffect.get(cooldownKey) ?? -Infinity) < (spec?.cooldown ?? 90))
+  if (
+    !drum &&
+    now - (lastEffect.get(cooldownKey) ?? -Infinity) < (spec?.cooldown ?? 90)
+  )
     return false;
+  if (drum && playingEffects.size >= 8 && pressedDrums.size) {
+    const oldest = pressedDrums.values().next().value;
+    oldest.stop();
+    pressedDrums.delete(oldest);
+    playingEffects.delete(oldest);
+  }
   if (playingEffects.size >= 8) return false;
-  lastEffect.set(cooldownKey, now);
+  if (!drum) lastEffect.set(cooldownKey, now);
   try {
     unlock();
     const at = ctx.currentTime;
-    if (!instruments && (percussion || /^(moon|family)-note-/.test(kind)))
+    if (!instruments && (drum || percussion || /^(moon|family)-note-/.test(kind)))
       connectInstruments();
     if (spec) {
       for (const node of renderEffect(ctx, percussion ? instruments : effectBus, kind, at)) {
@@ -160,6 +177,7 @@ function playEffect(kind, percussion) {
       return true;
     }
     const moonNote = {
+      "duet-fa": 349,
       "moon-note-0": 392,
       "moon-note-1": 494,
       "moon-note-2": 587,
@@ -182,10 +200,12 @@ function playEffect(kind, percussion) {
       o.connect(g);
       g.connect(moonNote || percussion ? instruments : effectBus);
       playingEffects.add(o);
+      if (drum) pressedDrums.add(o);
       o.addEventListener(
         "ended",
         () => {
           playingEffects.delete(o);
+          pressedDrums.delete(o);
           o.disconnect();
           g.disconnect();
         },

@@ -78,6 +78,8 @@ with sync_playwright() as p:
   back()
   open_room('music')
   assert page.locator('.companion-rabbit [data-pet-outfit]').count()==1
+  assert page.locator('[data-note-pad]').count()==7
+  page.locator('[data-duet-auto][aria-pressed="false"]').tap()
   for i in range(3):page.locator(f'[data-note-pad="{i}"]').tap()
   page.wait_for_selector('.rabbit-turn')
   page.locator('[data-note-pad="1"]').tap()
