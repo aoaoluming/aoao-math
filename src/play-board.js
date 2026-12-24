@@ -60,7 +60,7 @@ export function mountPlayBoard(
   function say(text = line()) {
     clearTimeout(voiceTimer);
     find("#line").textContent = text;
-    sound.say(text);
+    sound.say(text, { preserveEffects: text === courtyardLines.play });
   }
   function explain() {
     say();

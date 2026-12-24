@@ -148,7 +148,8 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       answer: currentAnswer(),
       beat: state.stage,
     });
-    sound.effect(effect);
+    if (name === "drum_beat") sound.instrument(effect);
+    else sound.effect(effect);
     if (!math()) {
       const ready = Boolean(freeContinueReady());
       finishControl()?.classList.toggle("has-action", ready);
@@ -499,6 +500,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
       if (result) {
         motion = result.motion;
         if (result.name) operation(result.name, result.effect);
+        else if (drag.role === "drum") sound.instrument(result.effect);
         else sound.effect(result.effect);
       } else if (["item", "guess-cookie", "light-stock", "light-socket", "field-bead", "field-shoe", "unit-piece"].includes(drag.role) && !drag.moved) {
         mark(p.x, p.y);

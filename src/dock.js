@@ -44,7 +44,7 @@ export function mountDock(root, options) {
         k = Math.round(((90 - d.rotation) * n) / 360);
       if (g.beat !== k && g.moved) {
         g.beat = k;
-        sound.effect(pattern[((k % n) + n) % n] === 1 ? "pickup" : "press");
+        sound.instrument(pattern[((k % n) + n) % n] === 1 ? "pickup" : "press");
       }
     },
     answer: dockAnswer,

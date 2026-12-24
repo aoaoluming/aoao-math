@@ -70,7 +70,7 @@ export function mountFamilyGames(
   function say(text) {
     const line = root.querySelector(".family-line");
     if (line) line.textContent = text;
-    sound.say(text);
+    sound.say(text, { preserveEffects: !math() && q().route === "music" });
   }
   function line() {
     return math()

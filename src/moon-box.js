@@ -300,7 +300,7 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
     const start = performance.now();
     function tick(t) {
       if (dead) return;
-      const more = toy.animate?.(s, t - start, audio.effect);
+      const more = toy.animate?.(s, t - start, name === "band" ? audio.instrument : audio.effect);
       s.landed = !more;
       paint();
       if (!more && performing) caption.textContent = line;

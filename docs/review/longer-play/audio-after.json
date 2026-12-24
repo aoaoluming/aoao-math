@@ -1,0 +1,390 @@
+{
+  "voiceMedianDbFS": -22.51,
+  "noteMinusVoiceDb": {
+    "solo": -1.48,
+    "guidance": -5.22,
+    "after": -1.48
+  },
+  "instructions": [
+    {
+      "text": "点下面的圆鼓。停一下，听听月团团怎么回你。",
+      "seconds": 5.66,
+      "rmsDb": -19.66,
+      "peak": 0.57
+    },
+    {
+      "text": "踩踩彩色蘑菇，听听它们唱什么。",
+      "seconds": 3.98,
+      "rmsDb": -20.59,
+      "peak": 0.5102
+    },
+    {
+      "text": "拖着小兔滑冰，去碰亮晶晶的星星。",
+      "seconds": 4.13,
+      "rmsDb": -20.42,
+      "peak": 0.5814
+    },
+    {
+      "text": "点点彩色音条，或者按住横着滑，弹一段自己的小曲子吧！",
+      "seconds": 6.1,
+      "rmsDb": -20.19,
+      "peak": 0.6689
+    },
+    {
+      "text": "想敲哪只鼓都可以。敲一下，鼓旁就滚出一片木片。多了可以把木片拖回原来的鼓。",
+      "seconds": 9.6,
+      "rmsDb": -19.49,
+      "peak": 0.675
+    },
+    {
+      "text": "推着把手绕圈，听听木槌怎么响。",
+      "seconds": 3.86,
+      "rmsDb": -21.08,
+      "peak": 0.5612
+    },
+    {
+      "text": "照着树叶拍两面鼓，和爸爸合奏吧！",
+      "seconds": 4.08,
+      "rmsDb": -20.44,
+      "peak": 0.5597
+    },
+    {
+      "text": "拨一拨彩色的琴弦。",
+      "seconds": 2.22,
+      "rmsDb": -20.37,
+      "peak": 0.8225
+    },
+    {
+      "text": "来回划，听听连起来的声音。",
+      "seconds": 3.4,
+      "rmsDb": -22.55,
+      "peak": 0.8319
+    },
+    {
+      "text": "往上推小圆钮，请朋友来演奏。",
+      "seconds": 3.92,
+      "rmsDb": -23.32,
+      "peak": 0.8279
+    },
+    {
+      "text": "再推一个，听听合起来的声音。",
+      "seconds": 3.55,
+      "rmsDb": -25.12,
+      "peak": 0.8286
+    },
+    {
+      "text": "都来啦！推高推低，听听节奏怎么变。",
+      "seconds": 4.86,
+      "rmsDb": -25.21,
+      "peak": 0.8175
+    },
+    {
+      "text": "点大萤火虫，看看谁先亮。",
+      "seconds": 3.32,
+      "rmsDb": -22.88,
+      "peak": 0.8358
+    },
+    {
+      "text": "照着刚才的顺序，点小萤火虫。",
+      "seconds": 3.66,
+      "rmsDb": -23.76,
+      "peak": 0.8267
+    },
+    {
+      "text": "一起亮啦！点大的，再来一遍。",
+      "seconds": 4.08,
+      "rmsDb": -23.65,
+      "peak": 0.8204
+    },
+    {
+      "text": "点亮格子，编一首小曲子。",
+      "seconds": 3.03,
+      "rmsDb": -22.42,
+      "peak": 0.8256
+    },
+    {
+      "text": "点三角，听听你的小曲子。",
+      "seconds": 3.13,
+      "rmsDb": -23.36,
+      "peak": 0.8262
+    },
+    {
+      "text": "拉动小圆环，给木偶摆姿势。",
+      "seconds": 3.5,
+      "rmsDb": -22.46,
+      "peak": 0.8301
+    },
+    {
+      "text": "点相机，记住这个动作。",
+      "seconds": 2.82,
+      "rmsDb": -23.82,
+      "peak": 0.8285
+    },
+    {
+      "text": "再摆个姿势，或者点三角听音乐。",
+      "seconds": 4,
+      "rmsDb": -23.46,
+      "peak": 0.8327
+    }
+  ],
+  "measurements": [
+    {
+      "mode": "solo",
+      "sound": "family-note-0",
+      "rmsDb": -23.99,
+      "peak": 0.2479
+    },
+    {
+      "mode": "solo",
+      "sound": "family-note-1",
+      "rmsDb": -23.99,
+      "peak": 0.2483
+    },
+    {
+      "mode": "solo",
+      "sound": "family-note-2",
+      "rmsDb": -23.99,
+      "peak": 0.2487
+    },
+    {
+      "mode": "solo",
+      "sound": "family-note-3",
+      "rmsDb": -23.99,
+      "peak": 0.2492
+    },
+    {
+      "mode": "solo",
+      "sound": "family-note-4",
+      "rmsDb": -23.99,
+      "peak": 0.2495
+    },
+    {
+      "mode": "solo",
+      "sound": "family-note-5",
+      "rmsDb": -23.99,
+      "peak": 0.2499
+    },
+    {
+      "mode": "solo",
+      "sound": "moon-note-0",
+      "rmsDb": -23.99,
+      "peak": 0.2492
+    },
+    {
+      "mode": "solo",
+      "sound": "moon-note-1",
+      "rmsDb": -23.99,
+      "peak": 0.2498
+    },
+    {
+      "mode": "solo",
+      "sound": "moon-note-2",
+      "rmsDb": -23.99,
+      "peak": 0.25
+    },
+    {
+      "mode": "solo",
+      "sound": "press",
+      "rmsDb": -24.82,
+      "peak": 0.2162
+    },
+    {
+      "mode": "solo",
+      "sound": "pop",
+      "rmsDb": -23.99,
+      "peak": 0.2502
+    },
+    {
+      "mode": "solo",
+      "sound": "cut",
+      "rmsDb": -30.37,
+      "peak": 0.2053
+    },
+    {
+      "mode": "solo",
+      "sound": "pickup",
+      "rmsDb": -26.27,
+      "peak": 0.1439
+    },
+    {
+      "mode": "guidance",
+      "sound": "family-note-0",
+      "rmsDb": -27.73,
+      "peak": 0.1611
+    },
+    {
+      "mode": "guidance",
+      "sound": "family-note-1",
+      "rmsDb": -27.73,
+      "peak": 0.1614
+    },
+    {
+      "mode": "guidance",
+      "sound": "family-note-2",
+      "rmsDb": -27.73,
+      "peak": 0.1617
+    },
+    {
+      "mode": "guidance",
+      "sound": "family-note-3",
+      "rmsDb": -27.73,
+      "peak": 0.162
+    },
+    {
+      "mode": "guidance",
+      "sound": "family-note-4",
+      "rmsDb": -27.73,
+      "peak": 0.1622
+    },
+    {
+      "mode": "guidance",
+      "sound": "family-note-5",
+      "rmsDb": -27.73,
+      "peak": 0.1624
+    },
+    {
+      "mode": "guidance",
+      "sound": "moon-note-0",
+      "rmsDb": -27.73,
+      "peak": 0.162
+    },
+    {
+      "mode": "guidance",
+      "sound": "moon-note-1",
+      "rmsDb": -27.73,
+      "peak": 0.1624
+    },
+    {
+      "mode": "guidance",
+      "sound": "moon-note-2",
+      "rmsDb": -27.73,
+      "peak": 0.1625
+    },
+    {
+      "mode": "guidance",
+      "sound": "press",
+      "rmsDb": -28.36,
+      "peak": 0.1492
+    },
+    {
+      "mode": "guidance",
+      "sound": "pop",
+      "rmsDb": -27.73,
+      "peak": 0.1627
+    },
+    {
+      "mode": "guidance",
+      "sound": "cut",
+      "rmsDb": -33.95,
+      "peak": 0.1325
+    },
+    {
+      "mode": "guidance",
+      "sound": "pickup",
+      "rmsDb": -30.01,
+      "peak": 0.0935
+    },
+    {
+      "mode": "after",
+      "sound": "family-note-0",
+      "rmsDb": -23.99,
+      "peak": 0.2479
+    },
+    {
+      "mode": "after",
+      "sound": "family-note-1",
+      "rmsDb": -23.99,
+      "peak": 0.2483
+    },
+    {
+      "mode": "after",
+      "sound": "family-note-2",
+      "rmsDb": -23.99,
+      "peak": 0.2487
+    },
+    {
+      "mode": "after",
+      "sound": "family-note-3",
+      "rmsDb": -23.99,
+      "peak": 0.2492
+    },
+    {
+      "mode": "after",
+      "sound": "family-note-4",
+      "rmsDb": -23.99,
+      "peak": 0.2495
+    },
+    {
+      "mode": "after",
+      "sound": "family-note-5",
+      "rmsDb": -23.99,
+      "peak": 0.2499
+    },
+    {
+      "mode": "after",
+      "sound": "moon-note-0",
+      "rmsDb": -23.99,
+      "peak": 0.2492
+    },
+    {
+      "mode": "after",
+      "sound": "moon-note-1",
+      "rmsDb": -23.99,
+      "peak": 0.2498
+    },
+    {
+      "mode": "after",
+      "sound": "moon-note-2",
+      "rmsDb": -23.99,
+      "peak": 0.25
+    },
+    {
+      "mode": "after",
+      "sound": "press",
+      "rmsDb": -24.75,
+      "peak": 0.203
+    },
+    {
+      "mode": "after",
+      "sound": "pop",
+      "rmsDb": -23.99,
+      "peak": 0.2502
+    },
+    {
+      "mode": "after",
+      "sound": "cut",
+      "rmsDb": -30.32,
+      "peak": 0.1834
+    },
+    {
+      "mode": "after",
+      "sound": "pickup",
+      "rmsDb": -26.27,
+      "peak": 0.1439
+    },
+    {
+      "mode": "normal-effect",
+      "sound": "press",
+      "rmsDb": -39.53,
+      "peak": 0.0363
+    },
+    {
+      "mode": "normal-effect",
+      "sound": "pop",
+      "rmsDb": -38.96,
+      "peak": 0.0447
+    },
+    {
+      "mode": "normal-effect",
+      "sound": "cut",
+      "rmsDb": -45.2,
+      "peak": 0.0464
+    },
+    {
+      "mode": "normal-effect",
+      "sound": "pickup",
+      "rmsDb": -41.24,
+      "peak": 0.0257
+    }
+  ]
+}

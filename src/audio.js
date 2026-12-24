@@ -5,10 +5,45 @@ let manifest = window.__AOAO_AUDIO__ || {},
   muted = false,
   ctx,
   effectBus,
+  instruments,
+  performanceLevel,
   speaking = false;
 const playingEffects = new Set(),
   lastEffect = new Map();
+// Dedicated path for the player's sounds. A single existing note measures
+// -39 dBFS over its 230 ms lifetime; median instruction level is -22.5 dBFS.
+// Keep ordinary taps, animal sounds, speech and impacts on their own mix.
+function connectInstruments() {
+  const input = ctx.createGain();
+  const level = ctx.createGain();
+  level.gain.value = muted ? 0 : speaking ? 0.65 : 1;
+  level.connect(ctx.destination);
+  // Keep isolated notes linear. Bound only heavily overlapping hits (e.g.
+  // several pads at once), without adding a look-ahead delay to touch.
+  if (ctx.createWaveShaper) {
+    const guard = ctx.createWaveShaper();
+    guard.curve = Float32Array.from({ length: 2049 }, (_, i) => {
+      const x = i / 1024 - 1;
+      const over = Math.abs(x) - 0.5;
+      return over <= 0 ? x : Math.sign(x) * (0.5 + 0.22 * Math.tanh(over / 0.22));
+    });
+    input.gain.value = 5.6;
+    input.connect(guard);
+    guard.connect(level);
+  } else {
+    input.gain.value = 2.5;
+    input.connect(level);
+  }
+  instruments = input;
+  performanceLevel = level;
+}
 function duckEffects() {
+  if (performanceLevel)
+    performanceLevel.gain.setTargetAtTime(
+      muted ? 0 : speaking ? 0.65 : 1,
+      ctx.currentTime,
+      0.025,
+    );
   if (effectBus)
     effectBus.gain.setTargetAtTime(
       muted ? 0 : speaking ? 0.22 : 1,
@@ -94,10 +129,18 @@ export function tone(good = true) {
   } catch {}
 }
 export function effect(kind = "tap") {
+  return playEffect(kind, false);
+}
+// Several games use an ordinary foley sample as a drum or a shaker. Boost
+// these only at their instrument call sites, never all uses of that sample.
+export function instrument(kind) {
+  return playEffect(kind, ["press", "cut", "pop", "pickup"].includes(kind));
+}
+function playEffect(kind, percussion) {
   if (muted || document.hidden) return false;
   const now = performance.now(),
     spec = effectSpecs[kind],
-    cooldownKey = kind.startsWith("bunny-") ? "bunny" : kind;
+    cooldownKey = percussion ? "kit-" + kind : kind.startsWith("bunny-") ? "bunny" : kind;
   if (now - (lastEffect.get(cooldownKey) ?? -Infinity) < (spec?.cooldown ?? 90))
     return false;
   if (playingEffects.size >= 8) return false;
@@ -105,8 +148,10 @@ export function effect(kind = "tap") {
   try {
     unlock();
     const at = ctx.currentTime;
+    if (!instruments && (percussion || /^(moon|family)-note-/.test(kind)))
+      connectInstruments();
     if (spec) {
-      for (const node of renderEffect(ctx, effectBus, kind, at)) {
+      for (const node of renderEffect(ctx, percussion ? instruments : effectBus, kind, at)) {
         playingEffects.add(node);
         node.addEventListener("ended", () => playingEffects.delete(node), {
           once: true,
@@ -135,7 +180,7 @@ export function effect(kind = "tap") {
       const o = ctx.createOscillator(),
         g = ctx.createGain();
       o.connect(g);
-      g.connect(effectBus);
+      g.connect(moonNote || percussion ? instruments : effectBus);
       playingEffects.add(o);
       o.addEventListener(
         "ended",

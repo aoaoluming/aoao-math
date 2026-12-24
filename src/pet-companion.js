@@ -713,6 +713,7 @@ export function mountCompanion(root, mode, state, options) {
       bindTap(pad, () => {
         sound.unlock();
         stopNotes();
+        sound.stopSpeech();
         board.classList.remove("rabbit-turn");
         play(i, false);
         phrase.push(i);
