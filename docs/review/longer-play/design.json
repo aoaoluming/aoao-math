@@ -1,0 +1,13 @@
+{
+  "id": "ead1024a036b",
+  "backend": "claude",
+  "model": "gemini-4-neon",
+  "auth": "hub",
+  "effort": "medium",
+  "status": "completed",
+  "round": 1,
+  "session_id": "e9e75bc7-126c-4547-8593-0ab8c2087001",
+  "elapsed": 51.059,
+  "reported_model": "gemini-4-neon",
+  "report_path": "design.md"
+}

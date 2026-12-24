@@ -1,12 +1,14 @@
 """New levels in isolated synthetic storage; gestures are real CDP touch."""
-import json,sys,math
+import json,sys,math,os
+from quiet_playback import quiet_playback
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 OUT=Path(sys.argv[1] if len(sys.argv)>1 else 'docs/review/story-math-2026-12-09/round1');OUT.mkdir(parents=True,exist_ok=True)
 LEVELS=[int(x) for x in sys.argv[2:]] or list(range(33,43))
 with sync_playwright() as pw:
  b=pw.chromium.launch();c=b.new_context(viewport={'width':1180,'height':820},has_touch=True,is_mobile=True);pg=c.new_page();pg.set_default_timeout(8000);cdp=c.new_cdp_session(pg);errors=[];pg.on('pageerror',lambda e:(errors.append(str(e)),print('PAGEERROR',str(e),flush=True)))
- pg.goto('http://127.0.0.1:4174');pg.locator('#welcome-start').tap()
+ quiet_playback(c)
+ pg.goto(os.environ.get('AOAO_GAME_TEST_URL','http://127.0.0.1:4174'));pg.locator('#welcome-start').tap()
  def saved():return pg.evaluate("async()=>await(await import('./src/store.js')).openStore()")
  def run():
   s=saved();return s['runs'][s['active']]

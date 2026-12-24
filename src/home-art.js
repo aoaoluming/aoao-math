@@ -1,3 +1,5 @@
+import {isNewCheckpoint} from "./course.js";
+import {checkpointCover} from "./checkpoint-art.js";
 import {nestStories} from "./nest-model.js";
 import {nestCover} from "./nest-art.js";
 import {lanternCover} from "./lantern-art.js";
@@ -26,8 +28,9 @@ import { studioStories } from "./math-studio-model.js";
 import { studioCover } from "./math-studio.js";
 import { discoveryStories } from "./discovery-model.js";
 import { discoveryCover } from "./discovery-art.js";
-export function homeCover(level) {
-  if(lanternStories[level])return lanternCover(level);
+export function homeCover(level,saved) {
+  if(isNewCheckpoint(level))return checkpointCover(level);
+  if(lanternStories[level])return lanternCover(level,saved);
   if(nestStories[level])return nestCover(level);
   if(trackStories[level])return trackCover(level);
   if(windowStories[level])return windowCover(level);

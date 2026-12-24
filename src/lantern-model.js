@@ -1,3 +1,4 @@
+import { starCycles, teachesStarCycles } from "./course.js";
 const games = [
   ["萤花坡", "划过花苞让花开，往左划回去合上。", "开花", "花朵"],
   ["星灯车", "来回推小车，看看路灯。", "推车", "路灯"],
@@ -24,16 +25,23 @@ const puzzles = [
   ["找月", "只数月牙，有几个？", "跳过星星。"],
   ["找伙伴", "有几对星星？", "两个靠在一起算一对。"],
 ];
-export const lanternStories = {},
-  variants = {};
-for (let level = 109; level <= 201; level++) {
-  const i = level - 109,
-    kind = i < 90 ? i % 9 : [4, 5, 8][i - 90],
-    rule = i < 90 ? Math.floor(i / 9) : i - 80;
+// Derive title, hint and gesture from the saved scene, including older
+// versions whose theme or action changed when lessons were regrouped.
+function storyFor(kind, rule, grouped) {
   const [name, gesture, verb, object] = games[kind],
-    [theme, task, hint] = puzzles[rule];
-  const prompt = task + "让这么多" + object + "亮起来。";
-  lanternStories[level] = {
+    [theme, task, hint] = grouped
+      ? [
+          "星星规律",
+          "每格星星的数量在重复，下一格是几颗？",
+          "先看前面哪几格一样，再接着数。",
+        ]
+      : puzzles[rule];
+  const prompt =
+    task +
+    (kind === 6
+      ? "让右边的金池里，一共亮起这么多条小鱼。"
+      : "让这么多" + object + "亮起来。");
+  return {
     title: name + "·" + theme,
     subtitle: verb + " · " + task,
     character: "rabbit",
@@ -45,8 +53,50 @@ for (let level = 109; level <= 201; level++) {
     action: "拖着月团团，带上亮起来的" + object + "去找月亮！",
     ending: "月亮收到啦！",
   };
+}
+export function lanternStory(q) {
+  return storyFor(q.kind, q.rule, !!q.pattern);
+}
+export function savedLanternQuestion(q) {
+  return Number.isInteger(q?.kind) &&
+    games[q.kind] &&
+    (Array.isArray(q.pattern) || (Number.isInteger(q.rule) && puzzles[q.rule]))
+    ? q
+    : null;
+}
+export const lanternStories = {},
+  variants = {};
+for (let level = 109; level <= 201; level++) {
+  const i = level - 109,
+    // The two last activities in chapter 26 would otherwise both be
+    // the twin train with an identical mathematical deck.
+    kind = level === 171 ? 4 : i < 90 ? i % 9 : [4, 5, 8][i - 90],
+    rule = i < 90 ? Math.floor(i / 9) : i - 80;
+  const grouped = teachesStarCycles(level);
+  const story = storyFor(kind, rule, grouped);
+  const { prompt, gesture, tag: task } = story;
+  lanternStories[level] = story;
   variants[level] = Array.from({ length: 4 }, (_, variant) => {
-    const v = (variant + kind) % 4;
+    const v = (variant + kind + (level === 171 ? 2 : 0)) % 4;
+    if (grouped) {
+      const pattern = starCycles[v];
+      return [
+        {
+          id: "A" + level + "-Q1",
+          version: level === 171 ? 3 : 2,
+          level,
+          kind,
+          rule: 13,
+          pattern: [...pattern, ...pattern],
+          variant,
+          v,
+          answer: pattern[0],
+          prompt,
+          gesture,
+          tag: "数量规律",
+        },
+      ];
+    }
     let a = 2 + v,
       b = 0,
       answer = a;

@@ -1,0 +1,1103 @@
+{
+  "baseline": "fdd7b62",
+  "type": "Isolated game replays throughout this iteration. No real account, family save, child or iPad session.",
+  "node": {
+    "passed": 385,
+    "failed": 0,
+    "skipped": 0
+  },
+  "build": {
+    "static": true,
+    "singleFileBytes": 60735511,
+    "embeddedMP3": 1155
+  },
+  "course": {
+    "practice": 200,
+    "checkpoints": 50,
+    "newCheckpoints": 49,
+    "priorPracticeQuestions": 273,
+    "practiceQuestions": 529,
+    "longer": 155,
+    "distinctTitles": 250,
+    "record": "touch.json"
+  },
+  "catalog": {
+    "chromium": [
+      {
+        "width": 1024,
+        "height": 650,
+        "cardCount": 250,
+        "overflow": 0
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "cardCount": 250,
+        "overflow": 0
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "cardCount": 250,
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 1024,
+        "cardCount": 250,
+        "overflow": 0
+      }
+    ],
+    "webkit": [
+      {
+        "width": 1024,
+        "height": 650,
+        "cardCount": 250,
+        "overflow": 0
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "cardCount": 250,
+        "overflow": 0
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "cardCount": 250,
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 1024,
+        "cardCount": 250,
+        "overflow": 0
+      }
+    ]
+  },
+  "questions": {
+    "chromium": {
+      "problems": 2352,
+      "distinctSVG": 836,
+      "skills": [
+        "补足",
+        "减法",
+        "部分与整体",
+        "加法",
+        "点数",
+        "重复规律",
+        "先后顺序",
+        "等距接续",
+        "分组",
+        "一一对应",
+        "比较多少",
+        "相差几个",
+        "平均分",
+        "找同伴",
+        "成双和剩余",
+        "分类计数",
+        "等长测量",
+        "比长短",
+        "换单位",
+        "观察记录",
+        "一样多",
+        "方向",
+        "连通",
+        "半片拼合",
+        "镜像",
+        "一变二",
+        "铺满",
+        "数一数有几对",
+        "刚好容纳",
+        "多一个",
+        "少一个"
+      ],
+      "samples": 32,
+      "issues": [],
+      "minButton": 108
+    },
+    "webkit": {
+      "problems": 2352,
+      "distinctSVG": 836,
+      "skills": [
+        "补足",
+        "减法",
+        "部分与整体",
+        "加法",
+        "点数",
+        "重复规律",
+        "先后顺序",
+        "等距接续",
+        "分组",
+        "一一对应",
+        "比较多少",
+        "相差几个",
+        "平均分",
+        "找同伴",
+        "成双和剩余",
+        "分类计数",
+        "等长测量",
+        "比长短",
+        "换单位",
+        "观察记录",
+        "一样多",
+        "方向",
+        "连通",
+        "半片拼合",
+        "镜像",
+        "一变二",
+        "铺满",
+        "数一数有几对",
+        "刚好容纳",
+        "多一个",
+        "少一个"
+      ],
+      "samples": 32,
+      "issues": [],
+      "minButton": 108
+    }
+  },
+  "controls": {
+    "chromium": "CDP touch, simulated profiles",
+    "webkit": "touch taps and mouse drags; no system speech synthesis or Web Audio on this Windows WebKit"
+  },
+  "legacy": {
+    "loadedBomb": true,
+    "oldAmounts": true,
+    "oldAttempts": true,
+    "newRunThreeActs": true,
+    "previewTrain": true,
+    "actionRecoveredAfterAbort": true,
+    "originalPet": true,
+    "originalLedger": true,
+    "rewards": 8
+  },
+  "original35": {
+    "inserted35AndOldIDsIntact": true,
+    "slideOutAndCancelNoAttempt": true,
+    "wrongStealsOneLocalCarrot": true,
+    "sameQuestionAndLivesAfterRefresh": true,
+    "earnedBombSurvivesRefreshAndCancel": true,
+    "sixHitsSingleReward": true,
+    "fourWrongFailNoRewardNoRealInventoryLoss": true,
+    "retryStartsFreshRun": true,
+    "errors": []
+  },
+  "wolfOnly": [
+    {
+      "mode": "add",
+      "level": 204,
+      "shots": 6,
+      "earned": 4,
+      "hits": 6,
+      "retained": true
+    },
+    {
+      "mode": "sub",
+      "level": 205,
+      "shots": 6,
+      "earned": 4,
+      "hits": 6,
+      "retained": true
+    },
+    {
+      "mode": "pattern",
+      "level": 206,
+      "shots": 6,
+      "earned": 4,
+      "hits": 6,
+      "retained": true
+    },
+    {
+      "mode": "quantity",
+      "level": 226,
+      "shots": 6,
+      "earned": 4,
+      "hits": 6,
+      "retained": true
+    }
+  ],
+  "mixedWebkit": [
+    {
+      "chapter": 3,
+      "level": 204,
+      "attempts": 7,
+      "moves": [
+        "sweep",
+        "sweep",
+        "turn",
+        "turn",
+        "launch",
+        "launch"
+      ],
+      "lives": 3,
+      "hits": 6,
+      "reward": 4,
+      "lossAndResume": true,
+      "speechAPI": false
+    },
+    {
+      "chapter": 4,
+      "level": 205,
+      "attempts": 7,
+      "moves": [
+        "trail",
+        "trail",
+        "catch",
+        "catch",
+        "launch",
+        "launch"
+      ],
+      "lives": 3,
+      "hits": 6,
+      "reward": 4,
+      "lossAndResume": true,
+      "speechAPI": false
+    },
+    {
+      "chapter": 5,
+      "level": 206,
+      "attempts": 7,
+      "moves": [
+        "sweep",
+        "sweep",
+        "trail",
+        "trail",
+        "launch",
+        "launch"
+      ],
+      "lives": 3,
+      "hits": 6,
+      "reward": 4,
+      "lossAndResume": true,
+      "speechAPI": false
+    },
+    {
+      "chapter": 24,
+      "level": 224,
+      "attempts": 7,
+      "moves": [
+        "trail",
+        "trail",
+        "sweep",
+        "sweep",
+        "launch",
+        "launch"
+      ],
+      "lives": 3,
+      "hits": 6,
+      "reward": 4,
+      "lossAndResume": true,
+      "speechAPI": false
+    },
+    {
+      "chapter": 26,
+      "level": 226,
+      "attempts": 6,
+      "moves": [
+        "turn",
+        "turn",
+        "trail",
+        "trail",
+        "launch",
+        "launch"
+      ],
+      "lives": 4,
+      "hits": 6,
+      "reward": 4,
+      "lossAndResume": false,
+      "speechAPI": false
+    }
+  ],
+  "chapters": {
+    "end26": {
+      "levels": [
+        123,
+        151,
+        162,
+        171,
+        226
+      ],
+      "earned": 20,
+      "questions": 18,
+      "checkpoint": {
+        "chapter": 26,
+        "level": 226,
+        "attempts": 6,
+        "moves": [
+          "turn",
+          "turn",
+          "trail",
+          "trail",
+          "launch",
+          "launch"
+        ],
+        "lives": 4,
+        "hits": 6,
+        "reward": 4,
+        "lossAndResume": false,
+        "speechAPI": true
+      },
+      "allCorrect": true,
+      "after": [
+        123,
+        151,
+        162,
+        171,
+        226
+      ],
+      "reloadUnchanged": true,
+      "historyIntact": true
+    },
+    "chapterNext": {
+      "levels": [
+        172,
+        173,
+        174,
+        175,
+        243
+      ],
+      "earned": 20,
+      "questions": 18,
+      "checkpoint": {
+        "chapter": 43,
+        "level": 243,
+        "attempts": 6,
+        "moves": [
+          "trail",
+          "trail",
+          "turn",
+          "turn",
+          "launch",
+          "launch"
+        ],
+        "lives": 4,
+        "hits": 6,
+        "reward": 4,
+        "lossAndResume": false,
+        "speechAPI": true
+      },
+      "allCorrect": true,
+      "after": [
+        181,
+        182,
+        183,
+        184,
+        244
+      ],
+      "reloadUnchanged": true,
+      "historyIntact": true
+    },
+    "packedShare": {
+      "levels": [
+        172,
+        173,
+        174,
+        175,
+        243
+      ],
+      "earned": 20,
+      "questions": 18,
+      "checkpoint": {
+        "chapter": 43,
+        "level": 243,
+        "attempts": 6,
+        "moves": [
+          "trail",
+          "trail",
+          "turn",
+          "turn",
+          "launch",
+          "launch"
+        ],
+        "lives": 4,
+        "hits": 6,
+        "reward": 4,
+        "lossAndResume": false,
+        "speechAPI": true
+      },
+      "allCorrect": true,
+      "after": [
+        181,
+        182,
+        183,
+        184,
+        244
+      ],
+      "reloadUnchanged": true,
+      "historyIntact": true
+    },
+    "bundle26": {
+      "levels": [
+        123,
+        151,
+        162,
+        171,
+        226
+      ],
+      "earned": 20,
+      "questions": 18,
+      "checkpoint": {
+        "chapter": 26,
+        "level": 226,
+        "attempts": 6,
+        "moves": [
+          "turn",
+          "turn",
+          "trail",
+          "trail",
+          "launch",
+          "launch"
+        ],
+        "lives": 4,
+        "hits": 6,
+        "reward": 4,
+        "lossAndResume": false,
+        "speechAPI": true
+      },
+      "allCorrect": true,
+      "after": [
+        123,
+        151,
+        162,
+        171,
+        226
+      ],
+      "reloadUnchanged": true,
+      "historyIntact": true
+    }
+  },
+  "delivery": {
+    "chromium": [
+      {
+        "id": 172,
+        "size": [
+          1024,
+          650
+        ],
+        "type": "train",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 100.75,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": true
+      },
+      {
+        "id": 173,
+        "size": [
+          1024,
+          650
+        ],
+        "type": "dew",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 77.01,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": true
+      },
+      {
+        "id": 174,
+        "size": [
+          1024,
+          650
+        ],
+        "type": "post",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 82.78,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": true
+      },
+      {
+        "id": 172,
+        "size": [
+          1180,
+          820
+        ],
+        "type": "train",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 116.1,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": false
+      },
+      {
+        "id": 173,
+        "size": [
+          1180,
+          820
+        ],
+        "type": "dew",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 88.74,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": false
+      },
+      {
+        "id": 174,
+        "size": [
+          1180,
+          820
+        ],
+        "type": "post",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 95.39,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": false
+      },
+      {
+        "id": 172,
+        "size": [
+          1366,
+          1024
+        ],
+        "type": "train",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 134.4,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": false
+      },
+      {
+        "id": 173,
+        "size": [
+          1366,
+          1024
+        ],
+        "type": "dew",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 102.73,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": false
+      },
+      {
+        "id": 174,
+        "size": [
+          1366,
+          1024
+        ],
+        "type": "post",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 110.43,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": false
+      }
+    ],
+    "webkit": [
+      {
+        "id": 172,
+        "size": [
+          1024,
+          650
+        ],
+        "type": "train",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 100.75,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": true
+      },
+      {
+        "id": 173,
+        "size": [
+          1024,
+          650
+        ],
+        "type": "dew",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 77.0,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": true
+      },
+      {
+        "id": 174,
+        "size": [
+          1024,
+          650
+        ],
+        "type": "post",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 82.78,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": true
+      },
+      {
+        "id": 172,
+        "size": [
+          1180,
+          820
+        ],
+        "type": "train",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 116.1,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": false
+      },
+      {
+        "id": 173,
+        "size": [
+          1180,
+          820
+        ],
+        "type": "dew",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 88.74,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": false
+      },
+      {
+        "id": 174,
+        "size": [
+          1180,
+          820
+        ],
+        "type": "post",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 95.39,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": false
+      },
+      {
+        "id": 172,
+        "size": [
+          1366,
+          1024
+        ],
+        "type": "train",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 134.4,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": false
+      },
+      {
+        "id": 173,
+        "size": [
+          1366,
+          1024
+        ],
+        "type": "dew",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 102.73,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": false
+      },
+      {
+        "id": 174,
+        "size": [
+          1366,
+          1024
+        ],
+        "type": "post",
+        "undo": true,
+        "corrected": true,
+        "minTarget": 110.43,
+        "earned": 4,
+        "independent": true,
+        "midActionResume": true,
+        "abortedPayment": false
+      }
+    ]
+  },
+  "edges": [
+    {
+      "level": 151,
+      "kind": "chain",
+      "size": [
+        1024,
+        650
+      ],
+      "minTouchPx": 133.8,
+      "cancelled": true,
+      "lostCapture": true,
+      "edgeGrab": true,
+      "undo": true,
+      "noAttempt": true
+    },
+    {
+      "level": 109,
+      "kind": "boats",
+      "size": [
+        1024,
+        650
+      ],
+      "minTouchPx": 90.5,
+      "cancelled": true,
+      "lostCapture": true,
+      "edgeGrab": true,
+      "undo": true,
+      "noAttempt": true
+    },
+    {
+      "level": 77,
+      "kind": "bridge",
+      "size": [
+        1024,
+        650
+      ],
+      "minTouchPx": 82.8,
+      "cancelled": true,
+      "lostCapture": true,
+      "edgeGrab": true,
+      "undo": true,
+      "noAttempt": true
+    },
+    {
+      "level": 151,
+      "kind": "chain",
+      "size": [
+        1180,
+        820
+      ],
+      "minTouchPx": 154.2,
+      "cancelled": true,
+      "lostCapture": true,
+      "edgeGrab": true,
+      "undo": true,
+      "noAttempt": true
+    },
+    {
+      "level": 109,
+      "kind": "boats",
+      "size": [
+        1180,
+        820
+      ],
+      "minTouchPx": 104.3,
+      "cancelled": true,
+      "lostCapture": true,
+      "edgeGrab": true,
+      "undo": true,
+      "noAttempt": true
+    },
+    {
+      "level": 77,
+      "kind": "bridge",
+      "size": [
+        1180,
+        820
+      ],
+      "minTouchPx": 95.4,
+      "cancelled": true,
+      "lostCapture": true,
+      "edgeGrab": true,
+      "undo": true,
+      "noAttempt": true
+    },
+    {
+      "level": 151,
+      "kind": "chain",
+      "size": [
+        1366,
+        1024
+      ],
+      "minTouchPx": 178.5,
+      "cancelled": true,
+      "lostCapture": true,
+      "edgeGrab": true,
+      "undo": true,
+      "noAttempt": true
+    },
+    {
+      "level": 109,
+      "kind": "boats",
+      "size": [
+        1366,
+        1024
+      ],
+      "minTouchPx": 120.7,
+      "cancelled": true,
+      "lostCapture": true,
+      "edgeGrab": true,
+      "undo": true,
+      "noAttempt": true
+    },
+    {
+      "level": 77,
+      "kind": "bridge",
+      "size": [
+        1366,
+        1024
+      ],
+      "minTouchPx": 110.4,
+      "cancelled": true,
+      "lostCapture": true,
+      "edgeGrab": true,
+      "undo": true,
+      "noAttempt": true
+    }
+  ],
+  "rollback": {
+    "chromium": [
+      {
+        "level": 204,
+        "aborted": "count",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "answer",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "action",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "loss",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "win",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 63,
+        "aborted": "classic",
+        "unchangedStorage": true,
+        "recovered": true
+      }
+    ],
+    "webkit": [
+      {
+        "level": 204,
+        "aborted": "count",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "answer",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "action",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "loss",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "win",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 63,
+        "aborted": "classic",
+        "unchangedStorage": true,
+        "recovered": true
+      }
+    ],
+    "thirdActs": [
+      {
+        "level": 102,
+        "failedAction": true,
+        "abortDuringSettlement": true,
+        "resumedAction": true,
+        "oneRewardAfterReload": true
+      },
+      {
+        "level": 85,
+        "failedAction": true,
+        "abortDuringSettlement": true,
+        "resumedAction": true,
+        "oneRewardAfterReload": true
+      },
+      {
+        "level": 77,
+        "failedAction": true,
+        "abortDuringSettlement": true,
+        "resumedAction": true,
+        "oneRewardAfterReload": true
+      }
+    ]
+  },
+  "parentAndAccount": {
+    "chromium": {
+      "guest": true,
+      "login": true,
+      "versionConflict": true,
+      "sync": true,
+      "export": [
+        "JSON levelCatalog",
+        "CSV sourceLevel, round and chapter"
+      ]
+    },
+    "webkit": {
+      "guest": true,
+      "login": true,
+      "versionConflict": true,
+      "sync": true,
+      "export": [
+        "JSON levelCatalog",
+        "CSV sourceLevel, round and chapter"
+      ]
+    }
+  },
+  "order": {
+    "chromium": {
+      "imported": true,
+      "resumed": 68,
+      "allPaid": true,
+      "cardCount": 250
+    },
+    "webkit": {
+      "imported": true,
+      "resumed": 68,
+      "allPaid": true,
+      "cardCount": 250
+    }
+  },
+  "audio": {
+    "referenceCount": 20,
+    "rmsWindowMs": 230,
+    "noteCount": 9,
+    "noteMinusVoiceDb": {
+      "before": {
+        "solo": -16.45,
+        "guidance": -29.59,
+        "after": -16.45
+      },
+      "after": {
+        "solo": -1.48,
+        "guidance": -5.22,
+        "after": -1.48
+      }
+    },
+    "toysDecoded": 100,
+    "effects": "PASS chromium 20 rendered effects, pet touch, throttling, mute and speech ducking",
+    "wolf": "PASS wolf audio preservation, default speech behavior, mute, throttle and background cleanup"
+  },
+  "reviews": [
+    {
+      "file": "design.json",
+      "status": "completed",
+      "elapsed": 51.059
+    },
+    {
+      "file": "visual1.json",
+      "status": "agent_failed",
+      "elapsed": 12.771
+    },
+    {
+      "file": "visual2.json",
+      "status": "completed",
+      "elapsed": 68.709
+    },
+    {
+      "file": "visual3.json",
+      "status": "agent_failed",
+      "elapsed": 34.675
+    },
+    {
+      "file": "visual4.json",
+      "status": "completed",
+      "elapsed": 66.745
+    },
+    {
+      "file": "visual5.json",
+      "status": "completed",
+      "elapsed": 57.111
+    },
+    {
+      "file": "visual6.json",
+      "status": "completed",
+      "elapsed": 34.57
+    },
+    {
+      "file": "visual7.json",
+      "status": "completed",
+      "elapsed": 53.211
+    },
+    {
+      "file": "visual8.json",
+      "status": "completed",
+      "elapsed": 40.371
+    },
+    {
+      "file": "finale-design.json",
+      "status": "completed",
+      "elapsed": 45.056
+    },
+    {
+      "file": "visual9.json",
+      "status": "completed",
+      "elapsed": 73.354
+    },
+    {
+      "file": "visual10.json",
+      "status": "completed",
+      "elapsed": 43.9
+    },
+    {
+      "file": "visual11.json",
+      "status": "completed",
+      "elapsed": 24.587
+    },
+    {
+      "file": "claude1.json",
+      "status": "auth_or_network_failed",
+      "elapsed": 10.899
+    }
+  ]
+}

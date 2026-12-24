@@ -1,0 +1,31 @@
+{
+  "id": "a3a7ce97bd46",
+  "backend": "claude",
+  "model": "gemini-4-neon",
+  "auth": "hub",
+  "effort": "medium",
+  "status": "agent_failed",
+  "round": 2,
+  "session_id": "f30450da-2a70-43d8-bc90-c465ebd7614d",
+  "elapsed": 34.675,
+  "reported_model": "gemini-4-neon",
+  "reason": "CLIJSONDecodeError",
+  "inputs": [
+    {
+      "file": "r3/123-arranged.png",
+      "sha256": "45e94cdaacc2cb7a2853a88a35e41f54402c9248203c49770f124fee68318e9e"
+    },
+    {
+      "file": "r3/123-deliver.png",
+      "sha256": "3ffc3ea390be2c6e4d5828e79d182fab357e16ba134e1106ba20f3432b9bfef3"
+    },
+    {
+      "file": "r3/123-last.png",
+      "sha256": "5e14d716561af71443f0d65f5c64691252056d7e85c037c1351f364570f0322b"
+    },
+    {
+      "file": "r3/add-shelf.png",
+      "sha256": "22b9b1d3b751ef5fc7838f4d9534b3891c1485d08212c3389ad0d514c45c31ce"
+    }
+  ]
+}

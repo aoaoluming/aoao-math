@@ -1,3 +1,6 @@
+import { isNewCheckpoint } from "./course.js";
+import { words, specs } from "./garden-bank.js";
+import { checkpointQuestion } from "./checkpoint-model.js";
 export const GARDEN_ID = 63;
 export const GARDEN_TITLE = "算术守菜园";
 export const gardenLines = {
@@ -10,49 +13,6 @@ export const gardenLines = {
   win: "打中六次，菜园守住啦！赢来的胡萝卜，可以带回家给月团团！",
   lost: "菜园的四根胡萝卜被偷光啦。这次没有奖励，点大箭头再来一局吧！",
 };
-const words = [
-  "零",
-  "一",
-  "两",
-  "三",
-  "四",
-  "五",
-  "六",
-  "七",
-  "八",
-  "九",
-  "十",
-];
-const specs = [
-  ...[
-    [1, 2],
-    [2, 2],
-    [3, 2],
-    [3, 3],
-    [4, 2],
-    [4, 3],
-    [5, 2],
-    [5, 3],
-    [2, 4],
-    [1, 4],
-    [4, 4],
-    [2, 3],
-  ].map(([a, b]) => ({ op: "add", a, b })),
-  ...[
-    [3, 1],
-    [4, 2],
-    [5, 2],
-    [5, 3],
-    [6, 2],
-    [6, 3],
-    [7, 2],
-    [7, 3],
-    [8, 3],
-    [8, 4],
-    [4, 1],
-    [6, 1],
-  ].map(([a, b]) => ({ op: "subtract", a, b })),
-];
 export function gardenQuestion(index, variant = 0) {
   const spec = specs[(index * 5 + variant * 7) % specs.length],
     { op, a, b } = spec,
@@ -98,9 +58,29 @@ export function currentGardenQuestion(run) {
   const s = gardenState(run);
   while (s.index >= run.questions.length)
     run.questions.push(
-      gardenQuestion(run.questions.length, run.questions[0].variant),
+      isNewCheckpoint(run.level)
+        ? checkpointQuestion(
+            run.level,
+            run.questions.length,
+            run.questions[0].variant,
+          )
+        : gardenQuestion(run.questions.length, run.questions[0].variant),
     );
   return run.questions[s.index];
+}
+// Count only the carrots touched by this child. Tapping a second time
+// repeats that number, even when the child started with the right group.
+export function countGardenCarrot(run, index) {
+  const s = gardenState(run);
+  if (s.phase !== "question" || !isNewCheckpoint(run.level)) return null;
+  const q = currentGardenQuestion(run);
+  if (!["add", "subtract"].includes(q.op)) return null;
+  const available = q.op === "add" ? q.a + q.b : q.a - q.b;
+  if (!Number.isInteger(index) || index < 0 || index >= available) return null;
+  s.counted ??= [];
+  const prior = s.counted.indexOf(index);
+  if (prior >= 0) return { ordinal: prior + 1, fresh: false };
+  return { ordinal: s.counted.push(index), fresh: true };
 }
 export function answerGarden(run, value) {
   const s = gardenState(run),
@@ -148,6 +128,8 @@ export function nextGardenQuestion(run) {
     return true;
   }
   s.index++;
+  delete s.mission;
+  delete s.counted;
   run.step = s.index;
   s.activeMs = 0;
   delete s.selected;

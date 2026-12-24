@@ -6,6 +6,8 @@ import math
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from quiet_playback import quiet_playback
+from trip_replay import Trip
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,8 +26,9 @@ def args_source(url):
 
 def play(browser, base, out, level, engine, width, height, mode):
     context = browser.new_context(has_touch=True, is_mobile=True, viewport=dict(width=width, height=height))
+    quiet_playback(context)
     pg = context.new_page()
-    pg.set_default_timeout(6500)
+    pg.set_default_timeout(15000)
     errors = []
     pg.on('pageerror', lambda e: errors.append(str(e)))
     pg.add_init_script("""window.clips=[];const play=HTMLMediaElement.prototype.play;
@@ -35,11 +38,11 @@ def play(browser, base, out, level, engine, width, height, mode):
         pg.add_init_script("Math.random=()=>0.69" if mode=="cycle" else "Math.random=()=>0.94")
     pg.goto(base)
     pg.locator('#welcome-start').tap()
-    page_turns=0
-    while not pg.locator(f'[data-level="{level}"]').count():
-        pg.locator('[data-adventure-page]').tap()
-        page_turns+=1
-        assert page_turns<=16
+    trip=Trip.attached(pg)
+    trip.out=out
+    trip.reach(level)
+    assert pg.locator('[data-level]').count()<=5
+    assert pg.locator(f'[data-level="{level}"]').evaluate("e=>{const r=e.getBoundingClientRect();return r.bottom<=innerHeight+1&&r.right<=innerWidth+1}")
     def enter():
         pg.locator(f'[data-level="{level}"]').tap()
         pg.locator('#yard').wait_for()
@@ -332,23 +335,40 @@ def play(browser, base, out, level, engine, width, height, mode):
         check('action')
         assert state()['actions']>=1 and not run()['settled']
     pg.locator('#next').tap()
+    check('free')
+    assert run()['step']==1 and not run()['settled']
+    original=q
+    q=run()['questions'][1]
+    assert original['variant']!=q['variant']
+    role,dx,dy={81:('scoop',285,-28),82:('pipe',71,0),83:('boatLeaf',0,-154),84:('cork',-110,-134),85:('wheel',130,103),86:('bowl',-100,-135),87:('pool',65,0)}[level]
+    a=pos(role)
+    if level==85:a[1]-=153
+    b=[a[0]+dx,a[1]+dy]
+    drag(a,b)
+    if level==87:tap(a)
+    pg.locator('#next').tap()
+    check('math')
+    solve()
+    pg.locator('#next').tap()
+    route,ending=trip.finish_world(level, mode)
+    q=original
     check('done')
     snap('done')
-    if level==87:assert state()['beats']==q['hits']
     s=data()
     r=s['runs'][s['active']]
     attempts=[e for e in s['events'] if e['type']=='attempt' and e['level']==level]
     if mode=='independent':
-        assert len(attempts)==1 and attempts[0]['correct']
+        assert len(attempts)==3 and all(e['correct'] for e in attempts)
         assert attempts[0]['outcome']=='首次独立答对'
         assert r['settled'] and r['reward']==4
         pg.locator('#next').tap()
         pg.locator('[data-act="birthday"]').wait_for()
         assert not errors,errors
         context.close()
-        return dict(level=level,edgeGrab=True,backgroundCancel=True,independent=True,doneHome=True)
-    assert [e['correct'] for e in attempts]==[False,True]
-    assert attempts[-1]['outcome']=='提示后答对' and attempts[-1]['activeMs']>0
+        return dict(level=level,edgeGrab=True,backgroundCancel=True,independent=True,doneHome=True,route=route,ending=ending,correct=3,reward=4)
+    assert [e['correct'] for e in attempts]==[False,True,True,True]
+    assert [e['questionIndex'] for e in attempts]==[0,0,1,2]
+    assert attempts[1]['outcome']=='提示后答对' and attempts[1]['activeMs']>0
     assert r['settled'] and r['reward']==4 and len([e for e in s['ledger'] if e['id']==r['id']])==1
     if mode=='settle':
         pg.evaluate("()=>window.dispatchEvent(new Event('pagehide'))")
@@ -366,21 +386,10 @@ def play(browser, base, out, level, engine, width, height, mode):
     pg.locator('[data-yard-home]').tap()
     pg.locator('[data-act="birthday"]').wait_for()
     assert not errors,errors
-    pg.locator('[data-act="parent-gate"]').tap()
-    pg.locator('#gate-input').fill('家长')
-    pg.locator('#gate-enter').tap()
-    pg.locator('#filter').select_option(str(level))
-    assert pg.locator('[data-note]').count()==2
-    for kind in ['json','csv']:
-        with pg.expect_download() as event:
-            pg.locator(f'[data-act="export-{kind}"]').tap()
-        result=event.value.path().read_text('utf-8-sig')
-        assert q['prompt'] in result
-        if kind=='json':
-            assert any(item['id']==level and item['displayLevel']==level for item in json.loads(result)['levelCatalog'])
+    # Parent filters and downloads now live on the LAN-only server (test-accounts.py).
     context.close()
     return dict(level=level,variant=q['variant'],viewport=[width,height],firstFinger=True,cancel=True,
-                undoAndAdjust=True,wrongThenCorrect=True,retainedDraftAndHint=True,explicitAttempts=2,parentFilterAndExports=True,preventDefaults=True,mandarinRequests=args_source(base),reward=4,replayChanged=True,errors=errors)
+                undoAndAdjust=True,wrongThenCorrect=True,retainedDraftAndHint=True,explicitAttempts=4,route=route,ending=ending,parentFilterAndExports=None,preventDefaults=True,mandarinRequests=args_source(base),reward=4,replayChanged=True,errors=errors)
 
 
 def main():

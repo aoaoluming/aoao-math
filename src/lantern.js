@@ -1,6 +1,6 @@
 import { mountPlayBoard } from "./play-board.js";
 import {
-  lanternStories,
+  lanternStory,
   fresh,
   answer,
   progress,
@@ -12,7 +12,7 @@ import { art, guide } from "./lantern-art.js";
 export function mountLantern(root, options) {
   return mountPlayBoard(root, options, {
     key: "lantern",
-    stories: lanternStories,
+    stories: { [options.run.level]: lanternStory(options.run.questions[0]) },
     restore(q, s) {
       if (
         s?.questionId === q.id &&

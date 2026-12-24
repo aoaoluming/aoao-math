@@ -1,0 +1,597 @@
+{
+  "prior-63": {
+    "id": "prior-63",
+    "level": 63,
+    "step": 1,
+    "questions": [
+      {
+        "id": "G63-3-0",
+        "version": 1,
+        "variant": 3,
+        "type": "subtract",
+        "op": "subtract",
+        "a": 8,
+        "b": 4,
+        "answer": 4,
+        "options": [
+          3,
+          4,
+          5
+        ],
+        "tag": "十以内看图减法",
+        "prompt": "八根胡萝卜，拿走四根，还剩几根？"
+      },
+      {
+        "id": "G63-3-1",
+        "version": 1,
+        "variant": 3,
+        "type": "add",
+        "op": "add",
+        "a": 3,
+        "b": 2,
+        "answer": 5,
+        "options": [
+          5,
+          6,
+          4
+        ],
+        "tag": "十以内看图加法",
+        "prompt": "三根胡萝卜，加两根，一共有几根？"
+      },
+      {
+        "id": "G63-3-2",
+        "version": 1,
+        "variant": 3,
+        "type": "add",
+        "op": "add",
+        "a": 5,
+        "b": 3,
+        "answer": 8,
+        "options": [
+          9,
+          7,
+          8
+        ],
+        "tag": "十以内看图加法",
+        "prompt": "五根胡萝卜，加三根，一共有几根？"
+      },
+      {
+        "id": "G63-3-3",
+        "version": 1,
+        "variant": 3,
+        "type": "subtract",
+        "op": "subtract",
+        "a": 3,
+        "b": 1,
+        "answer": 2,
+        "options": [
+          1,
+          2,
+          3
+        ],
+        "tag": "十以内看图减法",
+        "prompt": "三根胡萝卜，拿走一根，还剩几根？"
+      },
+      {
+        "id": "G63-3-4",
+        "version": 1,
+        "variant": 3,
+        "type": "subtract",
+        "op": "subtract",
+        "a": 6,
+        "b": 3,
+        "answer": 3,
+        "options": [
+          3,
+          4,
+          2
+        ],
+        "tag": "十以内看图减法",
+        "prompt": "六根胡萝卜，拿走三根，还剩几根？"
+      },
+      {
+        "id": "G63-3-5",
+        "version": 1,
+        "variant": 3,
+        "type": "subtract",
+        "op": "subtract",
+        "a": 4,
+        "b": 1,
+        "answer": 3,
+        "options": [
+          4,
+          2,
+          3
+        ],
+        "tag": "十以内看图减法",
+        "prompt": "四根胡萝卜，拿走一根，还剩几根？"
+      },
+      {
+        "id": "G63-3-6",
+        "version": 1,
+        "variant": 3,
+        "type": "add",
+        "op": "add",
+        "a": 3,
+        "b": 3,
+        "answer": 6,
+        "options": [
+          5,
+          6,
+          7
+        ],
+        "tag": "十以内看图加法",
+        "prompt": "三根胡萝卜，加三根，一共有几根？"
+      },
+      {
+        "id": "G63-3-7",
+        "version": 1,
+        "variant": 3,
+        "type": "add",
+        "op": "add",
+        "a": 2,
+        "b": 4,
+        "answer": 6,
+        "options": [
+          6,
+          7,
+          5
+        ],
+        "tag": "十以内看图加法",
+        "prompt": "两根胡萝卜，加四根，一共有几根？"
+      },
+      {
+        "id": "G63-3-8",
+        "version": 1,
+        "variant": 3,
+        "type": "subtract",
+        "op": "subtract",
+        "a": 4,
+        "b": 2,
+        "answer": 2,
+        "options": [
+          3,
+          1,
+          2
+        ],
+        "tag": "十以内看图减法",
+        "prompt": "四根胡萝卜，拿走两根，还剩几根？"
+      },
+      {
+        "id": "G63-3-9",
+        "version": 1,
+        "variant": 3,
+        "type": "subtract",
+        "op": "subtract",
+        "a": 7,
+        "b": 2,
+        "answer": 5,
+        "options": [
+          4,
+          5,
+          6
+        ],
+        "tag": "十以内看图减法",
+        "prompt": "七根胡萝卜，拿走两根，还剩几根？"
+      },
+      {
+        "id": "G63-3-10",
+        "version": 1,
+        "variant": 3,
+        "type": "subtract",
+        "op": "subtract",
+        "a": 6,
+        "b": 1,
+        "answer": 5,
+        "options": [
+          5,
+          6,
+          4
+        ],
+        "tag": "十以内看图减法",
+        "prompt": "六根胡萝卜，拿走一根，还剩几根？"
+      },
+      {
+        "id": "G63-3-11",
+        "version": 1,
+        "variant": 3,
+        "type": "add",
+        "op": "add",
+        "a": 4,
+        "b": 2,
+        "answer": 6,
+        "options": [
+          7,
+          5,
+          6
+        ],
+        "tag": "十以内看图加法",
+        "prompt": "四根胡萝卜，加两根，一共有几根？"
+      },
+      {
+        "id": "G63-3-12",
+        "version": 1,
+        "variant": 3,
+        "type": "add",
+        "op": "add",
+        "a": 1,
+        "b": 4,
+        "answer": 5,
+        "options": [
+          4,
+          5,
+          6
+        ],
+        "tag": "十以内看图加法",
+        "prompt": "一根胡萝卜，加四根，一共有几根？"
+      },
+      {
+        "id": "G63-3-13",
+        "version": 1,
+        "variant": 3,
+        "type": "subtract",
+        "op": "subtract",
+        "a": 5,
+        "b": 2,
+        "answer": 3,
+        "options": [
+          3,
+          4,
+          2
+        ],
+        "tag": "十以内看图减法",
+        "prompt": "五根胡萝卜，拿走两根，还剩几根？"
+      },
+      {
+        "id": "G63-3-14",
+        "version": 1,
+        "variant": 3,
+        "type": "subtract",
+        "op": "subtract",
+        "a": 7,
+        "b": 3,
+        "answer": 4,
+        "options": [
+          5,
+          3,
+          4
+        ],
+        "tag": "十以内看图减法",
+        "prompt": "七根胡萝卜，拿走三根，还剩几根？"
+      },
+      {
+        "id": "G63-3-15",
+        "version": 1,
+        "variant": 3,
+        "type": "add",
+        "op": "add",
+        "a": 1,
+        "b": 2,
+        "answer": 3,
+        "options": [
+          2,
+          3,
+          4
+        ],
+        "tag": "十以内看图加法",
+        "prompt": "一根胡萝卜，加两根，一共有几根？"
+      },
+      {
+        "id": "G63-3-16",
+        "version": 1,
+        "variant": 3,
+        "type": "add",
+        "op": "add",
+        "a": 4,
+        "b": 3,
+        "answer": 7,
+        "options": [
+          7,
+          8,
+          6
+        ],
+        "tag": "十以内看图加法",
+        "prompt": "四根胡萝卜，加三根，一共有几根？"
+      },
+      {
+        "id": "G63-3-17",
+        "version": 1,
+        "variant": 3,
+        "type": "add",
+        "op": "add",
+        "a": 4,
+        "b": 4,
+        "answer": 8,
+        "options": [
+          9,
+          7,
+          8
+        ],
+        "tag": "十以内看图加法",
+        "prompt": "四根胡萝卜，加四根，一共有几根？"
+      },
+      {
+        "id": "G63-3-18",
+        "version": 1,
+        "variant": 3,
+        "type": "subtract",
+        "op": "subtract",
+        "a": 5,
+        "b": 3,
+        "answer": 2,
+        "options": [
+          1,
+          2,
+          3
+        ],
+        "tag": "十以内看图减法",
+        "prompt": "五根胡萝卜，拿走三根，还剩几根？"
+      },
+      {
+        "id": "G63-3-19",
+        "version": 1,
+        "variant": 3,
+        "type": "subtract",
+        "op": "subtract",
+        "a": 8,
+        "b": 3,
+        "answer": 5,
+        "options": [
+          5,
+          6,
+          4
+        ],
+        "tag": "十以内看图减法",
+        "prompt": "八根胡萝卜，拿走三根，还剩几根？"
+      },
+      {
+        "id": "G63-3-20",
+        "version": 1,
+        "variant": 3,
+        "type": "add",
+        "op": "add",
+        "a": 2,
+        "b": 2,
+        "answer": 4,
+        "options": [
+          5,
+          3,
+          4
+        ],
+        "tag": "十以内看图加法",
+        "prompt": "两根胡萝卜，加两根，一共有几根？"
+      },
+      {
+        "id": "G63-3-21",
+        "version": 1,
+        "variant": 3,
+        "type": "add",
+        "op": "add",
+        "a": 5,
+        "b": 2,
+        "answer": 7,
+        "options": [
+          6,
+          7,
+          8
+        ],
+        "tag": "十以内看图加法",
+        "prompt": "五根胡萝卜，加两根，一共有几根？"
+      },
+      {
+        "id": "G63-3-22",
+        "version": 1,
+        "variant": 3,
+        "type": "add",
+        "op": "add",
+        "a": 2,
+        "b": 3,
+        "answer": 5,
+        "options": [
+          5,
+          6,
+          4
+        ],
+        "tag": "十以内看图加法",
+        "prompt": "两根胡萝卜，加三根，一共有几根？"
+      },
+      {
+        "id": "G63-3-23",
+        "version": 1,
+        "variant": 3,
+        "type": "subtract",
+        "op": "subtract",
+        "a": 6,
+        "b": 2,
+        "answer": 4,
+        "options": [
+          5,
+          3,
+          4
+        ],
+        "tag": "十以内看图减法",
+        "prompt": "六根胡萝卜，拿走两根，还剩几根？"
+      }
+    ],
+    "adventure": {
+      "version": 2,
+      "garden": {
+        "version": 1,
+        "phase": "loaded",
+        "index": 1,
+        "lives": 3,
+        "hits": 0,
+        "aim": 30,
+        "shots": 0,
+        "activeMs": 0,
+        "selected": 5
+      },
+      "flowVersion": 3,
+      "beat": 0,
+      "node": 0,
+      "choice": 0,
+      "decor": [],
+      "tasks": {},
+      "rides": 0,
+      "exploration": 0
+    },
+    "settled": false,
+    "startedAt": "2026-12-24T00:00:00Z"
+  },
+  "prior-123": {
+    "id": "prior-123",
+    "level": 123,
+    "step": 0,
+    "questions": [
+      {
+        "id": "A123-Q1",
+        "version": 1,
+        "level": 123,
+        "kind": 5,
+        "rule": 1,
+        "variant": 1,
+        "v": 2,
+        "a": 1,
+        "b": 3,
+        "answer": 4,
+        "prompt": "两群星星合起来有几颗？让这么多星星亮起来。",
+        "gesture": "抓住月亮，绕着星星转一转。",
+        "tag": "两群星星合起来有几颗？"
+      }
+    ],
+    "adventure": {
+      "version": 2,
+      "flowVersion": 3,
+      "beat": 0,
+      "node": 0,
+      "choice": 0,
+      "decor": [],
+      "tasks": {},
+      "rides": 0,
+      "exploration": 0,
+      "lantern": {
+        "phase": "math",
+        "mask": 1,
+        "operations": 4,
+        "actions": 0,
+        "attempts": 1,
+        "hint": 1,
+        "activeMs": 331,
+        "travel": 0,
+        "history": [
+          {
+            "mask": 0
+          }
+        ],
+        "questionId": "A123-Q1",
+        "variant": 1,
+        "startOperations": 1
+      }
+    },
+    "settled": false,
+    "startedAt": "2026-12-24T00:00:00Z"
+  },
+  "prior-115": {
+    "id": "prior-115",
+    "level": 115,
+    "step": 0,
+    "questions": [
+      {
+        "id": "A115-Q1",
+        "version": 1,
+        "level": 115,
+        "kind": 6,
+        "rule": 0,
+        "variant": 1,
+        "v": 3,
+        "a": 5,
+        "b": 0,
+        "answer": 5,
+        "prompt": "跟上面的星星一样多。让这么多小鱼亮起来。",
+        "gesture": "把小鱼拖进右边的金池，也能送回去。",
+        "tag": "跟上面的星星一样多。"
+      }
+    ],
+    "adventure": {
+      "version": 2,
+      "flowVersion": 3,
+      "beat": 0,
+      "node": 0,
+      "choice": 0,
+      "decor": [],
+      "tasks": {},
+      "rides": 0,
+      "exploration": 0,
+      "lantern": {
+        "phase": "math",
+        "mask": 5,
+        "operations": 4,
+        "actions": 0,
+        "attempts": 1,
+        "hint": 1,
+        "activeMs": 331,
+        "travel": 0,
+        "history": [
+          {
+            "mask": 0
+          }
+        ],
+        "questionId": "A115-Q1",
+        "variant": 1,
+        "startOperations": 1
+      }
+    },
+    "settled": false,
+    "startedAt": "2026-12-24T00:00:00Z"
+  },
+  "prior-17": {
+    "id": "prior-17",
+    "level": 17,
+    "step": 0,
+    "questions": [
+      {
+        "id": "A17-Q1",
+        "title": "爸爸和宾果的鼓",
+        "version": 1,
+        "variant": 1,
+        "type": "drums",
+        "tag": "分组数量",
+        "initial": 7,
+        "answer": [
+          4,
+          3
+        ],
+        "difference": false,
+        "prompt": "爸爸的鼓敲出四片木片，宾果的鼓敲出三片木片。先敲哪只都可以。"
+      },
+      {
+        "id": "A17-Q2",
+        "title": "爸爸和宾果的鼓",
+        "version": 1,
+        "variant": 1,
+        "type": "drums",
+        "tag": "相差数量",
+        "initial": 10,
+        "answer": [
+          6,
+          4
+        ],
+        "difference": true,
+        "prompt": "把十片木片都敲出来。爸爸的鼓比宾果多两片。"
+      }
+    ],
+    "adventure": {
+      "version": 2,
+      "flowVersion": 3,
+      "beat": 0,
+      "node": 0,
+      "choice": 0,
+      "decor": [],
+      "tasks": {},
+      "rides": 0,
+      "exploration": 0
+    },
+    "settled": false,
+    "startedAt": "2026-12-24T00:00:00Z"
+  }
+}

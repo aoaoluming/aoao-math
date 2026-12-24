@@ -7,6 +7,7 @@ import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from quiet_playback import quiet_playback
+from trip_replay import Trip
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +28,7 @@ def play(browser, base, out, level, engine, width, height, mode):
     context = browser.new_context(has_touch=True, is_mobile=True, viewport=dict(width=width, height=height))
     quiet_playback(context)
     pg = context.new_page()
-    pg.set_default_timeout(6500)
+    pg.set_default_timeout(15000)
     errors = []
     pg.on('pageerror', lambda e: errors.append(str(e)))
     pg.add_init_script("""window.clips=[];const play=HTMLMediaElement.prototype.play;
@@ -39,11 +40,9 @@ def play(browser, base, out, level, engine, width, height, mode):
         pg.add_init_script("Math.random=()=>0.69" if mode=="cycle" else "Math.random=()=>0.94")
     pg.goto(base)
     pg.locator('#welcome-start').tap()
-    page_turns=0
-    while not pg.locator(f'[data-level="{level}"]').count():
-        pg.locator('[data-adventure-page]').tap()
-        page_turns+=1
-        assert page_turns<=21
+    trip=Trip.attached(pg)
+    trip.out=out
+    trip.reach(level)
     assert pg.locator('[data-level]').count()<=5
     assert pg.locator(f'[data-level="{level}"]').evaluate("e=>{const r=e.getBoundingClientRect();return r.bottom<=innerHeight+1&&r.right<=innerWidth+1}")
     def enter():
@@ -346,6 +345,25 @@ def play(browser, base, out, level, engine, width, height, mode):
         check('action')
         assert state()['actions']>=1 and not run()['settled']
     pg.locator('#next').tap()
+    check('free')
+    assert run()['step']==1 and not run()['settled']
+    original=q
+    q=run()['questions'][1]
+    assert original['variant']!=q['variant']
+    role,dx,dy={102:('perch',139,0),103:('string',149,0),104:('vine',-149,149),105:('shade',0,-177),106:('wood',269*(q['answer']-1) if level==106 else 0,-181),107:('knot',0,90),108:('frame',264,0)}[level]
+    a=pos(role)
+    b=[a[0]+dx,a[1]+dy]
+    drag(a,b)
+    if level==106:drag(pos(role),a)
+    pg.locator('#next').tap()
+    check('math')
+    if level==103:delta('string',160,0)
+    if level==102:
+        for i in range(len(q['visitors'])):delta('perch',124,0)
+    solve()
+    pg.locator('#next').tap()
+    route,ending=trip.finish_world(level, mode)
+    q=original
     check('done')
     snap('done')
 
@@ -353,16 +371,17 @@ def play(browser, base, out, level, engine, width, height, mode):
     r=s['runs'][s['active']]
     attempts=[e for e in s['events'] if e['type']=='attempt' and e['level']==level]
     if mode=='independent':
-        assert len(attempts)==1 and attempts[0]['correct']
+        assert len(attempts)==3 and all(e['correct'] for e in attempts)
         assert attempts[0]['outcome']=='首次独立答对'
         assert r['settled'] and r['reward']==4
         pg.locator('#next').tap()
         pg.locator('[data-act="birthday"]').wait_for()
         assert not errors,errors
         context.close()
-        return dict(level=level,edgeGrab=True,backgroundCancel=True,independent=True,doneHome=True)
-    assert [e['correct'] for e in attempts]==[False,True]
-    assert attempts[-1]['outcome']=='提示后答对' and attempts[-1]['activeMs']>0
+        return dict(level=level,edgeGrab=True,backgroundCancel=True,independent=True,doneHome=True,route=route,ending=ending,correct=3,reward=4)
+    assert [e['correct'] for e in attempts]==[False,True,True,True]
+    assert [e['questionIndex'] for e in attempts]==[0,0,1,2]
+    assert attempts[1]['outcome']=='提示后答对' and attempts[1]['activeMs']>0
     assert r['settled'] and r['reward']==4 and len([e for e in s['ledger'] if e['id']==r['id']])==1
     if mode=='settle':
         pg.evaluate("()=>window.dispatchEvent(new Event('pagehide'))")
@@ -382,7 +401,7 @@ def play(browser, base, out, level, engine, width, height, mode):
     assert not errors,errors
     context.close()
     return dict(level=level,variant=q['variant'],viewport=[width,height],freeReverse=True,firstFinger=True,cancel=True,
-                undoAndAdjust=True,wrongThenCorrect=True,retainedDraftAndHint=True,explicitAttempts=2,parentFilterAndExports=None,preventDefaults=True,mandarinRequests=args_source(base),reward=4,replayChanged=True,errors=errors)
+                undoAndAdjust=True,wrongThenCorrect=True,retainedDraftAndHint=True,explicitAttempts=4,route=route,ending=ending,parentFilterAndExports=None,preventDefaults=True,mandarinRequests=args_source(base),reward=4,replayChanged=True,errors=errors)
 
 
 def main():

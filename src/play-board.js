@@ -4,9 +4,70 @@ import { bindTap } from "./direct-drag.js";
 import { gardenReplayArt, gardenReward } from "./garden-challenge-art.js";
 import { classify } from "./model.js";
 import { courtyardLines } from "./courtyard-model.js";
-export function mountPlayBoard(
+import { excursion, milestones, mountInterlude } from "./play-interlude.js";
+import { parcelBoard } from "./trip-art.js";
+import { parcelDraft } from "./trip-model.js";
+
+export function mountPlayBoard(root, options, game) {
+  const { run, save, log } = options;
+  // Older drafts retain their exact single-question flow.
+  if (!run.questions[2]?.parcel) return mountPage(root, options, game);
+  const story = game.stories[run.level];
+  const night = game.key === "lantern";
+  let dead = false,
+    dispose;
+  async function play() {
+    run.adventure.excursion = excursion(run.questions[run.step]);
+    if (await save()) show();
+  }
+  async function next() {
+    delete run.adventure.excursion;
+    const q = run.questions[++run.step];
+    const old = run.adventure[game.key];
+    const draft = run.step === 2 ? parcelDraft(q) : game.restore(q);
+    if (night && run.step === 1) {
+      // Preserve the actual positions, not just their count. The new
+      // relationship may require the child to take something back.
+      Object.assign(draft, {
+        mask: old.mask,
+        phase: "math",
+        startOperations: 0,
+      });
+    }
+    run.adventure[run.step === 2 ? "parcel" : game.key] = draft;
+    if (draft.phase === "math")
+      log("question_presented", { question: structuredClone(q) });
+    if (await save()) show();
+  }
+  function show() {
+    if (dead) return;
+    dispose?.();
+    if (run.adventure.excursion) {
+      dispose = mountInterlude(root, options, story.title, next, play);
+      return;
+    }
+    const q = run.questions[run.step];
+    const tools = q.parcel ? parcelBoard(q, story) : game;
+    const mission = run.step === (night ? 0 : 1);
+    dispose = mountPage(
+      root,
+      {
+        ...options,
+        play: mission ? play : null,
+        nextPage: run.step < 2 ? next : null,
+      },
+      tools,
+    );
+  }
+  show();
+  return () => {
+    dead = true;
+    dispose?.();
+  };
+}
+function mountPage(
   root,
-  { run, home, save, log, complete, restart },
+  { run, home, save, log, complete, restart, play, nextPage },
   {
     key,
     stories,
@@ -18,14 +79,16 @@ export function mountPlayBoard(
     release,
     progress,
     capture,
+    countingGroup,
     submissionKey = (d, q) => JSON.stringify(answer(q, d)),
     afterMove,
     onHelp,
     feedback,
   },
 ) {
-  const q = run.questions[0],
+  const q = run.questions[run.questions[2]?.parcel ? run.step : 0],
     story = stories[run.level];
+  const touched = new Map();
   const d = (run.adventure[key] = restore(q, run.adventure[key]));
   let dead = false,
     locked = false,
@@ -33,11 +96,13 @@ export function mountPlayBoard(
     grip = null,
     guideTimer,
     clock = 0,
-    voiceTimer;
+    voiceTimer,
+    voiceVersion = 0,
+    speech = Promise.resolve();
   root.innerHTML = `<section class="story-math-shell courtyard">
     <header><button data-yard-home aria-label="回家">${actionArt("home")}</button>
     <button data-yard-undo aria-label="退回上一步"><svg class="action-picture" viewBox="0 0 90 85" aria-hidden="true"><path d="M34 14L12 36L34 58M14 36H52Q82 36 75 58Q71 72 45 71" stroke="#577c76" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
-    <h1>${story.title}</h1><button data-yard-help aria-label="要一点提示">${actionArt("help")}</button>
+    <h1>${story.title}</h1>${run.questions.length > 1 ? milestones(run.questions.length, run.step) : ""}<button data-yard-help aria-label="要一点提示">${actionArt("help")}</button>
     <button data-yard-listen aria-label="重听和看动作">${actionArt("listen")}</button></header>
     <div class="story-math-stage"><svg class="story-math-board" id="yard" viewBox="0 0 1000 480" aria-label="${story.title}">
     <g id="scene"></g><g id="guide" pointer-events="none"></g></svg></div>
@@ -49,6 +114,7 @@ export function mountPlayBoard(
     hand = find("#guide"),
     next = find("#next");
   const undo = find("[data-yard-undo]");
+  if (run.questions[2]?.parcel) next.before(undo);
   const help = find("[data-yard-help]"),
     again = find("[data-yard-again]");
   const ready = () => !dead && !failed && !locked && !document.hidden;
@@ -58,17 +124,28 @@ export function mountPlayBoard(
     return d.phase === "done" ? courtyardLines.end : story.action;
   }
   function say(text = line()) {
-    clearTimeout(voiceTimer);
+    cancelFollowUp();
     find("#line").textContent = text;
-    sound.say(text, { preserveEffects: text === courtyardLines.play });
+    speech = sound.say(text, { preserveEffects: text === courtyardLines.play });
+  }
+  function cancelFollowUp() {
+    voiceVersion++;
+    clearTimeout(voiceTimer);
+  }
+  function followUp(ms, callback) {
+    const version = voiceVersion;
+    const reading = speech;
+    voiceTimer = setTimeout(async () => {
+      await reading;
+      if (version === voiceVersion && ready() && !grip) callback();
+    }, ms);
   }
   function explain() {
     say();
     if (d.phase !== "math") return;
     const firstCount = d.operations;
     const prompt = q.prompt;
-    clearTimeout(voiceTimer);
-    voiceTimer = setTimeout(() => {
+    followUp(6800, () => {
       if (
         !ready() ||
         grip ||
@@ -78,7 +155,7 @@ export function mountPlayBoard(
       )
         return;
       sound.say(q.gesture);
-    }, 6800);
+    });
   }
   function resetGuide(delay = 850, replay = false) {
     clearTimeout(guideTimer);
@@ -139,7 +216,17 @@ export function mountPlayBoard(
     next.innerHTML = actionArt(math ? "confirm" : done ? "home" : "go");
     next.setAttribute("aria-label", math ? "确认" : done ? "回家" : "继续故事");
     again.hidden = !done;
-    if (done) find(".yard-prize").innerHTML = gardenReward(run.reward || 0);
+    if (done) {
+      find(".yard-prize").innerHTML = gardenReward(run.reward || 0);
+      const stamps = find(".journey-stamps");
+      if (stamps) {
+        stamps.setAttribute("aria-label", "三幕都完成啦");
+        for (const item of stamps.children) {
+          item.className = "earned";
+          item.textContent = "★";
+        }
+      }
+    }
   }
   function flush() {
     const now = performance.now();
@@ -148,6 +235,7 @@ export function mountPlayBoard(
   }
   async function commit(fn = save) {
     locked = true;
+    touched.clear();
     const ok = await fn();
     if (!ok) failed = true;
     locked = false;
@@ -181,7 +269,7 @@ export function mountPlayBoard(
     if (!el) return;
     e.preventDefault();
     sound.unlock();
-    clearTimeout(voiceTimer);
+    cancelFollowUp();
     grip = {
       id: e.pointerId,
       role: el.dataset.yard,
@@ -214,6 +302,12 @@ export function mountPlayBoard(
     if (!preview) return;
     clear();
     const g = preview.g;
+    if (g.role === "demo") {
+      paint();
+      if (!g.moved) explain();
+      resetGuide(0, true);
+      return;
+    }
     if (!release(q, d, preview.d, g)) {
       paint();
       resetGuide();
@@ -235,7 +329,16 @@ export function mountPlayBoard(
           mark.setAttribute(k, v);
         scene.append(mark);
         setTimeout(() => mark.remove(), 350);
-        sound.effect("tap");
+        const group = countingGroup?.(d, g);
+        if (group == null) sound.effect("tap");
+        else {
+          // A tap counts only the things the child actually touches. Tapping
+          // the very last object first should never announce the group total.
+          if (!touched.has(group)) touched.set(group, []);
+          const items = touched.get(group);
+          if (!items.includes(g.index)) items.push(g.index);
+          sound.say(String(items.indexOf(g.index) + 1));
+        }
       } else if (g.moved) sound.effect("return");
       return;
     }
@@ -262,9 +365,9 @@ export function mountPlayBoard(
       )
         say(courtyardLines.play);
       if (d.phase === "math" && d.operations === d.startOperations + 1) {
-        voiceTimer = setTimeout(() => {
+        followUp(2400, () => {
           if (ready() && !grip && d.phase === "math") say(courtyardLines.check);
-        }, 2400);
+        });
       }
     }
   }
@@ -281,9 +384,21 @@ export function mountPlayBoard(
       home();
       return;
     }
-    clearTimeout(voiceTimer);
+    cancelFollowUp();
     flush();
     const before = d.phase;
+    // A blank socket isn't a chosen symbol. Repeat the gesture cue without
+    // revealing the missing colours or disabling a number answer of zero.
+    if (
+      before === "math" &&
+      q.parcel &&
+      q.type === "chain" &&
+      d.places.includes(-1)
+    ) {
+      say("还有空圈，挂好灯再点对勾。");
+      resetGuide(0, true);
+      return;
+    }
     if (!progress(q, d)) {
       say(courtyardLines.retry);
       resetGuide();
@@ -310,15 +425,25 @@ export function mountPlayBoard(
       });
     }
     clock = 0;
+    if (d.phase === "action" && play) {
+      locked = true;
+      await play();
+      return;
+    }
+    if (d.phase === "done" && nextPage) {
+      locked = true;
+      await nextPage();
+      return;
+    }
     if (await commit(d.phase === "done" ? complete : save)) {
       flush();
       if (before === "math" && d.phase === "math") {
         say(courtyardLines.retry);
         if (d.history?.length)
-          voiceTimer = setTimeout(() => {
+          followUp(3900, () => {
             if (ready() && !grip && d.phase === "math")
               say(courtyardLines.undo);
-          }, 3900);
+          });
       } else explain();
     }
   }
@@ -333,7 +458,7 @@ export function mountPlayBoard(
   });
   bindTap(undo, async () => {
     if (!ready() || grip || d.phase !== "math" || !d.history?.length) return;
-    clearTimeout(voiceTimer);
+    cancelFollowUp();
     flush();
     Object.assign(d, d.history.pop());
     d.operations++;
@@ -374,7 +499,7 @@ export function mountPlayBoard(
     resetGuide(0, true);
   });
   function visibility() {
-    clearTimeout(voiceTimer);
+    cancelFollowUp();
     flush();
     cancel();
     resetGuide();
@@ -382,7 +507,7 @@ export function mountPlayBoard(
   }
   function freeze() {
     failed = true;
-    clearTimeout(voiceTimer);
+    cancelFollowUp();
     cancel();
     resetGuide();
     sound.stop();
@@ -408,7 +533,7 @@ export function mountPlayBoard(
     dead = true;
     clear();
     clearTimeout(guideTimer);
-    clearTimeout(voiceTimer);
+    cancelFollowUp();
     sound.stop();
     document.removeEventListener("visibilitychange", visibility, true);
     window.removeEventListener("pagehide", visibility, true);

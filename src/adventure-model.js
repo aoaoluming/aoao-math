@@ -1,3 +1,6 @@
+import { isNewCheckpoint, isCheckpoint } from "./course.js";
+import { checkpointVariants } from "./checkpoint-model.js";
+import { extendedVariants } from "./trip-model.js";
 import {nestStories,nestVariants} from "./nest-model.js";
 import {variants as lanternVariants} from "./lantern-model.js";
 import {trackStories,trackVariants} from "./track-model.js";
@@ -17,12 +20,13 @@ export const adventureTitles = [
 ];
 const numberWord = n => ['零','一','二','三','四','五','六','七','八','九','十','十一','十二'][n];
 export function adventureQuestionVariants(level) {
-  if(lanternVariants[level])return lanternVariants[level];
-  if(nestStories[level])return nestVariants(level);
-  if(trackStories[level])return trackVariants(level);
-  if(windowStories[level])return windowVariants(level);
-  if(dockStories[level])return dockVariants(level);
-  if(courtyardStories[level])return courtyardVariants(level);
+  if(isNewCheckpoint(level))return checkpointVariants(level);
+  if(lanternVariants[level])return extendedVariants(level,lanternVariants[level]);
+  if(nestStories[level])return extendedVariants(level,nestVariants(level));
+  if(trackStories[level])return extendedVariants(level,trackVariants(level));
+  if(windowStories[level])return extendedVariants(level,windowVariants(level));
+  if(dockStories[level])return extendedVariants(level,dockVariants(level));
+  if(courtyardStories[level])return extendedVariants(level,courtyardVariants(level));
   if(familyStories[level])return familyVariants(level);
   if(level===63)return gardenVariants();
   if(storyMathStories[level]) return storyMathVariants(level);
@@ -52,11 +56,17 @@ export function adventureQuestions(level, previous = [], random = Math.random) {
   const variants = differentVariant.length ? differentVariant : all;
   // Prefer a visibly different mathematical question over a new variant number.
   const prompts = (qs) => JSON.stringify(qs.map((q) => q.prompt));
-  const content = (qs) => JSON.stringify(qs, (key, value) =>
-    ["id", "version", "variant", "layoutKey", "course"].includes(key) ? undefined : value);
+  const ignored = ["id","version","variant","layoutKey","course"];
+  // Moving a choice or drawing a different source card with the same picture
+  // is not a new problem. Compare the original six even after several misses.
+  const gate = isNewCheckpoint(level);
+  if(gate)ignored.push("options","sourceLevel");
+  const content = (qs) => JSON.stringify(gate ? qs.slice(0,6):qs, (key, value) =>
+    ignored.includes(key) ? undefined : value);
   const changedPrompts = variants.filter((qs) => prompts(qs) !== prompts(previous));
   const changedContent = variants.filter((qs) => content(qs) !== content(previous));
-  const candidates = changedPrompts.length ? changedPrompts
+  const candidates = gate && changedContent.length ? changedContent
+    : changedPrompts.length ? changedPrompts
     : changedContent.length ? changedContent
     : variants.filter((qs) => qs[0].variant !== previous[0]?.variant);
   const available = candidates.length ? candidates : variants;
@@ -67,8 +77,9 @@ export function newAdventure(level) {
   return {
     version: 2,
     ...(familyStories[level]?{family:newFamilyState()}:{}),
-    ...(level===63?{garden:newGardenState()}:{}),
+    ...(isCheckpoint(level)?{garden:newGardenState()}:{}),
     flowVersion: 3,
+    ...(level>=4 && level<=32 && ![9,22].includes(level)?{sideTrip:1}:{}),
     beat: 0,
     node: 0,
     choice: 0,

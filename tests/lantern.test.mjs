@@ -14,17 +14,34 @@ import {
   count,
   progress,
   arc,
+  lanternStory,
 } from "../src/lantern-model.js";
 import { parent } from "../parent/room.js";
+test("250 distinct card titles and four different physical activities in the number pattern chapter", () => {
+  assert.equal(new Set(levels.map((l) => l.title)).size, 250);
+  const activities = [123, 151, 162, 171].map(
+    (id) => adventureQuestionVariants(id)[0][0],
+  );
+  assert.deepEqual(
+    activities.map((q) => q.kind),
+    [5, 6, 8, 4],
+  );
+  assert.deepEqual(
+    activities.map((q) => lanternStory(q).title),
+    activities.map((q) => levels.find((l) => l.id === q.level).title),
+  );
+  assert.match(lanternStory({ ...activities.at(-1), kind: 8 }).gesture, /车头/);
+  assert.match(lanternStory(activities.at(-1)).gesture, /印章/);
+});
 test("catalog, first clears and parent filter include all adventures", () => {
   assert.deepEqual(
     levels.map((l) => displayLevel(l.id)),
-    Array.from({ length: 201 }, (_, i) => i + 1),
+    Array.from({ length: 250 }, (_, i) => i + 1),
   );
-  assert.equal(adventurePageStarts(levels.length).length, 40);
+  assert.equal(adventurePageStarts(levels.length).length, 50);
   assert.equal(
     levels.reduce((n, l) => n + ECONOMY.levels[l.id].first, 0),
-    806,
+    1002,
   );
   assert.equal(ECONOMY.dailyRepeatBudget, 8);
   const html = parent({
@@ -35,7 +52,7 @@ test("catalog, first clears and parent filter include all adventures", () => {
     esc: String,
     ECONOMY,
   });
-  for (let i = 102; i <= 201; i++)
+  for (let i = 102; i <= 250; i++)
     assert.ok(html.includes('value="' + i + '"'), i);
 });
 function move(q, d, role, i, x, y, u, v) {
@@ -72,6 +89,7 @@ for (let level = 109; level <= 201; level++)
           a,
           a,
           a / 2,
+          q.pattern?.[0],
         ][rule],
       );
       assert.ok(n >= 1 && n <= 6);

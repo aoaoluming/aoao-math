@@ -1,7 +1,9 @@
+import { chapters, course, isCheckpoint } from "./course.js";
 // Storage IDs never change: existing learning, progress and ledgers remain attached.
 export const GARDEN_LEVEL = 63;
-export const displayLevel = (id) =>
+export const formerNumber = (id) =>
   id === GARDEN_LEVEL ? 35 : id >= 35 && id <= 62 ? id + 1 : id;
+export const displayLevel = (id) => course.get(Number(id))?.number ?? id;
 export const orderLevels = (list) =>
   [...list].sort((a, b) => displayLevel(a.id) - displayLevel(b.id));
 
@@ -38,12 +40,9 @@ export function orderHomeLevels(list, state) {
   return [...fresh, ...again];
 }
 
-// Keep the original page capacities. The boundaries now count card positions
-// rather than permanent level IDs, so every vacancy is filled across pages.
+// Chapter view and reward-first view both fit four cards plus a wide fifth.
 export function adventurePageStarts(count) {
-  const starts = [0, 8, 15, 20, 23, 29, 32];
-  for (let index = 37; index < count; index += 5) starts.push(index);
-  return starts.filter((index) => index < count);
+  return Array.from({ length: Math.ceil(count / 5) }, (_, i) => i * 5);
 }
 
 export function resumePage(list, state) {
@@ -56,4 +55,63 @@ export function resumePage(list, state) {
     0,
     adventurePageStarts(list.length).findLastIndex((start) => start <= index),
   );
+}
+
+export const themes = {
+  chapter: ["分章玩", "📖"],
+  rewards: ["未领奖优先", "🥕"],
+  challenges: ["守护战", "🛡️"],
+  add: ["加法", "＋", ["add", "more"]],
+  sub: ["减法", "−", ["sub", "less"]],
+  pattern: ["找规律", "🔴🟡🔴", ["pattern", "order", "spacing"]],
+  fill: ["补足和隐藏", "🧩", ["fill", "hidden", "balance"]],
+  share: ["分一分", "🍒", ["share", "group", "double", "halves"]],
+  count: ["数一数", "🎲", ["count", "record", "sort", "match"]],
+  diff: ["比一比", "⚖️", ["compare", "diff", "fit"]],
+  shape: [
+    "方向和配对",
+    "🧤",
+    ["pair", "countPairs", "extra", "mirror", "turn", "pipe"],
+  ],
+  measure: ["量一量", "📏", ["measure", "longer", "units", "cover"]],
+  night: ["夜游", "🌙"],
+};
+export function shelfList(levels, state, mode) {
+  if (mode === "chapter") return levels;
+  // The three focused paths include their own matching checkpoints. Do not
+  // put a mixed bus/add-and-remove story in a subtraction-only path.
+  const paths = {
+    add: [3, 19, 34, 32, 41],
+    sub: [4, 21, 35, 33, 42, 20],
+    pattern: [5, 26],
+  };
+  if (paths[mode])
+    return paths[mode].flatMap((n) => levels.filter((l) => l.chapter === n));
+  const sorted = orderHomeLevels(levels, state);
+  if (mode === "rewards") return sorted;
+  if (mode === "night") return sorted.filter((l) => l.id >= 109 && l.id <= 201);
+  if (mode === "challenges") return sorted.filter((l) => isCheckpoint(l.id));
+  return sorted.filter((l) => themes[mode][2].includes(course.get(l.id).skill));
+}
+export function firstChapter(levels, state) {
+  const r = state.runs[state.active];
+  if (r && course.has(r.level)) {
+    const current = course.get(r.level).chapter - 1;
+    if (!r.settled || r.failed) return current;
+    // Keep all five cards together. When a child jumps ahead by map and
+    // finishes that chapter, look forward before looping to earlier gaps.
+    for (let n = 0; n < chapters.length; n++) {
+      const index = (current + n) % chapters.length;
+      const chapter = chapters[index];
+      if (
+        !state.completed[chapter.gate] ||
+        chapter.practice.some(({ id }) => !state.completed[id])
+      )
+        return index;
+    }
+    return current;
+  }
+  const earned = rewardedLevels(state);
+  const first = levels.find((l) => !earned.has(l.id));
+  return first ? course.get(first.id).chapter - 1 : 0;
 }

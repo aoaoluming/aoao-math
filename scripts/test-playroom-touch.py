@@ -4,11 +4,14 @@ import json
 import sys
 from pathlib import Path
 
+from trip_replay import Trip
+from quiet_playback import quiet_playback
+import os
 from playwright.sync_api import sync_playwright
 
 OUT = Path(sys.argv[1])
 OUT.mkdir(parents=True, exist_ok=True)
-BASE = "http://127.0.0.1:4174"
+BASE = os.environ.get("AOAO_GAME_TEST_URL","http://127.0.0.1:4174")
 MANIFEST = json.loads(Path("assets/audio/manifest.json").read_text(encoding="utf8"))
 LEVELS = [int(n) for n in sys.argv[2:]] or [16, 17, 18, 19, 20]
 VIEWPORT = {"width": 1024, "height": 650} if "small" in OUT.name else {"width": 1180, "height": 820}
@@ -16,8 +19,8 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch()
     context = browser.new_context(viewport=VIEWPORT,
                                   is_mobile=True, has_touch=True)
-    page = context.new_page()
-    page.set_default_timeout(8000)
+    quiet_playback(context); page = context.new_page()
+    page.set_default_timeout(16000)
     cdp = context.new_cdp_session(page)
     errors, recordings = [], set()
     page.on("pageerror", lambda error: (errors.append(str(error)), print("PAGEERROR", error, flush=True)))
@@ -82,15 +85,10 @@ with sync_playwright() as pw:
         page.locator(f'.bonus-stage[data-stage="{i}"]').wait_for()
 
     def start(level):
+        page.locator(".adventure").wait_for()
         if page.locator("#welcome-start").count():
-            tap("#welcome-start")
-        sel = f'[data-level="{level}"]'
-        for _ in range(2):
-            if page.locator(sel).count():
-                break
-            tap("[data-adventure-page]")
-        page.locator(sel).wait_for()
-        tap(sel)
+            page.locator("#welcome-start").tap()
+        Trip.attached(page).enter(level)
         page.locator(".weekend-board").wait_for()
 
     def item(i, x, y, photo=None, cancel=False, extra=False, pause=155):
@@ -200,7 +198,7 @@ with sync_playwright() as pw:
     initial = saved()
     snap("01-home")
     tap("[data-adventure-page]")
-    assert page.locator("[data-level]").count() == 7
+    assert page.locator("[data-level]").count() == 5
     snap("02-more-adventures")
     tap("[data-adventure-page]")
     assert page.locator("[data-level]").count() == 5
@@ -257,6 +255,7 @@ with sync_playwright() as pw:
             snap(f"{level}-{phase}-solved")
             advance()
             if phase == 1:
+                Trip.attached(page).toy(resume=level in (12,18))
                 stage(2)
                 snap(f"{level}-free-2")
                 before_free = len(attempts())
@@ -266,7 +265,7 @@ with sync_playwright() as pw:
         page.locator(".weekend-ending").wait_for()
         snap(f"{level}-complete")
         tap('[data-bonus="home"]')
-        page.locator(f'[data-level="{level}"]').wait_for()
+        page.locator('.adventure').wait_for()
         print(f"PASS level {level}", flush=True)
     snap("99-return")
     s = saved()

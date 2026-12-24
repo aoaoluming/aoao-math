@@ -75,7 +75,7 @@ const fishOrigins = [
   [617, 369],
 ];
 
-export function mountBonus(root, { run, save, log, home, complete }) {
+export function mountBonus(root, { run, save, log, home, complete, interlude }) {
   const story = bonusStories[run.level];
   const fuel = run.level === 9;
   const playroom = !!playroomStories[run.level];
@@ -631,6 +631,7 @@ export function mountBonus(root, { run, save, log, home, complete }) {
     flushClock();
     state.stage++;
     run.step = Math.min(1, Math.floor(state.stage / 2));
+    if (state.stage===2 && interlude) return interlude();
     if ((await save()) && !destroyed) {
       advancing = false;
       show();

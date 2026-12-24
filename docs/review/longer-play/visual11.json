@@ -1,0 +1,27 @@
+{
+  "id": "7c2d501e3e30",
+  "backend": "claude",
+  "model": "gemini-4-neon",
+  "auth": "hub",
+  "effort": "medium",
+  "status": "completed",
+  "round": 3,
+  "session_id": "dc5119b1-07a9-4195-8da0-e7626eaa929a",
+  "elapsed": 24.587,
+  "reported_model": "gemini-4-neon",
+  "report_path": "visual11.md",
+  "inputs": [
+    {
+      "file": "r11/dew-1024-placed.png",
+      "sha256": "5daa0d87290532f57e8f57dfa6bb0575e5638442e578ae8f2e7d173b086d1a94"
+    },
+    {
+      "file": "r11/post-1024-placed.png",
+      "sha256": "606b946c6ae0bc2257824b8f740eb55c1bebaf7988f1d4018428d0043594f7fd"
+    },
+    {
+      "file": "r11/train-1024-placed.png",
+      "sha256": "7cad72bc592f9d85992370e7d678802c47a4ac9c67fce5b4ad7dcace93fa6680"
+    }
+  ]
+}

@@ -12,7 +12,9 @@ from playwright.sync_api import sync_playwright, expect
 
 engine = sys.argv[1] if len(sys.argv) > 1 else 'chromium'
 if engine == 'webkit':
-    os.environ['PLAYWRIGHT_BROWSERS_PATH'] = str(Path('.tools/pw-browsers').resolve())
+    os.environ['PLAYWRIGHT_BROWSERS_PATH'] = str(next(
+        d/'.tools/pw-browsers' for d in [Path.cwd(),*Path.cwd().parents]
+        if (d/'.tools/pw-browsers').is_dir()))
 out = Path('test-results') / ('accounts-' + engine)
 out.mkdir(parents=True, exist_ok=True)
 password, setup, parent_pass = [secrets.token_hex(9) for _ in range(3)]
@@ -51,6 +53,14 @@ def run(browser):
     p.locator('dialog [data-cancel]').tap()
     p.locator('#welcome-start .sprite').first.tap()
     expect(p.locator('#welcome-start')).to_have_count(0)
+    # One saved attempt and an unspent action, on a disposable account server.
+    p.locator('[data-level="202"]').tap()
+    expect(p.locator('[data-garden-answer]')).to_have_count(3)
+    q=p.evaluate("""async()=>{const s=await(await import('./src/store.js')).openStore();
+      return s.runs[s.active].questions[0]}""")
+    p.locator('[data-garden-answer="'+str(q['answer'])+'"]').tap()
+    expect(p.locator('[data-mission-area]')).to_be_visible()
+    p.locator('[data-garden-home]').tap()
     p.locator('[data-act=parent-gate]').tap()
     p.locator('dialog [name=setup]').fill(setup)
     p.locator('dialog [name=password]').fill(parent_pass)
@@ -64,7 +74,10 @@ def run(browser):
         expect(p.locator('.players-list')).to_contain_text(name)
     shot(p, 'parent')
     import json
-    for level in (102,109,201):
+    p.locator('#filter').select_option('202')
+    expect(p.locator('[data-note]')).to_have_count(1)
+    expect(p.locator('.parent')).to_contain_text('第1轮 · 来自第')
+    for level in (63,102,109,201,204,205,250):
         p.locator('#filter').select_option(str(level))
         expect(p.locator('#filter')).to_have_value(str(level))
     for fmt in ('json','csv'):
@@ -72,9 +85,14 @@ def run(browser):
             p.locator('[data-act=export-'+fmt+']').tap()
         data=file.value.path().read_text('utf-8-sig')
         if fmt=='json':
-            assert [l['displayLevel'] for l in json.loads(data)['levelCatalog']]==list(range(1,202))
+            assert [l['displayLevel'] for l in json.loads(data)['levelCatalog']]==list(range(1,251))
+            record=next(e for e in json.loads(data)['events'] if e['type']=='attempt')
+            assert record['question']==q and record['sourceLevel']==q['sourceLevel']
         else:
-            assert data.strip()
+            import csv, io
+            attempt=next(csv.DictReader(io.StringIO(data)))
+            assert attempt['sourceLevel']==str(q['sourceLevel']) and attempt['displayLevel']=='5'
+            assert attempt['round']=='1' and attempt['chapter']=='1' and attempt['prompt']==q['prompt']
 
     p.locator('[data-act=home]').tap()
     p.locator('.pet-carrot-basket').tap()

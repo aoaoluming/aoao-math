@@ -99,7 +99,7 @@ export function unlock() {
   } catch {}
 }
 export function tone(good = true) {
-  if (muted) return;
+  if (muted || document.hidden) return;
   try {
     unlock();
     const o = ctx.createOscillator(),
@@ -212,7 +212,7 @@ export async function say(text, { preserveEffects = false } = {}) {
   if (preserveEffects) stopSpeech();
   else stop();
   const id = token;
-  if (muted) return;
+  if (muted || document.hidden) return;
   speaking = true;
   duckEffects();
   try {

@@ -27,7 +27,7 @@ test("new displayed level35 leaves all original storage IDs and content in place
     [33, 34, 63, 35],
   );
   assert.equal(displayLevel(35), 36);
-  assert.equal(displayLevel(62), 63);
+  assert.equal(displayLevel(62), 154);
   assert.equal(displayLevel(63), 35);
 });
 test("all addition/subtraction pictures and three unique choices agree", () => {

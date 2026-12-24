@@ -59,6 +59,6 @@ python -X utf8 scripts/test-rabbit-completion-audio.py
 另用 `scripts/test-wardrobe-build.py` 分别检查经 HTTP 打开的静态版和单文件版，再直接从磁盘加载 `release/index.html`，拦截网络请求。磁盘版在 Chromium 能播放内嵌语音，Windows WebKit 对同一组操作报 `MEDIA_ERR_SRC_NOT_SUPPORTED`（错误 4），包括按喇叭重听。在这个环境中使用本机 HTTP 预览能播放独立 MP3。此项与快速连点造成的重复起播分开记录。[换装复跑步骤](../review/starlight/README.md) · [逐项结果](../review/starlight/checks.json)
 ## 2026-12-24 演奏音量
 
-家长说音乐相对引导特别小。对同一套 9 个游戏音和 20 句音乐场景本地普通话做 Web Audio 离线测量，单音窗口 230 毫秒，语音为整句均方根中位数。单音原先比引导低 16.45 dB，同时朗读时低 29.59 dB。演奏单独走增益和软限幅后，分别低 1.48 和 5.22 dB，朗读后回到 1.48 dB 差值。普通动作、动物回应、爆炸与语音没有整体调响。第 17、73、85、87 关和合奏、散步、滑冰、玩具箱共用原素材和音高。
+家长说音乐相对引导特别小。对同一套 9 个游戏音和 20 句音乐场景本地普通话做 Web Audio 离线测量，单音窗口 230 毫秒，语音为整句均方根中位数。单音原先比引导低 16.45 dB，同时朗读时低 29.59 dB。演奏单独走增益和软限幅后，分别低 1.48 和 5.22 dB，朗读后回到 1.48 dB 差值。普通动作、动物回应、爆炸与语音没有整体调响。原第 17、73、85、87 关（分章后为第 81、82、22、84 关）和合奏、散步、滑冰、玩具箱共用原素材和音高。
 
 [原始数值](../review/longer-play/audio-before.json) · [调整后数值](../review/longer-play/audio-after.json) · `python -X utf8 scripts/test-instrument-balance.py test-results/balance.json`。另测玩具箱 100 条 MP3、乐器顺序、静音、离场、20 种拟音和炸狼打断策略。测量不代表真实 iPad 的声压或听感，未改设备音量。

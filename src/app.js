@@ -15,13 +15,15 @@ import { mountFamilyGames } from './family-games.js';
 import { familyStories } from './family-games-model.js';
 import { mountGardenChallenge } from "./garden-challenge.js";
 import { failGarden } from "./garden-challenge-model.js";
-import { adventurePageStarts, displayLevel, orderHomeLevels, resumePage } from "./level-order.js";
+import { isCheckpoint } from "./course.js";
+import { displayLevel, formerNumber } from "./level-order.js";
+import { makeShelf } from "./course-shelf.js";
 import { partyEntryArt,partyAlbumArt } from "./party-studio-art.js";
 import { savedParty, openParty } from "./party-studio-model.js";
 import { storyMathStories } from "./story-math-model.js";
 import { companionEntries, companionView, dressRabbit, mountCompanion } from "./pet-companion.js";
 import { mountStoryMath } from "./story-math.js";
-import { homeCover } from "./home-art.js";
+import { withInterlude } from "./play-interlude.js";
 import { actionArt } from "./interaction-art.js";
 import { mountWeekend } from "./weekend.js";
 import { mountBonus } from "./bonus.js";
@@ -39,7 +41,7 @@ import {
   startParty,
   serveParty,
 } from "./model.js";
-import { ECONOMY, quoteReward } from "./economy.js";
+import { ECONOMY } from "./economy.js";
 import { openStore } from "./store.js";
 import { createSync, request, hasPlay, summary } from "./cloud.js";
 import { accountDialog, parentGate, choose } from "./account-ui.js";
@@ -91,7 +93,6 @@ let state,
   busShown = false,
   activeQuestion = "",
   parentFilter = "all",
-  homePage = 0,
   sessionId = uid(),
   lockRelease;
 const esc = (x) =>
@@ -103,6 +104,10 @@ const esc = (x) =>
       ],
   );
 const run = () => state.runs[state.active];
+const shelf = makeShelf(levels, () => state, (id) => {
+  sound.unlock();
+  startLevel(id);
+});
 const level = () => levels.find((l) => l.id === run()?.level);
 const question = () => run()?.questions[run().step];
 function toast(t, aboveCaption = false) {
@@ -125,7 +130,7 @@ function account() {
   accountDialog(sync, state, (next) => {
     state = next;
     rollDay(state);
-    homePage = resumePage(levels, state);
+    shelf.resume(true);
     sound.mute(state.muted);
     document.querySelector("#welcome-start")?.remove();
     transition("home");
@@ -206,7 +211,7 @@ function transition(v) {
     request("/manage/close", {}).catch(() => {});
   }
   if (v === "home" && (view === "adventure" || view === "finish"))
-    homePage = resumePage(levels, state);
+    shelf.resume();
   destroyCompanion();
   destroyCompanion = () => {};
   destroyAdventure();
@@ -264,11 +269,7 @@ function render() {
 function home() {
   rollDay(state);
   const p = state.pet;
-  const visible = orderHomeLevels(levels, state).slice(
-    adventurePages[homePage],
-    adventurePages[homePage + 1],
-  );
-  return `<section class="home animate-in"><div class="stars"></div><header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button>${playerEntry()}</div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage"><div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button><span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><div class="home-party-links"><button class="birthday-link" data-act="birthday" aria-label="月团团生日会，装饰蛋糕和吹蜡烛">${partyEntryArt("birthday")}<span>生日会</span></button><button class="party-link" data-act="party-menu">${partyEntryArt("dinner")}<span>兔子聚会</span></button></div>${companionEntries()}</div></section><section class="adventure"><div class="section-label"><h2>今天，去哪儿玩？</h2>${adventurePager()}</div>${visible.map((l) => `<button class="level-card ${l.color}" data-level="${l.id}"><div><span class="level-no">小冒险 ${String(displayLevel(l.id)).padStart(2,"0")}</span><span class="level-title">${l.title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span><span class="level-subtitle">${state.active && run()?.level === l.id && !run().settled ? "继续上次的小冒险" : l.subtitle}</span></div><span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span><div class="level-art">${homeCover(l.id)}</div></button>`).join("")}</section></div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
+  return `<section class="home animate-in"><div class="stars"></div><header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button>${playerEntry()}</div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage"><div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button><span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><div class="home-party-links"><button class="birthday-link" data-act="birthday" aria-label="月团团生日会，装饰蛋糕和吹蜡烛">${partyEntryArt("birthday")}<span>生日会</span></button><button class="party-link" data-act="party-menu">${partyEntryArt("dinner")}<span>兔子聚会</span></button></div>${companionEntries()}</div></section>${shelf.view()}</div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
 }
 function top() {
   return `<header class="game-top"><button class="back" data-act="home" aria-label="保存并返回月亮">⌂</button><div class="game-name">${level().title}<small>布鲁伊家的周末 · 第 ${level().id} 个故事</small></div><div class="game-tools"><button class="icon-btn" data-act="repeat" aria-label="再听一遍">🔊</button><span class="pill" style="color:#997340">🥕 ${state.balance}</span></div></header>`;
@@ -337,7 +338,7 @@ function hintText(q) {
 function finishView() {
   return `<section class="screen">${top()}<div class="confetti"></div><div class="finish"><div>${character(level().character)}</div><h1>今天的小冒险，完成！</h1><p>${level().ending}</p><div class="prize">🥕 获得 ${run().reward} 根胡萝卜</div><p class="small-help">已经放进你的胡萝卜篮，可以回月亮喂团团啦。</p><button class="primary" data-act="home">回家喂月团团</button></div></section>`;
 }
-async function startLevel(id) {
+async function startLevel(id, repeatShots = false) {
   if (busy) return;
   busy = true;
   destroyAdventure();
@@ -359,6 +360,7 @@ async function startLevel(id) {
     settled: false,
     adventure: newAdventure(id),
   };
+  if (!existing && repeatShots && r.adventure.garden) r.adventure.garden.slingOnly = true;
   state.runs[r.id] = r;
   state.active = r.id;
   if (!(await persist())) return;
@@ -366,8 +368,9 @@ async function startLevel(id) {
   view = "adventure";
   app.setAttribute("data-play-surface", "");
   sound.stop();
-  const mount = lanternStories[id] ? mountLantern : nestStories[id] ? mountNest : trackStories[id] ? mountTrack : windowStories[id] ? mountWindow : dockStories[id] ? mountDock : courtyardStories[id] ? mountCourtyard : familyStories[id] ? mountFamilyGames : id===63 ? mountGardenChallenge : storyMathStories[id] ? mountStoryMath : bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
-  destroyAdventure = mount(app, {
+  const mount = lanternStories[id] ? mountLantern : nestStories[id] ? mountNest : trackStories[id] ? mountTrack : windowStories[id] ? mountWindow : dockStories[id] ? mountDock : courtyardStories[id] ? mountCourtyard : familyStories[id] ? mountFamilyGames : isCheckpoint(id) ? mountGardenChallenge : storyMathStories[id] ? mountStoryMath : bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
+  const showLevel = r.adventure.sideTrip ? withInterlude(mount,level().title) : mount;
+  destroyAdventure = showLevel(app, {
     run: r,
     save: persist,
     log: event,
@@ -376,7 +379,7 @@ async function startLevel(id) {
       if (id >= 21 && r.settled && r.reward > 0)
         app.querySelector(".balance")?.classList.add("studio-earned");
     },
-    restart: () => startLevel(id),
+    restart: () => startLevel(id, r.adventure.garden?.slingOnly),
     fail: async () => {if(failGarden(r))event("run_failed",{reason:"garden_stolen_all",reward:0});return await persist();},
     complete: async () => {
       if (storageFailed || r.settled) return false;
@@ -549,6 +552,11 @@ function exportCsv() {
     "at",
     "level",
     "displayLevel",
+    "numberAtPlay",
+    "chapter",
+    "round",
+    "sourceLevel",
+    "sourceNumber",
     "runId",
     "questionId",
     "prompt",
@@ -567,6 +575,9 @@ function exportCsv() {
     .map((e) => ({
       ...e,
       displayLevel: displayLevel(e.level),
+      numberAtPlay: e.displayLevel ?? formerNumber(e.level),
+      chapter: levels.find(l=>l.id===e.level)?.chapter,
+      sourceNumber: e.sourceLevel ? displayLevel(e.sourceLevel) : "",
       questionId: e.question.id,
       prompt: e.question.prompt,
       tag: e.question.tag,
@@ -583,48 +594,8 @@ function exportCsv() {
   );
 }
 const analysisPrompt = `你是一位幼儿数学学习观察者。分析随附的 aoao-math JSON，孩子4岁，能数到100、理解1000和10000、会简单加减。\n只依据事件中的题目、答案、提示、重复练习和家长标记提出假设，不作心理或医学诊断。\n1. 按知识点统计无提示首次答对、独立重试答对、提示后答对、演示后完成，列出样本数。重复相同题目不可视为全新独立证据。\n2. 每项可能的理解偏差引用具体 event id / runId / question.id 和答案序列，至少提出一种其他解释（误触、题意、注意力）。\n3. activeMs 是本题累计前台时长，不是每次尝试的纯思考时间。不能据此断言能力不足。\n4. 提出2到3道用于验证每项假设的新题，保留同一数学关系，改变物品或题目表述。\n5. 推荐下一关故事、教学目标、数值范围、提示路径、答案与干扰项的数学依据。题目应可用实物操作完成，不依赖识字。\n6. 输出：观察事实、可能解释、不确定性、验证题、下一关建议。样本不足明确说明。`;
-const adventurePages = adventurePageStarts(levels.length);
-const lastAdventurePage = adventurePages.length - 1;
-
-function adventurePager() {
-  const arrow = (left) => `<svg viewBox="0 0 52 38" aria-hidden="true"><path d="${left ? "M31 9L17 19L31 29" : "M19 9L33 19L19 29"}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  return `<div class="adventure-pager">
-    <button class="adventure-back" data-night aria-label="跳到窗外鸟站和夜游"><svg viewBox="0 0 48 48" width="37" height="37"><path d="M30 4A20 20 0 1 0 44 30Q14 34 30 4" fill="#fff3c8" stroke="#765177" stroke-width="3"/></svg></button>
-    ${homePage > 0 && homePage < lastAdventurePage ? `<button class="adventure-back" data-adventure-back aria-label="上一页冒险">${arrow(true)}</button>` : ""}
-    <button class="adventure-page" data-adventure-page aria-label="${homePage === lastAdventurePage ? "上一页冒险" : "下一页冒险"}">${arrow(homePage===lastAdventurePage)}
-      <span class="adventure-page-dots" aria-hidden="true">${homePage+1} / ${adventurePages.length}</span>
-    </button>
-  </div>`;
-}
-
-function bindAdventureLinks() {
-  const go = (page) => {
-    homePage = page;
-    // Keep the rabbit mounted while paging the adventure cards.
-    const template = document.createElement("template");
-    template.innerHTML = home();
-    app.querySelector(".adventure").replaceWith(template.content.querySelector(".adventure"));
-    bindAdventureLinks();
-  };
-  const night = app.querySelector("[data-night]");
-  if(night) bindTap(night, () => {
-    const index = orderHomeLevels(levels,state).findIndex(l=>l.id>=102);
-    const page = adventurePages.findLastIndex(start=>start<=index);
-    go(homePage===page ? 0 : page);
-  });
-  const next = app.querySelector("[data-adventure-page]");
-  if (next) bindTap(next, () => go(homePage === lastAdventurePage ? lastAdventurePage - 1 : homePage + 1));
-  const back = app.querySelector("[data-adventure-back]");
-  if (back) bindTap(back, () => go(homePage - 1));
-  app.querySelectorAll("[data-level]").forEach((button) => {
-    bindTap(button, () => {
-      sound.unlock();
-      startLevel(Number(button.dataset.level));
-    });
-  });
-}
 function bind() {
-  bindAdventureLinks();
+  shelf.bind(app);
 
   app
     .querySelectorAll("[data-answer]")
@@ -761,7 +732,9 @@ async function act(a) {
           schemaVersion: 1,
           exportedAt: new Date().toISOString(),
           profileId: state.profileId,
-          levelCatalog: levels.map(l=>({id:l.id,displayLevel:displayLevel(l.id),title:l.title})),
+          levelCatalog: levels.map(l=>({id:l.id,displayLevel:displayLevel(l.id),
+            previousNumber:l.id<=201?formerNumber(l.id):null,title:l.title,chapter:l.chapter,
+            topics:l.topics,checkpoint:isCheckpoint(l.id)})),
           runs: state.runs,
           events: state.events,
         },
@@ -818,7 +791,7 @@ async function importBackup(e) {
     );
     state = data;
     if (await persist()) {
-      homePage = resumePage(levels, state);
+      shelf.resume(true);
       sound.mute(state.muted);
       m.remove();
       render();
@@ -891,7 +864,7 @@ async function boot() {
       }
     }
     state = await sync.boot(await openStore());
-    homePage = resumePage(levels, state);
+    shelf.resume(true);
     rollDay(state);
     sound.mute(state.muted);
     if (!(await persist(true))) return;

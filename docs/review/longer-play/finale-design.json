@@ -1,0 +1,13 @@
+{
+  "id": "8ff2ea92defd",
+  "backend": "claude",
+  "model": "gemini-4-neon",
+  "auth": "hub",
+  "effort": "medium",
+  "status": "completed",
+  "round": 1,
+  "session_id": "69e21f42-b2a2-4992-af1a-0c94ebcf96bd",
+  "elapsed": 45.056,
+  "reported_model": "gemini-4-neon",
+  "report_path": "finale-design.md"
+}

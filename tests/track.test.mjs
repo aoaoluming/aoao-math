@@ -165,7 +165,7 @@ test("泥地车站的语音、本地清单、跨批复玩与重复结算", () =>
   for (const line of trackAudio())
     assert(readFileSync("assets/audio/" + manifest[line]).length > 1000, line);
   const state = initial();
-  for (const { id } of levels.slice(0, 101)) {
+  for (const { id } of levels.filter(l=>l.id<=101)) {
     const run = { id: "first-" + id, level: id };
     finish(state, run);
     assert.equal(finish(state, run), 0);

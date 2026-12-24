@@ -92,6 +92,62 @@ const glow = circle(0, 0, 52, "#ffed8b36") + circle(0, 0, 45, "#ffe98345");
 const ring = circle(0, 0, 37, "#39486c", "#a2cbea", 4);
 function card(q) {
   const { a, b, rule: r, v } = q;
+  if (q.pattern) {
+    const pitch = 109;
+    const span = q.pattern.length / 2;
+    const first = 500 - span * pitch;
+    return (
+      each(2, (i) => {
+        const x = first + i * span * pitch - 42;
+        const end = x + (span - 1) * pitch + 84;
+        return path(
+          `M${x} 125Q${(x + end) / 2} 148 ${end} 125`,
+          "none",
+          "#8264ab",
+          5,
+        );
+      }) +
+      each(q.pattern.length + 1, (i) => {
+        const x = 500 + (i - q.pattern.length / 2) * pitch;
+        const n = q.pattern[i];
+        const points =
+          n === 1
+            ? [[0, 0]]
+            : n === 2
+              ? [
+                  [-21, 0],
+                  [21, 0],
+                ]
+              : [
+                  [0, -22],
+                  [-21, 18],
+                  [21, 18],
+                ];
+        const tile = box(-48, -47, 96, 94, 20, "#f9e2c4", "#d4ab88");
+        return n
+          ? hit(
+              "count",
+              i,
+              x,
+              68,
+              tile + points.map(([u, w]) => at(u, w, star, 0.53)).join(""),
+              98,
+              98,
+            )
+          : hit(
+              "demo",
+              i,
+              x,
+              74,
+              '<g class="next-loop">' +
+                box(-48, -51, 96, 102, 20, "#fff3be", "#efa72e") +
+                '<text text-anchor="middle" y="18" font-size="53" fill="#805c77">?</text></g>',
+              98,
+              104,
+            );
+      })
+    );
+  }
   const mark = (x, y, s = star) =>
     hit("count", 0, x, y, at(0, 0, s, 0.79), 58, 60);
   const line = (n, y = 80, s = star, center = 500) =>
@@ -282,7 +338,17 @@ export function art(q, d, g) {
   if (k === 6) {
     s +=
       box(42, 186, 397, 258, 78, "#345892", "#83afdf") +
-      box(501, 186, 453, 258, 78, "#947858", gold);
+      box(501, 186, 453, 258, 78, "#947858", gold) +
+      at(
+        470,
+        314,
+        path(
+          "M-18 -14H18L7 -25M18 -14L7 -3M18 14H-18L-7 3M-18 14L-7 25",
+          "none",
+          cream,
+          5,
+        ),
+      );
     let l = 0,
       h = 0;
     s += each(6, (i) => {
@@ -410,7 +476,9 @@ export function art(q, d, g) {
 export function guide(q, d, board, step) {
   if (d.actions) return "";
   const targets = [
-    ...board.querySelectorAll('[data-yard]:not([data-yard="count"])'),
+    ...board.querySelectorAll(
+      '[data-yard]:not([data-yard="count"]):not([data-yard="demo"])',
+    ),
   ];
   const tools = targets.filter((t) => t.dataset.yard !== "slot");
   const a = tools[step % tools.length]?.dataset;
@@ -421,13 +489,13 @@ export function guide(q, d, board, step) {
     cap: [0, d.mask & (1 << Number(a.index)) ? 48 : 0],
     tree: [52, 0],
     fruit: [0, -56],
-    train: [+a.index ? -56 : 56, 0],
+    train: [+a.index ? (+a.x <= 591 ? 68 : -68) : +a.x >= 409 ? -68 : 68, 0],
     seal: [122, 0],
     shell: [-64, 0],
     fish: [+a.x > 470 ? -63 : 63, 0],
     cart: [+a.x > 780 ? -60 : 60, 0],
     kite: [0, +a.y < 220 ? 53 : -53],
-    moon: [+a.x > 740 ? -34 : 34, +a.y > 315 ? -45 : 0],
+    moon: [+a.x > 740 ? -56 : 56, +a.y > 315 ? -65 : 0],
   }[a.yard];
   const arrow =
     a.yard === "bloom"
@@ -444,7 +512,15 @@ export function guide(q, d, board, step) {
     gestureHand(+a.x, +a.y, dx, dy, a.yard === "cap" && !dy ? "tap" : "drag")
   );
 }
-export function lanternCover(level) {
-  const { kind, rule } = variants[level][0][0];
+export function lanternCover(level, saved) {
+  const { kind, rule } = saved ?? variants[level][0][0];
   return `<svg viewBox="0 0 145 145">${at(72, 72, circle(0, 0, 66, ["#414174", "#506689", "#34777e"][rule % 3]) + at(0, 0, icons[kind], 1.32))}</svg>`;
 }
+export {
+  icons as nightIcons,
+  bunny as moonRabbit,
+  sky as nightSky,
+  star as goldStar,
+  moon as crescent,
+  wagon as littleCar,
+};

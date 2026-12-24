@@ -2,6 +2,9 @@
 import json
 import sys
 from pathlib import Path
+from trip_replay import Trip
+from quiet_playback import quiet_playback
+import os
 from playwright.sync_api import sync_playwright
 
 out = Path(sys.argv[1])
@@ -13,7 +16,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     c = b.new_context(viewport={"width": size[0], "height": size[1]},
                       is_mobile=True, has_touch=True)
-    pg = c.new_page()
+    quiet_playback(c); pg = c.new_page()
     pg.set_default_timeout(9000)
     cdp = c.new_cdp_session(pg)
     errors, requests = [], set()
@@ -77,14 +80,7 @@ with sync_playwright() as p:
 
     def open_level(level):
         selector = f'[data-level="{level}"]'
-        page = 5 if level >= 30 else 4
-        for _ in range(6):
-            if pg.locator(selector).count():
-                break
-            current_page = pg.locator('.adventure-page-dots i').evaluate_all(
-                "(items) => items.findIndex(i => i.classList.contains('current'))")
-            css = "[data-adventure-back]" if current_page > page and pg.locator("[data-adventure-back]").count() else "[data-adventure-page]"
-            tap(css)
+        Trip.attached(pg).reach(level)
         visibility = pg.locator("[data-adventure-page]").evaluate("""el => {
           const box = el.getBoundingClientRect();
           return [...el.querySelectorAll('svg,i')].every(child => {
@@ -159,7 +155,7 @@ with sync_playwright() as p:
         shot(f"{level}-free" if phase == 0 else f"{level}-free-{phase}")
         advance()
 
-    pg.goto("http://127.0.0.1:4174")
+    pg.goto(os.environ.get("AOAO_GAME_TEST_URL","http://127.0.0.1:4174"))
     tap("#welcome-start")
     original = saved()
     for level in levels:
@@ -260,6 +256,7 @@ with sync_playwright() as p:
             shot(f"{level}-{n}-solved")
             advance()
             if n==1:
+                Trip.attached(pg).toy()
                 stage(2)
                 free_play(level, 2)
         pg.locator('.weekend-result-art').wait_for()

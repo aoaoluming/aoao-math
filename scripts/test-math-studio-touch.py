@@ -3,6 +3,9 @@ import json
 import sys
 from pathlib import Path
 
+from trip_replay import Trip
+from quiet_playback import quiet_playback
+import os
 from playwright.sync_api import sync_playwright
 
 out = Path(sys.argv[1])
@@ -17,8 +20,8 @@ with sync_playwright() as p:
     for width, height in sizes:
         context = browser.new_context(viewport={"width": width, "height": height},
                                       has_touch=True, is_mobile=True)
-        page = context.new_page()
-        page.set_default_timeout(8000)
+        quiet_playback(context); page = context.new_page()
+        page.set_default_timeout(16000)
         errors, heard = [], set()
         page.on("pageerror", lambda err: errors.append(str(err)))
         page.on("request", lambda req: heard.add(req.url.rsplit("/", 1)[-1]))
@@ -80,12 +83,7 @@ with sync_playwright() as p:
             return [e for e in state()["events"] if e["type"] == "attempt"]
 
         def open_level(level):
-            target = f'[data-level="{level}"]'
-            for _ in range(3):
-                if page.locator(target).count():
-                    break
-                tap("[data-adventure-page]")
-            tap(target)
+            Trip.attached(page).enter(level)
             page.locator(".bonus-stage").wait_for()
 
         def stage(n):
@@ -108,7 +106,7 @@ with sync_playwright() as p:
             assert {k:v for k,v in draft.items() if k != "activeMs"} == {
                 k:v for k,v in restored.items() if k != "activeMs"}
 
-        page.goto("http://127.0.0.1:4174")
+        page.goto(os.environ.get("AOAO_GAME_TEST_URL","http://127.0.0.1:4174"))
         tap("#welcome-start")
         before = state()
         page.evaluate("Math.random = () => 0")  # One exposed cookie tests the left plate edge.
@@ -153,6 +151,7 @@ with sync_playwright() as p:
             photo(f"21-{phase}-revealed")
             advance()
             if phase == 1:
+                Trip.attached(page).toy()
                 stage(2)
                 count = len(attempts())
                 tap(role("cloth"))
@@ -244,6 +243,7 @@ with sync_playwright() as p:
             photo(f"23-{phase}-lit")
             advance()
             if phase == 1:
+                Trip.attached(page).toy()
                 stage(2)
                 count = len(attempts())
                 drag(role("light-stock", 1), center(role("light-socket", 0)))

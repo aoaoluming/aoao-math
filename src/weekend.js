@@ -25,7 +25,7 @@ const cookie = (x, y) =>
 export function weekendCover(level) {
   return `<svg viewBox="0 0 160 130" aria-hidden="true">${level === 4 ? `<path d="M25 65L35 115H125L135 65Z" fill="#bd8c58"/>${apple(58, 62)}${apple(101, 60)}` : level === 5 ? `<ellipse cx="80" cy="100" rx="72" ry="25" fill="#8fc4ce"/>${bear(80, 55, 0.85, 0.5)}` : level === 6 ? `<path d="M10 55H95V30H125L150 65V95H10Z" fill="#7daeb8"/><rect x="10" y="35" width="83" height="50" rx="6" fill="#e4b36f"/><circle cx="40" cy="100" r="19" fill="#596f76"/><circle cx="125" cy="100" r="19" fill="#596f76"/>` : level === 7 ? `<ellipse cx="80" cy="85" rx="76" ry="39" fill="#fff4df"/>${cookie(49, 75)}${cookie(104, 75)}` : `<path d="M20 15H140M80 15V48" stroke="#a48666" stroke-width="6"/>${bear(80, 72, 0.65)}`}</svg>`;
 }
-export function mountWeekend(root, { run: r, save, log, home, complete }) {
+export function mountWeekend(root, { run: r, save, log, home, complete, interlude }) {
   const a = r.adventure;
   a.weekend ??= { version: 1, stage: 0, drafts: {} };
   const w = a.weekend;
@@ -90,6 +90,7 @@ export function mountWeekend(root, { run: r, save, log, home, complete }) {
     flush();
     w.stage++;
     r.step = Math.min(1, Math.floor(w.stage / 2));
+    if (w.stage===2 && interlude) return interlude();
     if (await persist()) {
       locked = false;
       show();

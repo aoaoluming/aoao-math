@@ -1,0 +1,112 @@
+"""Abort saves in private test runs at count, answer, action and payment boundaries."""
+from adventure_replay import game,record,Replay
+import sys
+
+
+def abort_next_write(r):
+    r.page.evaluate("""()=>{
+        const original=IDBObjectStore.prototype.put
+        IDBObjectStore.prototype.put=function(...args) {
+          IDBObjectStore.prototype.put=original
+          const request=original.apply(this,args)
+          this.transaction.abort()
+          return request
+        }
+    }""")
+
+
+def verify_rollback(r, before):
+    r.waiting(".saving-error")
+    r.page.evaluate("""()=>{
+      Object.defineProperty(document,'hidden',{configurable:true,get:()=>true})
+      document.dispatchEvent(new Event('visibilitychange'))
+      window.dispatchEvent(new Event('pagehide'))
+    }""")
+    assert r.state()==before, "incomplete write reached storage"
+
+
+def case(browser,base,out,kind):
+    r=Replay(browser,base,out)
+    try:
+        level = 63 if kind=="classic" else 204
+        r.enter(level)
+        r.waiting("[data-garden-answer]")
+        def guard():
+            return r.run()['adventure']['garden']
+        q=r.run()['questions'][0]
+        if kind in ("answer","count","action"):
+            if kind=="action":
+                r.tap(f'[data-garden-answer="{q["answer"]}"]')
+                r.waiting("[data-mission-area]")
+                assert guard()["mission"]["route"]=="sweep"
+            before=r.state()
+            abort_next_write(r)
+            if kind=="answer":
+                wrong=next(v for v in q['options'] if v!=q['answer'])
+                r.tap(f'[data-garden-answer="{wrong}"]')
+            elif kind=="count":
+                r.tap('[data-garden-count="0"]')
+            else:
+                pt=guard()["mission"]["course"]["patches"][0]
+                x,y=pt["x"],pt["y"]
+                r.stroke("[data-mission-area]",[(x-88,y),(x+86,y)])
+            verify_rollback(r,before)
+            r.resume(level)
+            r.waiting('[data-mission-area]' if kind=="action" else '[data-garden-answer]')
+            assert r.run()['questions'][0]==q
+            assert guard()['lives']==4 and not guard().get("counted")
+            assert r.state()['balance']==3
+            if kind=="action":
+                assert guard()["mission"]["moves"]==0
+                r.mission(guard()["mission"])
+                r.await_save(lambda:guard()["hits"]==1)
+            else:
+                assert not [e for e in r.state()['events'] if e['type']=='attempt']
+        else:
+            # Only seed the persisted pre-settlement frame. The regular surface
+            # must do both the first payment attempt and the one after reload.
+            r.tap("[data-garden-home]")
+            r.waiting('.adventure')
+            r.page.goto(base+'style.css')
+            r.page.evaluate("""async lost=>{
+              const store=await import('./src/store.js')
+              const s=await store.openStore()
+              const g=s.runs[s.active].adventure.garden
+              if(lost)Object.assign(g,{lives:0,phase:'steal'})
+              else Object.assign(g,{hits:6,shots:6,phase:'hit'})
+              await store.write(s)
+            }""",kind=="loss")
+            r.page.goto(base)
+            r.welcome()
+            r.enter(level)
+            r.waiting(".garden-board")
+            before=r.state()
+            assert not r.run()['settled']
+            abort_next_write(r)
+            verify_rollback(r,before)
+            r.resume(level)
+            r.waiting(".garden-ending")
+            s=r.state()
+            win=kind!="loss"
+            assert r.run()['settled'] and r.run()['reward']==(4 if win else 0)
+            assert s['balance']==(7 if win else 3)
+            assert len([x for x in s['ledger'] if x.get('level')==level])==int(win)
+            r.page.reload()
+            r.welcome()
+            assert r.state()['ledger']==s['ledger']
+        return dict(level=level,aborted=kind,unchangedStorage=True,recovered=True)
+    except Exception:
+        r.snap(kind+'-failed')
+        raise
+    finally:
+        r.close()
+
+
+out = sys.argv[1]
+engine = sys.argv[2] if len(sys.argv)>2 else 'chromium'
+with game(engine) as (b,base):
+    rows=[]
+    for kind in ['count','answer','action','loss','win','classic']:
+        rows.append(case(b,base,out,kind))
+        record(out,rows)
+        print(engine,'PASS',rows[-1],flush=True)

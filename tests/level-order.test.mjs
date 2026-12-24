@@ -42,7 +42,7 @@ test("both groups use displayed difficulty order across the special saved ID 63"
   const before = levels.map((l) => l.id);
   for (const id of [62, 3, 63, 35, 1, 3])
     finish(s, { id: "r" + s.ledger.length, level: id });
-  const paid = [1, 3, 35, 36, 63];
+  const paid = [1, 3, 35, 36, 154];
   const copy = structuredClone(s);
   assert.deepEqual(numbered(s), [
     ...range.filter((n) => !paid.includes(n)),
@@ -81,21 +81,21 @@ test("legacy payments use the linked run and a positive settlement survives a mi
     { id: "free", amount: 0, level: 5 },
   );
   assert.deepEqual([...rewardedLevels(s)], [2, 6]);
-  assert.deepEqual(numbered(s).slice(0, 7), [1, 3, 4, 5, 7, 8, 9]);
-  assert.deepEqual(numbered(s).slice(-2), [2, 6]);
+  assert.deepEqual(numbered(s).slice(0, 7), [1, 3, 4, 5, 6, 7, 8]);
+  assert.deepEqual(numbered(s).slice(-2), [2, 26]);
 });
 
 test("whole-catalog pagination never drops a card; unfinished runs resume on their new page", () => {
   const s = initial(),
     starts = adventurePageStarts(count);
-  assert.deepEqual(starts.slice(0, 9), [0, 8, 15, 20, 23, 29, 32, 37, 42]);
+  assert.deepEqual(starts.slice(0, 9), [0, 5, 10, 15, 20, 25, 30, 35, 40]);
   for (const level of levels.filter((l) => l.id % 3 === 1))
     finish(s, { id: "paid" + level.id, level: level.id });
   s.active = "draft";
   const cards = orderHomeLevels(levels, s);
   const all = starts.flatMap((start, i) => {
     const page = cards.slice(start, starts[i + 1]);
-    assert.ok(page.length > 0 && page.length <= 8);
+    assert.ok(page.length === 5);
     for (const l of page) {
       s.runs.draft = { id: "draft", level: l.id, settled: false };
       assert.equal(resumePage(levels, s), i);

@@ -1,0 +1,13 @@
+{
+  "id": "733cbb22ce50",
+  "backend": "claude",
+  "model": "claude-opus-5-5",
+  "auth": "hub",
+  "effort": "medium",
+  "status": "auth_or_network_failed",
+  "round": 1,
+  "session_id": "9b8be508-a445-477c-8831-083ac5c321c0",
+  "elapsed": 10.899,
+  "reported_model": "<synthetic>",
+  "reason": "Claude authentication or network error"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "75174cd94b38",
+  "backend": "claude",
+  "model": "gemini-4-neon",
+  "auth": "hub",
+  "effort": "medium",
+  "status": "agent_failed",
+  "round": 1,
+  "session_id": "53e31ffc-4f6e-4c5d-bf81-93f8ea85e567",
+  "elapsed": 12.771,
+  "reported_model": "gemini-4-neon",
+  "reason": "CLIJSONDecodeError",
+  "inputs": [
+    {
+      "file": "r1/1-play-5.png",
+      "sha256": "c782c62cb4aece00a2ab8bf2c602094416dd00ad9f8ebc855bac3a87103e04f6"
+    },
+    {
+      "file": "r1/1024-650-ch5.png",
+      "sha256": "7259b49265a8619509d4626c7e750811514c18f30fa1176ae9ef9c4d044e8eae"
+    },
+    {
+      "file": "r1/1024-650-map.png",
+      "sha256": "8aa65f5bc0e83b76e571916d1cee21a2dddb62f8008d452f170aa8b8a5fca818"
+    },
+    {
+      "file": "r1/109-arranged.png",
+      "sha256": "4a2129bda4c05cef88ee6b853824436b1b7a8d49d293343583f385f24e4275b8"
+    },
+    {
+      "file": "r1/109-play.png",
+      "sha256": "f228326523fc16d8552739fcf7e2932195e35ba8fa6d2379c1259f928cb48a90"
+    },
+    {
+      "file": "r1/110-play.png",
+      "sha256": "25d33695ed3e83ebaaef9c0741a9f5172ab2467cda4950bbdd4dfa2a0cfcaccf"
+    },
+    {
+      "file": "r1/115-deliver.png",
+      "sha256": "2dd1869cc3e9111fae08dba6d04b4cce3ca446b3df68e76ba39c195868e14d00"
+    },
+    {
+      "file": "r1/123-deliver.png",
+      "sha256": "592eff2825d2a69a47e67c6ba8f2c0501d5abc9b773671162a81e72652c5adbe"
+    },
+    {
+      "file": "r1/5-play-1.png",
+      "sha256": "b03321618ec4e4279d96805c6a15ab90566cd6498c928a9a7fd24b440754ee90"
+    },
+    {
+      "file": "r1/5-question-1.png",
+      "sha256": "b79a19a5b3c271d6a35ea75b35b6db0165e21ed313d91dff385bf0cd4a63ac55"
+    }
+  ]
+}

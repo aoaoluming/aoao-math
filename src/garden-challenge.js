@@ -4,6 +4,7 @@ import { actionArt, gestureHand } from "./interaction-art.js";
 import {
   gardenState,
   currentGardenQuestion,
+  countGardenCarrot,
   answerGarden,
   resolveGardenThrow,
   nextGardenQuestion,
@@ -25,11 +26,26 @@ import {
   movingWolfHit,
 } from "./wolf-play.js";
 import { flightPoint } from "./story-math-model.js";
+import { isNewCheckpoint, reviewTitle } from "./course.js";
+import { routesFor } from "./checkpoint-model.js";
+import { checkpointMath, gateRound } from "./checkpoint-art.js";
+import {
+  createMission,
+  mountMission,
+  missionLine,
+  missionMarkup,
+} from "./mission.js";
 export function mountGardenChallenge(
   root,
   { run, save, log, home, complete, fail, restart },
 ) {
   const s = gardenState(run);
+  const review = isNewCheckpoint(run.level);
+  const title = review ? reviewTitle(run.level) : GARDEN_TITLE;
+  const rules = review
+    ? "守住四根胡萝卜。答对就能出发，每站帮两次忙。最后去赶走大灰狼！"
+    : gardenLines.intro;
+  let mission;
   let board,
     held = null,
     flight = null,
@@ -48,8 +64,18 @@ export function mountGardenChallenge(
     generation = 0,
     mark = null,
     markTimer;
-  const active = () => !dead && !failed && !locked;
+  const active = () => !dead && !failed && !locked && !document.hidden;
   const q = () => currentGardenQuestion(run);
+  function prepareTask() {
+    if (!review || s.phase !== "loaded" || s.slingOnly) return;
+    const route = routesFor(run.level)[Math.floor(s.hits / 2)];
+    if (route !== "launch")
+      s.mission ??= createMission(
+        route,
+        run.level + q().variant + s.index,
+        true,
+      );
+  }
   const base = () =>
     impact?.origin || {
       ...wolfPose(walk, dodge),
@@ -74,22 +100,33 @@ export function mountGardenChallenge(
     if (line) line.textContent = text;
   }
   function paint() {
-    if (!board || dead || held?.role === "answer") return;
+    if (!board || dead || held?.role === "answer" || mission) return;
     board.dataset.gardenPhase = s.phase;
+    board.toggleAttribute(
+      "data-count-carrots",
+      review && s.phase === "question" && ["add", "subtract"].includes(q().op),
+    );
     board.querySelector(".garden-world").innerHTML =
       gardenWorld(s, { pose: base(), impact, flight, held, stealAge: age }) +
-      (s.phase === "question" ? gardenMath(q()) : "") +
+      (s.phase === "question"
+        ? review
+          ? checkpointMath(q(), s.counted)
+          : gardenMath(q())
+        : "") +
       gardenHud(s) +
+      (review ? gateRound(s) : "") +
       gardenTheft(s, { pose: base(), stealAge: age }) +
       (mark
         ? `<circle cx="${mark.x}" cy="${mark.y}" r="32" fill="none" stroke="#fff2a8" stroke-width="5"/>`
         : "");
-    board.querySelector(".garden-guide").innerHTML =
-      s.phase === "loaded" && !held && !flight
-        ? gestureHand(220, 390, 0, -100)
-        : "";
+    const guide = board.querySelector(".garden-guide");
+    if (s.phase === "loaded" && !held && !flight) {
+      if (!guide.firstChild) guide.innerHTML = gestureHand(220, 390, 0, -65);
+    } else if (guide.firstChild) guide.replaceChildren();
   }
   function show(narrate = true) {
+    mission?.dispose();
+    mission = null;
     clearTimeout(markTimer);
     mark = null;
     held = null;
@@ -99,27 +136,67 @@ export function mountGardenChallenge(
     clock = 0;
     if (["won", "lost"].includes(s.phase)) {
       const won = s.phase === "won";
-      root.innerHTML = `<section class="garden-ending"><header><button data-garden-home aria-label="回家">${actionArt("home")}</button><h1>${GARDEN_TITLE}</h1></header><svg viewBox="0 0 1000 540">${gardenWorld({ ...s, phase: won ? "hit" : "steal" }, { pose: wolfPose(0), impact: won ? { age: 1, origin: wolfPose(0), point: { x: 780, y: 330 }, blastAge: 1 } : null, stealAge: 1.3 })}${gardenHud(s)}${!won ? gardenTheft({ ...s, phase: "steal" }, { stealAge: 1.3 }) : ""}</svg><div class="garden-result"><p>${won ? "菜园守住啦！" : "这次没守住，再来吧！"}</p><p>${won ? `🥕 +${run.reward || 0}` : "+0"}</p>${gardenReward(won ? run.reward || 0 : 0)}<div class="garden-result-actions"><button data-garden-home aria-label="回家找月团团">${actionArt("home")}</button><button data-garden-restart aria-label="重新挑战">${gardenReplayArt()}</button></div></div></section>`;
+      root.innerHTML = `<section class="garden-ending"><header><button data-garden-home aria-label="回家">${actionArt("home")}</button><h1>${title}</h1></header><svg viewBox="0 0 1000 540">${gardenWorld({ ...s, phase: won ? "hit" : "steal" }, { pose: wolfPose(0), impact: won ? { age: 1, origin: wolfPose(0), point: { x: 780, y: 330 }, blastAge: 1 } : null, stealAge: 1.3 })}${gardenHud(s)}${!won ? gardenTheft({ ...s, phase: "steal" }, { stealAge: 1.3 }) : ""}</svg><div class="garden-result"><p>${won ? "菜园守住啦！" : "这次没守住，再来吧！"}</p><p>${won ? `🥕 +${run.reward || 0}` : "+0"}</p>${gardenReward(won ? run.reward || 0 : 0)}<div class="garden-result-actions"><button data-garden-home aria-label="回家找月团团">${actionArt("home")}</button><button data-garden-restart aria-label="重新挑战">${gardenReplayArt()}</button></div></div></section>`;
       board = null;
       root
         .querySelectorAll("[data-garden-home]")
         .forEach((b) => bindTap(b, home));
       bindTap(root.querySelector("[data-garden-restart]"), restart);
-      if (narrate) say(won ? gardenLines.win : gardenLines.lost);
+      if (narrate)
+        say(
+          !won
+            ? gardenLines.lost
+            : review
+              ? "三轮都完成啦，菜园守住啦！"
+              : gardenLines.win,
+        );
       return;
     }
-    root.innerHTML = `<section class="story-math-shell garden-challenge"><header><button data-garden-home aria-label="回家">${actionArt("home")}</button><h1>${GARDEN_TITLE}</h1><button data-garden-rules aria-label="重听规则">?</button><button data-garden-repeat aria-label="重听题目">${actionArt("listen")}</button></header><div class="story-math-stage"><svg class="story-math-board garden-board" viewBox="0 0 1000 540" aria-label="保护四根胡萝卜，命中六次获胜"><g class="garden-world"></g><g class="garden-guide" pointer-events="none"></g></svg></div><footer><p class="garden-line"></p></footer></section>`;
+    root.innerHTML = `<section class="story-math-shell garden-challenge"><header><button data-garden-home aria-label="回家">${actionArt("home")}</button><h1>${title}</h1><button data-garden-rules aria-label="重听规则">?</button><button data-garden-repeat aria-label="重听题目">${actionArt("listen")}</button></header><div class="story-math-stage"><svg class="story-math-board garden-board" viewBox="0 0 1000 540" aria-label="${review ? "三轮守护，每轮完成两次" : "保护四根胡萝卜，命中六次获胜"}"><g class="garden-world"></g><g class="garden-guide" pointer-events="none"></g></svg></div><footer><p class="garden-line"></p></footer></section>`;
     board = root.querySelector(".garden-board");
+    if (review && s.phase === "question") {
+      const control = document.createElement("button");
+      control.dataset.guardMode = "";
+      control.setAttribute("aria-pressed", String(!!s.slingOnly));
+      control.textContent = s.slingOnly ? "换动作" : "🐺 只投弹";
+      root.querySelector("[data-garden-rules]").before(control);
+      bindTap(
+        control,
+        async () => {
+          if (!active() || held) return;
+          flush();
+          locked = true;
+          s.slingOnly = !s.slingOnly;
+          if (await persist()) {
+            locked = false;
+            show(false);
+            say(s.slingOnly ? "答对一次，投一次萝卜弹。" : rules);
+          }
+        },
+        { requireInside: true },
+      );
+    }
     bindTap(root.querySelector("[data-garden-home]"), async () => {
-      if (!active()) return;
+      if (!active() || held || mission?.engaged()) return;
+      locked = true;
       flush();
       flight = null;
       if (await persist()) home();
     });
     bindTap(root.querySelector("[data-garden-rules]"), () => {
-      if (active()) say(gardenLines.intro);
+      if (active())
+        say(
+          s.slingOnly
+            ? "答对一次，投一次萝卜弹。每轮守住两次，三轮就赢啦！"
+            : rules,
+        );
     });
     bindTap(root.querySelector("[data-garden-repeat]"), () => {
+      if (active() && mission) {
+        mission.teach();
+        say(missionLine(s.mission));
+        return;
+      }
       if (active())
         say(
           s.phase === "question"
@@ -131,6 +208,44 @@ export function mountGardenChallenge(
           true,
         );
     });
+    prepareTask();
+    if (s.mission && ["loaded", "hit"].includes(s.phase)) {
+      board.dataset.gardenPhase = s.phase;
+      board.dataset.route = s.mission.route;
+      board.querySelector(".garden-world").innerHTML =
+        missionMarkup(true) +
+        '<g data-mission-progress pointer-events="none">' +
+        gardenHud(s) +
+        gateRound(s) +
+        "</g>";
+      mission = mountMission(board, s.mission, {
+        active,
+        async save(task, action) {
+          locked = true;
+          if (task.hit) resolveGardenThrow(run, true);
+          log("exploration", {
+            action,
+            route: task.route,
+            completed: task.hit,
+            gardenLives: s.lives,
+            gardenHits: s.hits,
+          });
+          const ok = await persist();
+          if (ok) locked = false;
+          return ok;
+        },
+        changed(task) {
+          if (!task.hit) return;
+          age = 0;
+          board.dataset.gardenPhase = s.phase;
+          board.querySelector("[data-mission-progress]").innerHTML =
+            gardenHud(s) + gateRound(s);
+          root.querySelector(".garden-line").textContent = "守住啦！";
+        },
+      });
+      if (narrate && s.phase === "loaded") say(missionLine(s.mission));
+      return;
+    }
     for (const [type, fn] of Object.entries({
       pointerdown: down,
       pointermove: move,
@@ -148,7 +263,7 @@ export function mountGardenChallenge(
         s.phase === "question"
       ) {
         e.preventDefault();
-        choose(+el.dataset.gardenAnswer);
+        choose(readChoice(el));
       }
     });
     if (s.phase === "hit")
@@ -166,6 +281,9 @@ export function mountGardenChallenge(
       else if (s.phase === "steal") say(gardenLines.wrong);
     }
   }
+  function readChoice(el) {
+    return q().options.find((v) => String(v) === el.dataset.gardenAnswer);
+  }
   async function choose(value) {
     if (!active() || s.phase !== "question") return;
     flush();
@@ -175,6 +293,7 @@ export function mountGardenChallenge(
       locked = false;
       return;
     }
+    prepareTask();
     log("attempt", {
       question: result.question,
       answer: value,
@@ -182,7 +301,13 @@ export function mountGardenChallenge(
       attemptNumber: 1,
       hintLevel: 0,
       activeMs: Math.round(result.activeMs),
-      strategy: "看图选择数字答案",
+      strategy: typeof value === "number" ? "看图选择数字答案" : "看图选择图案",
+      ...(review
+        ? {
+            round: Math.floor(s.hits / 2) + 1,
+            sourceLevel: result.question.sourceLevel,
+          }
+        : {}),
       outcome: result.correct ? "独立首次答对" : "继续尝试",
       gardenLives: s.lives,
       gardenHits: s.hits,
@@ -215,16 +340,24 @@ export function mountGardenChallenge(
       count = e.target.closest("[data-garden-count]");
     if (count && s.phase === "question") {
       const i = +count.dataset.gardenCount;
-      if (q().op === "add" || i < q().answer) {
+      if (review && ["add", "subtract"].includes(q().op)) {
+        const count = countGardenCarrot(run, i);
+        if (!count) return;
+        sound.say(String(count.ordinal));
+        if (count.fresh) void persist();
+      } else if (review) {
+        sound.effect("tap");
+      } else {
+        if (q().op !== "add" && i >= q().answer) return;
         say(String(i + 1));
-        mark = point(e);
-        clearTimeout(markTimer);
-        markTimer = setTimeout(() => {
-          mark = null;
-          paint();
-        }, 500);
-        paint();
       }
+      mark = point(e);
+      clearTimeout(markTimer);
+      markTimer = setTimeout(() => {
+        mark = null;
+        paint();
+      }, 500);
+      paint();
       return;
     }
     if (!(answer && s.phase === "question") && !(aim && s.phase === "loaded"))
@@ -237,7 +370,7 @@ export function mountGardenChallenge(
     held = {
       id: e.pointerId,
       role: answer ? "answer" : "aim",
-      value: answer ? +answer.dataset.gardenAnswer : null,
+      value: answer ? readChoice(answer) : null,
       start: p,
       point: p,
       aim: s.aim,
@@ -387,7 +520,16 @@ export function mountGardenChallenge(
       }
       if (["steal", "hit", "miss"].includes(s.phase)) {
         age += dt;
-        if (age > (s.phase === "hit" ? 2.2 : s.phase === "steal" ? 1.3 : 1.1))
+        if (
+          age >
+          (s.phase === "hit"
+            ? mission
+              ? 0.78
+              : 2.2
+            : s.phase === "steal"
+              ? 1.3
+              : 1.1)
+        )
           advance();
       }
       if (s.phase !== "question") paint();
@@ -413,6 +555,7 @@ export function mountGardenChallenge(
   return () => {
     flush();
     dead = true;
+    mission?.dispose();
     generation++;
     clearTimeout(markTimer);
     if (held) cancel({ pointerId: held.id });

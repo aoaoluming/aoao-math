@@ -1,5 +1,5 @@
 """Silence only a disposable Playwright context, preserving media events and timing."""
-def quiet_playback(context):
+def quiet_playback(context, *, record_prompts=False):
     context.add_init_script("""(() => {
       const play=HTMLMediaElement.prototype.play;
       HTMLMediaElement.prototype.play=function(...args){
@@ -30,6 +30,12 @@ def quiet_playback(context):
         };
       }
       // The operating system's synthesizer is outside the browser audio graph.
-      if (window.speechSynthesis)
-        Object.defineProperty(window,"speechSynthesis",{value:undefined});
-    })()""")
+      if (window.speechSynthesis) {
+        window.__prompts=[];
+        const silent={cancel(){}, getVoices(){return []}, speak(u){
+          window.__prompts.push({text:u.text,lang:u.lang});
+          queueMicrotask(()=>u.onend?.());
+        }};
+        Object.defineProperty(window,"speechSynthesis",{value:RECORD_PROMPTS?silent:undefined});
+      }
+    })()""".replace("RECORD_PROMPTS", "true" if record_prompts else "false"))

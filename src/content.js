@@ -1,3 +1,4 @@
+import {chapters,reviewTitle,skillLabels,course} from "./course.js";
 import {lanternStories} from "./lantern-model.js";
 import {nestStories} from "./nest-model.js";
 import {trackStories} from "./track-model.js";
@@ -79,6 +80,14 @@ levels.push(...Object.entries(dockStories).map(([id,story])=>({id:+id,...story,c
 levels.push(...Object.entries(courtyardStories).map(([id,story])=>({id:+id,...story,color:["peach","mint","lavender"][+id%3]})));
 levels.push(...Object.entries(nestStories).map(([id,story])=>({id:+id,...story,color:["mint","lavender","peach"][+id%3]})));
 levels.push(...Object.entries(lanternStories).map(([id,story])=>({id:+id,...story,color:["mint","lavender","peach"][+id%3]})));
+for (const {gate:id} of chapters) {
+  if (id === 63) continue;
+  levels.push({id,title:reviewTitle(id),subtitle:skillLabels(id).join(" · "),color:"peach",character:"rabbit",ending:"大家一起守住了！"});
+}
+for (const l of levels) {
+  l.chapter=course.get(l.id).chapter;
+  l.topics=skillLabels(l.id);
+}
 levels.splice(0,levels.length,...orderLevels(levels));
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 export function questions(level) {

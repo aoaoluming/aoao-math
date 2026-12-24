@@ -1,9 +1,11 @@
-import json,sys,math
+import json,sys,math,os
+from quiet_playback import quiet_playback
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
  b=p.chromium.launch();c=b.new_context(viewport={'width':1180,'height':820},has_touch=True,is_mobile=True);pg=c.new_page();pg.set_default_timeout(6000);cdp=c.new_cdp_session(pg);errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
+ quiet_playback(c)
  def saved():return pg.evaluate("async()=>await(await import('./src/store.js')).openStore()")
  def current():
   v=saved();return v['runs'][v['active']]
@@ -70,7 +72,7 @@ with sync_playwright() as p:
   pg.wait_for_timeout(180)
  rows=[]
  for level in range(64,74):
-  pg.goto('http://127.0.0.1:4174');pg.locator('#welcome-start').tap()
+  pg.goto(os.environ.get('AOAO_GAME_TEST_URL','http://127.0.0.1:4174'));pg.locator('#welcome-start').tap()
   pg.evaluate('''async level=>{const m=await import('./src/model.js'),a=await import('./src/adventure-model.js'),st=await import('./src/store.js');const s=m.initial();s.muted=true;s.balance=40;s.completed[35]=1;const r={id:m.uid(),level,step:0,questions:a.adventureQuestions(level,[],()=>0),startedAt:new Date().toISOString(),settled:false,adventure:a.newAdventure(level)};s.runs[r.id]=r;s.active=r.id;await st.write(s)}''',level)
   pg.reload();pg.locator('#welcome-start').tap();snap(f'{level}-home');pg.locator(f'[data-level="{level}"]').tap();pg.locator('.family-board').wait_for();snap(f'{level}-entry')
   for episode in range(2):

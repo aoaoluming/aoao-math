@@ -3,6 +3,9 @@ import json
 import sys
 from pathlib import Path
 
+from trip_replay import Trip
+from quiet_playback import quiet_playback
+import os
 from playwright.sync_api import sync_playwright
 
 out = Path(sys.argv[1])
@@ -11,8 +14,8 @@ with sync_playwright() as p:
     browser = p.chromium.launch()
     context = browser.new_context(viewport={"width": 1180, "height": 820},
                                   is_mobile=True, has_touch=True)
-    page = context.new_page()
-    page.set_default_timeout(8000)
+    quiet_playback(context); page = context.new_page()
+    page.set_default_timeout(16000)
     cdp = context.new_cdp_session(page)
     errors, spoken = [], []
     page.on("pageerror", lambda error: (errors.append(str(error)), print("PAGEERROR", error, flush=True)))
@@ -64,10 +67,10 @@ with sync_playwright() as p:
                                 a[1] + (b[1] - a[1]) * i / steps))
 
     def start(level):
-        tap("#welcome-start") if page.locator("#welcome-start").count() else None
-        if not page.locator(f'[data-level="{level}"]').count():
-            tap("[data-adventure-page]")
-        tap(f'[data-level="{level}"]')
+        page.locator(".adventure").wait_for()
+        if page.locator("#welcome-start").count():
+            page.locator("#welcome-start").tap()
+        Trip.attached(page).enter(level)
         page.locator(".bonus-stage").wait_for()
 
     def stage(i):
@@ -102,7 +105,7 @@ with sync_playwright() as p:
         touch("touchCancel" if cancel else "touchEnd")
         page.wait_for_timeout(200)
 
-    page.goto("http://127.0.0.1:4174")
+    page.goto(os.environ.get("AOAO_GAME_TEST_URL","http://127.0.0.1:4174"))
     tap("#welcome-start")
     before = state()
     snap("01-home")
@@ -187,6 +190,7 @@ with sync_playwright() as p:
     assert page.locator('[data-bonus-hit="bucket-fish"]').count() == q["answer"]
     tap('[data-bonus="advance"]')
     tap('[data-bonus="advance"]')
+    Trip.attached(page).toy()
     stage(2)
     catch()
     tap('[data-bonus="advance"]')

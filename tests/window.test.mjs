@@ -148,7 +148,7 @@ test("窗边剧场的语音、本地清单、跨批复玩与重复结算", () =>
   for (const line of windowAudio())
     assert(readFileSync("assets/audio/" + manifest[line]).length > 1000, line);
   const state = initial();
-  for (const { id } of levels.slice(0, 94)) {
+  for (const { id } of levels.filter(l=>l.id<=94)) {
     const run = { id: "first-" + id, level: id };
     finish(state, run);
     assert.equal(finish(state, run), 0);
