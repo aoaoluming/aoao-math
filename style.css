@@ -7443,3 +7443,18 @@ canvas:focus-visible {
 .atelier [data-tool=clear]{font-size:clamp(22px,3.5vh,35px)}
 .atelier [data-tool=clear].pressing{background:linear-gradient(#ffba81,#ffba81) left center/0% 100% no-repeat #fffaf0;animation:replace-song 1.5s linear forwards}
 .moon-box.browsing header [data-act^="pet-"]{white-space:nowrap;min-width:88px}
+.atelier.draw{padding:1vh 1.4vw;gap:.7vh;grid-template-rows:clamp(46px,7vh,62px) minmax(0,1fr) clamp(46px,7.3vh,65px) clamp(24px,4.5vh,42px)}
+.atelier.draw main{width:min(100%,158vh)}
+.atelier.draw footer button{width:clamp(48px,5.5vw,72px);min-width:46px;border-radius:14px}
+.atelier.draw footer i{width:clamp(26px,4.6vh,42px);height:auto;aspect-ratio:1}
+.atelier.draw aside{font-size:clamp(14px,1.8vh,20px)}
+.atelier.build main{width:min(100%,148vh)}
+.atelier.build header button{font-weight:bold}
+@media(max-height:500px){.atelier.draw main{width:min(100%,130vh)}}
+.atelier.draw{grid-template-rows:clamp(46px,7vh,62px) minmax(0,1fr) clamp(48px,7.3vh,65px) clamp(24px,4.5vh,42px)}
+.atelier.draw footer button{min-width:48px}
+.atelier.build [data-tool=overview]{background:#ffe6a7;font-size:32px;width:8vw}
+.atelier.overview footer{opacity:.4;pointer-events:none}
+.atelier.overview main>svg>circle,.atelier.overview main>svg>path{display:none}
+.atelier.build main>svg{overflow:hidden}
+.atelier header [data-tool=clear]{margin-left:1vw}

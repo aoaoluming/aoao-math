@@ -6,6 +6,8 @@ import { rabbit } from "./art.js";
 import {
   widths,
   columns,
+  rows,
+  follow,
   place,
   settle,
   ink,
@@ -41,6 +43,17 @@ export const workIcons = {
   build: `<svg viewBox="0 -10 180 190">${brick(0)}<g transform="translate(0 90)">${brick(2)}</g></svg>`,
   draw: '<svg viewBox="0 0 50 50"><path fill="#ffd577" stroke="#825071" stroke-width="3" d="M4 45L8 29L33 4Q38 1 46 14L20 41Z"/><path fill="#ef748e" d="M8 29L33 4L45 15L20 41Z"/><path fill="#593e62" d="M4 45L6 37L12 43Z"/></svg>',
 };
+const wings = `<svg viewBox="0 0 64 64" aria-hidden="true" stroke="#684576" stroke-linecap="round" stroke-width="2.7">
+${[1, -1]
+  .map(
+    (d) => `<g transform="translate(32 32) scale(${d} 1)">
+<path d="M0 0 Q4 -18 11 -19" fill="none"/>
+<path d="M0 -2 C10 -29 34 -32 26 -9 Q23 2 9 4 C35 5 21 30 9 21 Q1 15 0 -2" fill="#c9acff"/>
+<path d="M5 -2 Q18 -23 22 -17 Q25 -8 5 -2" fill="#91e7ec" stroke="none"/>
+<circle cx="13" cy="12" r="5.5" stroke="none" fill="#fff2ba"/><circle cx="11" cy="-19" r="2" fill="#ffb7ca"/></g>`,
+  )
+  .join("")}
+<rect x="29" y="24" width="6" height="22" rx="3" fill="#ffafaa"/></svg>`;
 const tips = [
   "把积木拖到草地上，搭座小房子吧。",
   "拖回下面，就能拿走积木。",
@@ -51,11 +64,11 @@ const button = (id, title, html) =>
 export function workshopView(mode) {
   const draw = mode === "draw";
   return `<section class="atelier ${mode}"><header><button data-act="home" aria-label="回家">${actionArt("home")}</button><h1>${draw ? "月光画室" : "积木小镇"}</h1>
- ${draw ? [0, 1, 2].map((i) => button("page" + i, "画纸" + (i + 1), '<canvas width="108" height="54"></canvas>')).join("") : ""}
+ ${draw ? [0, 1, 2].map((i) => button("page" + i, "画纸" + (i + 1), '<canvas width="108" height="54"></canvas>')).join("") : button("overview", "看全貌", "⛶") + button("left", "往左看", "←") + button("right", "往右看", "→") + button("up", "往上看", "↑") + button("down", "往下看", "↓")}
  ${button("undo", "撤销", "↶")}${button("help", "再听再看", actionArt("listen"))}${button("clear", "按住清空，可撤销", "🧹")}</header>
- <main>${draw ? '<canvas width="2160" height="1080"></canvas>' : `<svg viewBox="0 -20 1080 590"><circle cx="946" cy="75" r="55" fill="#fff2a8"/><path fill="white" opacity=".8" d="M48 127Q54 97 101 97C135 10 224 42 227 100Q280 91 293 127Z"/><path fill="#b0e5bf" d="M0 445Q200 320 504 459Q887 311 1080 426V580H0Z"/><path fill="#75bea1" d="M0 535H1080V570H0Z"/>${Array.from({ length: columns }, (_, i) => `<circle fill="#e7ffca" cx="${i * 90 + 45}" cy="552" r="8"/>`).join("")}<g data-town></g></svg>`}
+ <main>${draw ? '<canvas width="3240" height="1620"></canvas>' : `<svg viewBox="0 -20 1080 590"><circle cx="946" cy="75" r="55" fill="#fff2a8"/><path fill="white" opacity=".8" d="M48 127Q54 97 101 97C135 10 224 42 227 100Q280 91 293 127Z"/><g data-ground><path fill="#b0e5bf" d="M0 445Q200 320 504 459Q887 311 1080 426V580H0Z"/><path fill="#75bea1" d="M0 535H1080V570H0Z"/>${Array.from({ length: columns }, (_, i) => `<circle fill="#e7ffca" cx="${i * 60 + 30}" cy="552" r="8"/>`).join("")}</g><g data-town></g></svg>`}
  <i class="demo">☝</i></main>
- <footer>${draw ? ink.map((c, i) => button(i, ["深紫", "红", "橙", "黄", "绿", "蓝", "紫"][i] + "色蜡笔", `<i style="background:${c}"></i>`)).join("") + button("size", "粗细", "●") + button("star", "星星印章", "★") + button("mirror", "蝴蝶对称画", "🦋") + button("erase", "橡皮擦", '<svg viewBox="0 0 64 64"><g transform="rotate(-45 32 32)" stroke="#775577" stroke-width="4"><rect x="6" y="17" width="52" height="30" rx="6" fill="#fd9cad"/><path fill="#9bd5ec" d="M30 17H52Q58 17 58 23V41Q58 47 52 47H30Z"/></g></svg>') : names.map((n, i) => button(i, n, tile(i))).join("")}</footer>
+ <footer>${draw ? ink.map((c, i) => button(i, ["深紫", "红", "橙", "黄", "绿", "蓝", "紫"][i] + "色蜡笔", `<i style="background:${c}"></i>`)).join("") + button("size", "粗细", "●") + button("star", "星星印章", "★") + button("mirror", "蝴蝶对称画", wings) + button("erase", "橡皮擦", '<svg viewBox="0 0 64 64"><g transform="rotate(-45 32 32)" stroke="#775577" stroke-width="4"><rect x="6" y="17" width="52" height="30" rx="6" fill="#fd9cad"/><path fill="#9bd5ec" d="M30 17H52Q58 17 58 23V41Q58 47 52 47H30Z"/></g></svg>') : names.map((n, i) => button(i, n, tile(i))).join("")}</footer>
  <aside>${rabbit()}<span></span></aside></section>`;
 }
 
@@ -102,11 +115,57 @@ export function mountWorkshop(root, mode, state, { save }) {
     history = [[], [], []];
   let page = [0, 1, 2].includes(state.pet.paper) ? state.pet.paper : 0;
   let pieces = settle(Array.isArray(state.pet.town) ? state.pet.town : []);
+  let view = follow(pieces),
+    overview = false;
+  function frame() {
+    let l = view.left,
+      r = l + columns,
+      h = view.bottom + rows;
+    if (overview) {
+      for (const p of pieces) {
+        l = Math.min(l, p.x - 1);
+        r = Math.max(r, p.x + widths[p.kind] + 1);
+        h = Math.max(h, p.y + 2);
+      }
+    }
+    surface.setAttribute(
+      "viewBox",
+      overview
+        ? `${(l - view.left) * step} ${540 + (view.bottom - h) * step - 20} ${(r - l) * step} ${h * step + 50}`
+        : "0 -20 1080 590",
+    );
+    surface.setAttribute(
+      "preserveAspectRatio",
+      overview ? "xMidYMid meet" : "none",
+    );
+    shell.classList.toggle("overview", overview);
+    tool("overview").setAttribute("aria-pressed", String(overview));
+    tool("overview").textContent = overview ? "↩" : "⛶";
+    tool("overview").disabled = !pieces.length;
+  }
+  const step = 1080 / columns;
+  function navigation() {
+    let low = -3,
+      high = -3,
+      top = 0;
+    for (const p of pieces) {
+      low = Math.min(low, p.x - 2);
+      high = Math.max(high, p.x + widths[p.kind] + 2 - columns);
+      top = Math.max(top, p.y + 2 - rows);
+    }
+    const { left, bottom } = view;
+    return {
+      left: { left: Math.max(low, left - 9), bottom },
+      right: { left: Math.min(high, left + 9), bottom },
+      up: { left, bottom: Math.min(top, bottom + 6) },
+      down: { left, bottom: Math.max(0, bottom - 6) },
+    };
+  }
   let choice = draw ? 1 : 0,
     mirror = false,
     star = false,
     erase = false,
-    w = 26,
+    w = 19,
     held,
     timer;
   const tool = (id) => shell.querySelector(`[data-tool="${id}"]`);
@@ -119,9 +178,10 @@ export function mountWorkshop(root, mode, state, { save }) {
       : pieces.length
         ? "按住积木，拖到想放的地方。"
         : tips[0];
+    if (overview) return;
     if (!draw) {
       const start = (
-        pieces.length ? town.lastElementChild : tool(choice)
+        town.lastElementChild || tool(choice)
       ).getBoundingClientRect();
       const rect = main.getBoundingClientRect();
       main.style.setProperty(
@@ -146,7 +206,7 @@ export function mountWorkshop(root, mode, state, { save }) {
   }
   function render(list = pieces, preview = false, painted = false) {
     if (draw) {
-      ctx.setTransform(2, 0, 0, 2, 0, 0);
+      ctx.setTransform(3, 0, 0, 3, 0, 0);
       if (!painted) {
         ctx.clearRect(0, 0, 1080, 540);
         for (const s of pages[page]) stroke(ctx, s);
@@ -154,13 +214,25 @@ export function mountWorkshop(root, mode, state, { save }) {
       const thumb = tool("page" + page).firstChild.getContext("2d");
       thumb.clearRect(0, 0, 108, 54);
       thumb.drawImage(surface, 0, 0, 108, 54);
-    } else
+    } else {
+      surface.querySelector("[data-ground]").style.display =
+        overview || view.bottom ? "none" : "";
+      town.setAttribute(
+        "transform",
+        `translate(${-view.left * step} ${540 + view.bottom * step}) scale(${step / 90})`,
+      );
       town.innerHTML = list
-        .map(
-          ({ x, y, kind }, i) =>
-            `<g data-piece="${i}" opacity="${preview && i === list.length - 1 ? 0.62 : 1}" transform="translate(${x * 90} ${450 - y * 90})">${brick(kind)}</g>`,
+        .map(({ x, y, kind }, i) =>
+          !overview &&
+          (y < view.bottom - 1 ||
+            y >= view.bottom + rows ||
+            x + widths[kind] <= view.left ||
+            x >= view.left + columns)
+            ? ""
+            : `<g data-piece="${i}" opacity="${preview && i === list.length - 1 ? 0.62 : 1}" transform="translate(${x * 90} ${-90 - y * 90})">${brick(kind)}</g>`,
         )
         .join("");
+    }
   }
   function toolbar() {
     for (const b of shell.querySelectorAll("[data-tool]")) {
@@ -175,9 +247,12 @@ export function mountWorkshop(root, mode, state, { save }) {
       );
     }
     if (draw) {
-      tool("size").style.fontSize = w === 10 ? "18px" : "32px";
+      tool("size").style.fontSize = w === 8 ? "18px" : "32px";
       main.classList.toggle("mirror", mirror);
-    } else main.style.setProperty("--drop", colors[choice]);
+    } else
+      for (const [id, v] of Object.entries(navigation()))
+        tool(id).disabled = v.left === view.left && v.bottom === view.bottom;
+    if (!draw) frame();
     tool("clear").disabled = !(draw ? pages[page].length : pieces.length);
     tool("undo").disabled = !(
       history[page].length ||
@@ -195,20 +270,45 @@ export function mountWorkshop(root, mode, state, { save }) {
   }
   function replace(next) {
     const h = history[page];
-    h.push(draw ? pages[page] : pieces);
+    h.push(draw ? pages[page] : { pieces, view });
     if (h.length > 40) h.shift();
     if (draw) pages[page] = next;
-    else pieces = next;
+    else {
+      pieces = next;
+      view = follow(pieces, view.left, view.bottom);
+    }
   }
   function act(id) {
     if (held) return;
     sound.unlock();
     pause();
-    if (id === "help") return teach(true);
+    if (id === "overview") {
+      overview = !overview;
+      toolbar();
+      render();
+      message.textContent = overview ? "点一点，回到想搭的地方。" : tips[0];
+      return;
+    }
+    if (overview) {
+      overview = false;
+      render();
+      toolbar();
+    }
+    if (id === "help") {
+      toolbar();
+      render();
+      return teach(true);
+    }
+    if (!draw && ["left", "right", "up", "down"].includes(id)) {
+      view = navigation()[id];
+      render();
+      toolbar();
+      return;
+    }
     if (id === "undo") {
       const prev = history[page].pop();
       if (draw) pages[page] = prev ?? pages[page].slice(0, -1);
-      else if (prev) pieces = prev;
+      else if (prev) ({ pieces, view } = prev);
       commit();
     } else if (id === "clear") {
       if (draw ? pages[page].length : pieces.length) {
@@ -219,7 +319,7 @@ export function mountWorkshop(root, mode, state, { save }) {
       page = Number(id.at(-1));
       commit();
     } else if (id === "size") {
-      w = w === 10 ? 26 : 10;
+      w = w === 8 ? 19 : 8;
       erase = false;
       star = false;
     } else if (id === "star") {
@@ -269,7 +369,7 @@ export function mountWorkshop(root, mode, state, { save }) {
     return [p.x, p.y];
   }
   function move(e) {
-    if (!held || held.id !== e.pointerId) return;
+    if (!held || held.id !== e.pointerId || overview) return;
     const [x, y] = position(e);
     if (draw) {
       const s = held.s,
@@ -289,13 +389,19 @@ export function mountWorkshop(root, mode, state, { save }) {
       held.next = held.remove
         ? settle(pieces.filter((_, i) => i !== held.index))
         : x >= -22 && x <= 1102 && y >= -25 && y <= 570
-          ? place(pieces, held.kind, x / 90 - held.offset, held.index)
+          ? place(
+              pieces,
+              held.kind,
+              view.left + x / step - held.offset,
+              held.index,
+            )
           : null;
       if (
         held.index >= 0 &&
         !held.remove &&
-        Math.floor(x / 90 - held.offset - widths[held.kind] / 2 + 0.5) ===
-          pieces[held.index].x
+        Math.floor(
+          view.left + x / step - held.offset - widths[held.kind] / 2 + 0.5,
+        ) === pieces[held.index].x
       )
         held.next = null;
       render(held.next || pieces, !!held.next && !held.remove);
@@ -309,6 +415,7 @@ export function mountWorkshop(root, mode, state, { save }) {
   function down(e) {
     if (held || !e.isPrimary || e.button !== 0) return;
     const b = e.target.closest("footer button");
+    if (overview && b) return;
     if (!surface.contains(e.target) && !(b && !draw)) return;
     e.preventDefault();
     sound.unlock();
@@ -323,7 +430,10 @@ export function mountWorkshop(root, mode, state, { save }) {
       kind,
       index,
       source: !!b,
-      offset: index < 0 ? 0 : x / 90 - pieces[index].x - widths[kind] / 2,
+      offset:
+        index < 0
+          ? 0
+          : view.left + x / step - pieces[index].x - widths[kind] / 2,
       s: { c: choice, w: erase ? 48 : w, mirror, star, erase, p: [] },
     };
     shell.setPointerCapture(e.pointerId);
@@ -336,13 +446,32 @@ export function mountWorkshop(root, mode, state, { save }) {
     const h = held;
     held = null;
     pause();
+    if (overview) {
+      const [x, y] = position(e);
+      const col = view.left + x / step,
+        row = view.bottom + (540 - y) / step;
+      const distance = (p) =>
+        Math.hypot(col - p.x - widths[p.kind] / 2, row - p.y - 0.5);
+      const focus = pieces.reduce((a, b) =>
+        distance(a) < distance(b) ? a : b,
+      );
+      view = {
+        left: focus.x - Math.floor(columns / 2),
+        bottom: Math.max(0, focus.y - Math.floor(rows / 2)),
+      };
+      overview = false;
+      toolbar();
+      render();
+      message.textContent = tips[0];
+      return;
+    }
     if (draw) replace([...pages[page], h.s]);
     else if (h.source && !h.moved) return act(String(h.kind));
     else {
-      if (!h.moved && h.index < 0) {
+      if (!h.moved) {
         const [x, y] = position(e);
         if (x >= 0 && x <= 1080 && y >= -20 && y <= 570)
-          h.next = place(pieces, h.kind, x / 90);
+          h.next = place(pieces, choice, view.left + x / step);
       }
       if (!h.next) {
         render();
