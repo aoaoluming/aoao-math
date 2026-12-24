@@ -1,0 +1,707 @@
+[
+  {
+    "level": 102,
+    "variant": 2,
+    "viewport": [
+      1180,
+      820
+    ],
+    "freeReverse": true,
+    "firstFinger": true,
+    "cancel": true,
+    "undoAndAdjust": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": null,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 103,
+    "variant": 0,
+    "viewport": [
+      1180,
+      820
+    ],
+    "freeReverse": true,
+    "firstFinger": true,
+    "cancel": true,
+    "undoAndAdjust": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": null,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 104,
+    "variant": 1,
+    "viewport": [
+      1180,
+      820
+    ],
+    "freeReverse": true,
+    "firstFinger": true,
+    "cancel": true,
+    "undoAndAdjust": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": null,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 105,
+    "variant": 0,
+    "viewport": [
+      1180,
+      820
+    ],
+    "freeReverse": true,
+    "firstFinger": true,
+    "cancel": true,
+    "undoAndAdjust": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": null,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 106,
+    "variant": 3,
+    "viewport": [
+      1180,
+      820
+    ],
+    "freeReverse": true,
+    "firstFinger": true,
+    "cancel": true,
+    "undoAndAdjust": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": null,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 107,
+    "variant": 3,
+    "viewport": [
+      1180,
+      820
+    ],
+    "freeReverse": true,
+    "firstFinger": true,
+    "cancel": true,
+    "undoAndAdjust": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": null,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 108,
+    "variant": 0,
+    "viewport": [
+      1180,
+      820
+    ],
+    "freeReverse": true,
+    "firstFinger": true,
+    "cancel": true,
+    "undoAndAdjust": true,
+    "wrongThenCorrect": true,
+    "retainedDraftAndHint": true,
+    "explicitAttempts": 2,
+    "parentFilterAndExports": null,
+    "preventDefaults": true,
+    "mandarinRequests": true,
+    "reward": 4,
+    "replayChanged": true,
+    "errors": []
+  },
+  {
+    "level": 109,
+    "variant": 1,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 110,
+    "variant": 1,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 111,
+    "variant": 0,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 112,
+    "variant": 2,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 113,
+    "variant": 3,
+    "answer": 5,
+    "reward": 4
+  },
+  {
+    "level": 114,
+    "variant": 2,
+    "answer": 5,
+    "reward": 4
+  },
+  {
+    "level": 115,
+    "variant": 2,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 116,
+    "variant": 3,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 117,
+    "variant": 2,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 118,
+    "variant": 0,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 119,
+    "variant": 3,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 120,
+    "variant": 1,
+    "answer": 5,
+    "reward": 4
+  },
+  {
+    "level": 121,
+    "variant": 3,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 122,
+    "variant": 2,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 123,
+    "variant": 1,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 124,
+    "variant": 3,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 125,
+    "variant": 0,
+    "answer": 5,
+    "reward": 4
+  },
+  {
+    "level": 126,
+    "variant": 1,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 127,
+    "variant": 1,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 128,
+    "variant": 2,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 129,
+    "variant": 0,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 130,
+    "variant": 2,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 131,
+    "variant": 3,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 132,
+    "variant": 1,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 133,
+    "variant": 3,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 134,
+    "variant": 3,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 135,
+    "variant": 2,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 136,
+    "variant": 0,
+    "answer": 1,
+    "reward": 4
+  },
+  {
+    "level": 137,
+    "variant": 0,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 138,
+    "variant": 3,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 139,
+    "variant": 3,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 140,
+    "variant": 3,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 141,
+    "variant": 1,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 142,
+    "variant": 3,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 143,
+    "variant": 0,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 144,
+    "variant": 3,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 145,
+    "variant": 2,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 146,
+    "variant": 3,
+    "answer": 1,
+    "reward": 4
+  },
+  {
+    "level": 147,
+    "variant": 3,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 148,
+    "variant": 3,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 149,
+    "variant": 3,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 150,
+    "variant": 1,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 151,
+    "variant": 0,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 152,
+    "variant": 3,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 153,
+    "variant": 3,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 154,
+    "variant": 1,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 155,
+    "variant": 0,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 156,
+    "variant": 0,
+    "answer": 5,
+    "reward": 4
+  },
+  {
+    "level": 157,
+    "variant": 2,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 158,
+    "variant": 2,
+    "answer": 5,
+    "reward": 4
+  },
+  {
+    "level": 159,
+    "variant": 1,
+    "answer": 5,
+    "reward": 4
+  },
+  {
+    "level": 160,
+    "variant": 3,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 161,
+    "variant": 2,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 162,
+    "variant": 2,
+    "answer": 5,
+    "reward": 4
+  },
+  {
+    "level": 163,
+    "variant": 2,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 164,
+    "variant": 3,
+    "answer": 1,
+    "reward": 4
+  },
+  {
+    "level": 165,
+    "variant": 2,
+    "answer": 1,
+    "reward": 4
+  },
+  {
+    "level": 166,
+    "variant": 2,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 167,
+    "variant": 2,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 168,
+    "variant": 2,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 169,
+    "variant": 3,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 170,
+    "variant": 0,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 171,
+    "variant": 2,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 172,
+    "variant": 1,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 173,
+    "variant": 1,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 174,
+    "variant": 2,
+    "answer": 1,
+    "reward": 4
+  },
+  {
+    "level": 175,
+    "variant": 3,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 176,
+    "variant": 0,
+    "answer": 1,
+    "reward": 4
+  },
+  {
+    "level": 177,
+    "variant": 3,
+    "answer": 1,
+    "reward": 4
+  },
+  {
+    "level": 178,
+    "variant": 1,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 179,
+    "variant": 0,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 180,
+    "variant": 1,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 181,
+    "variant": 1,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 182,
+    "variant": 3,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 183,
+    "variant": 2,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 184,
+    "variant": 0,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 185,
+    "variant": 2,
+    "answer": 6,
+    "reward": 4
+  },
+  {
+    "level": 186,
+    "variant": 2,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 187,
+    "variant": 1,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 188,
+    "variant": 1,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 189,
+    "variant": 1,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 190,
+    "variant": 1,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 191,
+    "variant": 2,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 192,
+    "variant": 3,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 193,
+    "variant": 2,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 194,
+    "variant": 0,
+    "answer": 1,
+    "reward": 4
+  },
+  {
+    "level": 195,
+    "variant": 2,
+    "answer": 4,
+    "reward": 4
+  },
+  {
+    "level": 196,
+    "variant": 0,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 197,
+    "variant": 2,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 198,
+    "variant": 2,
+    "answer": 3,
+    "reward": 4
+  },
+  {
+    "level": 199,
+    "variant": 0,
+    "answer": 2,
+    "reward": 4
+  },
+  {
+    "level": 200,
+    "variant": 2,
+    "answer": 5,
+    "reward": 4
+  },
+  {
+    "level": 201,
+    "variant": 2,
+    "answer": 3,
+    "reward": 4
+  }
+]

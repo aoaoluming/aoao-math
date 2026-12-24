@@ -1,0 +1,1 @@
+{"id": "5bbdc23da197", "backend": "claude", "model": "claude-opus-5-5", "auth": "hub", "effort": "medium", "status": "agent_failed", "round": 1, "session_id": "e368e286-e469-452c-b063-91574babf173", "elapsed": 10.786, "reported_model": "<synthetic>", "reason": "Claude rejected turn: success"}

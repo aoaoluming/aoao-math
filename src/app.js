@@ -1,3 +1,7 @@
+import { mountNest } from "./nest.js";
+import { lanternStories } from "./lantern-model.js";
+import { mountLantern } from "./lantern.js";
+import { nestStories } from "./nest-model.js";
 import { storyLight } from "./story-light.js";
 import { trackStories } from "./track-model.js";
 import { windowStories } from "./window-model.js";
@@ -362,7 +366,7 @@ async function startLevel(id) {
   view = "adventure";
   app.setAttribute("data-play-surface", "");
   sound.stop();
-  const mount = trackStories[id] ? mountTrack : windowStories[id] ? mountWindow : dockStories[id] ? mountDock : courtyardStories[id] ? mountCourtyard : familyStories[id] ? mountFamilyGames : id===63 ? mountGardenChallenge : storyMathStories[id] ? mountStoryMath : bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
+  const mount = lanternStories[id] ? mountLantern : nestStories[id] ? mountNest : trackStories[id] ? mountTrack : windowStories[id] ? mountWindow : dockStories[id] ? mountDock : courtyardStories[id] ? mountCourtyard : familyStories[id] ? mountFamilyGames : id===63 ? mountGardenChallenge : storyMathStories[id] ? mountStoryMath : bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
   destroyAdventure = mount(app, {
     run: r,
     save: persist,
@@ -585,9 +589,10 @@ const lastAdventurePage = adventurePages.length - 1;
 function adventurePager() {
   const arrow = (left) => `<svg viewBox="0 0 52 38" aria-hidden="true"><path d="${left ? "M31 9L17 19L31 29" : "M19 9L33 19L19 29"}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   return `<div class="adventure-pager">
+    <button class="adventure-back" data-night aria-label="跳到窗外鸟站和夜游"><svg viewBox="0 0 48 48" width="37" height="37"><path d="M30 4A20 20 0 1 0 44 30Q14 34 30 4" fill="#fff3c8" stroke="#765177" stroke-width="3"/></svg></button>
     ${homePage > 0 && homePage < lastAdventurePage ? `<button class="adventure-back" data-adventure-back aria-label="上一页冒险">${arrow(true)}</button>` : ""}
     <button class="adventure-page" data-adventure-page aria-label="${homePage === lastAdventurePage ? "上一页冒险" : "下一页冒险"}">${arrow(homePage===lastAdventurePage)}
-      <span class="adventure-page-dots" aria-hidden="true">${adventurePages.map((_,page)=>`<i class="${homePage===page?"current":""}"></i>`).join("")}</span>
+      <span class="adventure-page-dots" aria-hidden="true">${homePage+1} / ${adventurePages.length}</span>
     </button>
   </div>`;
 }
@@ -601,6 +606,12 @@ function bindAdventureLinks() {
     app.querySelector(".adventure").replaceWith(template.content.querySelector(".adventure"));
     bindAdventureLinks();
   };
+  const night = app.querySelector("[data-night]");
+  if(night) bindTap(night, () => {
+    const index = orderHomeLevels(levels,state).findIndex(l=>l.id>=102);
+    const page = adventurePages.findLastIndex(start=>start<=index);
+    go(homePage===page ? 0 : page);
+  });
   const next = app.querySelector("[data-adventure-page]");
   if (next) bindTap(next, () => go(homePage === lastAdventurePage ? lastAdventurePage - 1 : homePage + 1));
   const back = app.querySelector("[data-adventure-back]");

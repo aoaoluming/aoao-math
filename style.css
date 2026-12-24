@@ -6468,3 +6468,4 @@ canvas:focus-visible {
   .trial-rail {gap:14px 12px}
   .piece-actions {height:72px}
 }
+.courtyard [data-yard-undo]{margin-left:clamp(18px,3vw,48px)}

@@ -1,3 +1,7 @@
+import {nestStories} from "./nest-model.js";
+import {nestCover} from "./nest-art.js";
+import {lanternCover} from "./lantern-art.js";
+import {lanternStories} from "./lantern-model.js";
 import {trackCover} from "./track-art.js";
 import {windowCover} from "./window-art.js";
 import {dockCover} from "./dock-art.js";
@@ -23,6 +27,8 @@ import { studioCover } from "./math-studio.js";
 import { discoveryStories } from "./discovery-model.js";
 import { discoveryCover } from "./discovery-art.js";
 export function homeCover(level) {
+  if(lanternStories[level])return lanternCover(level);
+  if(nestStories[level])return nestCover(level);
   if(trackStories[level])return trackCover(level);
   if(windowStories[level])return windowCover(level);
   if(dockStories[level])return dockCover(level);

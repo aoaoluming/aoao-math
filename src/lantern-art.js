@@ -1,0 +1,450 @@
+import { rabbit } from "./art.js";
+import { gestureHand } from "./interaction-art.js";
+import { count, arc, row, variants, clamp } from "./lantern-model.js";
+const ink = "#323456",
+  gold = "#ffda66",
+  cream = "#fff4ce",
+  mint = "#72e4cc",
+  pink = "#ff8c94";
+const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+const at = (x, y, s, k = 1) =>
+  `<g transform="translate(${x} ${y}) scale(${k})">${s}</g>`;
+const circle = (x, y, r, c, stroke = "none", w = 4) =>
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${stroke}" stroke-width="${w}"/>`;
+const box = (x, y, w, h, r, c, stroke = "none") =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${stroke}" stroke-width="5"/>`;
+const path = (s, c, stroke = "none", w = 5) =>
+  `<path d="${s}" fill="${c}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const star = path(
+  "M0 -32L10 -11L34 -8L17 8L21 32L0 20L-21 32L-17 8L-34 -8L-10 -11Z",
+  gold,
+  "#c17936",
+  3,
+);
+const moon = path("M18 -34A39 39 0 1 0 33 18Q-16 20 18 -34", cream, gold);
+const bunny = (w) =>
+  `<svg x="${-w / 2}" y="${-w * 0.64}" width="${w}" height="${w * 1.28}" viewBox="0 0 180 230">${rabbit()}</svg>`;
+const face =
+  circle(-10, 0, 3, ink) +
+  circle(10, 0, 3, ink) +
+  path("M-5 6Q0 13 5 6", "none", ink, 3);
+const hit = (role, i, x, y, s, w = 102, h = 110) =>
+  `<g data-yard="${role}" data-index="${i}" data-x="${x}" data-y="${y}">${at(x, y, s)}${box(x - w / 2, y - h / 2, w, h, 12, "transparent")}</g>`;
+const wheel = (x) => circle(x, 26, 12, ink) + circle(x, 26, 5, cream);
+const wagon =
+  box(-40, -12, 80, 37, 10, pink, ink) +
+  box(-33, -37, 40, 29, 8, mint, ink) +
+  wheel(-23) +
+  wheel(23);
+const kite =
+  path("M0 -43L37 -9L0 46L-37 -9Z", pink, cream) +
+  path("M0 -42V44L36 -9H-36Z", gold, cream, 3);
+const stamp =
+  circle(0, -22, 26, pink, ink) +
+  box(-35, -6, 70, 32, 9, "#d78458", ink) +
+  box(-40, 18, 80, 14, 6, mint, ink);
+function icon(k) {
+  return [
+    each(6, (i) =>
+      at(
+        25 * Math.cos((i * Math.PI) / 3),
+        25 * Math.sin((i * Math.PI) / 3),
+        circle(0, 0, 16, pink),
+      ),
+    ) +
+      circle(0, 0, 21, gold) +
+      face,
+    box(-24, -29, 48, 58, 17, gold, cream) +
+      box(-18, -36, 36, 11, 5, pink) +
+      face,
+    path("M0 0Q-48 -39 -37 0Q-48 39 0 0Q48 39 37 0Q48 -39 0 0", pink, cream) +
+      circle(0, 0, 11, gold),
+    box(-23, -5, 46, 40, 14, cream, ink) +
+      at(0, 9, face) +
+      path("M-40 0Q-38 -63 0 -44Q38 -55 40 0Z", pink, ink) +
+      circle(-16, -19, 7, cream) +
+      circle(10, -28, 9, cream),
+    path(
+      "M-17 32Q-62 -6 -29 -19Q-24 -38 -11 -29Q0 -49 12 -29Q26 -36 30 -17Q62 -6 17 32Z",
+      pink,
+      cream,
+    ) + path("M-23 -12L-7 24M0 -20V24M23 -12L7 24", "none", cream, 4),
+    star,
+    path("M-19 0L-46 -24V24Z", pink, cream) +
+      circle(4, 0, 29, gold, cream) +
+      circle(14, -4, 5, ink) +
+      path("M-8 1L-18 -8V10Z", pink),
+    path(
+      "M0 -20Q-47 -42 -30 9Q-21 41 0 31Q30 44 34 0Q36 -33 0 -20",
+      pink,
+      cream,
+    ) +
+      path("M0 -20Q4 -48 23 -39Q18 -19 0 -20", mint, ink, 3) +
+      face,
+    box(-38, -29, 76, 52, 10, "#b66565", ink) +
+      box(-22, -20, 44, 33, 7, gold, cream) +
+      wheel(-21) +
+      wheel(21),
+  ][k];
+}
+const icons = Array.from({ length: 9 }, (_, k) => icon(k));
+const glow = circle(0, 0, 52, "#ffed8b36") + circle(0, 0, 45, "#ffe98345");
+const ring = circle(0, 0, 37, "#39486c", "#a2cbea", 4);
+function card(q) {
+  const { a, b, rule: r, v } = q;
+  const mark = (x, y, s = star) =>
+    hit("count", 0, x, y, at(0, 0, s, 0.79), 58, 60);
+  const line = (n, y = 80, s = star, center = 500) =>
+    each(n, (i) => mark(center + (i - (n - 1) / 2) * 74, y, s));
+  const sign = (s) => at(500, 80, path(s, "none", ink, 9));
+  if (r === 1)
+    return (
+      line(a, 80, star, 320) +
+      sign("M-17 0H17M0 -17V17") +
+      line(b, 80, star, 680)
+    );
+  if (r === 2 || r === 3)
+    return each(a, (i) =>
+      mark(
+        500 + (i - (a - 1) / 2) * 82,
+        80,
+        i >= a - b
+          ? r === 2
+            ? star + path("M-32 32L32 -32", "none", "#dc475b", 10)
+            : circle(0, 0, 30, "none", ink)
+          : star,
+      ),
+    );
+  if (r === 4 || r === 9)
+    return (
+      each(a, (i) => mark(500 + (i - (a - 1) / 2) * 76, 48)) +
+      each(r === 4 ? b : a - b, (i) =>
+        mark(500 + (i - (a - 1) / 2) * 76, 111),
+      ) +
+      (r === 9
+        ? at(
+            500 + 38 * (a - b),
+            110,
+            box(-b * 38, -26, b * 76, 52, 26, "#a8bee9") +
+              circle(0, -8, 27, "#a8bee9"),
+          )
+        : "")
+    );
+  if (r === 5 || r === 6)
+    return (
+      line(a, 80, star, 395) +
+      at(
+        655,
+        80,
+        path(r === 5 ? "M-16 0H16M0 -16V16" : "M-16 0H16", "none", ink, 9),
+      ) +
+      mark(728, 80)
+    );
+  if (r === 7 || r === 12)
+    return (
+      each(a / 2, (i) =>
+        each(2, (j) => mark(500 + (i - (a / 2 - 1) / 2) * 103, 49 + j * 62)),
+      ) + (r === 7 ? at(188, 80, bunny(88)) + at(812, 80, bunny(88)) : "")
+    );
+  if (r === 8)
+    return each(a, (i) => {
+      const x = 500 + (i - (a - 1) / 2) * (v === 3 ? 275 : 215);
+      return (
+        mark(x, 46) +
+        path(`M${x - 10} 73l-14 12M${x + 10} 73l14 12`, "none", "#74649b", 4) +
+        each(2, (j) =>
+          circle(x + (j ? 32 : -32), 110, 22, "none", "#b4a3bf", 3),
+        )
+      );
+    });
+  if (r >= 10)
+    return each(6, (i) =>
+      mark(
+        290 + i * 84,
+        80,
+        (i + v) % 6 < a
+          ? r === 10
+            ? star
+            : moon
+          : r === 10
+            ? circle(0, 0, 29, mint, ink)
+            : star,
+      ),
+    );
+  return line(a);
+}
+const sky =
+  box(4, 4, 992, 472, 46, "#343566") +
+  each(36, (i) =>
+    circle(
+      28 + ((i * 251) % 940),
+      23 + ((i * 67) % 375),
+      (i % 3) + 1,
+      "#c3c7ff",
+    ),
+  ) +
+  path(
+    "M5 392Q160 290 450 390T995 350V425Q995 475 945 475H55Q5 475 5 425Z",
+    "#40558a",
+  ) +
+  path(
+    "M6 420Q280 340 621 424T994 395Q995 475 940 475H60Q6 475 6 420",
+    "#34777e",
+  );
+export function art(q, d, g) {
+  const k = q.kind,
+    n = count(d.mask),
+    active = (i) => !!(d.mask & (1 << i)),
+    lit = glow + icons[k];
+  if (["action", "done"].includes(d.phase)) {
+    const x = 110 + d.travel;
+    const height = (u) =>
+      348 -
+      193 * u -
+      (q.kind % 3 === 0
+        ? 70 * Math.sin(Math.PI * u)
+        : q.kind % 3 === 1
+          ? 42 * Math.sin(2 * Math.PI * u)
+          : 0);
+    const trail = Array.from(
+      { length: 51 },
+      (_, i) => (i ? "L" : "M") + (110 + (780 * i) / 50) + " " + height(i / 50),
+    ).join(" ");
+    return (
+      sky +
+      path(trail, "none", "#9386c8", 13) +
+      at(890, 110, moon, 1.82) +
+      each(n, (i) => {
+        const u = (i + 1) / (n + 1);
+        return at(
+          110 + 780 * u,
+          height(u),
+          u * 780 <= d.travel ? lit : icons[k],
+          0.86,
+        );
+      }) +
+      hit("ride", 0, x, height(d.travel / 780), bunny(136), 146, 176)
+    );
+  }
+  let s =
+    sky +
+    (d.phase === "free"
+      ? at(505, 87, bunny(113)) +
+        at(336, 75, icons[k], 1.3) +
+        at(671, 75, moon, 1.25)
+      : box(96, 10, 808, 141, 42, "#fff3d9", d.retrying ? pink : "#cbad91") +
+        card(q));
+  const tool = (role, i, x, y, obj, w, h) => hit(role, i, x, y, obj, w, h);
+  if (k === 2) {
+    const y = 420 - n * 36;
+    return (
+      s +
+      path("M426 204V425", "none", "#8d98be", 9) +
+      path(`M426 ${y}H500`, "none", gold, 7) +
+      each(7, (i) =>
+        at(
+          426,
+          420 - i * 36,
+          circle(
+            0,
+            0,
+            n === i ? 13 : 7,
+            n === i ? gold : i < n ? cream : "#7583a8",
+          ),
+        ),
+      ) +
+      path(`M500 ${y}L635 ${y + 12}V436`, "none", cream, 3) +
+      each(n, (i) => at(635 + (i % 2 ? 32 : -32), 424 - i * 36, lit, 0.57)) +
+      tool("kite", 0, 500, y, kite, 160, 107)
+    );
+  }
+  if (k === 5)
+    return (
+      s +
+      path("M205 411A295 195 0 0 1 795 411", "none", "#858ac6", 15) +
+      each(6, (i) =>
+        at(
+          500 - 211 * Math.cos(((i + 0.5) * Math.PI) / 6),
+          411 - 119 * Math.sin(((i + 0.5) * Math.PI) / 6),
+          i < n ? lit : ring,
+          0.64,
+        ),
+      ) +
+      tool(
+        "moon",
+        0,
+        ...arc(n),
+        circle(0, 0, 32, "#7769a7", cream) + at(0, 0, moon, 0.66),
+        120,
+        112,
+      )
+    );
+  if (k === 6) {
+    s +=
+      box(42, 186, 397, 258, 78, "#345892", "#83afdf") +
+      box(501, 186, 453, 258, 78, "#947858", gold);
+    let l = 0,
+      h = 0;
+    s += each(6, (i) => {
+      const on = active(i),
+        j = on ? h++ : l++;
+      return tool(
+        "fish",
+        i,
+        (on ? 595 : 116) + (j % 3) * 124,
+        259 + 112 * Math.floor(j / 3),
+        g?.role === "fish" && g.index === i && g.moved
+          ? ""
+          : on
+            ? lit
+            : '<g opacity=".62">' + icons[k] + "</g>",
+        118,
+        110,
+      );
+    });
+    if (g?.role === "fish" && g.moved) s += at(g.x, g.y - 26, icons[k]);
+    return s;
+  }
+  if (k === 7) {
+    const tilt = g?.role === "tree" ? clamp(g.x - 165, -36, 36) : 0;
+    s += tool(
+      "tree",
+      0,
+      165,
+      325,
+      path(`M-23 85L${tilt - 19} -52h38L24 85Z`, "#d58555", ink) +
+        at(
+          tilt,
+          -61,
+          circle(0, 0, 83, mint, ink) +
+            circle(-55, 17, 44, mint) +
+            circle(55, 17, 44, mint) +
+            face,
+        ),
+      216,
+      271,
+    );
+    return (
+      s +
+      each(6, (i) =>
+        tool(
+          active(i) ? "fruit" : "count",
+          i,
+          363 + i * 109,
+          358,
+          active(i)
+            ? g?.role === "fruit" && g.index === i
+              ? at(0, g.y - 358, lit)
+              : lit
+            : ring,
+        ),
+      )
+    );
+  }
+  if (k === 8) {
+    const a = count(d.mask & 7),
+      b = n - a,
+      engine = wagon.replace(pink, "#7997bb").replace(mint, "#46648a");
+    return (
+      s +
+      path("M52 350H949M52 369H949", "none", "#af9bc0", 7) +
+      each(6, (i) =>
+        at(
+          i < 3 ? 98 + i * 104 : 902 - (5 - i) * 104,
+          314,
+          active(i) ? lit : "",
+          0.92,
+        ),
+      ) +
+      tool("train", 0, 98 + a * 104, 314, engine) +
+      tool(
+        "train",
+        1,
+        902 - b * 104,
+        314,
+        '<g transform="scale(-1 1)">' + engine + "</g>",
+      )
+    );
+  }
+  if (k === 1) s += path("M102 395H921", "none", cream, 10);
+  s += each(6, (i) => {
+    const [x, y] = row(i),
+      on = active(i);
+    const base =
+      k === 0 ? path("M0 15Q-14 71 0 112M0 83L28 53", "none", mint, 10) : "";
+    const off =
+      k === 0
+        ? circle(0, 3, 23, mint, ink)
+        : k === 3
+          ? at(0, 42, icons[k], 0.65)
+          : k === 4
+            ? circle(0, 0, 29, "#555c91")
+            : ring;
+    return tool(
+      ["bloom", "count", "", "cap", on ? "shell" : "slot"][k],
+      i,
+      x,
+      y,
+      base +
+        (on && !(g?.role === "shell" && g.index === i && g.moved) ? lit : off),
+      114,
+      k === 3 ? 161 : 128,
+    );
+  });
+  if (k === 1) s += tool("cart", 0, 140 + n * 120, 397, wagon, 116, 106);
+  if (k === 4)
+    s +=
+      tool(
+        "seal",
+        0,
+        76,
+        315,
+        box(-51, -64, 102, 123, 32, cream, "#b58aac") + stamp,
+        104,
+        126,
+      ) +
+      (g?.role === "seal" && g.moved ? at(g.x, g.y - 45, stamp) : "") +
+      (g?.role === "shell" && g.moved ? at(g.x, g.y - 28, icons[k]) : "");
+  return s;
+}
+export function guide(q, d, board, step) {
+  if (d.actions) return "";
+  const targets = [
+    ...board.querySelectorAll('[data-yard]:not([data-yard="count"])'),
+  ];
+  const tools = targets.filter((t) => t.dataset.yard !== "slot");
+  const a = tools[step % tools.length]?.dataset;
+  if (!a) return "";
+  const [dx, dy] = {
+    ride: [d.actions ? -80 : 80, -25],
+    bloom: [d.mask & (1 << Number(a.index)) ? -54 : 54, 0],
+    cap: [0, d.mask & (1 << Number(a.index)) ? 48 : 0],
+    tree: [52, 0],
+    fruit: [0, -56],
+    train: [+a.index ? -56 : 56, 0],
+    seal: [122, 0],
+    shell: [-64, 0],
+    fish: [+a.x > 470 ? -63 : 63, 0],
+    cart: [+a.x > 780 ? -60 : 60, 0],
+    kite: [0, +a.y < 220 ? 53 : -53],
+    moon: [+a.x > 740 ? -34 : 34, +a.y > 315 ? -45 : 0],
+  }[a.yard];
+  const arrow =
+    a.yard === "bloom"
+      ? at(
+          +a.x,
+          +a.y - 68,
+          `<g transform="scale(${Math.sign(dx)} 1)">` +
+            path("M-26 0H55L39 -13M55 0L39 13", "none", cream, 7) +
+            "</g>",
+        )
+      : "";
+  return (
+    arrow +
+    gestureHand(+a.x, +a.y, dx, dy, a.yard === "cap" && !dy ? "tap" : "drag")
+  );
+}
+export function lanternCover(level) {
+  const { kind, rule } = variants[level][0][0];
+  return `<svg viewBox="0 0 145 145">${at(72, 72, circle(0, 0, 66, ["#414174", "#506689", "#34777e"][rule % 3]) + at(0, 0, icons[kind], 1.32))}</svg>`;
+}

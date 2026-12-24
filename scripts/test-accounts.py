@@ -63,6 +63,19 @@ def run(browser):
         p.locator('.register-form button').tap()
         expect(p.locator('.players-list')).to_contain_text(name)
     shot(p, 'parent')
+    import json
+    for level in (102,109,201):
+        p.locator('#filter').select_option(str(level))
+        expect(p.locator('#filter')).to_have_value(str(level))
+    for fmt in ('json','csv'):
+        with p.expect_download() as file:
+            p.locator('[data-act=export-'+fmt+']').tap()
+        data=file.value.path().read_text('utf-8-sig')
+        if fmt=='json':
+            assert [l['displayLevel'] for l in json.loads(data)['levelCatalog']]==list(range(1,202))
+        else:
+            assert data.strip()
+
     p.locator('[data-act=home]').tap()
     p.locator('.pet-carrot-basket').tap()
     expect(p.locator('.balance')).to_contain_text('2')

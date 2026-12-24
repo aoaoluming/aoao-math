@@ -1,3 +1,5 @@
+import {nestStories,nestVariants} from "./nest-model.js";
+import {variants as lanternVariants} from "./lantern-model.js";
 import {trackStories,trackVariants} from "./track-model.js";
 import {windowStories,windowVariants} from "./window-model.js";
 import {dockStories,dockVariants} from "./dock-model.js";
@@ -15,6 +17,8 @@ export const adventureTitles = [
 ];
 const numberWord = n => ['零','一','二','三','四','五','六','七','八','九','十','十一','十二'][n];
 export function adventureQuestionVariants(level) {
+  if(lanternVariants[level])return lanternVariants[level];
+  if(nestStories[level])return nestVariants(level);
   if(trackStories[level])return trackVariants(level);
   if(windowStories[level])return windowVariants(level);
   if(dockStories[level])return dockVariants(level);

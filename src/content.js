@@ -1,3 +1,5 @@
+import {lanternStories} from "./lantern-model.js";
+import {nestStories} from "./nest-model.js";
 import {trackStories} from "./track-model.js";
 import {windowStories} from "./window-model.js";
 import {dockStories} from "./dock-model.js";
@@ -75,6 +77,8 @@ levels.push(...Object.entries(trackStories).map(([id,story])=>({id:+id,...story,
 levels.push(...Object.entries(windowStories).map(([id,story])=>({id:+id,...story,color:["mint","lavender","peach"][+id%3]})));
 levels.push(...Object.entries(dockStories).map(([id,story])=>({id:+id,...story,color:["mint","lavender","peach"][+id%3]})));
 levels.push(...Object.entries(courtyardStories).map(([id,story])=>({id:+id,...story,color:["peach","mint","lavender"][+id%3]})));
+levels.push(...Object.entries(nestStories).map(([id,story])=>({id:+id,...story,color:["mint","lavender","peach"][+id%3]})));
+levels.push(...Object.entries(lanternStories).map(([id,story])=>({id:+id,...story,color:["mint","lavender","peach"][+id%3]})));
 levels.splice(0,levels.length,...orderLevels(levels));
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 export function questions(level) {
