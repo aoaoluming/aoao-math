@@ -1,3 +1,4 @@
+import { outings } from "./play-icons.js";
 import { box, dot, line, oval } from "./moon-art.js";
 import { star } from "./moon-winter-art.js";
 import { shelfArt } from "./moon-shelf.js";
@@ -53,6 +54,7 @@ export function shelfView(page, toys, home, hear) {
     return `<button data-sheet="${n}" data-group="${replay ? "played" : "fresh"}" aria-label="${name}" ${current ? 'aria-current="page"' : ""}>${mark}</button>`;
   };
   return `<header>${home}<div class="toy-heading">${box}<h1>月亮玩具箱</h1></div>
+    <button data-act="pet-walk">${outings.walk}散步</button><button data-act="pet-bubbles">${outings.bubbles}泡泡</button>
     <nav class="toy-books" aria-label="选择玩具架">
       ${navButton("fresh", "新玩具", newStar, fresh, !archive)}
       ${navButton("played", "玩过了", paw, played, archive)}

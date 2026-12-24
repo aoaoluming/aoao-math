@@ -1,3 +1,4 @@
+import {workshopView,mountWorkshop,workIcons} from "./moon-create.js";
 import { duetView, mountDuet } from "./companion-duet.js";
 import { studioEntry, mountStudio, windLines } from "./starlight/studio.js";
 import { fittingGestures } from "./starlight/gestures.js";
@@ -161,22 +162,20 @@ const categoryIcon = {
   shoes: itemIcon("shoes-boots"),
   scarves: itemIcon("scarves-chime-deer-0"),
 };
-const entryArt = {
+const entryArt = { ...workIcons,
   clothes: itemIcon("berry"),
-  walk: '<svg viewBox="0 0 48 48"><path d="M3 42Q35 36 21 28T24 8" fill="none" stroke="#ce8956" stroke-width="5" stroke-linecap="round"/><path d="M12 23C-6 24 1 3 11 13C12-2 28 4 15 20C25 26 14 34 12 23Z" fill="#b689dc" stroke="#7d5091" stroke-width="2"/><circle cx="8" cy="18" r="3" fill="#ffefd7"/><path d="M28 26H40V43Q33 48 28 41Z" fill="#ffefc9" stroke="#986175" stroke-width="2"/><path d="M20 32C19 10 46 9 47 32Q42 35 35 32Q29 35 20 32Z" fill="#f57876" stroke="#9a5c65" stroke-width="2"/><g fill="#ffefd1"><circle cx="33" cy="21" r="3"/><circle cx="27" cy="27" r="2.5"/><circle cx="40" cy="26" r="2.5"/></g></svg>',
-  bubbles:
-    '<svg viewBox="0 0 48 48"><g stroke="#7573ab" stroke-width="2.5"><circle cx="18" cy="29" r="14" fill="#ade2fa"/><circle cx="34" cy="13" r="9" fill="#edbdde"/></g><path d="M10 27Q11 22 16 21M30 12L33 9" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>',
   music:
     '<svg viewBox="0 0 48 48"><path d="M13 33V9L39 4V30H34V15L18 18V33Z" fill="#815ea3"/><g fill="#ab72b0"><ellipse cx="10" cy="35" rx="9" ry="7"/><ellipse cx="31" cy="31" rx="9" ry="7"/></g></svg>',
 };
 export const companionEntries = () =>
-  `<div class="companion-links">${Object.entries(modes)
+  `<div class="companion-links">${Object.entries({build:{title:"搭积木"}, clothes:modes.clothes,draw:{title:"画画"},music:modes.music})
     .map(
       ([id, m]) =>
-        `<button data-act="pet-${id}" aria-label="${m.title}"><span aria-hidden="true">${entryArt[id] || m.icon}</span> ${{ walk: "散步", clothes: "试衣", music: "合奏", bubbles: "泡泡" }[id]}</button>`,
+        `<button data-act="pet-${id}" aria-label="${m.title}"><span aria-hidden="true">${entryArt[id] || m.icon}</span> ${{ build:"积木", clothes: "试衣", music: "合奏", draw:"画画" }[id]}</button>`,
     )
     .join("")}${boxEntry}</div>`;
 export function companionView(mode, state) {
+  if (workIcons[mode]) return workshopView(mode);
   if (mode === "walk") return walkView();
   if (mode === "toys") return '<section class="moon-box"></section>';
   const m = modes[mode],
@@ -198,10 +197,11 @@ export function companionView(mode, state) {
       : mode === "bubbles"
         ? `<div class="bubble-garden"><div class="bubble-field"></div>${rabbitAt("data-bubble-rabbit")}<button data-wand aria-label="拿起泡泡棒，按住挥动">${bubbleWand}<span class="wand-hand" aria-hidden="true">☝</span></button><nav class="bubble-shapes"><button data-bubble-shape="round" aria-label="圆泡泡">○</button><button data-bubble-shape="heart" aria-label="爱心泡泡">♡</button><button data-bubble-shape="flower" aria-label="花朵泡泡">✿</button><button data-bubble-shape="star" aria-label="星星泡泡">☆</button></nav><aside class="bubble-shop"><button data-buy-bubbles></button><p data-bubble-hint></p></aside><div class="bubble-trail" aria-hidden="true"></div></div>`
         : duetView(rabbitAt("data-music-rabbit"));
-  return `<section class="companion-shell" data-companion="${mode}" data-equipped="${equipped}"><header><button data-act="home" aria-label="回家">${actionArt("home")}</button><h1>${m.title}</h1>${mode === "clothes" ? studioEntry : ""}<span data-companion-balance aria-label="胡萝卜库存">🥕 ${state.balance}</span><button data-companion-repeat aria-label="重听玩法">${actionArt("listen")}</button></header>${body}<p class="companion-line">${m.words}</p></section>`;
+  return `<section class="companion-shell" data-companion="${mode}" data-equipped="${equipped}"><header><button data-act="home" aria-label="回家">${actionArt("home")}</button><h1>${m.title}</h1>${mode === "music" ? '<button data-ear aria-pressed="false">👂 听一听</button><button data-album>📒 保存</button>' : mode === "clothes" ? studioEntry : ""}<span data-companion-balance aria-label="胡萝卜库存">🥕 ${state.balance}</span><button data-companion-repeat aria-label="重听玩法">${actionArt("listen")}</button></header>${body}<p class="companion-line">${m.words}</p></section>`;
 }
 
 export function mountCompanion(root, mode, state, options) {
+  if (workIcons[mode]) return mountWorkshop(root, mode, state, options);
   if (mode === "walk") return mountWalk(root, state, options, dressRabbit);
   if (mode === "toys") return mountBox(root, state, options, dressRabbit);
   const { save, savePurchase, log } = options;
@@ -222,7 +222,7 @@ export function mountCompanion(root, mode, state, options) {
     if (repeatFitting) repeatFitting();
     else sound.say(hint);
   }
-  if (mode === "music") return mountDuet(board, { bounce, log, save, hint });
+  if (mode === "music") return mountDuet(board, { pet:state.pet, bounce, log, save, hint });
   bindTap(board.querySelector("[data-companion-repeat]"), repeat);
   if (mode !== "clothes") sound.say(hint);
   function bounce(mode = "contented") {

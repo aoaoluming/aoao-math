@@ -1,3 +1,4 @@
+import { mountLessons } from "./moon-lessons.js";
 import * as sound from "./audio.js";
 import { familyLines } from "./family-games-model.js";
 import { lines as toyLines } from "./moon-fair/lines.js";
@@ -18,6 +19,7 @@ const motifs = [
   '<path d="M16 49A13 13 0 0 1 14 23A17 17 0 0 1 47 22A14 14 0 1 1 49 49Z"/>',
   '<path d="M30 16C21 -7 5 14 17 24C-5 21 4 47 21 40C5 58 34 66 32 45C36 66 59 54 45 39C63 46 68 21 48 24C59 8 36 0 34 16Z"/><circle cx="32" cy="31" r="7" fill="var(--drum)"/>',
   '<path d="M32 2Q36 27 62 32Q36 37 32 62Q28 37 2 32Q28 27 32 2Z"/>',
+  '<path d="M29 58C20 50 3 42 3 27Q5 6 28 22Q53 10 51 30Q49 40 29 58Z"/><path d="M50 0L54 10L64 13L54 17L50 27L46 17L36 13L46 10Z"/>',
 ];
 const motif = (i) =>
   `<svg aria-hidden="true" viewBox="0 0 64 64" fill="currentColor">${motifs[i]}</svg>`;
@@ -78,13 +80,13 @@ export function duetView(bunny) {
       <button data-duet-page="1" aria-label="看后一排" hidden>›</button>
       <output data-duet-total aria-label="弹过的次数"></output>
     </div>
-    <div class="companion-keys" role="group" aria-label="七个彩色琴键">
-      ${drums.map(({ name, color, label }, i) => `<button data-note-pad="${i}" aria-label="${name}，${label}" style="--drum:${color};--height:${[0, 5, 9, 12, 9, 5, 0][i]}px"><span class="duet-skin">${motif(i)}<em>${label}</em></span>${i === 3 ? finger : ""}</button>`).join("")}
+    <div class="companion-keys" role="group" aria-label="八个彩色琴键">
+      ${drums.map(({ name, color, label }, i) => `<button data-note-pad="${i}" aria-label="${name}，${label}" style="--drum:${color};--height:${[0, 5, 9, 12, 12, 9, 5, 0][i]}px"><span class="duet-skin">${motif(i)}<em>${label}</em></span>${i === 3 ? finger : ""}</button>`).join("")}
     </div>
   </div>`;
 }
 
-export function mountDuet(board, { bounce, log, save, hint }) {
+export function mountDuet(board, { pet, bounce, log, save, hint }) {
   const band = board.querySelector(".companion-band");
   const keyboard = band.querySelector(".companion-keys");
   const pads = [...band.querySelectorAll("[data-note-pad]")];
@@ -128,7 +130,7 @@ export function mountDuet(board, { bounce, log, save, hint }) {
     toggle.setAttribute("aria-pressed", String(auto));
     fresh.hidden = !total && !canRestore;
     fresh.classList.toggle("duet-restore", canRestore);
-    band.classList.toggle("duet-recovering",canRestore);
+    band.classList.toggle("duet-recovering", canRestore);
     fresh.querySelector("span").textContent = canRestore ? "恢复" : "新一段";
     fresh.setAttribute("aria-label", canRestore ? "恢复上一段" : "新一段");
     const browsing = phase === "ready" || phase === "again";
@@ -205,6 +207,14 @@ export function mountDuet(board, { bounce, log, save, hint }) {
       void save();
     },
   });
+  const lessons = mountLessons({
+    board,
+    session,
+    pet,
+    save,
+    bounce,
+    available: () => available() && !held,
+  });
   bindTap(
     toggle,
     () => {
@@ -229,6 +239,7 @@ export function mountDuet(board, { bounce, log, save, hint }) {
     );
   function help() {
     if (!available() || held) return;
+    if (lessons.help()) return;
     session.stop();
     sound.unlock();
     const words =
@@ -247,6 +258,7 @@ export function mountDuet(board, { bounce, log, save, hint }) {
     rabbit,
     () => {
       if (!available() || held) return;
+      if (lessons.hear()) return;
       if (!beads.length) {
         bounce();
         help();
@@ -268,6 +280,7 @@ export function mountDuet(board, { bounce, log, save, hint }) {
     if (!match) return;
     e.preventDefault();
     sound.unlock();
+    if (lessons.tryKey(match.index)) return;
     if (!session.start()) return;
     sound.stopSpeech();
     held = { id: e.pointerId, boxes, last: match.index, pt };
@@ -313,12 +326,14 @@ export function mountDuet(board, { bounce, log, save, hint }) {
     const i = pads.indexOf(e.target.closest("[data-note-pad]"));
     if (i < 0) return;
     sound.unlock();
+    if (lessons.tryKey(i)) return;
     session.start();
     sound.stopSpeech();
     session.strike(i, performance.now());
     session.release();
   }
   function leave() {
+    lessons.close();
     drop();
     session.stop();
   }
@@ -343,6 +358,7 @@ export function mountDuet(board, { bounce, log, save, hint }) {
   return () => {
     dead = true;
     drop();
+    lessons.close();
     session.dispose();
     for (const [name, handler] of Object.entries(listeners))
       keyboard.removeEventListener(name, handler);

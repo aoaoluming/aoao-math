@@ -60,13 +60,13 @@ function fixture() {
   };
 }
 
-test("seven labelled keys, including Fa, without octave duplicates", () => {
+test("seven natural notes and the upper tonic", () => {
   assert.deepEqual(
     drums.map((d) => d.label),
-    ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si"],
+    ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si", "Do↑"],
   );
-  assert.equal(new Set(drums.map((d) => d.sound)).size, 7);
-  assert.equal(new Set(drums.map((d) => d.name)).size, 7);
+  assert.equal(new Set(drums.map((d) => d.sound)).size, 8);
+  assert.equal(new Set(drums.map((d) => d.name)).size, 8);
 });
 test("a long take is independent of the visible rows and the full reply uses one pending callback", () => {
   assert.equal(rowSize, 12);
@@ -193,8 +193,8 @@ test("fast one-move swipes cross keys in travel order without playing gaps or ro
   const point = (x, y = 70) => ({ x, y });
   const path = (a, b) => crossedDrums(boxes, a, b).map((t) => t.index);
   const all = drums.map((_, i) => i);
-  assert.deepEqual(path(point(65), point(698)), all);
-  assert.deepEqual(path(point(701), point(55)), all.reverse());
+  assert.deepEqual(path(point(65), point(802)), all);
+  assert.deepEqual(path(point(805), point(55)), all.reverse());
   assert.deepEqual(path(point(123), point(123)), []);
   assert.deepEqual(path(point(1, 0), point(899, 0)), []);
   assert.deepEqual(path(point(25), point(25)), [0]);

@@ -7,6 +7,7 @@ export const drums = [
   { label: "Sol", sound: "moon-note-0", name: "云朵", color: "#9dceff" },
   { label: "La", sound: "family-note-4", name: "小花", color: "#f2a7d5" },
   { label: "Si", sound: "moon-note-1", name: "星星", color: "#c6b3f5" },
+  { label: "Do↑", sound: "family-note-5", name: "高音爱心", color: "#ffacba" },
 ];
 export const rowSize = 12;
 export const listenDelay = 1450;
@@ -118,6 +119,24 @@ export function createDuet({
     ready();
   }
   return {
+    take() {
+      return notes.map(({ index, at }) => [
+        index,
+        Math.round(at - notes[0].at),
+      ]);
+    },
+    load(take, now) {
+      if (dead || held || !validTake(take)) return false;
+      stop();
+      auto = false;
+      previous = null;
+      notes = take.map(([index, at]) => ({
+        index,
+        at: now + at - take.at(-1)[1],
+      }));
+      ready();
+      return true;
+    },
     start() {
       if (dead || held) return false;
       stopTimer();
@@ -186,4 +205,21 @@ export function createDuet({
       dead = true;
     },
   };
+}
+
+export function validTake(take) {
+  return (
+    Array.isArray(take) &&
+    take.length > 0 &&
+    take.every(
+      (p, i) =>
+        Array.isArray(p) &&
+        p.length === 2 &&
+        Number.isInteger(p[0]) &&
+        !!drums[p[0]] &&
+        Number.isSafeInteger(p[1]) &&
+        p[1] >= 0 &&
+        (i ? p[1] >= take[i - 1][1] : p[1] === 0),
+    )
+  );
 }

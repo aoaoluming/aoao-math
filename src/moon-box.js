@@ -33,7 +33,7 @@ const arrow = (again) =>
   `<svg viewBox="0 0 80 80">${line(again ? "M20 23A26 26 0 1 1 17 52M17 10L17 29L36 29" : "M11 35H47Q70 35 68 61M29 15L10 35L29 54", "none", "#4c7473", 9)}</svg>`;
 const button = (id, label, art) =>
   `<button data-toy-action="${id}" aria-label="${label}">${art}</button>`;
-export function mountBox(root, state, { save, log, home: homeAction }, dress) {
+export function mountBox(root, state, { save, log, home: homeAction, openPet }, dress) {
   const shell = root.querySelector(".moon-box");
   const temp = document.createElement("div");
   temp.innerHTML = rabbit();
@@ -96,6 +96,8 @@ export function mountBox(root, state, { save, log, home: homeAction }, dress) {
     );
     for (const b of shell.querySelectorAll("header [data-toy-action]"))
       bindTap(b, () => act(b.dataset.toyAction), { requireInside: !toy });
+    for(const b of shell.querySelectorAll('[data-act^="pet-"]'))
+      bindTap(b,()=>{if(!dead)openPet(b.dataset.act)}, {requireInside:true});
     board = shell.querySelector(".toy-board");
     if (toy) {
       s = toy.init(round);

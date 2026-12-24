@@ -65,8 +65,8 @@ def play(t,engine,w,h,deep):
         }""")
     s=t.state()
     open_room()
-    assert p.locator('[data-note-pad]').count()==7
-    assert p.locator('[data-note-pad] em').all_text_contents()==['Do','Re','Mi','Fa','Sol','La','Si']
+    assert p.locator('[data-note-pad]').count()==8
+    assert p.locator('[data-note-pad] em').all_text_contents()==['Do','Re','Mi','Fa','Sol','La','Si','Do↑']
     assert p.locator('[data-duet-auto]').get_attribute("aria-pressed")=='false'
     assert p.evaluate("()=>__voiceRequests>0")
     t.snap(name+'-start')
@@ -81,7 +81,7 @@ def play(t,engine,w,h,deep):
     def swipe():
         if t.cdp:
             send('Start',[pads[0]])
-            send('Move',[pads[-1]])
+            send('Move',[pads[6]])
             send('End',[])
             p.wait_for_timeout(55)
         else:
@@ -118,7 +118,7 @@ def play(t,engine,w,h,deep):
         phase("ready")
         assert total()==29 and not p.locator('.rabbit-turn').count()
         home()
-        return dict(width=w,height=h,engine=engine,keys=7,minKey=bounds['minKey'],length=29,restore=True,interrupted=True)
+        return dict(width=w,height=h,engine=engine,keys=8,minKey=bounds['minKey'],length=29,restore=True,interrupted=True)
     t.snap(name+'-reply')
     phase('again')
     assert total()==28 and offset()==12
@@ -208,7 +208,7 @@ def play(t,engine,w,h,deep):
     phase('again')
     assert len(hits(False))==before
     home()
-    return dict(width=w,height=h,engine=engine,keys=7,minKey=bounds['minKey'],length=28,
+    return dict(width=w,height=h,engine=engine,keys=8,minKey=bounds['minKey'],length=28,
                 heardByProbe=28 if sound else None,sameOrder=True if sound else None,
                 manualExtra=29,restore=True,repeat=True,interrupt=True,
                 cancelAndHold=bool(t.cdp),silentOnExit=True,muted=True,noDebit=True,noMathEvent=True)
@@ -247,7 +247,7 @@ def measure_keys(browser,base):
           }
           return result
         }""")
-        assert [round(x['hz']) for x in measured]==[262,294,330,349,392,440,494],measured
+        assert [round(x['hz']) for x in measured]==[262,294,330,349,392,440,494,523],measured
         assert all(-25<x['rmsDb']<-23 and x['peak']<.3 for x in measured)
         return measured
     finally:ctx.close()

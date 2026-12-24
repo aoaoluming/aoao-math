@@ -185,6 +185,7 @@ with sync_playwright() as pw:
     page.wait_for_timeout(450)
     before = state()
     assert before['active'] and not before['runs'][before['active']]['settled']
+    tap('[data-act=pet-toys]')
     tap('[data-act=pet-walk]')
     frame('.companion-park>svg')
     hear(True)
@@ -224,6 +225,7 @@ with sync_playwright() as pw:
     home()
     page.reload()
     tap('#welcome-start')
+    tap('[data-act=pet-toys]')
     tap('[data-act=pet-walk]')
     assert state()['pet']['gardenWalk'] == garden
     assert page.locator('.is-night .perched').count() == 1
@@ -421,6 +423,7 @@ with sync_playwright() as pw:
     press('hear')
     assert page.evaluate('clips.length') == silent
     home()
+    tap('[data-act=pet-toys]')
     tap('[data-act=pet-walk]')
     frame('.companion-park>svg')
     tap('[data-companion-repeat]')

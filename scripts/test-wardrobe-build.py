@@ -72,6 +72,7 @@ def check(browser, artifact, port):
     assert '2' in page.locator('[data-companion-balance]').inner_text()
     tap('[data-act=home]')
     page.locator('.companion-links').wait_for()
+    tap('[data-act=pet-toys]')
     tap('[data-act=pet-bubbles]')
     tap('[data-bubble-shape=heart]')
     assert page.locator('.bubble-trial-badge').count()==3

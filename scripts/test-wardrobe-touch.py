@@ -54,7 +54,7 @@ with sync_playwright() as p:
   assert pg.locator('.rabbit-button [data-pet-wear]').count()==3
   pg.reload();pg.locator('#welcome-start').tap();assert state()['pet']['accessories']==s['pet']['accessories']
   pg.locator('[data-act="pet-clothes"]').tap();buy('clothes','sky');pg.locator('[data-owned-only]').tap();buy('clothes','berry');assert state()['balance']==485
-  shot('rewear');pg.locator('[data-act="home"]').tap();pg.locator('[data-act="pet-bubbles"]').tap();shot('garden-entry')
+  shot('rewear');pg.locator('[data-act="home"]').tap();pg.locator('[data-act="pet-toys"]').tap();pg.locator('[data-act="pet-bubbles"]').tap();shot('garden-entry')
   pg.locator('[data-bubble-shape="heart"]').tap()
   if engine=='chromium':
    cdp=c.new_cdp_session(pg)
@@ -69,7 +69,7 @@ with sync_playwright() as p:
    assert not pg.locator('.wand-held').count()
   pg.locator('[data-buy-bubbles]').tap();pg.wait_for_timeout(180);assert state()['balance']==483
   assert state()['pet']['toys']==['flower-bubbles'];assert state()['pet']['bubbleStyle']=='heart';assert pg.locator('[data-buy-bubbles]').is_disabled();shot('garden-owned')
-  pg.locator('[data-bubble-shape="flower"]').tap();pg.wait_for_timeout(180);assert state()['pet']['bubbleStyle']=='flower';pg.locator('[data-act="home"]').tap();pg.locator('.companion-links').wait_for();assert not pg.locator('.soap-bubble').count();pg.locator('[data-act="pet-bubbles"]').tap();assert pg.locator('[data-bubble-shape="flower"]').get_attribute('aria-pressed')=='true';pg.locator('[data-act="home"]').tap();pg.locator('.companion-links').wait_for()
+  pg.locator('[data-bubble-shape="flower"]').tap();pg.wait_for_timeout(180);assert state()['pet']['bubbleStyle']=='flower';pg.locator('[data-act="home"]').tap();pg.locator('.companion-links').wait_for();assert not pg.locator('.soap-bubble').count();pg.locator('[data-act="pet-toys"]').tap();pg.locator('[data-act="pet-bubbles"]').tap();assert pg.locator('[data-bubble-shape="flower"]').get_attribute('aria-pressed')=='true';pg.locator('[data-act="home"]').tap();pg.locator('.companion-links').wait_for()
   assert not [e for e in state()['events'] if e['type']=='attempt'];pg.locator('[data-act="pet-clothes"]').tap();
   for cat,id in [('jewelry','jewelry-butterfly'),('jewelry','jewelry-brooch'),('jewelry','jewelry-bracelet')]:buy(cat,id)
   assert pg.locator('.wear-slots button').count()==7;shot('all-seven-slots');old=state();select('clothes','moon');assert pg.locator('.temporarily-stored').count()==1;shot('temporary-preview');pg.locator('[data-cancel-preview]').tap();assert state()['pet']==old['pet'] and state()['balance']==old['balance'];assert pg.locator('.companion-rabbit [data-pet-outfit] [data-wear-item]').get_attribute('data-wear-item')=='berry';select('clothes','moon')

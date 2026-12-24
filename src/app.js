@@ -252,7 +252,7 @@ function render() {
     else destroyParty = mountPartyPlay(app.querySelector(".party-play-host"), { state, save: persist, log: event, canPlay: () => !busy });
   }
   if (view === "companion")
-    destroyCompanion = mountCompanion(app, companionMode, state, {save:persist,savePurchase:persistCompanionPurchase,log:event,home:goHome});
+    destroyCompanion = mountCompanion(app, companionMode, state, {save:persist,savePurchase:persistCompanionPurchase,log:event,home:goHome,openPet:act});
   if (view === "home") {
     dressRabbit(app.querySelector(".rabbit-button svg"), state.pet);
     petLife = mountPet(app.querySelector(".pet-stage"), {
@@ -623,7 +623,7 @@ async function act(a) {
   sound.unlock();
   if (busy) return;
   if (a === "home") return goHome();
-  if (["pet-walk", "pet-clothes", "pet-music", "pet-bubbles", "pet-toys"].includes(a)) {
+  if (["pet-build", "pet-draw", "pet-walk", "pet-clothes", "pet-music", "pet-bubbles", "pet-toys"].includes(a)) {
     companionMode = a.slice(4);
     return transition("companion");
   }
