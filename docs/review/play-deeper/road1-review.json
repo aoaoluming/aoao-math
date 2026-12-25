@@ -1,0 +1,14 @@
+{
+  "id": "45affb70978a",
+  "session_id": "9b15c3d5-1511-4c1b-b717-ce225d2a4e55",
+  "round": 6,
+  "model": "gemini-4-neon",
+  "init_model": "gemini-4-neon",
+  "reported_model": "gemini-4-neon",
+  "auth": "hub",
+  "tools": "none",
+  "status": "completed",
+  "elapsed": 29.96,
+  "sha256": "90c78e3fa8c50d8acb0e43ed57818d2797b4f7a03f11c4a4f895f9f4a511760d",
+  "report": "road1-review.md"
+}

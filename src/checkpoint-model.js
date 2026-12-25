@@ -3,6 +3,9 @@ import {
   course,
   skills,
   starCycles,
+  patternTarget,
+  starPrompt,
+  shapePrompt,
   teachesStarCycles,
 } from "./course.js";
 
@@ -120,6 +123,25 @@ export function checkpointQuestion(level, index, variant) {
     case "halves":
     case "units":
       a = 1 + (v % 4);
+      if (skill === "share" && [43, 45].includes(unit.number)) {
+        // Adjacent tasks change both the total and the arrangement. Avoid
+        // rehearsing 1-2-3-4 in every round, or always giving two equal rows.
+        const plan = [
+          [2, 4, 1, 3, 4, 2],
+          [3, 1, 4, 2, 1, 3],
+          [4, 3, 1, 2, 4, 2],
+          [1, 3, 2, 4, 2, 3],
+          [4, 2, 1, 3, 2, 1],
+          [2, 3, 4, 1, 3, 2],
+          [3, 2, 4, 1, 2, 4],
+          [1, 4, 3, 2, 4, 1],
+        ];
+        const offset =
+          variant + Math.floor(index / 6) + (unit.number === 45 ? 2 : 0);
+        a = plan[offset % plan.length][index % 6];
+        q.scatter = (variant + index + unit.number) % 3;
+        q.version = 2;
+      }
       b = 2;
       answer = skill === "double" ? a * 2 : a;
       prompt = {
@@ -202,22 +224,23 @@ export function checkpointQuestion(level, index, variant) {
         // The first four cards revisit every practice. Then change the
         // representation to shapes, keeping the groups the child has seen.
         const quantity = index < 4;
-        const base =
-          starCycles[
-            (variant + (quantity ? index : index - 2)) % starCycles.length
-          ];
+        const turn = quantity ? index : (index - 2) % starCycles.length;
+        const base = starCycles[(variant + turn) % starCycles.length];
+        // Apply one symbol key across both shape questions. The sequence
+        // and the unknown cell are the same as on the corresponding cards.
         const cycle = quantity
           ? base
-          : base.map((value) => symbols[(value + seed) % 3]);
+          : base.map((value) => symbols[(value + variant) % 3]);
         q.period = cycle.length;
         q.sequence = [...cycle, ...cycle];
         q.quantity = quantity;
         q.tag = quantity ? "数量规律" : "图形规律";
         choices = quantity ? [1, 2, 3] : symbols;
-        answer = cycle[0];
-        prompt = quantity
-          ? "每格星星的数量在重复，下一格是几颗？"
-          : "找一找重复的花纹。接下来是哪一个？";
+        const target = patternTarget(cycle, variant, turn);
+        q.gap = target.gap;
+        q.version = 2;
+        answer = target.answer;
+        prompt = quantity ? starPrompt : shapePrompt;
         break;
       }
       const first = v % 3,
@@ -233,7 +256,7 @@ export function checkpointQuestion(level, index, variant) {
       q.sequence = list(n, (j) => symbols[cycle[j % cycle.length]]);
       choices = symbols;
       answer = choices[cycle[n % cycle.length]];
-      prompt = "找一找重复的花纹。接下来是哪一个？";
+      prompt = "看着前面的花纹，接下来是哪一个？";
       break;
     }
     case "order":

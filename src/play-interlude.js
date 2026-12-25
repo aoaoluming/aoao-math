@@ -55,7 +55,7 @@ export function excursion(q) {
     typeof q.answer === "number"
       ? q.answer
       : Array.isArray(q.answer)
-        ? q.answer.length
+        ? q.giftStart ? q.answer[0] : q.answer.length
         : 4;
   const flavor =
     q.level >= 109

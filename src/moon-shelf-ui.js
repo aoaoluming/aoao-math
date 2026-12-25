@@ -25,7 +25,9 @@ const navButton = (key, title, image, count, current) =>
   `<button data-book="${key}" aria-pressed="${current}" ${count ? "" : "disabled"}>${image}${title}<b>${count}</b></button>`;
 
 export function shelfView(page, toys, home, hear) {
-  const { fresh, played, keys, archive, index, count } = page;
+  const { fresh, played, keys, archive, index, count, recent } = page;
+  const lastToy = recent && toys[recent]
+    ? `<span class="recent-toy">${shelfArt(recent, toys[recent].icon)}${paw}</span>` : paw;
   // All played groups belong to the same final paw tab.
   const newPages = Math.ceil(fresh / pageSize);
   const playedGroups = Math.ceil(played / pageSize);
@@ -57,7 +59,7 @@ export function shelfView(page, toys, home, hear) {
     <button data-act="pet-walk">${outings.walk}散步</button><button data-act="pet-bubbles">${outings.bubbles}泡泡</button>
     <nav class="toy-books" aria-label="选择玩具架">
       ${navButton("fresh", "新玩具", newStar, fresh, !archive)}
-      ${navButton("played", "玩过了", paw, played, archive)}
+      ${navButton("played", "玩过了", lastToy, played, archive)}
     </nav>${hear}</header>
     <div class="toy-shelf" data-archive="${archive}" data-index="${index}" data-count="${keys.length}">${keys.map(card).join("")}</div>
     <footer class="toy-pager">

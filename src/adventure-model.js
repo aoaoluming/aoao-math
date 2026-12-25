@@ -69,7 +69,12 @@ export function adventureQuestions(level, previous = [], random = Math.random) {
     : changedPrompts.length ? changedPrompts
     : changedContent.length ? changedContent
     : variants.filter((qs) => qs[0].variant !== previous[0]?.variant);
-  const available = candidates.length ? candidates : variants;
+  // A new gap or a wider row can still require exactly the same move.
+  // Avoid starting a replay with the same quantity when a change is available.
+  const changedQuantity = lanternVariants[level] && previous[0]
+    ? candidates.filter(([q]) => JSON.stringify(q.answer) !== JSON.stringify(previous[0].answer))
+    : [];
+  const available = changedQuantity.length ? changedQuantity : candidates.length ? candidates : variants;
   return available[Math.min(available.length - 1, Math.floor(random() * available.length))];
 }
 

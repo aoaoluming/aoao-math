@@ -15,7 +15,17 @@ from quiet_playback import quiet_playback
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class ReplayServer(ThreadingHTTPServer):
+    # Tablet browsers can open several sockets while importing the source
+    # graph. Keep loopback tests independent of the tiny default backlog.
+    request_queue_size = 64
+
+
 class Files(SimpleHTTPRequestHandler):
+    # Reuse connections for the 160+ small modules, as the Node server does.
+    # Contents still come from this run's snapshot, with no browser cache.
+    protocol_version = "HTTP/1.1"
+
     # Each series reloads repeatedly. Keep the whole source module graph
     # on one revision, even when running a second edit in the working tree.
     source = {
@@ -27,6 +37,17 @@ class Files(SimpleHTTPRequestHandler):
         ]
         for f in files
     }
+
+    def handle_one_request(self):
+        # WebKit may reset an idle socket on context.close(). Suppress only
+        # that disconnect, never a failure while serving the requested file.
+        self.raw_requestline = None
+        try:
+            super().handle_one_request()
+        except ConnectionResetError:
+            if self.raw_requestline is not None:
+                raise
+            self.close_connection = True
 
     def do_GET(self):
         path = self.path.partition("?")[0]
@@ -51,7 +72,7 @@ def game(engine="chromium", path=""):
         os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(next(
             f / ".tools/pw-browsers" for f in [ROOT, *ROOT.parents]
             if (f / ".tools/pw-browsers").is_dir()))
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Files, directory=str(ROOT))) as server, sync_playwright() as pw:
+    with ReplayServer(("127.0.0.1", 0), partial(Files, directory=str(ROOT))) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = getattr(pw, engine).launch()
         try:

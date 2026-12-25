@@ -17,6 +17,7 @@ import {
   lanternStory,
 } from "../src/lantern-model.js";
 import { parent } from "../parent/room.js";
+import { counts, giftPoint } from "../src/share-picnic.js";
 test("250 distinct card titles and four different physical activities in the number pattern chapter", () => {
   assert.equal(new Set(levels.map((l) => l.title)).size, 250);
   const activities = [123, 151, 162, 171].map(
@@ -70,9 +71,41 @@ function move(q, d, role, i, x, y, u, v) {
 for (let level = 109; level <= 201; level++)
   test("reachable and reversible " + level, () => {
     const all = adventureQuestionVariants(level);
-    assert.equal(all.length, 4);
+    assert.equal(new Set(all.map(([q]) => q.variant)).size, 4);
+    const starts = new Map(
+      all.map(([q]) => [q.variant, JSON.stringify(q.answer)]),
+    );
+    const pairs = [...starts.values()].reduce(
+      (sum, a) => sum + [...starts.values()].filter((b) => b !== a).length,
+      0,
+    );
+    assert.equal(all.length, pairs);
     for (const [q] of all) {
       const { a, b, rule, answer: n } = q;
+      if (q.giftStart) {
+        const d = { ...fresh(), split: Array(q.a).fill(-1) };
+        assert.deepEqual(n, [a / 2, a / 2]);
+        const dragGift = (i, to) =>
+          move(q, d, "gift", i, ...giftPoint(d.split, i), ...to);
+        dragGift(0, [261, 341]);
+        dragGift(0, [754, 334]);
+        dragGift(0, [503, 82]);
+        assert.deepEqual(d.split, Array(q.a).fill(-1));
+        assert.equal(d.attempts, 0);
+        assert(progress(q, d));
+        assert.equal(d.phase, "math");
+        assert.deepEqual(d.split, q.giftStart);
+        assert(progress(q, d));
+        assert(!progress(q, d));
+        for (let i = 0; i < a; i++) dragGift(i, [i % 2 ? 754 : 261, 330]);
+        assert.deepEqual(counts(d.split), n);
+        assert(progress(q, d));
+        assert.equal(d.phase, "action");
+        move(q, d, "ride", 0, 110, 349, 895, 310);
+        assert(progress(q, d));
+        assert.equal(d.phase, "done");
+        continue;
+      }
       assert.equal(
         n,
         [
@@ -89,7 +122,7 @@ for (let level = 109; level <= 201; level++)
           a,
           a,
           a / 2,
-          q.pattern?.[0],
+          q.pattern?.[q.gap % (q.pattern.length / 2)],
         ][rule],
       );
       assert.ok(n >= 1 && n <= 6);

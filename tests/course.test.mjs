@@ -163,7 +163,7 @@ function derive(q) {
         q.sequence.every((s, i) => s === q.sequence[i % k]),
       );
       assert.ok(period);
-      return q.sequence[q.sequence.length % period];
+      return q.sequence[(q.gap ?? q.sequence.length) % period];
     }
     case "order":
       return q.sequence[q.which - 1];
@@ -268,10 +268,16 @@ test("the night pattern checkpoint starts with the same quantity groups, then ap
         const cells = Array.from(svg.matchAll(/data-star-cell="(\d+)"/g), (m) =>
           Number(m[1]),
         );
-        assert.deepEqual(cells, [...q.sequence, ...q.options]);
+        assert.equal(svg.match(/data-pattern-gap=/g)?.length, 1);
+        assert.ok(q.gap >= q.period && q.gap <= q.sequence.length);
+        assert.deepEqual(cells, [
+          ...q.sequence.filter((_, j) => j !== q.gap),
+          ...q.options,
+        ]);
       } else {
         const earlier = qs[i - 2];
         assert.equal(q.period, earlier.period);
+        assert.equal(q.gap, earlier.gap);
         const samePositions = (seq) => seq.map((v) => seq.indexOf(v));
         assert.deepEqual(
           samePositions(q.sequence),
@@ -280,6 +286,8 @@ test("the night pattern checkpoint starts with the same quantity groups, then ap
         assert(!svg.includes("data-star-cell"));
       }
     }
+    assert(qs.some((q) => q.sequence[0] !== q.answer));
+    assert(qs.some((q) => q.gap === q.sequence.length));
     assert.equal(
       new Set(qs.slice(0, 4).map((q) => String(q.sequence))).size,
       starCycles.length,

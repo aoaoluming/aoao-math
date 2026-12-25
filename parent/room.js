@@ -1,3 +1,13 @@
+// Keep the original automatic count and raw attempts for export. Parent
+// annotations affect a separate observation only, including its denominator.
+export function adjustedFirst(events) {
+  const samples = events.filter(e => e.type === "attempt" && e.question &&
+    e.attemptNumber === 1 && e.hintLevel === 0 &&
+    e.parentNote !== "我提示了" && e.parentNote !== "误触");
+  return samples.length
+    ? samples.filter(e => e.correct).length + " / " + samples.length + " 次"
+    : "暂无记录";
+}
 export function parent({
   state,
   parentFilter,
@@ -17,13 +27,14 @@ export function parent({
   const describe = (q,value) => {
     if (Array.isArray(value) && q.type==="chain" && Array.isArray(q.legend))
       return value.map(i=>q.legend[i]??"空位").join("、");
+    if (Array.isArray(value) && q.giftStart) return "左边小兔 "+value[0]+"，右边小兔 "+value[1];
     if (Array.isArray(value) && q.parcel && q.task)
       return "小兔 "+value[0]+"，小鸭 "+value[1];
     if (Array.isArray(value) && q.type==="bridge" && q.parcel)
       return value[0]+" 格，"+value[1]+" 块";
     return value;
   };
-  return `<section class="parent"><header class="topbar"><div><p class="overline" style="color:#9c89ac">家长观察室</p><h1>每一次尝试，都值得看见</h1></div><button class="secondary" data-act="home">回到月亮</button></header><section class="account-manager" aria-label="注册管理"></section><h2 class="records-title">学习记录 · ${esc(account || "本机游客")}</h2><div class="stats"><div class="stat"><b>${Object.values(state.completed).reduce((a, b) => a + (Number(b) || 0), 0)}</b><span>完成的冒险</span></div><div class="stat"><b>${at.length}</b><span>答题尝试次数</span></div><div class="stat"><b>${first.length ? Math.round((first.filter((e) => e.correct).length / first.length) * 100) + "%" : "—"}</b><span>无提示首次正确 · ${first.length} 次</span></div><div class="stat"><b>${at.filter((e) => e.correct && e.hintLevel > 0).length}</b><span>提示后完成</span></div></div><p class="parent-note">这里显示当前登录账号或当前游客的记录。首次正确率仅统计未使用提示的第一次提交；重玩单独保留，不能等同于独立新题掌握率。单次答错不代表理解偏差。分饼干时，错答会提示检查是否一样多，后续答对记录为提示后完成。守护战里，接漏或投偏不记答题错误。表里可看到第几轮和对应的练习关。不同玩法的样本不可直接比较。</p><div class="parent-actions"><button data-act="export-json">导出完整记录 JSON</button><button data-act="export-csv">导出答题 CSV</button><button data-act="analysis">下载大模型分析说明</button><button data-act="backup">导出完整备份</button><button data-act="import">恢复备份</button><button data-act="boarding">${state.pet.boarding ? "结束外出托管" : "开启外出托管"}</button></div><p class="parent-note">${state.pet.boarding ? "托管中：不会因跨日缺粮而虚弱。" : "每天按北京时间计算，最多喂 2 根；长期未登录不累计欠饭。"} · 胡萝卜 ${state.balance} 根 · 今天已喂 ${Math.min(state.pet.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</p><details open><summary>知识点观察</summary><div class="table-wrap"><table><thead><tr><th>知识点</th><th>无提示首次正确 / 样本</th><th>提示后完成</th></tr></thead><tbody>${
+  return `<section class="parent"><header class="topbar"><div><p class="overline" style="color:#9c89ac">家长观察室</p><h1>每一次尝试，都值得看见</h1></div><button class="secondary" data-act="home">回到月亮</button></header><section class="account-manager" aria-label="注册管理"></section><h2 class="records-title">学习记录 · ${esc(account || "本机游客")}</h2><div class="stats"><div class="stat"><b>${Object.values(state.completed).reduce((a, b) => a + (Number(b) || 0), 0)}</b><span>完成的冒险</span></div><div class="stat"><b>${at.length}</b><span>答题尝试次数</span></div><div class="stat"><b>${first.length ? Math.round((first.filter((e) => e.correct).length / first.length) * 100) + "%" : "—"}</b><span>无提示首次正确 · ${first.length} 次</span></div><div class="stat"><b>${at.filter((e) => e.correct && e.hintLevel > 0).length}</b><span>提示后完成</span></div></div><p class="parent-note">无提示首次答对（另排除“我提示了”和“误触”）　<strong data-adjusted-first>${adjustedFirst(at)}</strong></p><p class="parent-note">这里显示当前登录账号或当前游客的记录。首次正确率仅统计未使用提示的第一次提交；重玩单独保留，不能等同于独立新题掌握率。单次答错不代表理解偏差。分饼干时，错答会提示检查是否一样多，后续答对记录为提示后完成。守护战里，接漏或投偏不记答题错误。表里可看到第几轮和对应的练习关。不同玩法的样本不可直接比较。</p><div class="parent-actions"><button data-act="export-json">导出完整记录 JSON</button><button data-act="export-csv">导出答题 CSV</button><button data-act="analysis">下载大模型分析说明</button><button data-act="backup">导出完整备份</button><button data-act="import">恢复备份</button><button data-act="boarding">${state.pet.boarding ? "结束外出托管" : "开启外出托管"}</button></div><p class="parent-note">${state.pet.boarding ? "托管中：不会因跨日缺粮而虚弱。" : "每天按北京时间计算，最多喂 2 根；长期未登录不累计欠饭。"} · 胡萝卜 ${state.balance} 根 · 今天已喂 ${Math.min(state.pet.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</p><details open><summary>知识点观察</summary><div class="table-wrap"><table><thead><tr><th>知识点</th><th>无提示首次正确 / 样本</th><th>提示后完成</th></tr></thead><tbody>${
     skills
       .map((t) => {
         const a = first.filter((e) => e.question.tag === t),

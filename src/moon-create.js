@@ -1,3 +1,5 @@
+import { driveIcon } from "./town-drive-art.js";
+import { mountDrive } from "./town-drive.js";
 import { holdButton } from "./moon-hold.js";
 import * as sound from "./audio.js";
 import { bindTap } from "./direct-drag.js";
@@ -8,6 +10,8 @@ import {
   columns,
   rows,
   follow,
+  workView,
+  brush,
   place,
   settle,
   ink,
@@ -64,7 +68,7 @@ const button = (id, title, html) =>
 export function workshopView(mode) {
   const draw = mode === "draw";
   return `<section class="atelier ${mode}"><header><button data-act="home" aria-label="回家">${actionArt("home")}</button><h1>${draw ? "月光画室" : "积木小镇"}</h1>
- ${draw ? [0, 1, 2].map((i) => button("page" + i, "画纸" + (i + 1), '<canvas width="108" height="54"></canvas>')).join("") : button("overview", "看全貌", "⛶") + button("left", "往左看", "←") + button("right", "往右看", "→") + button("up", "往上看", "↑") + button("down", "往下看", "↓")}
+ ${draw ? [0, 1, 2].map((i) => button("page" + i, "画纸" + (i + 1), '<canvas width="108" height="54"></canvas>')).join("") : button("drive", "开小车试一试", driveIcon()) + button("overview", "看全貌", "⛶") + button("left", "往左看", "←") + button("right", "往右看", "→") + button("up", "往上看", "↑") + button("down", "往下看", "↓")}
  ${button("undo", "撤销", "↶")}${button("help", "再听再看", actionArt("listen"))}${button("clear", "按住清空，可撤销", "🧹")}</header>
  <main>${draw ? '<canvas width="3240" height="1620"></canvas>' : `<svg viewBox="0 -20 1080 590"><circle cx="946" cy="75" r="55" fill="#fff2a8"/><path fill="white" opacity=".8" d="M48 127Q54 97 101 97C135 10 224 42 227 100Q280 91 293 127Z"/><g data-ground><path fill="#b0e5bf" d="M0 445Q200 320 504 459Q887 311 1080 426V580H0Z"/><path fill="#75bea1" d="M0 535H1080V570H0Z"/>${Array.from({ length: columns }, (_, i) => `<circle fill="#e7ffca" cx="${i * 60 + 30}" cy="552" r="8"/>`).join("")}</g><g data-town></g></svg>`}
  <i class="demo">☝</i></main>
@@ -104,7 +108,7 @@ function stroke(ctx, s, start = 0) {
   }
   ctx.restore();
 }
-export function mountWorkshop(root, mode, state, { save }) {
+export function mountWorkshop(root, mode, state, { save, home }) {
   const draw = mode === "draw",
     shell = root.querySelector(".atelier"),
     main = shell.querySelector("main"),
@@ -115,8 +119,9 @@ export function mountWorkshop(root, mode, state, { save }) {
     history = [[], [], []];
   let page = [0, 1, 2].includes(state.pet.paper) ? state.pet.paper : 0;
   let pieces = settle(Array.isArray(state.pet.town) ? state.pet.town : []);
-  let view = follow(pieces),
-    overview = false;
+  let view = workView(pieces, state.pet.townView),
+    overview = false,
+    closeDrive = null;
   function frame() {
     let l = view.left,
       r = l + columns,
@@ -161,11 +166,12 @@ export function mountWorkshop(root, mode, state, { save }) {
       down: { left, bottom: Math.max(0, bottom - 6) },
     };
   }
-  let choice = draw ? 1 : 0,
-    mirror = false,
-    star = false,
+  const pen = brush(state.pet.brush);
+  let choice = draw ? pen.color : 0,
+    mirror = draw && pen.mirror,
+    star = draw && pen.stamp,
     erase = false,
-    w = 19,
+    w = pen.size,
     held,
     timer;
   const tool = (id) => shell.querySelector(`[data-tool="${id}"]`);
@@ -259,6 +265,11 @@ export function mountWorkshop(root, mode, state, { save }) {
       (draw && pages[page].length)
     );
   }
+  function saveView() {
+    if (draw) state.pet.brush = { color: choice, size: w, mirror, stamp: star };
+    else state.pet.townView = { ...view };
+    void save();
+  }
   function commit(painted = false) {
     if (draw) {
       state.pet.sketches = pages;
@@ -266,7 +277,7 @@ export function mountWorkshop(root, mode, state, { save }) {
     } else state.pet.town = pieces;
     toolbar();
     render(pieces, false, painted);
-    void save();
+    saveView();
   }
   function replace(next) {
     const h = history[page];
@@ -278,8 +289,50 @@ export function mountWorkshop(root, mode, state, { save }) {
       view = follow(pieces, view.left, view.bottom);
     }
   }
+  function startDrive() {
+    clearTimeout(timer);
+    abortClear();
+    shell.classList.remove("show-hand");
+    let edits = 0;
+    // Driving changes the car, never the model. A deliberate brick move
+    // shares the builder's undo stack and is the only edit from the road.
+    closeDrive = mountDrive(shell, {
+      pieces: () => pieces,
+      view,
+      brick,
+      home,
+      remembered: state.pet.townDrive,
+      commit(next) {
+        const camera = view;
+        replace(next);
+        edits++;
+        view = camera;
+        state.pet.town = pieces;
+      },
+      canUndo: () => edits > 0 && history[page].length > 0,
+      undo() {
+        if (!edits || !history[page].length) return;
+        ({ pieces, view } = history[page].pop());
+        state.pet.town = pieces;
+        edits--;
+      },
+      save(car) {
+        state.pet.townDrive = car;
+        saveView();
+      },
+      back() {
+        closeDrive = null;
+        delete state.pet.townDrive;
+        view = workView(pieces, view);
+        toolbar();
+        render();
+        saveView();
+        teach();
+      },
+    });
+  }
   function act(id) {
-    if (held) return;
+    if (held || closeDrive) return;
     sound.unlock();
     pause();
     if (id === "overview") {
@@ -294,6 +347,7 @@ export function mountWorkshop(root, mode, state, { save }) {
       render();
       toolbar();
     }
+    if (!draw && id === "drive") return startDrive();
     if (id === "help") {
       toolbar();
       render();
@@ -301,6 +355,7 @@ export function mountWorkshop(root, mode, state, { save }) {
     }
     if (!draw && ["left", "right", "up", "down"].includes(id)) {
       view = navigation()[id];
+      saveView();
       render();
       toolbar();
       return;
@@ -335,6 +390,7 @@ export function mountWorkshop(root, mode, state, { save }) {
       if (!draw) teach();
     }
     toolbar();
+    if (draw) saveView();
   }
   const abortClear = holdButton(
     tool("clear"),
@@ -460,6 +516,7 @@ export function mountWorkshop(root, mode, state, { save }) {
         bottom: Math.max(0, focus.y - Math.floor(rows / 2)),
       };
       overview = false;
+      saveView();
       toolbar();
       render();
       message.textContent = tips[0];
@@ -504,8 +561,11 @@ export function mountWorkshop(root, mode, state, { save }) {
     }
   render();
   toolbar();
-  teach(true);
+  if (!draw && pieces.length && Number.isSafeInteger(state.pet.townDrive?.lane))
+    startDrive();
+  else teach(true);
   return () => {
+    closeDrive?.();
     clearTimeout(timer);
     abortClear();
     document.removeEventListener("visibilitychange", cancel);

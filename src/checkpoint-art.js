@@ -132,7 +132,9 @@ function starsInCell(n) {
 }
 function patternPuzzle(q) {
   const pitch = q.quantity ? 94 : 78;
-  const first = 500 - (q.sequence.length * pitch) / 2;
+  const hole = q.gap ?? q.sequence.length;
+  const cells = q.sequence.length + Number(hole === q.sequence.length);
+  const first = 500 - ((cells - 1) * pitch) / 2;
   const groups = q.period
     ? each(2, (i) => {
         const x = first + (i * q.period - 0.39) * pitch,
@@ -142,6 +144,7 @@ function patternPuzzle(q) {
     : "";
   const items = q.sequence
     .map((value, i) => {
+      if (i === hole) return "";
       const x = first + i * pitch;
       const art = q.quantity
         ? box(-42, -43, 84, 86, "#f8e6c6", "#d4ab88", 13) + starsInCell(value)
@@ -149,7 +152,12 @@ function patternPuzzle(q) {
       return mark(x, 209, art, i);
     })
     .join("");
-  return groups + items + question(first + q.sequence.length * pitch, 209);
+  const slot = first + hole * pitch;
+  const empty =
+    q.gap == null
+      ? question(slot, 209)
+      : `<g data-pattern-gap="${hole}">${at(slot, 209, '<g class="next-loop">' + box(-39, -44, 78, 88, "#fff4cc", "#d78932", 19) + label(0, 16, "?", 43) + "</g>" + box(-41, -47, 82, 94, "transparent", "none"))}</g>`;
+  return groups + items + empty;
 }
 function puzzle(q, counted) {
   const { a, b, skill } = q;
@@ -241,6 +249,49 @@ function puzzle(q, counted) {
       return top + shown + (skill === "balance" ? empty : "");
     }
     case "share":
+      if (q.scatter != null) {
+        // The same whole can be seen in a ring, a zigzag or a loose cluster.
+        const layouts = [
+          [
+            [-129, -40],
+            [-62, 39],
+            [0, -49],
+            [55, 41],
+            [141, -18],
+            [-150, 47],
+            [68, -37],
+            [-55, -36],
+          ],
+          [
+            [-135, 26],
+            [-79, -42],
+            [36, 42],
+            [143, -24],
+            [54, -40],
+            [-52, 40],
+            [-5, -29],
+            [116, 42],
+          ],
+          [
+            [-87, 38],
+            [7, -53],
+            [122, 10],
+            [-140, -30],
+            [0, 50],
+            [77, -50],
+            [-57, -27],
+            [82, 62],
+          ],
+        ];
+        const coords = layouts[q.scatter];
+        return (
+          at(250, 223, bunny, 1.18) +
+          at(750, 223, bunny, 1.18) +
+          each(2 * a, (i) =>
+            mark(500 + coords[i][0], 213 + coords[i][1], star, i, 0.87),
+          )
+        );
+      }
       return (
         at(248, 230, bunny, 1.28) +
         at(752, 230, bunny, 1.28) +

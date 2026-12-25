@@ -62,3 +62,31 @@ export function follow(list, left = -3, bottom = 0) {
   else if (y >= bottom + rows - 1) bottom = y + 2 - rows;
   return { left, bottom };
 }
+
+// Never recover an in-progress drag, destructive tool or an empty stale viewport.
+export function workView(list, raw) {
+  if (
+    Number.isSafeInteger(raw?.left) &&
+    Number.isSafeInteger(raw.bottom) &&
+    raw.bottom >= 0 &&
+    list.some(
+      ({ kind, x, y }) =>
+        x + widths[kind] > raw.left &&
+        x < raw.left + columns &&
+        y >= raw.bottom &&
+        y < raw.bottom + rows,
+    )
+  ) {
+    return { left: raw.left, bottom: raw.bottom };
+  }
+  return follow(list);
+}
+
+export function brush(raw) {
+  return {
+    color: Number.isInteger(raw?.color) && ink[raw.color] ? raw.color : 1,
+    size: raw?.size === 8 ? 8 : 19,
+    mirror: raw?.mirror === true,
+    stamp: raw?.stamp === true,
+  };
+}

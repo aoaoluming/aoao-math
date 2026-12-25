@@ -1,0 +1,14 @@
+{
+  "id": "45affb70978a",
+  "session_id": "9b15c3d5-1511-4c1b-b717-ce225d2a4e55",
+  "round": 8,
+  "model": "gemini-4-neon",
+  "init_model": "gemini-4-neon",
+  "reported_model": "gemini-4-neon",
+  "auth": "hub",
+  "tools": "none",
+  "status": "completed",
+  "elapsed": 39.773,
+  "sha256": "3a34e6e01e178592b2c697b33c784fe38ccccd00cb6acd84cee90d8124abf2f1",
+  "report": "road3-night-review.md"
+}

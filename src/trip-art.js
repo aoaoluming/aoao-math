@@ -16,6 +16,7 @@ import {
   cargoPoint,
   boatX,
   lightPoint,
+  openLamp,
 } from "./trip-model.js";
 
 import {
@@ -283,19 +284,33 @@ function chain(q, d, g, delivering) {
         dot(960, 128, 10, gold) +
         q.sequence
           .map((value, i) =>
-            at(lightPoint(q, i - q.sequence.length)[0], 167, lantern(value)),
+            at(
+              lightPoint(q, i - q.sequence.length)[0],
+              167,
+              lantern(value) +
+                // A short brass fastener identifies lamps that belong to the example.
+                rect(-11, -53, 22, 15, gold, ink, 5) +
+                dot(0, -46, 3, ink),
+            ),
           )
           .join("") +
-        each(3, (group) => {
-          const start = group * q.answer.length - q.sequence.length;
-          const x = lightPoint(q, start)[0] - 34;
-          const x2 = lightPoint(q, start + q.answer.length - 1)[0] + 34;
-          return line(
-            `M${x} 229Q${(x + x2) / 2} 261 ${x2} 229`,
-            group === 2 ? gold : "#a19ad9",
-            5,
-          );
-        })
+        each(
+          Math.ceil((q.sequence.length + q.answer.length) / q.answer.length),
+          (group) => {
+            const start = group * q.answer.length - q.sequence.length;
+            const x = lightPoint(q, start)[0] - 34;
+            const x2 =
+              lightPoint(
+                q,
+                Math.min(q.answer.length - 1, start + q.answer.length - 1),
+              )[0] + 34;
+            return line(
+              `M${x} 229Q${(x + x2) / 2} 261 ${x2} 229`,
+              group >= 2 ? gold : "#a19ad9",
+              5,
+            );
+          },
+        )
       : rect(77, 18, 846, 119, paper, ink, 33) +
         banner(q.sequence.length, (i) => lantern(q.sequence[i]), 78, 500, 111) +
         at(
@@ -321,15 +336,19 @@ function chain(q, d, g, delivering) {
       g?.slot === i ? gold : value < 0 ? "#e6dbbb" : "#8892bd",
     );
     if (value < 0)
-      return at(
+      return target(
+        "demo",
+        i,
         x,
         y,
-        i === d.places.indexOf(-1)
+        i === openLamp(d)
           ? '<g class="next-loop">' +
               dot(0, 0, 46, "#675c83", gold) +
               line("M-10 -82L0 -68L10 -82", gold, 7) +
               "</g>"
           : tile,
+        Math.min(half * 2 - 3, 124),
+        125,
       );
     return target(
       "light",
@@ -457,7 +476,9 @@ function parcelGuide(q, d, svg, step) {
   if (d.actions) return "";
   if (distribution(q) && q.type !== "boats") return deliveryGuide(q, d, step);
   const targets = [...svg.querySelectorAll("[data-yard]")].filter(
-    (t) => t.dataset.yard !== "sail" || d.sails[+t.dataset.index] < 240,
+    (t) =>
+      t.dataset.yard !== "demo" &&
+      (t.dataset.yard !== "sail" || d.sails[+t.dataset.index] < 240),
   );
   const pool =
     q.type === "chain" && d.phase === "math" && d.places.includes(-1)
@@ -468,8 +489,24 @@ function parcelGuide(q, d, svg, step) {
   const x = +a.x,
     y = +a.y;
   if (a.yard === "newLight" && d.places.includes(-1)) {
-    const [u, v] = lightPoint(q, d.places.indexOf(-1));
-    return gestureHand(x, y, (u - x) * 0.68, (v - y) * 0.68);
+    const [u, v] = lightPoint(q, openLamp(d));
+    // Treat all available colours equally. The child chooses one to tap
+    // or drag. The hand indicates only the open socket.
+    const rings = pool
+      .map((t) =>
+        at(
+          +t.dataset.x,
+          +t.dataset.y,
+          '<circle r="48" fill="none" stroke="#ffed98" stroke-width="5" stroke-dasharray="12 7"/>',
+        ),
+      )
+      .join("");
+    return (
+      '<g class="tool-breath">' +
+      rings +
+      "</g>" +
+      gestureHand(u, v, 0, 0, "tap")
+    );
   }
   const [u, v] = {
     cargo: [0, y < 264 ? 76 : -65],
@@ -486,6 +523,11 @@ export function parcelBoard(q, story) {
     key: "parcel",
     stories: { [q.level]: { ...story, hint: q.hint, action: q.action } },
     restore: (question, old) => old ?? parcelDraft(question),
+    selectSocket(d, index) {
+      if (q.type !== "chain" || d.places[index] !== -1) return false;
+      d.selectedSocket = index;
+      return true;
+    },
     capture: (d) => ({ places: d.places, bridge: d.bridge }),
     countingGroup: (d, g) =>
       d.phase === "math" &&

@@ -1,12 +1,24 @@
-import { starCycles, teachesStarCycles } from "./course.js";
+import {
+  starCycles,
+  teachesStarCycles,
+  patternTarget,
+  starPrompt,
+} from "./course.js";
+import { playWithCloud, nightInvitation } from "./night-explore.js";
+import {
+  sharingStory,
+  shareQuestion,
+  moveGift,
+  counts,
+} from "./share-picnic.js";
 const games = [
-  ["萤花坡", "划过花苞让花开，往左划回去合上。", "开花", "花朵"],
-  ["星灯车", "来回推小车，看看路灯。", "推车", "路灯"],
+  ["萤花坡", "点花苞让花开，往左划回去合上。", "开花", "花朵"],
+  ["星灯车", "拖小车，看看有几盏路灯亮了。", "推车", "路灯"],
   ["风筝湾", "拉着风筝上下飞，看看尾巴上的蝴蝶结。", "放线", "蝴蝶结"],
   ["蹦菇林", "点蘑菇让它跳，往下拉就收起来。", "弹跳", "蘑菇"],
   ["贝壳印坊", "拿印章盖在空格里，贝壳能拖回印章。", "盖印", "贝壳"],
-  ["月牙盘", "抓住月亮，绕着星星转一转。", "转盘", "星星"],
-  ["银鱼溪", "把小鱼拖进右边的金池，也能送回去。", "捞鱼", "小鱼"],
+  ["月牙盘", "点空圈，就能点亮星星。也能拉着月亮往回走。", "转盘", "星星"],
+  ["银鱼溪", "小鱼拖进金色的池子，也能送回去。", "捞鱼", "小鱼"],
   ["苹果岭", "左右摇树干，苹果掉下来。往上拖苹果送回去。", "摇树", "苹果"],
   ["双子列车", "把两边的车头往中间推，拉回来也行。", "挂车", "车窗"],
 ];
@@ -20,7 +32,7 @@ const puzzles = [
   ["回家", "比星星少一个。", "用手挡住一颗再数。"],
   ["分享", "星星平分给两只兔子，每只分几颗？", "一对星星，每只兔子拿一颗。"],
   ["照镜子", "每颗星星变成两颗，一共有几颗？", "每颗星星都数两下。"],
-  ["躲猫猫", "上面是全部。下面藏了几颗？", "从全部里拿走看得见的。"],
+  ["躲猫猫", "上面是全部，下面的云藏起了几颗？", "从全部里拿走看得见的。"],
   ["寻星", "只数星星，有几颗？", "跳过圆点。"],
   ["找月", "只数月牙，有几个？", "跳过星星。"],
   ["找伙伴", "有几对星星？", "两个靠在一起算一对。"],
@@ -50,12 +62,21 @@ function storyFor(kind, rule, grouped) {
     prompt,
     hint,
     tag: task,
-    action: "拖着月团团，带上亮起来的" + object + "去找月亮！",
+    action: "拖着月团团，走到月亮那边去吧！",
     ending: "月亮收到啦！",
   };
 }
 export function lanternStory(q) {
-  return storyFor(q.kind, q.rule, !!q.pattern);
+  const story = storyFor(q.kind, q.rule, !!q.pattern);
+  if (q.giftStart) return { ...story, ...sharingStory };
+  if (q.gap != null)
+    return {
+      ...story,
+      hint: "先看这一组，再看看后面。",
+      subtitle: starPrompt,
+      prompt: q.prompt,
+    };
+  return story;
 }
 export function savedLanternQuestion(q) {
   return Number.isInteger(q?.kind) &&
@@ -75,23 +96,32 @@ for (let level = 109; level <= 201; level++) {
   const grouped = teachesStarCycles(level);
   const story = storyFor(kind, rule, grouped);
   const { prompt, gesture, tag: task } = story;
-  lanternStories[level] = story;
+  const share = level >= 172 && level <= 175;
+  lanternStories[level] = share
+    ? { ...story, ...sharingStory }
+    : grouped
+      ? { ...story, subtitle: starPrompt }
+      : story;
   variants[level] = Array.from({ length: 4 }, (_, variant) => {
-    const v = (variant + kind + (level === 171 ? 2 : 0)) % 4;
+    const deck = level === 171 ? 2 : kind;
+    const v = (variant + deck) % 4;
+    if (share) return [shareQuestion(level, kind, variant)];
     if (grouped) {
       const pattern = starCycles[v];
+      const { gap, answer } = patternTarget(pattern, deck, variant);
       return [
         {
           id: "A" + level + "-Q1",
-          version: level === 171 ? 3 : 2,
+          version: 4,
           level,
           kind,
           rule: 13,
           pattern: [...pattern, ...pattern],
           variant,
           v,
-          answer: pattern[0],
-          prompt,
+          gap,
+          answer,
+          prompt: starPrompt + prompt.slice(task.length),
           gesture,
           tag: "数量规律",
         },
@@ -145,6 +175,7 @@ for (let level = 109; level <= 201; level++) {
         level,
         kind,
         rule,
+        ...(rule === 7 ? { scatter: (level + variant * 3) % 8 } : {}),
         variant,
         v,
         a,
@@ -171,19 +202,29 @@ export function fresh() {
   };
 }
 export const count = (m) => m.toString(2).split("1").length - 1;
-export const capture = (d) => ({ mask: d.mask });
-export const answer = (q, d) => count(d.mask);
+export const capture = (d) =>
+  d.split ? { split: [...d.split], mask: d.mask } : { mask: d.mask };
+export const answer = (q, d) => (q.giftStart ? counts(d.split) : count(d.mask));
 export const span = (n) => (1 << Math.min(6, Math.max(0, Math.round(n)))) - 1;
 export function progress(q, d) {
   if (d.phase === "free" && d.operations) {
     d.phase = "math";
     d.mask = 0;
+    delete d.formation;
+    delete d.cloudX;
+    delete d.introduced;
+    delete d.compared;
+    delete d.discovered;
+    if (q.giftStart) d.split = [...q.giftStart];
   } else if (d.phase === "math") {
     const k = JSON.stringify(answer(q, d));
     if (k === d.lastSubmission) return false;
     d.lastSubmission = k;
     d.attempts++;
-    if (answer(q, d) === q.answer) d.phase = "action";
+    if (k === JSON.stringify(q.answer)) {
+      if (q.giftStart) d.mask = span(q.answer[0]);
+      d.phase = "action";
+    }
   } else if (d.phase === "action" && d.actions) d.phase = "done";
   else return false;
   return true;
@@ -203,8 +244,20 @@ export function previewMove(q, old, g, p) {
   const x = clamp(g.ox + dx, 48, 952),
     y = clamp(g.oy + dy, 169, 426);
   const grip = { ...g, x, y };
+  if (q.giftStart && ["gift", "dish"].includes(g.role))
+    return moveGift(old, grip, p, q.stage === 2 && !old.split.includes(-1));
+  if (["veil", "rearrange"].includes(g.role)) {
+    playWithCloud(d, g, dx, count(old.mask));
+    return { d, g: grip };
+  }
   if (["bloom", "slot"].includes(g.role) && !g.moved) d.mask |= bit;
   if (g.role === "count") return { d, g: grip };
+  // Tap an empty star to bring the moon to it. An already lit star stays
+  // lit for counting. A drag starting on a star follows the whole arc.
+  if (g.role === "starPoint" && !g.moved && !(old.mask & bit))
+    d.mask = span(i + 1);
+  if (g.role === "moonStep" && !g.moved)
+    d.mask = span(count(old.mask) + (i ? 1 : -1));
   if (g.role === "ride") d.travel = clamp(x - 110, 0, 780);
   else if (g.role === "cap" && !g.moved) d.mask |= bit;
   else if (g.moved)
@@ -240,6 +293,7 @@ export function previewMove(q, old, g, p) {
       case "shell":
         if (x < 162 && y > 230) d.mask &= ~bit;
         break;
+      case "starPoint":
       case "moon": {
         const angle = Math.atan2(Math.max(0, 411 - y) / 195, (500 - x) / 295);
         if (Math.hypot(x - 500, y - 411) > 96)
@@ -274,7 +328,30 @@ export function release(q, old, d, g) {
   if (g.role === "ride") {
     if (!g.moved || d.travel === old.travel) return false;
     d.actions = Number(d.travel >= 690);
-  } else if (old.mask === d.mask) return false;
+  } else if (g.role === "gift" || g.role === "dish") {
+    if (d.split === old.split) return false;
+  } else if (
+    old.mask === d.mask &&
+    d.cloudX === old.cloudX &&
+    d.formation === old.formation
+  )
+    return false;
+  if (d.phase === "free" && !q.giftStart) {
+    // The preview is merged back with Object.assign. Explicitly reset
+    // the position so the cloud parks when a second item is added again.
+    const n = count(d.mask);
+    if (n !== count(old.mask)) d.cloudX = undefined;
+    if (n >= 2 && g.role === "veil" && !old.discovered) {
+      d.discovered = true;
+      g.invite = "拖着云朵，可以藏起来，也可以露出来。";
+    } else if (g.role === "rearrange" && !old.compared) {
+      d.compared = true;
+      g.invite = "换了个样子，还是一样多吗？";
+    } else if (n >= 2 && !old.introduced) {
+      d.introduced = true;
+      g.invite = nightInvitation;
+    }
+  }
   d.operations++;
   return true;
 }

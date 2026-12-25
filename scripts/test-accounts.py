@@ -77,6 +77,13 @@ def run(browser):
     p.locator('#filter').select_option('202')
     expect(p.locator('[data-note]')).to_have_count(1)
     expect(p.locator('.parent')).to_contain_text('第1轮 · 来自第')
+    adjusted=p.locator('[data-adjusted-first]')
+    expect(adjusted).to_have_text('1 / 1 次')
+    original=p.locator('.parent .stats').inner_text()
+    for note in ('误触','我提示了','口头答对了','','我提示了'):
+        p.locator('[data-note]').select_option(note)
+        expect(adjusted).to_have_text('暂无记录' if note in ('误触','我提示了') else '1 / 1 次')
+        assert p.locator('.parent .stats').inner_text()==original
     for level in (63,102,109,201,204,205,250):
         p.locator('#filter').select_option(str(level))
         expect(p.locator('#filter')).to_have_value(str(level))
@@ -88,10 +95,12 @@ def run(browser):
             assert [l['displayLevel'] for l in json.loads(data)['levelCatalog']]==list(range(1,251))
             record=next(e for e in json.loads(data)['events'] if e['type']=='attempt')
             assert record['question']==q and record['sourceLevel']==q['sourceLevel']
+            assert record['parentNote']=='我提示了' and record['correct'] and record['hintLevel']==0
         else:
             import csv, io
             attempt=next(csv.DictReader(io.StringIO(data)))
             assert attempt['sourceLevel']==str(q['sourceLevel']) and attempt['displayLevel']=='5'
+            assert attempt['parentNote']=='我提示了'
             assert attempt['round']=='1' and attempt['chapter']=='1' and attempt['prompt']==q['prompt']
 
     p.locator('[data-act=home]').tap()

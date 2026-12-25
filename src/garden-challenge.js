@@ -158,7 +158,13 @@ export function mountGardenChallenge(
       const control = document.createElement("button");
       control.dataset.guardMode = "";
       control.setAttribute("aria-pressed", String(!!s.slingOnly));
-      control.textContent = s.slingOnly ? "换动作" : "🐺 只投弹";
+      const change = s.slingOnly ? "换动作" : "只投弹";
+      control.setAttribute("aria-label", change);
+      control.innerHTML = `<svg viewBox="0 0 64 48" fill="none" stroke="#67495b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${
+        s.slingOnly
+          ? '<path d="M6 15h44L39 5M58 33H14l11 10" stroke="#288478" stroke-width="6"/><circle cx="9" cy="33" r="6" fill="#ee7769"/>'
+          : '<path d="M9 30Q29 -3 57 19" stroke-dasharray="3 7"/><circle cx="13" cy="34" r="10" fill="#ed9561"/><circle cx="13" cy="34" r="4" fill="#fff5cd"/><path d="M53 28h8v13H45v-9Z" fill="#a690cf"/><path d="M46 26l2 -7 7 7 5 -7 1 11" fill="#a690cf"/>'
+      }</svg>${change}`;
       root.querySelector("[data-garden-rules]").before(control);
       bindTap(
         control,
@@ -335,6 +341,13 @@ export function mountGardenChallenge(
   }
   function down(e) {
     if (!active() || held || flight || !e.isPrimary || e.button !== 0) return;
+    if (s.phase === "question" && e.target.closest("[data-pattern-gap]")) {
+      e.preventDefault();
+      say(q().prompt);
+      for (const card of board.querySelectorAll("[data-garden-answer]"))
+        card.animate?.([{ opacity: 0.54 }, { opacity: 1 }], { duration: 520 });
+      return;
+    }
     const answer = e.target.closest("[data-garden-answer]"),
       aim = e.target.closest("[data-garden-aim]"),
       count = e.target.closest("[data-garden-count]");

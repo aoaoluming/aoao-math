@@ -1,0 +1,14 @@
+{
+  "id": "6d2de4b0918b",
+  "session_id": "728b3067-e34b-4fd8-b3fb-c9230f0fca95",
+  "round": 5,
+  "model": "claude-haiku-5-5",
+  "init_model": "claude-haiku-5-5",
+  "reported_model": "claude-haiku-5-5-zen",
+  "auth": "hub",
+  "tools": "none",
+  "status": "completed",
+  "elapsed": 59.721,
+  "sha256": "ce7aea585bb4fcb362ab1172ebace6e8f180532d4311a52a8ff82010c9aaef88",
+  "report": "explore-tech2-review.md"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "3f8a90684274",
+  "session_id": "4def5bdd-467b-4c92-ab9e-5eb889834877",
+  "round": 1,
+  "model": "claude-sonnet-5-5",
+  "init_model": "claude-sonnet-5-5",
+  "reported_model": "<synthetic>",
+  "auth": "hub",
+  "tools": "none",
+  "status": "agent_failed",
+  "elapsed": 10.986,
+  "sha256": "641b9accb9ceb0b86e5b0cd72d3d312c7aa286e7a196e69b99022ac2c761db65"
+}

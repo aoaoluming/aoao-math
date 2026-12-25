@@ -139,3 +139,27 @@ export const skillLabels = (id) => {
   const skill = course.get(id)?.skill;
   return skill ? [skills[skill]] : [];
 };
+
+// Keep a complete example visible. A saved gap selects one cell in the
+// following group, or asks for the next cell after two complete groups.
+export const starPrompt = "空格里该放几颗星星？";
+export const shapePrompt = "找找规律，空格里该放哪个图案？";
+// Each row visits the four cycles, starting at the row number modulo four.
+// A slot is in the second group. -1 asks for the next group instead.
+// One end gap and three internal gaps per row, covering 1, 2 and 3 stars.
+const gaps = [
+  [1, -1, 2, 1],
+  [-1, 2, 2, 0],
+  [-1, 1, 1, 1],
+  [-1, 1, 0, 2],
+  [1, -1, 2, 2],
+  [1, -1, 1, 0],
+  [-1, 1, 1, 1],
+  [2, -1, 0, 2],
+];
+export function patternTarget(cycle, deck, card) {
+  const p = cycle.length;
+  const slot = gaps[deck % gaps.length][card];
+  const gap = slot < 0 ? 2 * p : p + slot;
+  return { gap, answer: cycle[gap % p] };
+}

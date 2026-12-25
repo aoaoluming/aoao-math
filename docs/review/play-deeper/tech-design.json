@@ -1,0 +1,13 @@
+{
+  "id": "19dd29f29792",
+  "session_id": "dd63e1ac-6397-4d91-9f0b-09140a9750da",
+  "round": 1,
+  "model": "claude-opus-5-5",
+  "init_model": "claude-opus-5-5",
+  "reported_model": "<synthetic>",
+  "auth": "hub",
+  "tools": "none",
+  "status": "agent_failed",
+  "elapsed": 8.794,
+  "sha256": "50b3c297f5ec36debe87fb393f477cd0516b7575d31f00aed1347fc9f3bc17f5"
+}

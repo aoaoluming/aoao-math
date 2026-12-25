@@ -1,0 +1,1281 @@
+{
+  "date": "2026-12-25",
+  "baseline": "4706797",
+  "profiles": "isolated synthetic fixtures and new guests only",
+  "limits": [
+    "Not an iPad or a child test",
+    "Chromium supports CDP touch, WebKit drag checks use mouse motion",
+    "No system speaker output or real device TTS"
+  ],
+  "course": {
+    "chapters": 50,
+    "levels": 250,
+    "firstCarrots": 1002,
+    "dailyRepeatBudget": 8,
+    "nightLevels": 93,
+    "nightDecks": 1082,
+    "decksPerLevel": {
+      "10": 17,
+      "12": 76
+    }
+  },
+  "chapter26": {
+    "practice": [
+      123,
+      151,
+      162,
+      171
+    ],
+    "gate": 226,
+    "guardDecks": 8,
+    "internalGaps": 40,
+    "sameAsFirst": 16,
+    "sequence": [
+      [
+        2,
+        3,
+        1,
+        3,
+        "爱心",
+        "星星"
+      ],
+      [
+        3,
+        1,
+        2,
+        1,
+        "星星",
+        "月牙"
+      ],
+      [
+        2,
+        3,
+        2,
+        1,
+        "爱心",
+        "星星"
+      ],
+      [
+        1,
+        2,
+        3,
+        1,
+        "星星",
+        "爱心"
+      ],
+      [
+        2,
+        3,
+        1,
+        2,
+        "月牙",
+        "星星"
+      ],
+      [
+        1,
+        2,
+        3,
+        1,
+        "月牙",
+        "星星"
+      ],
+      [
+        2,
+        3,
+        2,
+        1,
+        "月牙",
+        "爱心"
+      ],
+      [
+        2,
+        1,
+        3,
+        1,
+        "爱心",
+        "月牙"
+      ]
+    ]
+  },
+  "chapter43": {
+    "practice": [
+      172,
+      173,
+      174,
+      175
+    ],
+    "gate": 243,
+    "sequence": [
+      [
+        2,
+        4,
+        1,
+        3,
+        4,
+        2
+      ],
+      [
+        3,
+        1,
+        4,
+        2,
+        1,
+        3
+      ],
+      [
+        4,
+        3,
+        1,
+        2,
+        4,
+        2
+      ],
+      [
+        1,
+        3,
+        2,
+        4,
+        2,
+        3
+      ],
+      [
+        4,
+        2,
+        1,
+        3,
+        2,
+        1
+      ],
+      [
+        2,
+        3,
+        4,
+        1,
+        3,
+        2
+      ],
+      [
+        3,
+        2,
+        4,
+        1,
+        2,
+        4
+      ],
+      [
+        1,
+        4,
+        3,
+        2,
+        4,
+        1
+      ]
+    ]
+  },
+  "drawnStars": {
+    "displayLevels": [
+      28,
+      176,
+      177,
+      178,
+      179,
+      181,
+      182,
+      183,
+      184,
+      231,
+      232,
+      233,
+      234,
+      236,
+      237,
+      238,
+      239,
+      249
+    ],
+    "positions": 432,
+    "wrongBefore": 216,
+    "wrongAfter": 0
+  },
+  "spoken": {
+    "decks": 2102,
+    "instances": 7178,
+    "distinct": 801,
+    "byClipCount": {
+      "1": 587,
+      "2": 104,
+      "3": 106,
+      "4": 4
+    },
+    "unmatchedNewPrompts": [],
+    "gestureTexts": 51,
+    "deviceGestures": [
+      "拉着风筝上下飞，看看尾巴上的蝴蝶结。",
+      "小鱼拖进金色的池子，也能送回去。"
+    ],
+    "added": 199,
+    "addedSeconds": 722.976,
+    "decoder": {
+      "lines": 1364,
+      "manifest": 1364,
+      "decoded": 1364,
+      "sampleRate": 48000,
+      "peak": 0.98458,
+      "filesReachingFullScale": 0,
+      "longestRunAtFullScale": 0
+    },
+    "tests": [
+      "cold local, three sentences",
+      "replay then change",
+      "mute",
+      "pagehide",
+      "visibilitychange",
+      "stop",
+      "one missing sentence",
+      "bad local resource",
+      "bad second resource",
+      "media timeout",
+      "cancel just before timeout",
+      "no device speech",
+      "replay after errors"
+    ],
+    "webKitRepetitions": 3,
+    "chromiumRepetitions": 2,
+    "voiceMedianDbFS": -22.51,
+    "noteMinusVoiceDb": {
+      "solo": -1.48,
+      "guidance": -5.22,
+      "after": -1.48
+    }
+  },
+  "nodePassed": 410,
+  "screens": {
+    "cardColumns": [
+      "width",
+      "height",
+      "cardCount",
+      "layoutIssues"
+    ],
+    "chromium": [
+      [
+        1024,
+        650,
+        250,
+        0
+      ],
+      [
+        1180,
+        820,
+        250,
+        0
+      ],
+      [
+        1024,
+        768,
+        250,
+        0
+      ],
+      [
+        1366,
+        1024,
+        250,
+        0
+      ]
+    ],
+    "webkit": [
+      [
+        1024,
+        650,
+        250,
+        0
+      ],
+      [
+        1180,
+        820,
+        250,
+        0
+      ],
+      [
+        1024,
+        768,
+        250,
+        0
+      ],
+      [
+        1366,
+        1024,
+        250,
+        0
+      ]
+    ],
+    "routes": {
+      "chromium": [
+        {
+          "viewport": {
+            "width": 1024,
+            "height": 650
+          },
+          "pages": 50,
+          "edges": 2,
+          "thumbnail": [
+            88,
+            51
+          ],
+          "switchedBack": true,
+          "noExtraRuns": true
+        },
+        {
+          "viewport": {
+            "width": 1180,
+            "height": 820
+          },
+          "pages": 50,
+          "edges": 2,
+          "thumbnail": [
+            100,
+            55
+          ],
+          "switchedBack": true,
+          "noExtraRuns": true
+        },
+        {
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "pages": 50,
+          "edges": 2,
+          "thumbnail": [
+            88,
+            51
+          ],
+          "switchedBack": true,
+          "noExtraRuns": true
+        },
+        {
+          "viewport": {
+            "width": 1366,
+            "height": 1024
+          },
+          "pages": 50,
+          "edges": 2,
+          "thumbnail": [
+            100,
+            55
+          ],
+          "switchedBack": true,
+          "noExtraRuns": true
+        }
+      ],
+      "webkit": [
+        {
+          "viewport": {
+            "width": 1024,
+            "height": 650
+          },
+          "pages": 50,
+          "edges": 2,
+          "thumbnail": [
+            88,
+            51
+          ],
+          "switchedBack": true,
+          "noExtraRuns": true
+        },
+        {
+          "viewport": {
+            "width": 1180,
+            "height": 820
+          },
+          "pages": 50,
+          "edges": 2,
+          "thumbnail": [
+            100,
+            55
+          ],
+          "switchedBack": true,
+          "noExtraRuns": true
+        },
+        {
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "pages": 50,
+          "edges": 2,
+          "thumbnail": [
+            88,
+            51
+          ],
+          "switchedBack": true,
+          "noExtraRuns": true
+        },
+        {
+          "viewport": {
+            "width": 1366,
+            "height": 1024
+          },
+          "pages": 50,
+          "edges": 2,
+          "thumbnail": [
+            100,
+            55
+          ],
+          "switchedBack": true,
+          "noExtraRuns": true
+        }
+      ]
+    },
+    "guard": {
+      "chromium": {
+        "positions": 2352,
+        "distinctSVG": 908,
+        "skills": 31,
+        "minButton": 108,
+        "issues": 0
+      },
+      "webkit": {
+        "positions": 2352,
+        "distinctSVG": 908,
+        "skills": 31,
+        "minButton": 108,
+        "issues": 0
+      }
+    }
+  },
+  "chapterRuns": {
+    "source": [
+      {
+        "levels": [
+          123,
+          151,
+          162,
+          171,
+          226
+        ],
+        "earned": 20,
+        "questions": 18,
+        "checkpoint": {
+          "chapter": 26,
+          "level": 226,
+          "attempts": 6,
+          "moves": [
+            "turn",
+            "turn",
+            "trail",
+            "trail",
+            "launch",
+            "launch"
+          ],
+          "lives": 4,
+          "hits": 6,
+          "reward": 4,
+          "lossAndResume": false,
+          "speechAPI": true
+        },
+        "allCorrect": true,
+        "after": [
+          123,
+          151,
+          162,
+          171,
+          226
+        ],
+        "reloadUnchanged": true,
+        "historyIntact": true
+      },
+      {
+        "levels": [
+          172,
+          173,
+          174,
+          175,
+          243
+        ],
+        "earned": 20,
+        "questions": 18,
+        "checkpoint": {
+          "chapter": 43,
+          "level": 243,
+          "attempts": 6,
+          "moves": [
+            "trail",
+            "trail",
+            "turn",
+            "turn",
+            "launch",
+            "launch"
+          ],
+          "lives": 4,
+          "hits": 6,
+          "reward": 4,
+          "lossAndResume": false,
+          "speechAPI": true
+        },
+        "allCorrect": true,
+        "after": [
+          181,
+          182,
+          183,
+          184,
+          244
+        ],
+        "reloadUnchanged": true,
+        "historyIntact": true
+      }
+    ],
+    "standalone": [
+      {
+        "levels": [
+          123,
+          151,
+          162,
+          171,
+          226
+        ],
+        "earned": 20,
+        "questions": 18,
+        "checkpoint": {
+          "chapter": 26,
+          "level": 226,
+          "attempts": 6,
+          "moves": [
+            "turn",
+            "turn",
+            "trail",
+            "trail",
+            "launch",
+            "launch"
+          ],
+          "lives": 4,
+          "hits": 6,
+          "reward": 4,
+          "lossAndResume": false,
+          "speechAPI": true
+        },
+        "allCorrect": true,
+        "after": [
+          123,
+          151,
+          162,
+          171,
+          226
+        ],
+        "reloadUnchanged": true,
+        "historyIntact": true
+      },
+      {
+        "levels": [
+          172,
+          173,
+          174,
+          175,
+          243
+        ],
+        "earned": 20,
+        "questions": 18,
+        "checkpoint": {
+          "chapter": 43,
+          "level": 243,
+          "attempts": 6,
+          "moves": [
+            "trail",
+            "trail",
+            "turn",
+            "turn",
+            "launch",
+            "launch"
+          ],
+          "lives": 4,
+          "hits": 6,
+          "reward": 4,
+          "lossAndResume": false,
+          "speechAPI": true
+        },
+        "allCorrect": true,
+        "after": [
+          181,
+          182,
+          183,
+          184,
+          244
+        ],
+        "reloadUnchanged": true,
+        "historyIntact": true
+      }
+    ]
+  },
+  "nightTouch": {
+    "levels": 93,
+    "completedIds": [
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201
+    ],
+    "allThreeActs": true,
+    "exploreKinds": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    ],
+    "latest": {
+      "chromium": [
+        {
+          "engine": "chromium",
+          "size": {
+            "width": 1024,
+            "height": 650
+          },
+          "view": {
+            "left": -5,
+            "bottom": 0
+          },
+          "brush": {
+            "c": 4,
+            "w": 8,
+            "mirror": true,
+            "star": true,
+            "erase": false,
+            "p": [
+              480,
+              65
+            ]
+          },
+          "attempts": 7,
+          "balance": 11,
+          "noErrors": true
+        }
+      ],
+      "webkit": [
+        {
+          "engine": "webkit",
+          "size": {
+            "width": 1024,
+            "height": 650
+          },
+          "view": {
+            "left": -5,
+            "bottom": 0
+          },
+          "brush": {
+            "c": 4,
+            "w": 8,
+            "mirror": true,
+            "star": true,
+            "erase": false,
+            "p": [
+              479,
+              65
+            ]
+          },
+          "attempts": 7,
+          "balance": 11,
+          "noErrors": true
+        }
+      ]
+    },
+    "sourceLayoutSizes": [
+      {
+        "width": 1024,
+        "height": 650
+      },
+      {
+        "width": 1180,
+        "height": 820
+      },
+      {
+        "width": 1366,
+        "height": 1024
+      },
+      {
+        "width": 1024,
+        "height": 768
+      }
+    ]
+  },
+  "guardTouch": {
+    "levels": 50,
+    "lossAndResume": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      13,
+      15,
+      24,
+      27,
+      50
+    ],
+    "switchMode": [
+      {
+        "mode": "add",
+        "level": 204,
+        "shots": 6,
+        "earned": 4,
+        "hits": 6,
+        "retained": true
+      },
+      {
+        "mode": "sub",
+        "level": 205,
+        "shots": 6,
+        "earned": 4,
+        "hits": 6,
+        "retained": true
+      },
+      {
+        "mode": "pattern",
+        "level": 206,
+        "shots": 6,
+        "earned": 4,
+        "hits": 6,
+        "retained": true
+      },
+      {
+        "mode": "quantity",
+        "level": 226,
+        "shots": 6,
+        "earned": 4,
+        "hits": 6,
+        "retained": true
+      }
+    ]
+  },
+  "storage": {
+    "old": {
+      "loadedBomb": true,
+      "oldAmounts": true,
+      "oldAttempts": true,
+      "newRunThreeActs": true,
+      "previewTrain": true,
+      "actionRecoveredAfterAbort": true,
+      "originalPet": true,
+      "originalLedger": true,
+      "rewards": 8
+    },
+    "abortAndRecover": {
+      "chromium": [
+        {
+          "level": 204,
+          "aborted": "count",
+          "unchangedStorage": true,
+          "recovered": true
+        },
+        {
+          "level": 204,
+          "aborted": "answer",
+          "unchangedStorage": true,
+          "recovered": true
+        },
+        {
+          "level": 204,
+          "aborted": "action",
+          "unchangedStorage": true,
+          "recovered": true
+        },
+        {
+          "level": 204,
+          "aborted": "loss",
+          "unchangedStorage": true,
+          "recovered": true
+        },
+        {
+          "level": 204,
+          "aborted": "win",
+          "unchangedStorage": true,
+          "recovered": true
+        },
+        {
+          "level": 63,
+          "aborted": "classic",
+          "unchangedStorage": true,
+          "recovered": true
+        }
+      ],
+      "webkit": [
+        {
+          "level": 204,
+          "aborted": "count",
+          "unchangedStorage": true,
+          "recovered": true
+        },
+        {
+          "level": 204,
+          "aborted": "answer",
+          "unchangedStorage": true,
+          "recovered": true
+        },
+        {
+          "level": 204,
+          "aborted": "action",
+          "unchangedStorage": true,
+          "recovered": true
+        },
+        {
+          "level": 204,
+          "aborted": "loss",
+          "unchangedStorage": true,
+          "recovered": true
+        },
+        {
+          "level": 204,
+          "aborted": "win",
+          "unchangedStorage": true,
+          "recovered": true
+        },
+        {
+          "level": 63,
+          "aborted": "classic",
+          "unchangedStorage": true,
+          "recovered": true
+        }
+      ]
+    },
+    "accounts": [
+      "chromium",
+      "webkit"
+    ],
+    "tripTouchBoundaries": [
+      {
+        "level": 151,
+        "kind": "chain",
+        "size": [
+          1024,
+          650
+        ],
+        "minTouchPx": 97.2,
+        "cancelled": true,
+        "lostCapture": true,
+        "edgeGrab": true,
+        "undo": true,
+        "noAttempt": true
+      },
+      {
+        "level": 109,
+        "kind": "boats",
+        "size": [
+          1024,
+          650
+        ],
+        "minTouchPx": 90.5,
+        "cancelled": true,
+        "lostCapture": true,
+        "edgeGrab": true,
+        "undo": true,
+        "noAttempt": true
+      },
+      {
+        "level": 77,
+        "kind": "bridge",
+        "size": [
+          1024,
+          650
+        ],
+        "minTouchPx": 82.8,
+        "cancelled": true,
+        "lostCapture": true,
+        "edgeGrab": true,
+        "undo": true,
+        "noAttempt": true
+      },
+      {
+        "level": 151,
+        "kind": "chain",
+        "size": [
+          1180,
+          820
+        ],
+        "minTouchPx": 112,
+        "cancelled": true,
+        "lostCapture": true,
+        "edgeGrab": true,
+        "undo": true,
+        "noAttempt": true
+      },
+      {
+        "level": 109,
+        "kind": "boats",
+        "size": [
+          1180,
+          820
+        ],
+        "minTouchPx": 104.3,
+        "cancelled": true,
+        "lostCapture": true,
+        "edgeGrab": true,
+        "undo": true,
+        "noAttempt": true
+      },
+      {
+        "level": 77,
+        "kind": "bridge",
+        "size": [
+          1180,
+          820
+        ],
+        "minTouchPx": 95.4,
+        "cancelled": true,
+        "lostCapture": true,
+        "edgeGrab": true,
+        "undo": true,
+        "noAttempt": true
+      },
+      {
+        "level": 151,
+        "kind": "chain",
+        "size": [
+          1366,
+          1024
+        ],
+        "minTouchPx": 129.7,
+        "cancelled": true,
+        "lostCapture": true,
+        "edgeGrab": true,
+        "undo": true,
+        "noAttempt": true
+      },
+      {
+        "level": 109,
+        "kind": "boats",
+        "size": [
+          1366,
+          1024
+        ],
+        "minTouchPx": 120.7,
+        "cancelled": true,
+        "lostCapture": true,
+        "edgeGrab": true,
+        "undo": true,
+        "noAttempt": true
+      },
+      {
+        "level": 77,
+        "kind": "bridge",
+        "size": [
+          1366,
+          1024
+        ],
+        "minTouchPx": 110.4,
+        "cancelled": true,
+        "lostCapture": true,
+        "edgeGrab": true,
+        "undo": true,
+        "noAttempt": true
+      }
+    ]
+  },
+  "town": {
+    "vehicle": {
+      "chromium": [
+        {
+          "engine": "chromium",
+          "viewport": {
+            "width": 1024,
+            "height": 650
+          },
+          "firstTouchAndCancel": true,
+          "obstruction": true,
+          "passBoth": true,
+          "undo": true,
+          "restored": true,
+          "noPayment": true,
+          "noAttempts": true,
+          "errors": []
+        },
+        {
+          "engine": "chromium",
+          "viewport": {
+            "width": 1180,
+            "height": 820
+          },
+          "firstTouchAndCancel": true,
+          "obstruction": true,
+          "passBoth": true,
+          "undo": true,
+          "restored": true,
+          "noPayment": true,
+          "noAttempts": true,
+          "errors": []
+        },
+        {
+          "engine": "chromium",
+          "viewport": {
+            "width": 844,
+            "height": 390
+          },
+          "firstTouchAndCancel": true,
+          "obstruction": true,
+          "passBoth": true,
+          "undo": true,
+          "restored": true,
+          "noPayment": true,
+          "noAttempts": true,
+          "errors": []
+        },
+        {
+          "engine": "chromium",
+          "viewport": {
+            "width": 1366,
+            "height": 1024
+          },
+          "firstTouchAndCancel": true,
+          "obstruction": true,
+          "passBoth": true,
+          "undo": true,
+          "restored": true,
+          "noPayment": true,
+          "noAttempts": true,
+          "errors": []
+        },
+        {
+          "engine": "chromium",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "firstTouchAndCancel": true,
+          "obstruction": true,
+          "passBoth": true,
+          "undo": true,
+          "restored": true,
+          "noPayment": true,
+          "noAttempts": true,
+          "errors": []
+        }
+      ],
+      "webkit": [
+        {
+          "engine": "webkit",
+          "viewport": {
+            "width": 1024,
+            "height": 650
+          },
+          "firstTouchAndCancel": false,
+          "obstruction": true,
+          "passBoth": true,
+          "undo": true,
+          "restored": true,
+          "noPayment": true,
+          "noAttempts": true,
+          "errors": []
+        },
+        {
+          "engine": "webkit",
+          "viewport": {
+            "width": 1180,
+            "height": 820
+          },
+          "firstTouchAndCancel": false,
+          "obstruction": true,
+          "passBoth": true,
+          "undo": true,
+          "restored": true,
+          "noPayment": true,
+          "noAttempts": true,
+          "errors": []
+        },
+        {
+          "engine": "webkit",
+          "viewport": {
+            "width": 844,
+            "height": 390
+          },
+          "firstTouchAndCancel": false,
+          "obstruction": true,
+          "passBoth": true,
+          "undo": true,
+          "restored": true,
+          "noPayment": true,
+          "noAttempts": true,
+          "errors": []
+        },
+        {
+          "engine": "webkit",
+          "viewport": {
+            "width": 1366,
+            "height": 1024
+          },
+          "firstTouchAndCancel": false,
+          "obstruction": true,
+          "passBoth": true,
+          "undo": true,
+          "restored": true,
+          "noPayment": true,
+          "noAttempts": true,
+          "errors": []
+        }
+      ]
+    },
+    "interruption": {
+      "chromium": {
+        "lostCapture": true,
+        "interruptedPreview": true,
+        "abortRecovered": true,
+        "blockedRestored": true,
+        "editAndUndo": true
+      },
+      "webkit": {
+        "lostCapture": false,
+        "interruptedPreview": false,
+        "abortRecovered": true,
+        "blockedRestored": true,
+        "editAndUndo": true
+      }
+    }
+  },
+  "testServer": {
+    "storageId": 186,
+    "priorHTTP10Seconds": [
+      0.51,
+      0.46,
+      20.97,
+      21.15
+    ],
+    "pendingPath": "/src/moon-fair/play.js",
+    "keepAliveSeconds": [
+      0.41,
+      0.51,
+      0.48,
+      0.36,
+      0.41,
+      0.75,
+      0.47,
+      0.66,
+      0.77
+    ],
+    "standaloneSeconds": [
+      0.76,
+      0.74,
+      0.86
+    ]
+  },
+  "build": {
+    "dist": true,
+    "standalone": 71191868,
+    "standaloneNight": [
+      109,
+      123,
+      172,
+      176,
+      190
+    ],
+    "shellAudioRechecked": 171,
+    "distGates": [
+      26,
+      43
+    ],
+    "standaloneDrive": true,
+    "distDrive": true
+  }
+}

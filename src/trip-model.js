@@ -10,22 +10,46 @@ import {
 // Keep each child's first draw. Choose a different configuration for the
 // return trip, preferring one where the old answer no longer works.
 export function extendedVariants(level, choices) {
-  return choices.map(([first], i) => {
-    const others = [...choices.slice(i + 1), ...choices.slice(0, i)].map(
+  const pairs = choices.map(([first], i) => {
+    const rest = [...choices.slice(i + 1), ...choices.slice(0, i)].map(
       ([q]) => q,
     );
-    const alt =
-      others.find(
-        (q) => JSON.stringify(first.answer) !== JSON.stringify(q.answer),
-      ) ?? others[0];
-    const second = { ...alt, id: "A" + level + "-Q2", stage: 2 };
-    if (level >= 109)
-      second.prompt =
-        (first.kind === 6
-          ? "右边已经有" + first.answer + "条鱼。"
-          : "换一张图，调一调。") + alt.prompt;
-    return [first, second, makeParcel(level, first.variant, alt)];
+    const changed = rest.filter(
+      (q) => JSON.stringify(q.answer) !== JSON.stringify(first.answer),
+    );
+    const eligible = changed.length ? changed : rest;
+    // The first four decks still cover four different starts. The rest
+    // sample every legal adjustment in both directions, including jumps.
+    if (level >= 109 && (level + i) % 2) eligible.reverse();
+    return { first, i, eligible };
   });
+  const rounds =
+    level >= 109 ? Math.max(...pairs.map((p) => p.eligible.length)) : 1;
+  return Array.from({ length: rounds }, (_, index) =>
+    pairs.flatMap(({ first, i, eligible }) => {
+      const alt = eligible[index];
+      if (!alt) return [];
+      const second = { ...alt, id: "A" + level + "-Q2", stage: 2 };
+      if (
+        level >= 109 &&
+        JSON.stringify(first.answer) !== JSON.stringify(alt.answer)
+      )
+        second.needsAdjustment = true;
+      if (first.giftStart) {
+        const total = second.a;
+        // Real transfers rather than a second round from an empty tray.
+        const left =
+          total / 2 +
+          ((i + level) % 2 ? 1 : -1) * (total >= 6 && i >= 2 ? 2 : 1);
+        second.giftStart = Array.from({ length: total }, (_, j) =>
+          Number(j >= left),
+        );
+        second.prompt = "两边分得不一样，挪一挪，让它们一样多。";
+      } else if (level >= 109)
+        second.prompt = "换一张图，调一调。" + alt.prompt;
+      return [[first, second, makeParcel(level, first.variant, alt)]];
+    }),
+  ).flat();
 }
 
 const cargoKinds = { courtyard: 0, dock: 6, window: 5, track: 8, nest: 7 };
@@ -75,8 +99,11 @@ function makeParcel(level, variant, second) {
             [2, 0, 1],
             [2, 2, 0],
           ][v];
+    // Occasionally stop partway into the next group. Extending a string
+    // then requires a new start, even though the motif itself is familiar.
+    const offset = second.pattern && variant % 2 ? 1 : 0;
     const tokens = Array.from(
-      { length: cycle.length * 2 },
+      { length: cycle.length * 2 + offset },
       (_, i) => cycle[i % cycle.length],
     );
     const sequence = mirror
@@ -84,11 +111,14 @@ function makeParcel(level, variant, second) {
       : skill === "order" || skill === "pair"
         ? cycle
         : tokens;
-    const answer = mirror ? [...cycle].reverse() : cycle;
+    const answer = mirror
+      ? [...cycle].reverse()
+      : cycle.slice(offset).concat(cycle.slice(0, offset));
     const repeat = sequence.length > cycle.length;
     return {
       ...base,
       type: "chain",
+      ...(offset ? { period: cycle.length, version: 2 } : {}),
       sequence,
       answer,
       mirror,
@@ -96,13 +126,13 @@ function makeParcel(level, variant, second) {
       prompt: mirror
         ? "照镜子，把上面的花灯从右往左排在下面。"
         : repeat
-          ? "看绳子上重复的花灯。接下来挂哪几盏？"
+          ? "看一看，接下来挂哪几盏灯？"
           : "照着上面的顺序，在下面挂一串一样的灯。",
       gesture: "从底下拿一盏灯，拖到空圈里。想换就拖回来。",
       hint: mirror
         ? "从上面最右边开始，往回看。"
         : repeat
-          ? "找出重复的那一小组。"
+          ? "先看这一组，再看看后面。"
           : "从最左边一盏开始看。",
       action: "把两头的拉环都往上提，挂起你做的花灯！",
       tag: mirror ? "镜像倒序" : repeat ? "接续规律" : "图案配对",
@@ -128,7 +158,11 @@ function makeParcel(level, variant, second) {
       action: "推着小车过桥，接到礼物再开回来！",
     };
   }
-  const value = level >= 109 ? second.answer : 2 + v;
+  const value = second.giftStart
+    ? second.answer[0]
+    : level >= 109
+      ? second.answer
+      : 2 + v;
   const even = 2 + (value % 2),
     small = 1 + (v % 2);
   let a = Math.max(2, Math.min(5, value)),
@@ -178,8 +212,12 @@ function makeParcel(level, variant, second) {
     case "balance":
     case "halves":
       task = "share";
-      total = even * 2;
-      left = even;
+      total = second.giftStart
+        ? [4, 6, 4, 6][
+            (variant + second.kind * 2 + (second.kind > 1 ? 1 : 0)) % 4
+          ]
+        : even * 2;
+      left = total / 2;
       prompt = "给小兔和小鸭分礼物，全部分完，两边一样多。";
       hint = "小兔一份，小鸭一份，交替试一试。";
       tag = "平均分";
@@ -313,6 +351,12 @@ function cargoDestination(x, y, padding = 0) {
     return side;
   if (y >= 140 && y < 248 && x >= 56 - padding && x <= 944 + padding) return -1;
 }
+export function openLamp(d) {
+  const selected = d.selectedSocket;
+  return Number.isInteger(selected) && d.places[selected] === -1
+    ? selected
+    : d.places.indexOf(-1);
+}
 export function parcelMove(q, old, g, p) {
   const d = {
     ...old,
@@ -326,6 +370,10 @@ export function parcelMove(q, old, g, p) {
   const x = clamp(g.ox + dx, 52, 948),
     y = clamp(g.oy + dy, 46, 434);
   const grip = { ...g, x, y };
+  if (g.role === "newLight" && !g.moved && d.phase === "math") {
+    const j = openLamp(d);
+    if (j >= 0) d.places[j] = i;
+  }
   if (distribution(q) && q.type !== "boats") {
     moveDelivery(q, old, d, g, p, grip);
     return { d, g: grip };
@@ -384,7 +432,7 @@ export function parcelMove(q, old, g, p) {
   return { d, g: grip };
 }
 export function parcelRelease(q, d, next, g) {
-  if (!g.moved && !tapDelivery(g)) return false;
+  if (!g.moved && !tapDelivery(g) && g.role !== "newLight") return false;
   if (
     d.phase === "math"
       ? JSON.stringify([d.places, d.bridge]) ===

@@ -22,7 +22,14 @@ export function mountLantern(root, options) {
         s.mask <= 63
       )
         return s;
-      return { ...fresh(), questionId: q.id, variant: q.variant };
+      return {
+        ...fresh(),
+        questionId: q.id,
+        variant: q.variant,
+        ...(q.giftStart
+          ? { split: q.stage === 2 ? [...q.giftStart] : Array(q.a).fill(-1) }
+          : {}),
+      };
     },
     answer,
     progress,
@@ -31,6 +38,25 @@ export function mountLantern(root, options) {
     previewMove,
     art,
     guide,
+    countingGroup(d, g) {
+      if (g.role === "gift") return "dish-" + d.split[g.index];
+      if (g.role === "starPoint" && d.mask & (1 << g.index)) return "litStars";
+      if (g.role === "echoDot") return "collection";
+      if (
+        ["bloom", "cap", "shell", "fish", "fruit"].includes(g.role) &&
+        d.mask & (1 << g.index)
+      )
+        return "lit";
+    },
+    afterMove(g, d, paint, sound) {
+      sound.effect(
+        g.role === "veil"
+          ? "slide"
+          : g.role === "rearrange"
+            ? "bunny-ear"
+            : "place",
+      );
+    },
     feedback(q, d, g, sound) {
       if (g.moved && g.beat !== d.mask) {
         if (g.beat != null) sound.effect("pickup");

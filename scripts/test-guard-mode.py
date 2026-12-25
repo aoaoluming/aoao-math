@@ -59,7 +59,7 @@ with game() as (browser,base):
                     assert q['quantity']==(s()['index']<4)
                     if q['quantity']:
                         cells=p.locator('[data-star-cell]').evaluate_all("es=>es.map(e=>+e.dataset.starCell)")
-                        assert cells==q['sequence']+q['options']
+                        assert cells==[v for i,v in enumerate(q['sequence']) if i!=q['gap']]+q['options']
                     else:
                         assert p.locator('[data-star-cell]').count()==0
                     r.snap('repeat-'+str(n))

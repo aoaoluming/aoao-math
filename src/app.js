@@ -361,6 +361,7 @@ async function startLevel(id, repeatShots = false) {
     adventure: newAdventure(id),
   };
   if (!existing && repeatShots && r.adventure.garden) r.adventure.garden.slingOnly = true;
+  r.lastPlayedAt = new Date().toISOString();
   state.runs[r.id] = r;
   state.active = r.id;
   if (!(await persist())) return;
@@ -614,6 +615,8 @@ function bind() {
     (b) =>
       (b.onchange = async () => {
         state.events.find((e) => e.id === b.dataset.note).parentNote = b.value;
+        const adjusted = app.querySelector("[data-adjusted-first]");
+        if (adjusted) adjusted.textContent = parentRoom.adjustedFirst(state.events);
         await persist();
       }),
   );

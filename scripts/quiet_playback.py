@@ -2,7 +2,14 @@
 def quiet_playback(context, *, record_prompts=False):
     context.add_init_script("""(() => {
       const play=HTMLMediaElement.prototype.play;
+      if (RECORD_PROMPTS) window.__clips=[];
       HTMLMediaElement.prototype.play=function(...args){
+        if (RECORD_PROMPTS) {
+          const src = this.src;
+          window.__clips.push(src.startsWith("data:")
+            ? Object.keys(window.__AOAO_AUDIO__||{}).find(k=>window.__AOAO_AUDIO__[k]===src)
+            : src.split("/").pop());
+        }
         this.defaultMuted=true;
         this.muted=true;
         this.volume=0;

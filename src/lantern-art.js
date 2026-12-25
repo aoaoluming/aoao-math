@@ -1,4 +1,6 @@
 import { rabbit } from "./art.js";
+import { positions, parkedCloud } from "./night-explore.js";
+import { giftPoint } from "./share-picnic.js";
 import { gestureHand } from "./interaction-art.js";
 import { count, arc, row, variants, clamp } from "./lantern-model.js";
 const ink = "#323456",
@@ -95,7 +97,9 @@ function card(q) {
   if (q.pattern) {
     const pitch = 109;
     const span = q.pattern.length / 2;
-    const first = 500 - span * pitch;
+    const hole = q.gap ?? q.pattern.length;
+    const cells = q.pattern.length + Number(hole === q.pattern.length);
+    const first = 500 - ((cells - 1) * pitch) / 2;
     return (
       each(2, (i) => {
         const x = first + i * span * pitch - 42;
@@ -107,9 +111,9 @@ function card(q) {
           5,
         );
       }) +
-      each(q.pattern.length + 1, (i) => {
-        const x = 500 + (i - q.pattern.length / 2) * pitch;
-        const n = q.pattern[i];
+      each(cells, (i) => {
+        const x = first + i * pitch;
+        const n = i === hole ? null : q.pattern[i];
         const points =
           n === 1
             ? [[0, 0]]
@@ -136,7 +140,7 @@ function card(q) {
             )
           : hit(
               "demo",
-              i,
+              hole,
               x,
               74,
               '<g class="next-loop">' +
@@ -164,7 +168,8 @@ function card(q) {
       mark(
         500 + (i - (a - 1) / 2) * 82,
         80,
-        i >= a - b
+        // b counts removed stars for subtraction, but visible stars for fill.
+        i >= (r === 2 ? a - b : b)
           ? r === 2
             ? star + path("M-32 32L32 -32", "none", "#dc475b", 10)
             : circle(0, 0, 30, "none", ink)
@@ -174,14 +179,12 @@ function card(q) {
   if (r === 4 || r === 9)
     return (
       each(a, (i) => mark(500 + (i - (a - 1) / 2) * 76, 48)) +
-      each(r === 4 ? b : a - b, (i) =>
-        mark(500 + (i - (a - 1) / 2) * 76, 111),
-      ) +
-      (r === 9
+      each(b, (i) => mark(500 + (i - (a - 1) / 2) * 76, 111)) +
+      (r === 9 && a > b
         ? at(
-            500 + 38 * (a - b),
+            500 + 38 * b,
             110,
-            box(-b * 38, -26, b * 76, 52, 26, "#a8bee9") +
+            box(-(a - b) * 38, -26, (a - b) * 76, 52, 26, "#a8bee9") +
               circle(0, -8, 27, "#a8bee9"),
           )
         : "")
@@ -196,6 +199,21 @@ function card(q) {
       ) +
       mark(728, 80)
     );
+  // Keep old drafts and the pair-counting lesson intact. For a new
+  // equal-share problem, show one pool, not two already equal rows.
+  if (r === 7 && q.scatter != null) {
+    const heights = [83, 44, 112, 75, 115, 45, 90, 56];
+    return (
+      at(188, 80, bunny(88)) +
+      at(812, 80, bunny(88)) +
+      each(a, (i) =>
+        mark(
+          500 + (i - (a - 1) / 2) * (a > 6 ? 65 : 82),
+          heights[(i + q.scatter) % 8],
+        ),
+      )
+    );
+  }
   if (r === 7 || r === 12)
     return (
       each(a / 2, (i) =>
@@ -247,6 +265,113 @@ const sky =
     "M6 420Q280 340 621 424T994 395Q995 475 940 475H60Q6 475 6 420",
     "#34777e",
   );
+function echoShelf(kind, d, n) {
+  const ready = n >= 2;
+  const rabbitAt = at(0, 0, bunny(ready ? 102 : 91));
+  const rabbit = ready
+    ? hit(
+        "rearrange",
+        0,
+        98,
+        81,
+        circle(0, 2, 63, "#fff2b636", d.compared ? "#ad9fd4" : "#ffdb83", 4) +
+          (d.compared ? rabbitAt : '<g class="look-here">' + rabbitAt + "</g>"),
+        140,
+        143,
+      )
+    : hit("demo", 0, 98, 81, rabbitAt, 127, 139);
+  let s = box(181, 12, 600, 136, 43, "#574c82", "#aca0d1", 4) + rabbit;
+  const cloudX = d.cloudX ?? parkedCloud;
+  const items = positions(n, d.formation);
+  for (const [i, [x, y]] of items.entries()) {
+    s += hit(
+      "echoDot",
+      i,
+      x,
+      y,
+      at(0, 0, icons[kind], d.formation === 1 ? 0.58 : 0.78),
+      86,
+      d.formation === 1 ? 61 : 82,
+    );
+  }
+  if (ready) {
+    const vapour =
+      path(
+        "M-61 37C-104 29-100-22-63-22Q-53-64-15-47Q12-74 40-35Q81-44 81-8Q109 22 65 40Z",
+        "#e6f2ffef",
+        "#8685ba",
+        5,
+      ) + path("M-72 -5Q-75 14-55 17M59 18Q75 11 67 1", "none", "#c8daf3", 6);
+    const drift = d.compared && !d.discovered && d.cloudX == null;
+    s += hit(
+      "veil",
+      0,
+      cloudX,
+      81,
+      drift ? '<g class="look-here">' + vapour + "</g>" : vapour,
+      191,
+      115,
+    );
+    for (const [x, y] of items)
+      if (Math.abs(cloudX - x) < 78)
+        s +=
+          '<g pointer-events="none">' +
+          at(
+            x,
+            y < 80 ? 24 : 126,
+            circle(0, 0, 10, "#ffeb8b60") + circle(0, 0, 5, "#ffdc72"),
+          ) +
+          "</g>";
+  } else s += at(884, 75, moon, 0.98);
+  return s;
+}
+function picnic(q, d, g) {
+  const fill = (side) =>
+    g?.dest === side ? "#fff4ac" : side ? "#e6f5fe" : "#ffeed7";
+  const transfer = q.stage === 2 && !d.split.includes(-1);
+  let s =
+    sky +
+    (transfer
+      ? path("M388 101H612L584 73M612 145H388L416 173", "none", "#c1b8e8", 10)
+      : box(
+          44,
+          12,
+          912,
+          122,
+          48,
+          g?.dest === -1 ? "#ffefb0" : "#514679",
+          "#a79ac9",
+        ));
+  // Two faces, two colour-coded dishes, and no slots indicating the result.
+  for (const side of [0, 1]) {
+    const x = 257 + 486 * side;
+    const rim = side ? "#79c7db" : "#fa9a85";
+    s +=
+      at(x, transfer ? 126 : 184, bunny(transfer ? 145 : 79)) +
+      hit(
+        "dish",
+        side,
+        x,
+        338,
+        box(-224, -105, 448, 216, 76, rim, ink) +
+          box(-209, -96, 418, 192, 66, fill(side), cream) +
+          path("M-54 104Q0 116 54 104", "none", cream, 5),
+        452,
+        230,
+      );
+  }
+  const piece =
+    box(-33, -27, 66, 59, 14, "#fff9ed", ink) +
+    path("M-28 -26Q-39 -57 0 -30Q39 -57 28 -26Z", pink, ink, 3) +
+    at(0, 2, icons[q.kind], 0.62);
+  for (let i = 0; i < d.split.length; i++) {
+    if (g?.role === "gift" && g.index === i && g.moved) continue;
+    const [x, y] = giftPoint(d.split, i);
+    s += hit("gift", i, x, y, piece, 95, 96);
+  }
+  if (g?.role === "gift" && g.moved) s += at(g.x, g.y - 23, piece, 1.08);
+  return s;
+}
 export function art(q, d, g) {
   const k = q.kind,
     n = count(d.mask),
@@ -282,12 +407,11 @@ export function art(q, d, g) {
       hit("ride", 0, x, height(d.travel / 780), bunny(136), 146, 176)
     );
   }
+  if (q.giftStart) return picnic(q, d, g);
   let s =
     sky +
     (d.phase === "free"
-      ? at(505, 87, bunny(113)) +
-        at(336, 75, icons[k], 1.3) +
-        at(671, 75, moon, 1.25)
+      ? echoShelf(k, d, n)
       : box(96, 10, 808, 141, 42, "#fff3d9", d.retrying ? pink : "#cbad91") +
         card(q));
   const tool = (role, i, x, y, obj, w, h) => hit(role, i, x, y, obj, w, h);
@@ -319,11 +443,26 @@ export function art(q, d, g) {
       s +
       path("M205 411A295 195 0 0 1 795 411", "none", "#858ac6", 15) +
       each(6, (i) =>
-        at(
+        tool(
+          "starPoint",
+          i,
           500 - 211 * Math.cos(((i + 0.5) * Math.PI) / 6),
           411 - 119 * Math.sin(((i + 0.5) * Math.PI) / 6),
-          i < n ? lit : ring,
-          0.64,
+          at(0, 0, i < n ? lit : ring, 0.64),
+          i === 0 || i === 5 ? 76 : 82,
+          65,
+        ),
+      ) +
+      each(2, (i) =>
+        tool(
+          "moonStep",
+          i,
+          102 + i * 796,
+          308,
+          circle(0, 0, 45, "#fff0bf", "#a87659", 5) +
+            path("M-18 0H18" + (i ? "M0 -18V18" : ""), "none", ink, 9),
+          112,
+          118,
         ),
       ) +
       tool(
@@ -475,17 +614,84 @@ export function art(q, d, g) {
 }
 export function guide(q, d, board, step) {
   if (d.actions) return "";
+  if (q.giftStart && d.phase === "free") {
+    const tray = d.split.indexOf(-1);
+    const i = tray < 0 ? step % d.split.length : tray;
+    const [x, y] = giftPoint(d.split, i);
+    const side = tray < 0 ? 1 - d.split[i] : step % 2;
+    return gestureHand(x, y, 257 + 486 * side - x, 324 - y);
+  }
+  if (d.phase === "math") {
+    // Highlight actual handles together. The cue knows neither the answer
+    // nor the size or direction of the correction.
+    const handles = [...board.querySelectorAll("[data-yard]")].filter(
+      (el) =>
+        !["count", "demo", "dish", "starPoint", "moonStep"].includes(
+          el.dataset.yard,
+        ),
+    );
+    const rings = handles.map(({ dataset: { x, y, yard } }) => {
+      const radius =
+        { moon: 47, kite: 59, train: 55, cart: 66, tree: 72, gift: 45 }[yard] ||
+        46;
+      return at(
+        +x,
+        +y,
+        `<circle r="${radius}" fill="none" stroke="#ffed98" stroke-width="5" stroke-dasharray="11 7"/>`,
+      );
+    });
+    return '<g class="tool-breath">' + rings.join("") + "</g>";
+  }
+  if (d.phase === "free" && count(d.mask) >= 2) {
+    if (step % 4 === 1 || (step === 0 && !d.compared))
+      return gestureHand(100, 93, 0, 0, "tap");
+    if (step % 4 === 2 || (step === 0 && !d.discovered)) {
+      const x = d.cloudX ?? parkedCloud;
+      const last = positions(count(d.mask), d.formation).at(-1)[0];
+      return gestureHand(
+        x,
+        102,
+        x < 790 ? Math.min(230, parkedCloud - x) : last - x,
+        0,
+      );
+    }
+  }
   const targets = [
     ...board.querySelectorAll(
       '[data-yard]:not([data-yard="count"]):not([data-yard="demo"])',
     ),
   ];
-  const tools = targets.filter((t) => t.dataset.yard !== "slot");
-  const a = tools[step % tools.length]?.dataset;
+  const tools = targets.filter(
+    (t) =>
+      ![
+        "slot",
+        "starPoint",
+        "moonStep",
+        "veil",
+        "echoDot",
+        "rearrange",
+      ].includes(t.dataset.yard),
+  );
+  const repeat = d.phase === "free" && d.mask && (step % 2 === 0 || step === 3);
+  // On a flower bed demonstrate opening by tap and closing by a short
+  // swipe from the outermost open flower. A tap on it still counts.
+  const flowers = tools[0]?.dataset.yard === "bloom";
+  if (flowers && !d.mask && step % 2 === 0)
+    return gestureHand(+tools[0].dataset.x, +tools[0].dataset.y, 0, 0, "tap");
+  const handles = flowers ? [...tools].reverse() : tools;
+  const back = repeat
+    ? handles.find(
+        (t) =>
+          ["shell", "fruit"].includes(t.dataset.yard) ||
+          (["fish", "bloom", "cap", "train"].includes(t.dataset.yard) &&
+            d.mask & (1 << Number(t.dataset.index))),
+      )
+    : null;
+  const a = (back || tools[step % tools.length])?.dataset;
   if (!a) return "";
   const [dx, dy] = {
     ride: [d.actions ? -80 : 80, -25],
-    bloom: [d.mask & (1 << Number(a.index)) ? -54 : 54, 0],
+    bloom: [d.mask & (1 << Number(a.index)) ? -92 : 80, 0],
     cap: [0, d.mask & (1 << Number(a.index)) ? 48 : 0],
     tree: [52, 0],
     fruit: [0, -56],
@@ -493,9 +699,9 @@ export function guide(q, d, board, step) {
     seal: [122, 0],
     shell: [-64, 0],
     fish: [+a.x > 470 ? -63 : 63, 0],
-    cart: [+a.x > 780 ? -60 : 60, 0],
-    kite: [0, +a.y < 220 ? 53 : -53],
-    moon: [+a.x > 740 ? -56 : 56, +a.y > 315 ? -65 : 0],
+    cart: [repeat || +a.x > 780 ? -60 : 60, 0],
+    kite: [0, repeat || +a.y < 220 ? 53 : -53],
+    moon: [repeat || +a.x > 740 ? -56 : 56, +a.y > 315 ? -65 : 0],
   }[a.yard];
   const arrow =
     a.yard === "bloom"
@@ -514,6 +720,31 @@ export function guide(q, d, board, step) {
 }
 export function lanternCover(level, saved) {
   const { kind, rule } = saved ?? variants[level][0][0];
+  if (kind === 8 && [153, 180, 189, 198].includes(level)) {
+    const stars = (n, y) =>
+      each(n, (i) => at(72 + (i - (n - 1) / 2) * 31, y, star, 0.39));
+    const backgrounds = ["#40558b", "#2b796c", "#694b88", "#364675"];
+    const badges = [
+      stars(3, 33) + stars(2, 61),
+      at(42, 43, bunny(42)) +
+        at(102, 43, bunny(42)) +
+        path("M22 62Q41 92 62 62ZM82 62Q102 92 122 62Z", "#ffc376", cream, 3),
+      stars(1, 25) +
+        path("M72 40L47 56M72 40L97 56", "none", cream, 4) +
+        at(47, 64, star, 0.37) +
+        at(97, 64, star, 0.37),
+      stars(3, 42) +
+        path(
+          "M44 58Q18 44 39 27Q54 5 68 26Q90 25 84 46Q78 60 44 58Z",
+          "#dfe8fb",
+          cream,
+          3,
+        ) +
+        '<text x="57" y="49" font-size="28" font-weight="bold" text-anchor="middle" fill="#49598b">?</text>',
+    ];
+    const slot = [153, 180, 189, 198].indexOf(level);
+    return `<svg viewBox="0 0 145 145" aria-hidden="true">${box(4, 4, 137, 137, 42, backgrounds[slot]) + badges[slot] + at(72, 108, icons[kind], 0.82)}</svg>`;
+  }
   return `<svg viewBox="0 0 145 145">${at(72, 72, circle(0, 0, 66, ["#414174", "#506689", "#34777e"][rule % 3]) + at(0, 0, icons[kind], 1.32))}</svg>`;
 }
 export {

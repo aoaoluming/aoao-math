@@ -93,6 +93,24 @@ export function shelfList(levels, state, mode) {
   if (mode === "challenges") return sorted.filter((l) => isCheckpoint(l.id));
   return sorted.filter((l) => themes[mode][2].includes(course.get(l.id).skill));
 }
+// Keep paging independent from the resume shortcut. The current game wins
+// until it ends. Earlier profiles only saved a start time.
+export function latestAdventure(state) {
+  const valid = (r) =>
+    r &&
+    !r.settled &&
+    !r.failed &&
+    r.adventure?.version === 2 &&
+    course.has(r.level);
+  const active = state.runs[state.active];
+  if (valid(active)) return active;
+  let last = null;
+  const date = (r) => r.lastPlayedAt || r.startedAt || "";
+  for (const r of Object.values(state.runs)) {
+    if (valid(r) && (!last || date(r) >= date(last))) last = r;
+  }
+  return last;
+}
 export function firstChapter(levels, state) {
   const r = state.runs[state.active];
   if (r && course.has(r.level)) {

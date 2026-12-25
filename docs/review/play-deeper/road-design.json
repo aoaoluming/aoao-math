@@ -1,0 +1,14 @@
+{
+  "id": "45affb70978a",
+  "session_id": "9b15c3d5-1511-4c1b-b717-ce225d2a4e55",
+  "round": 5,
+  "model": "gemini-4-neon",
+  "init_model": "gemini-4-neon",
+  "reported_model": "gemini-4-neon",
+  "auth": "hub",
+  "tools": "none",
+  "status": "completed",
+  "elapsed": 38.754,
+  "sha256": "d25607e340331ecd90760dfebd8b9227c9871076f4c2ecbc4230f16a38a593b5",
+  "report": "road-design.md"
+}

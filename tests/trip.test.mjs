@@ -126,11 +126,13 @@ function solve(q, d) {
     assert(stroke(q, d, "cargo", 0, cargoPoint(q, d, 0), [258, 362]));
     assert.deepEqual(d.places, saved.places);
   } else if (q.type === "chain") {
+    const period =
+      q.period ?? (q.repeat ? q.sequence.length / 2 : q.sequence.length);
     const expected = q.mirror
       ? [...q.sequence].reverse()
-      : q.sequence.slice(
-          0,
-          q.repeat ? q.sequence.length / 2 : q.sequence.length,
+      : Array.from(
+          { length: period },
+          (_, i) => q.sequence[(q.sequence.length + i) % period],
         );
     assert.deepEqual(q.answer, expected);
     for (const [j, colour] of expected.entries()) {
@@ -205,7 +207,16 @@ test("four complete draws per extended game, real changes between acts, reversib
       if (first.rule === 13) {
         const n = first.pattern.length / 2;
         assert.deepEqual(first.pattern.slice(0, n), first.pattern.slice(n));
-        assert.equal(first.answer, first.pattern[0]);
+        for (const item of [first, second]) {
+          assert(
+            item.gap >= item.pattern.length / 2 &&
+              item.gap <= item.pattern.length,
+          );
+          assert.equal(
+            item.answer,
+            item.pattern[item.gap % (item.pattern.length / 2)],
+          );
+        }
       }
       assert.deepEqual(qs, plain(qs));
       assert.notEqual(

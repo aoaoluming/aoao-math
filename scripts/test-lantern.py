@@ -1,7 +1,17 @@
 """End-to-end CDP gestures for three acts of every night adventure."""
 from adventure_replay import game, record
 from trip_replay import Trip
-import sys
+import sys, json, re
+from pathlib import Path
+
+manifest=json.loads((Path(__file__).resolve().parents[1]/"assets/audio/manifest.json").read_text(encoding="utf8"))
+
+def narrated(t,q):
+    text=q["prompt"]
+    parts=[text] if text in manifest else re.findall(r"[^。！？]+[。！？]?",text)
+    if parts and all(line in manifest for line in parts):
+        return t.page.evaluate("xs => xs.includes(__clips.at(-1))",[parts[0],manifest[parts[0]]])
+    return t.page.evaluate("q=>__prompts.some(u=>u.text===q.prompt&&u.lang==='zh-CN')",q)
 
 
 def play(t,level):
@@ -22,13 +32,16 @@ def play(t,level):
     t.lights(1,k)
     t.tap("#next")
     t.waiting('#yard[data-phase="math"]')
-    assert t.page.evaluate("q=>__prompts.some(u=>u.text===q.prompt&&u.lang==='zh-CN')",q)
-    if k==3:
+    assert narrated(t,q),q["prompt"]
+    if k==3 and not q.get("giftStart"):
         t.lights(5,k)
         for left in range(4,-1,-1):
             t.tap('[data-yard-undo]')
             t.await_save(lambda:t.run()['adventure']['lantern']['mask'].bit_count()==left)
             assert not t.run()['adventure']['lantern']['attempts']
+    if q.get('giftStart'):
+        for i,owner in enumerate(q["giftStart"]):
+            if owner!=0:t.drag("gift",(260,333),i)
     t.tap("#next")
     t.tap("#next")
     t.await_save(lambda:t.run()["adventure"]["lantern"]["attempts"]==1)
@@ -39,11 +52,17 @@ def play(t,level):
     route=t.toy(label,pictures)
     t.waiting('#yard[data-phase="math"]')
     assert t.run()["step"]==1
-    assert t.page.evaluate("q=>__prompts.some(u=>u.text===q.prompt&&u.lang==='zh-CN')",other)
+    assert narrated(t,other),other["prompt"]
     before=t.run()["adventure"]["lantern"]
     assert before["mask"]==lit and not before["hint"] and not before["attempts"]
     assert q["answer"]!=other["answer"]
-    if pictures:t.snap(label+"-adjust")
+    assert other["needsAdjustment"]
+    t.tap("#next")
+    assert t.run()["adventure"]["lantern"]["attempts"]==0
+    if pictures or level in (176,177,178,179,180):
+        t.snap(str(level)+"-adjust")
+        t.tap('[data-yard-listen]')
+        assert narrated(t,other)
     if other.get("pattern"):
         t.tap('[data-yard="demo"]')
         assert t.run()["adventure"]["lantern"]["attempts"]==0
@@ -66,7 +85,8 @@ def play(t,level):
     assert len([e for e in s["ledger"] if e["id"]==r["id"]])==1 and r["reward"]==4
     t.tap("[data-yard-again]")
     t.waiting('#yard[data-phase="free"]')
-    assert t.run()["questions"][0]["variant"]!=q["variant"]
+    redraw=t.run()["questions"][0]
+    assert redraw["variant"]!=q["variant"] and redraw["answer"]!=q["answer"]
     t.tap("[data-yard-home]")
     t.waiting("[data-map]")
     return dict(id=level,route=route,finale=end,variant=q["variant"],attempts=4,correct=3,earned=4)

@@ -1,0 +1,14 @@
+{
+  "id": "6d2de4b0918b",
+  "session_id": "728b3067-e34b-4fd8-b3fb-c9230f0fca95",
+  "round": 1,
+  "model": "claude-haiku-5-5",
+  "init_model": "claude-haiku-5-5",
+  "reported_model": "claude-haiku-5-5-zen",
+  "auth": "hub",
+  "tools": "none",
+  "status": "completed",
+  "elapsed": 81.873,
+  "sha256": "3bf14c7259e7c42dd8c06b7686728f7fc1f3f29c7decef8d5c7c4a47bebd84d1",
+  "report": "road-tech1.md"
+}

@@ -49,8 +49,9 @@ class Trip(Replay):
         if not t["hit"]:
             if t['route']=='gather':
                 path=[(v['x'],v['y']) for v in [t['cursor']]+t['points']+[t['home']]]
-                self.stroke(sel,path,cancel=True,extra=True)
-                assert task()==t
+                if self.cdp:
+                    self.stroke(sel,path,cancel=True,extra=True)
+                    assert task()==t
                 self.stroke(sel,path)
             elif t['route']=='rail':
                 for i,x in enumerate(t["stops"]):
@@ -86,7 +87,19 @@ class Trip(Replay):
         return t["route"]
 
     def lights(self, n, k):
-        mask=self.run()["adventure"].get("lantern",{}).get("mask",0)
+        current=self.run()
+        stage=current["adventure"].get("lantern",{})
+        if current["questions"][current["step"]].get("giftStart"):
+            if stage.get('phase','free')=='free':
+                self.drag("gift",(267,316))
+                return
+            for i,owner in enumerate(stage["split"]):
+                side=int(i>=n[0])
+                if side!=owner:self.drag("gift",(257+486*side,317),i)
+            slots=self.run()["adventure"]["lantern"]["split"]
+            assert [slots.count(k) for k in (0,1)]==n
+            return
+        mask=stage.get("mask",0)
         if k==0:
             if mask:self.drag("bloom",(167,315),5)
             self.drag("bloom",(200+120*(n-1)+41,315),0)

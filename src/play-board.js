@@ -29,10 +29,11 @@ export function mountPlayBoard(root, options, game) {
       // Preserve the actual positions, not just their count. The new
       // relationship may require the child to take something back.
       Object.assign(draft, {
-        mask: old.mask,
+        mask: q.giftStart ? 0 : old.mask,
         phase: "math",
         startOperations: 0,
       });
+      if (q.needsAdjustment) draft.startingLayout = game.capture(draft);
     }
     run.adventure[run.step === 2 ? "parcel" : game.key] = draft;
     if (draft.phase === "math")
@@ -80,6 +81,7 @@ function mountPage(
     progress,
     capture,
     countingGroup,
+    selectSocket,
     submissionKey = (d, q) => JSON.stringify(answer(q, d)),
     afterMove,
     onHelp,
@@ -154,7 +156,11 @@ function mountPage(
         find("#line").textContent !== prompt
       )
         return;
-      sound.say(q.gesture);
+      sound.say(
+        key === "lantern" && q.kind === 5 && !q.giftStart
+          ? "点空圈能往前走，往回拉月亮就能退回来。"
+          : q.gesture,
+      );
     });
   }
   function resetGuide(delay = 850, replay = false) {
@@ -186,6 +192,21 @@ function mountPage(
   function paint(preview = d, g = null) {
     scene.innerHTML = art(q, preview, g);
   }
+  // The same completeness check drives the glow and the tap response.
+  // It uses the starting layout only, never the intended answer.
+  function unfinished() {
+    if (d.phase !== "math") return;
+    if (q.parcel && q.type === "chain" && d.places.includes(-1)) return "chain";
+    if (q.giftStart && d.split.includes(-1)) return "tray";
+    if (
+      key === "lantern" &&
+      q.stage === 2 &&
+      q.needsAdjustment &&
+      (!d.operations ||
+        JSON.stringify(capture(d)) === JSON.stringify(d.startingLayout))
+    )
+      return "unchanged";
+  }
   function controls() {
     const math = d.phase === "math",
       done = d.phase === "done";
@@ -204,6 +225,7 @@ function mountPage(
     next.classList.toggle(
       "yard-edited",
       math &&
+        !unfinished() &&
         d.operations > d.startOperations &&
         submissionKey(d, q) !== d.lastSubmission,
     );
@@ -290,7 +312,9 @@ function mountPage(
       return;
     }
     const p = point(e);
-    grip.moved ||= Math.hypot(p.x - grip.start.x, p.y - grip.start.y) > 10;
+    const threshold = grip.role === "gift" ? 17 : 10;
+    grip.moved ||=
+      Math.hypot(p.x - grip.start.x, p.y - grip.start.y) > threshold;
     const preview = previewMove(q, d, grip, p);
     feedback?.(q, preview.d, grip, sound);
     paint(preview.d, preview.g);
@@ -304,7 +328,19 @@ function mountPage(
     const g = preview.g;
     if (g.role === "demo") {
       paint();
-      if (!g.moved) explain();
+      if (!g.moved) {
+        if (selectSocket?.(d, g.index)) {
+          if (!(await commit())) return;
+          say("点一下空圈，再选一盏灯。");
+        } else explain();
+        for (const part of scene.querySelectorAll(
+          '[data-yard="moon"],[data-yard="fish"],[data-yard="train"],[data-yard="seal"],[data-yard="newLight"]',
+        )) {
+          part.animate?.([{ opacity: 0.45 }, { opacity: 1 }], {
+            duration: 500,
+          });
+        }
+      }
       resetGuide(0, true);
       return;
     }
@@ -363,8 +399,17 @@ function mountPage(
         (d.phase === "free" && d.operations === 1) ||
         (d.phase === "action" && !oldActions && d.actions)
       )
-        say(courtyardLines.play);
-      if (d.phase === "math" && d.operations === d.startOperations + 1) {
+        say(g.invite ?? courtyardLines.play);
+      else if (g.invite && d.phase === "free") say(g.invite);
+      if (d.phase === "math" && q.giftStart) {
+        // Refer only to whether the tray is empty. Both uneven and even
+        // distributions can be checked. Never suggest which plate to move.
+        if (
+          !d.split.includes(-1) &&
+          (d.history.at(-1)?.split.includes(-1) || d.operations === 1)
+        )
+          followUp(1800, () => say("给小兔分好礼物，别忘了点对勾。"));
+      } else if (d.phase === "math" && d.operations === d.startOperations + 1) {
         followUp(2400, () => {
           if (ready() && !grip && d.phase === "math") say(courtyardLines.check);
         });
@@ -387,15 +432,11 @@ function mountPage(
     cancelFollowUp();
     flush();
     const before = d.phase;
-    // A blank socket isn't a chosen symbol. Repeat the gesture cue without
-    // revealing the missing colours or disabling a number answer of zero.
-    if (
-      before === "math" &&
-      q.parcel &&
-      q.type === "chain" &&
-      d.places.includes(-1)
-    ) {
-      say("还有空圈，挂好灯再点对勾。");
+    const pending = unfinished();
+    if (pending) {
+      if (pending === "chain") say("还有空圈，挂好灯再点对勾。");
+      else if (pending === "tray") say(q.gesture);
+      else explain();
       resetGuide(0, true);
       return;
     }
@@ -495,7 +536,15 @@ function mountPage(
   });
   bindTap(find("[data-yard-listen]"), () => {
     if (!ready() || grip) return;
-    explain();
+    if (
+      key === "lantern" &&
+      d.phase === "free" &&
+      d.compared &&
+      d.discovered &&
+      board.querySelector('[data-yard="veil"]')
+    )
+      say("点小兔，换个摆法。拉一拉云朵，看看藏了什么。");
+    else explain();
     resetGuide(0, true);
   });
   function visibility() {

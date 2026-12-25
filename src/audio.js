@@ -1,6 +1,8 @@
+import { voicePlan } from "./voice-plan.js";
 import { effectSpecs, renderEffect } from "./effect-voice.js";
-let manifest = window.__AOAO_AUDIO__ || {},
+let manifest = window.__AOAO_AUDIO__,
   current = null,
+  finishReading = null,
   token = 0,
   muted = false,
   ctx,
@@ -26,7 +28,9 @@ function connectInstruments() {
     guard.curve = Float32Array.from({ length: 2049 }, (_, i) => {
       const x = i / 1024 - 1;
       const over = Math.abs(x) - 0.5;
-      return over <= 0 ? x : Math.sign(x) * (0.5 + 0.22 * Math.tanh(over / 0.22));
+      return over <= 0
+        ? x
+        : Math.sign(x) * (0.5 + 0.22 * Math.tanh(over / 0.22));
     });
     input.gain.value = 5.6;
     input.connect(guard);
@@ -63,13 +67,19 @@ function stopEffects() {
   lastEffect.clear();
 }
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) stopEffects();
+  if (document.hidden) stop();
 });
-if (!window.__AOAO_AUDIO__)
-  fetch("./assets/audio/manifest.json")
-    .then((r) => r.json())
-    .then((m) => (manifest = m))
-    .catch(() => {});
+window.addEventListener("pagehide", stop);
+const loading = manifest
+  ? null
+  : fetch("./assets/audio/manifest.json")
+      .then((r) => r.json())
+      .then((m) => {
+        manifest = m || {};
+      })
+      .catch(() => {
+        manifest = {};
+      });
 export function mute(v) {
   muted = v;
   if (v) stop();
@@ -77,6 +87,8 @@ export function mute(v) {
 }
 export function stopSpeech() {
   token++;
+  finishReading?.(false);
+  finishReading = null;
   speaking = false;
   if (current) {
     current.pause();
@@ -141,14 +153,19 @@ export function instrument(kind) {
 // Direct finger taps can be closer together than the normal effect
 // cooldown. Use the same instrument path and keep the eight-voice limit.
 export function playDrum(kind) {
-  if (!/^(?:moon-note-[0-2]|family-note-[0-5]|duet-fa)$/.test(kind)) return false;
+  if (!/^(?:moon-note-[0-2]|family-note-[0-5]|duet-fa)$/.test(kind))
+    return false;
   return playEffect(kind, false, true);
 }
 function playEffect(kind, percussion, drum = false) {
   if (muted || document.hidden) return false;
   const now = performance.now(),
     spec = effectSpecs[kind],
-    cooldownKey = percussion ? "kit-" + kind : kind.startsWith("bunny-") ? "bunny" : kind;
+    cooldownKey = percussion
+      ? "kit-" + kind
+      : kind.startsWith("bunny-")
+        ? "bunny"
+        : kind;
   if (
     !drum &&
     now - (lastEffect.get(cooldownKey) ?? -Infinity) < (spec?.cooldown ?? 90)
@@ -165,10 +182,18 @@ function playEffect(kind, percussion, drum = false) {
   try {
     unlock();
     const at = ctx.currentTime;
-    if (!instruments && (drum || percussion || /^(moon|family)-note-/.test(kind)))
+    if (
+      !instruments &&
+      (drum || percussion || /^(moon|family)-note-/.test(kind))
+    )
       connectInstruments();
     if (spec) {
-      for (const node of renderEffect(ctx, percussion ? instruments : effectBus, kind, at)) {
+      for (const node of renderEffect(
+        ctx,
+        percussion ? instruments : effectBus,
+        kind,
+        at,
+      )) {
         playingEffects.add(node);
         node.addEventListener("ended", () => playingEffects.delete(node), {
           once: true,
@@ -181,7 +206,12 @@ function playEffect(kind, percussion, drum = false) {
       "moon-note-0": 392,
       "moon-note-1": 494,
       "moon-note-2": 587,
-      "family-note-0":262,"family-note-1":294,"family-note-2":330,"family-note-3":392,"family-note-4":440,"family-note-5":523,
+      "family-note-0": 262,
+      "family-note-1": 294,
+      "family-note-2": 330,
+      "family-note-3": 392,
+      "family-note-4": 440,
+      "family-note-5": 523,
     }[kind];
     const notes = moonNote
       ? [moonNote]
@@ -236,33 +266,56 @@ export async function say(text, { preserveEffects = false } = {}) {
   speaking = true;
   duckEffects();
   try {
-    const file = manifest[text];
-    if (file) {
-      await new Promise((resolve) => {
+    // A tap just after launch can beat the static manifest. Wait briefly
+    // without delaying an embedded clip or queuing speech after navigation.
+    if (!manifest) {
+      await Promise.race([
+        loading,
+        new Promise((resolve) => setTimeout(resolve, 1500)),
+      ]);
+      if (id !== token || muted || document.hidden) return;
+    }
+    const files = voicePlan(text, manifest || {});
+    let played = 0;
+    for (const file of files) {
+      if (id !== token || muted || document.hidden) return;
+      const ended = await new Promise((resolve) => {
         const a = new Audio(
           file.startsWith("data:") ? file : "./assets/audio/" + file,
         );
         current = a;
-        a.onended = resolve;
-        a.onerror = resolve;
+        const timer = setTimeout(() => end(false), 20000);
+        function end(ok) {
+          clearTimeout(timer);
+          a.onended = a.onerror = null;
+          if (finishReading === end) finishReading = null;
+          if (!ok) a.pause();
+          resolve(ok);
+        }
+        finishReading = end;
+        a.onended = () => end(true);
+        a.onerror = () => end(false);
         a.play().catch((error) => {
-          // A replaced clip can reject after the next instruction has begun.
-          if (id === token && current === a) {
-            // Repeating a tap can unlock autoplay, but cannot make a media
-            // engine support a data URL. Keep the gesture guide usable.
+          if (id === token) {
             const unsupported =
               file.startsWith("data:") && error?.name === "NotSupportedError";
             document.dispatchEvent(
-              new CustomEvent(unsupported ? "embedded-audio-unavailable" : "audio-blocked"),
+              new CustomEvent(
+                unsupported ? "embedded-audio-unavailable" : "audio-blocked",
+              ),
             );
           }
-          resolve();
+          end(false);
         });
-        setTimeout(resolve, 20000);
       });
-      return;
+      if (!ended) break;
+      played++;
+      if (id !== token) return;
     }
-    if (globalThis.speechSynthesis) {
+    if (played && played === files.length) return;
+    if (id !== token || muted || document.hidden) return;
+    // An unavailable local file may still be read on an iPad with a Chinese voice.
+    if (globalThis.speechSynthesis && globalThis.SpeechSynthesisUtterance) {
       await new Promise((resolve) => {
         const u = new SpeechSynthesisUtterance(text);
         u.lang = "zh-CN";
@@ -270,10 +323,14 @@ export async function say(text, { preserveEffects = false } = {}) {
         u.voice =
           speechSynthesis.getVoices().find((v) => v.lang.startsWith("zh")) ||
           null;
-        u.onend = resolve;
-        u.onerror = resolve;
+        const timer = setTimeout(end, 15000);
+        function end() {
+          clearTimeout(timer);
+          if (finishReading === end) finishReading = null;
+          resolve();
+        }
+        u.onend = u.onerror = finishReading = end;
         if (id === token) speechSynthesis.speak(u);
-        setTimeout(resolve, 15000);
       });
     }
   } finally {

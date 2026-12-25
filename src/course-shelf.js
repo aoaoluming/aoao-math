@@ -2,6 +2,7 @@ import { chapters, isCheckpoint } from "./course.js";
 import {
   displayLevel,
   firstChapter,
+  latestAdventure,
   shelfList,
   themes,
 } from "./level-order.js";
@@ -10,6 +11,7 @@ import { homeCover } from "./home-art.js";
 import {
   lanternStory,
   lanternStories,
+  count,
   savedLanternQuestion,
 } from "./lantern-model.js";
 import { quoteReward } from "./economy.js";
@@ -28,7 +30,20 @@ const arrow = (left) =>
 const mapIcon =
   '<svg viewBox="0 0 50 44" aria-hidden="true"><path d="M3 8L17 3L32 9L47 4V35L32 40L17 34L3 40Z" fill="#ffefca" stroke="#644861" stroke-width="3"/><path d="M17 4V33L32 40V9Z" fill="#85b9a0"/><path d="M9 24Q20 6 29 22T42 13" stroke="#845984" fill="none" stroke-width="3" stroke-dasharray="4 2"/><circle cx="41" cy="13" r="5" fill="#ea7482"/></svg>';
 const size = 5;
-function card(l, state, wide) {
+const continueMark =
+  '<span class="resume-arrow" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#137b72" stroke="#fff6d5" stroke-width="3"/><path d="M17 11L33 22L17 33Z" fill="#fff9da" stroke="#fff9da" stroke-width="2.5" stroke-linejoin="round"/></svg></span>';
+function thumb(last) {
+  const q = lanternStories[last.level]
+    ? savedLanternQuestion(last.questions?.[0])
+    : null;
+  const draft = last.adventure.lantern;
+  const cloud =
+    q && !q.giftStart && draft?.phase === "free" && count(draft.mask || 0) >= 2
+      ? '<svg class="resume-cloud" viewBox="0 0 56 34"><path d="M12 31C0 30 0 14 12 13C15 0 31 -2 36 9C48 5 58 27 43 31Z" fill="#ecf5ff" stroke="#777eb0" stroke-width="3"/></svg>'
+      : "";
+  return `<span class="latest-thumb" aria-hidden="true">${homeCover(last.level, q)}${cloud}${continueMark}</span>`;
+}
+function card(l, state, wide, last) {
   const r = Object.values(state.runs).find(
     (r) => r.level === l.id && !r.settled && r.adventure?.version === 2,
   );
@@ -42,7 +57,7 @@ function card(l, state, wide) {
     l.color,
     gate ? "guard-card" : "",
     wide ? "wide-card" : "",
-    r ? "continue-card" : "",
+    r && r === last ? "continue-card" : "",
   ].join(" ");
   const subtitle = r
     ? "继续上次的小冒险"
@@ -74,9 +89,10 @@ function card(l, state, wide) {
     <span class="level-title">${title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span>
     <span class="level-subtitle">${subtitle}</span></div>
     <span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span>
-    <div class="level-art">${homeCover(l.id, stored)}</div>${track}</button>`;
+    <div class="level-art">${homeCover(l.id, stored)}${r && r === last ? continueMark : ""}</div>${track}</button>`;
 }
-function catalog() {
+function catalog(state) {
+  const last = latestAdventure(state);
   const items = Object.entries(themes)
     .filter(([mode]) => mode !== "night")
     .map(
@@ -87,7 +103,7 @@ function catalog() {
   return `<div class="map-top"><h2>想玩什么？</h2><button class="adventure-back" data-map aria-label="收起地图">${arrow(true)}</button></div>
  <div class="course-menu">${items}<button data-browse="night" data-night><i aria-hidden="true">🌙</i>夜游</button>
  <button data-classic><i aria-hidden="true">🐺</i>算术守菜园</button>
- <button data-latest><i aria-hidden="true">🐾</i>继续冒险</button></div>
+ <button data-latest>${last ? `${thumb(last)}继续冒险` : '<i aria-hidden="true">↪</i>回到章节'}</button></div>
  <div class="course-jumps">${[1, 11, 21, 31, 41].map((n) => `<button data-chapter="${n}">${n}–${n + 9} 章</button>`).join("")}</div>`;
 }
 
@@ -110,7 +126,8 @@ export function makeShelf(levels, getState, begin) {
     }
   }
   function view() {
-    if (menu) return `<section class="adventure atlas">${catalog()}</section>`;
+    if (menu)
+      return `<section class="adventure atlas">${catalog(getState())}</section>`;
     const state = getState(),
       list = shelfList(levels, state, mode),
       max = Math.ceil(list.length / size);
@@ -118,9 +135,13 @@ export function makeShelf(levels, getState, begin) {
     const visible = list.slice(page * size, page * size + size),
       chapter = mode === "chapter";
     const name = chapter ? chapters[page].title : themes[mode][0];
+    const last = latestAdventure(state);
+    const away = last && !visible.some((l) => l.id === last.level);
     return `<section class="adventure course" data-catalog="${mode}">
    <div class="section-label">
-    <button class="course-map" data-map aria-label="按加法、减法、规律或守护战找关卡">${mapIcon}地图</button>
+    <div class="course-entries">
+    <button class="course-map" data-map aria-label="按加法、减法、规律或守护战找关卡">${mapIcon}${away ? "" : "地图"}</button>
+    ${away ? `<button class="direct-return" data-latest aria-label="继续上次第${displayLevel(last.level)}关">${thumb(last)}</button>` : ""}</div>
     <h2>${name}</h2>
     <div class="adventure-pager">
       <button class="adventure-back" data-adventure-back aria-label="上一页冒险" ${page === 0 ? "disabled" : ""}>${arrow(true)}</button>
@@ -128,7 +149,7 @@ export function makeShelf(levels, getState, begin) {
       <span class="adventure-page-dots" aria-hidden="true">${page + 1} / ${max}</span>${arrow(false)}</button>
     </div>
    </div>
-   ${visible.map((l, i) => card(l, state, i === 4)).join("")}</section>`;
+   ${visible.map((l, i) => card(l, state, i === 4, last)).join("")}</section>`;
   }
   function bind(app) {
     const root = app.querySelector(".adventure");
@@ -162,7 +183,10 @@ export function makeShelf(levels, getState, begin) {
       begin(63);
     });
     link("[data-latest]", () => {
+      const last = latestAdventure(getState());
       resume(true);
+      if (last && levels.some((l) => l.id === last.level))
+        return begin(last.level);
       rerender();
     });
     link("[data-adventure-page]", () =>

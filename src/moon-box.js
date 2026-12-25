@@ -80,8 +80,11 @@ export function mountBox(root, state, { save, log, home: homeAction, openPet }, 
     const home = `<button data-act="home" aria-label="回家">${actionArt("home")}</button>`;
     const hear = button("hear", "再听再看", actionArt("listen"));
     shell.classList.toggle("browsing", !toy);
-    if (!toy)
-      page = shelfPage(toyGroups(Object.keys(toys), state.events), location);
+    if (!toy) {
+      const groups = toyGroups(Object.keys(toys), state.events);
+      page = shelfPage(groups, location);
+      page.recent = groups.played[0];
+    }
     shell.innerHTML =
       (toy
         ? `<header>${home}${button("shelf", "玩具箱", box)}<h1>${toy.name}</h1>${button("undo", "上一步", arrow(false))}${button("again", "换一轮", arrow(true))}${hear}</header>
