@@ -7552,3 +7552,178 @@ canvas:focus-visible {
 }
 @keyframes night-bob {50% {transform:translateY(-9px);}}
 @keyframes night-drift {50% {transform:translateX(-18px);}}
+
+/* The greenhouse is a free companion activity. Keep the original shelf pages. */
+.home .companion-links {grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:452px;}
+.home .companion-links button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:59px;line-height:1.17;font-size:13px;padding:2px 0;font-weight:750;}
+.home .companion-links [data-act=pet-garden] {background:linear-gradient(#edffd8,#b2e6c1);}
+.home .companion-links span {display:grid;place-items:center;height:34px;}
+.home .companion-links span svg {width:40px;height:35px;}
+.home .companion-links [data-act=pet-toys] svg {width:45px;height:45px;}
+.dew-room {height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:9px;padding:12px max(14px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));color:#fdf5d5;background:radial-gradient(ellipse at 50% 30%,#4d9384,#286859 64%,#194c48);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+.dew-room * {touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+.dew-room header,.dew-room footer,.dew-room button,.dew-options {display:flex;align-items:center;gap:10px;}
+.dew-room header,.dew-room footer {width:min(100%, (100dvh - 128px)*1.92);min-width:min(100%,800px);margin:0 auto;}
+.dew-room h1 {font-size:clamp(21px,2.6vw,36px);flex:1;text-align:left;margin:0 0 0 8px;letter-spacing:1px;color:#fff6d4;text-shadow:0 3px #185248;}
+.dew-room button {justify-content:center;padding:4px 12px;min-width:64px;height:58px;color:#385550;background:#fff7d9;border:2px solid #f7d29b;border-radius:19px;box-shadow:0 4px 0 #183e39, inset 0 -4px 0 #eab7774a;font-size:20px;font-weight:800;white-space:nowrap;gap:4px;}
+.dew-room button[hidden] {display:none}
+.dew-room button:active {transform:translateY(2px)}
+.dew-room button:disabled {opacity:.42}
+.dew-room button svg {width:45px;height:45px;pointer-events:none;display:block}
+.dew-room button[aria-pressed=true] {background:#ffe087;border-color:#ffb760;box-shadow:inset 0 2px 3px #ec9950,0 0 0 3px #fffcda;}
+.dew-options {background:#113f4275;border-radius:22px;gap:7px;padding:4px;margin-right:14px}
+.dew-options button {height:51px;border:none;border-radius:17px;padding:3px 16px;background:#cef2d5;color:#335651;box-shadow:none}
+.dew-room main {min-height:0;min-width:0;display:grid;place-items:center;container-type:size;}
+.dew-board {width:min(100%,(100dvh - 135px)*1.92);max-height:100%;aspect-ratio:1200/625;border-radius:34px;display:block;box-shadow:0 0 0 4px #e8f8c9,0 7px 0 #173d3f80;overflow:hidden;cursor:pointer;background:#81cabf;}
+@supports(width:1cqh){.dew-board{width:min(100cqw,192cqh);height:min(100cqh,52.08333cqw)}}
+.dew-board * {pointer-events:none!important;}
+.dew-board .rabbit-art {width:260px;height:290px;}
+.dew-room footer {justify-content:center;gap:18px;min-height:46px;}
+.dew-room p {text-align:center;font-weight:720;font-size:clamp(16px,1.9vw,24px);margin:0;line-height:1.25;}
+.dew-room [data-dew=next]{height:44px;border-radius:17px;font-size:16px;background:#ffe283;}
+.dew-room [data-dew=next] svg{width:33px;height:33px}
+.dew-board [data-dew-bunny] .bunny-eyes{transform:translate(var(--aim,4px),var(--up,1px));}
+.dew-board[data-raining=true] [data-dew-bunny] .bunny-eyes{animation:none;}
+.dew-board [data-dew-bunny].contented .bunny-smile-eyes{opacity:1;}
+.dew-board [data-dew-bunny].contented .bunny-eyes{opacity:0;}
+.dew-board.holding [data-dew-cloud] {transform:translateY(4px);}
+.dew-splash, .dew-harvest {opacity:0;}
+@media(prefers-reduced-motion:no-preference){
+ .dew-room button.call svg{animation:dew-nod .9s ease 3;}
+ .dew-room [data-dew-bunny].contented .bunny-ear {animation:dew-ear .65s ease;}
+ .dew-room [data-dew-bunny].blooming .bunny-arm.right{animation:dew-wave .52s ease 3;}
+ .dew-board [data-awake=true] .dew-wings{animation:dew-flap 1.2s ease-in-out infinite;}
+ .dew-board .received .dew-growth{animation:dew-pop .6s ease-out; transform-origin:0 30px;}
+ .dew-splash {animation:dew-splash .8s ease-out;}
+ .dew-harvest {animation:dew-harvest 1.32s ease-in-out .08s;}
+}
+@keyframes dew-harvest {
+ 0% {opacity:0;transform:translateY(16px) scale(.35);}
+ 24% {opacity:1;transform:translate(0,-116px) scale(1.31) rotate(-12deg);}
+ 47% {opacity:1;transform:translate(72px,-180px) scale(1.2) rotate(5deg);}
+ 78% {opacity:1;transform:translate(365px,-310px) scale(1.02) rotate(12deg);}
+ 92% {opacity:1;transform:translate(450px,-279px) scale(.81);}
+ 100% {opacity:0;transform:translate(450px,-279px) scale(.77);}
+}
+@keyframes dew-pop {0%{transform:scale(.7,.56)}48%{transform:scale(1.04,1.12)}}
+@keyframes dew-ear {45%{transform:rotate(-14deg)}}
+@keyframes dew-nod {45%{transform:translateX(4px)}}
+@keyframes dew-wave {45%{transform:rotate(-53deg)}}
+@keyframes dew-flap {40%{transform:scaleX(.72)}}
+@keyframes dew-splash {0%{transform:translateY(6px) scale(.4);opacity:1}60%{opacity:1}100%{transform:translate(var(--sx),var(--sy)) scale(.7);opacity:0}}
+@media(max-height:520px),(max-width:800px){
+ .dew-room {padding:6px 10px;gap:6px;}
+ .dew-room header,.dew-room footer,.dew-room button,.dew-options {gap:5px;}
+ .dew-room button,.dew-options button {height:44px;min-width:48px;padding:3px 6px;border-radius:12px;font-size:15px;}
+ .dew-room button svg{width:34px;height:34px;}
+ .dew-options {margin-right:0;}
+ .dew-room footer {min-height:32px;}
+ .dew-room h1{font-size:18px;}
+ .dew-board{border-radius:20px;}
+}
+@media(max-width:565px){.dew-options button span,.dew-room h1{display:none}.dew-options{margin-inline:auto;}}
+
+.pet-stage .home-flower{position:absolute;left:22%;bottom:21%;width:11%;height:26%;pointer-events:none;filter:drop-shadow(0 3px 1px #94546d4d);}
+.dew-book {position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:#12394fc9;backdrop-filter:blur(5px);}
+.dew-book section {position:relative;border-radius:36px;border:5px solid #ffedb5;box-shadow:0 12px #4a303f90;max-width:900px;width:min(86vw,131dvh);padding:clamp(15px,2vw,35px);background:#fff7dc;color:#784a51;text-align:center;}
+.dew-book h2{margin:0 auto 12px;font-size:clamp(18px,3.1vw,35px);}
+.dew-book section>div {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.2vw,16px);margin-bottom:20px;}
+.dew-book [data-flower]{height:auto;aspect-ratio:1;min-width:0;padding:5px;}
+.dew-book [data-flower] svg {width:100%;height:100%;max-height:18dvh;}
+.dew-book button:disabled {filter:grayscale(1);opacity:.36;box-shadow:inset 0 -3px #e2cb9e;}
+.dew-book button[aria-pressed=true]{outline:4px solid #319676;}
+.dew-book section>button[data-flower=close]{position:absolute;right:14px;top:8px;width:48px;height:48px;font-size:34px;padding:0;color:#704654;border-radius:50%;}
+
+#yard .night-delighted .bunny-eyes {opacity:0;}
+#yard .night-delighted .bunny-smile-eyes {opacity:1;}
+@media(prefers-reduced-motion:no-preference){
+ #yard .night-response .night-object{animation:night-landing .4s cubic-bezier(.28,.71,.3,1);}
+ #yard .night-delighted .bunny-ear.right{animation:night-perk .56s ease;}
+ #yard .night-delighted .bunny-arm.right{animation:dew-wave .65s ease;}
+ #yard [data-yard=cap].night-response .night-object{animation:night-hop .54s ease;}
+ #yard [data-yard=fish].night-response .night-object{animation:night-swim .57s ease;}
+}
+@keyframes night-landing {0%{transform:translateY(-8px) scale(.87)}54%{transform:translateY(3px) scale(1.08,.96)}}
+@keyframes night-perk {35%{transform:rotate(17deg)}69%{transform:rotate(-9deg)}}
+@keyframes night-hop {0%{transform:translateY(28px) scale(1.05,.75)}45%{transform:translateY(-17px) scale(.95,1.07)}}
+@keyframes night-swim {0%,68%{transform:rotate(11deg)}38%{transform:rotate(-9deg)}}
+
+.atelier.overview .town-valley{display:none}
+.atelier.build .town-valley,.atelier.drive .town-valley{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .valley-wind{animation:valley-wheel 23s linear infinite}
+ .valley-balloon{animation:valley-sway 9s ease-in-out infinite}
+ .atelier.build .brick-landed>g {animation:stud-seat .25s ease-out;transform-origin:bottom;transform-box:fill-box}
+ .atelier.drive svg[data-state=blocked] .driver-face {animation:drive-bump .42s ease}
+ .atelier.drive svg[data-state=passed] .driver-face {animation:driver-wave .7s ease-out}
+}
+@keyframes valley-wheel{to{transform:rotate(360deg)}}
+@keyframes valley-sway{50%{transform:translate(9px,-10px) rotate(4deg)}}
+@keyframes stud-seat{0%{transform:translateY(-6px)}60%{transform:scale(1.02,.95)}}
+@keyframes driver-wave{33%,72%{transform:translateY(-3px) rotate(-5deg)}}
+
+.home{background:radial-gradient(ellipse at 23% 57%,#527b9bcc,transparent 43%),radial-gradient(ellipse at 90% 96%,#bd93b9a6,transparent 62%),linear-gradient(157deg,#293763,#465c95 54%,#967fb3);}
+.moon-valley{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.moon-window-view{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;}
+.home .home-grid{position:relative;}
+.home .pet-stage .moon{box-shadow:inset 0 -9px 0 #b8849236,0 6px 0 #be9289,0 20px 35px #26314a63,0 0 44px #ffebbb50}
+.home .level-art>svg[data-postcard]{filter:drop-shadow(0 3px 0 #47375624);}
+
+.home .home-foot{width:max-content;max-width:100%;margin-inline:auto;padding:4px 16px;background:#263356c9;border-radius:24px;color:#fff7d9;}
+
+/* Wide but short windows keep the companion shelf in reach. */
+@media (min-width:760px) and (min-height:360px) and (max-height:599px) and (orientation:landscape) {
+ .home{padding:6px 2vw;height:auto;}
+ .home .home-grid{margin-top:4px;grid-template-columns:minmax(305px,.77fr) minmax(0,1.23fr);gap:1.6vw;}
+ .home .brand{font-size:18px;}
+ .home .top-actions .pill{height:44px;padding:3px 10px;}
+ .home .pet-zone{min-height:0;}
+ .home .pet-zone h1{font-size:20px;}
+ .home .overline,.home .home-foot{display:none;}
+ .home .pet-stage{height:clamp(134px,100dvh - 266px,216px);margin-top:0;}
+ .home .rabbit-button,.home .rabbit-button .sprite{width:auto;height:100%;min-height:0;}
+ .home .pet-stage .moon{height:49%;}
+ .home .pet-stage .pet-name{display:none;}
+ .home .pet-stage .pet-bubble-launch{top:0;bottom:auto;height:46px;width:52px;}
+ .home .pet-stage .moon-toy{height:37%;width:54px;left:5%;}
+ .home .pet-controls{margin:0;}
+ .home .feed-label{margin:2px 0 3px;}
+ .home .pet-controls .home-party-links{margin:4px auto 8px;gap:7px;}
+ .home .pet-controls .home-party-links button{min-height:45px;height:45px;font-size:14px;}
+ .home .pet-controls .home-party-links svg{height:36px;width:45px;}
+ .home .companion-links button{height:51px;min-height:51px;}
+ .home .companion-links span svg {height:32px;}
+ .home .adventure.course,.home .adventure.atlas{height:calc(100dvh - 64px);max-height:none;overflow-y:auto;padding:2px 4px 7px;}
+ .home .adventure.course{grid-template-rows:51px repeat(3,minmax(68px,1fr));gap:8px;}
+ .home .course .level-card{min-height:0;border-radius:17px;padding:3px 7px;}
+ .home .course .level-card>div:first-child{flex:1;}
+ .home .course .level-no{display:none;}
+ .home .course-menu{gap:6px;grid-template-rows:repeat(5,minmax(46px,1fr));}
+ .home .course .level-card .level-title{font-size:15px;line-height:1.16;}
+ .home .course .level-card .level-subtitle{font-size:11px;line-height:1.17;margin-top:1px;}
+ .home .course .level-card:not(.wide-card)>div:first-child{padding:0 0 18px 34%;}
+ .home .course .level-card:not(.wide-card) .reward-chip{left:35%;font-size:11px;bottom:5px;padding:1px 5px;}
+ .home .course .level-card:not(.wide-card) .level-art{width:31%;}
+ .home .course .section-label h2{font-size:16px;}
+ .home .course .course-map{padding:0 8px;}
+ .home .course .level-title .done{position:static;font-size:12px;}
+}
+@media (min-width:760px) and (max-height:454px) and (orientation:landscape) {
+ .home .pet-zone h1,.home .intro{display:none;}
+ .home .pet-stage{height:clamp(132px,100dvh - 213px,211px);}
+}
+
+@media (min-width:760px) and (min-height:360px) and (max-height:599px) and (max-width:840px),
+       (min-width:760px) and (min-height:360px) and (max-height:380px) and (orientation:landscape) {
+ .home .course .level-card:not(.wide-card)>div:first-child{padding-left:29%;padding-bottom:18px;}
+ .home .course .level-card:not(.wide-card) .level-art{width:26%;left:4px;}
+ .home .course .level-card:not(.wide-card) .reward-chip{left:30%;bottom:4px;}
+ .home .course .level-card .level-title{font-size:13px;line-height:1.12;}
+ .home .course .level-card .level-subtitle{font-size:11px;line-height:1.08;}
+ .home .course .level-card.wide-card > div:first-child{padding-left:24%;}
+ .home .course .level-card.wide-card .level-art{width:21%;left:1%;}
+ .home .course .level-card.wide-card .level-title{max-width:57%;}
+ .home .course .section-label h2{font-size:14px;}
+ .home .course .course-map{padding:0 6px;}
+ .home .course .adventure-page{min-width:92px;padding:0 4px;}
+}

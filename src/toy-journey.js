@@ -1,11 +1,10 @@
 import { gestureHand } from "./interaction-art.js";
 import {
   moonRabbit,
-  nightSky,
+  nightScene,
   littleCar,
   nightIcons,
   goldStar,
-  crescent,
 } from "./lantern-art.js";
 
 const ink = "#4c3d63",
@@ -207,7 +206,7 @@ export function toyScore(t) {
 }
 export function toyScene(d, g) {
   const k = d.flavor;
-  let s = at(0, 0, nightSky, 1) + water;
+  let s = at(0, 0, nightScene(k), 1) + water;
   if (d.route === "gather") {
     const item =
       k === 0

@@ -243,7 +243,7 @@ export function previewMove(q, old, g, p) {
     dy = p.y - g.start.y;
   const x = clamp(g.ox + dx, 48, 952),
     y = clamp(g.oy + dy, 169, 426);
-  const grip = { ...g, x, y };
+  const grip = { ...g, x, y, startMask:old.mask };
   if (q.giftStart && ["gift", "dish"].includes(g.role))
     return moveGift(old, grip, p, q.stage === 2 && !old.split.includes(-1));
   if (["veil", "rearrange"].includes(g.role)) {

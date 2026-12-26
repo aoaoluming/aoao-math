@@ -176,6 +176,28 @@ def run(browser):
     wardrobe.locator('[data-back-one]').tap()
     wardrobe.locator('[data-act=home]').tap()
     expect(wardrobe.locator('.player-pill')).to_contain_text('已同步')
+    # Standalone studio saves must travel with this account, including an
+    # unfinished wish. The other device must get both separate leaf layouts.
+    wardrobe.locator('[data-act=pet-garden]').tap()
+    scene = wardrobe.locator('.dew-board')
+    expect(scene.locator('[data-wear-item]')).to_have_count(1)
+
+    def tap_scene(x, y):
+        pt = scene.evaluate("""(e,[x,y])=>{
+          const v=new DOMPoint(x,y).matrixTransform(e.getScreenCTM());
+          return [v.x,v.y];
+        }""", [x, y])
+        wardrobe.touchscreen.tap(*pt)
+
+    tap_scene(600, 246)
+    tap_scene(603, 62)
+    expect(scene.locator('[data-dew-pot="0"]')).to_have_attribute('data-water', '1')
+    wardrobe.locator('[data-dew=wish]').tap()
+    tap_scene(789, 150)
+    tap_scene(603, 62)
+    expect(scene.locator('[data-dew-pot="2"]')).to_have_attribute('data-water', '1')
+    wardrobe.locator('[data-dew=home]').tap()
+    expect(wardrobe.locator('.player-pill')).to_contain_text('已同步')
     other = device(browser, 1180, 820)
     with other.expect_response(lambda r: r.url == base + '/api/save' and r.request.method == 'GET') as synced:
         login(other, '围巾')
@@ -188,13 +210,24 @@ def run(browser):
     expect(other.locator('.balance')).to_contain_text('2')
     expect(other.locator('.rabbit-button [data-wear-item]')).to_have_count(1)
     expect(other.locator('.rabbit-button [data-wear-item]')).to_have_attribute('data-wear-item','scarves-chime-deer-0')
+    garden = saved['pet']['dewGarden']
+    assert garden['mode'] == 'wish' and garden['flowers'] == 0
+    assert garden['free']['water'] == [1,0,0] and garden['free']['spring'][0]
+    assert garden['wish']['water'] == [0,0,1] and not garden['wish']['spring'][0]
+    other.locator('[data-act=pet-garden]').tap()
+    expect(other.locator('[data-dew=wish]')).to_have_attribute('aria-pressed','true')
+    expect(other.locator('[data-dew-pot="2"]')).to_have_attribute('data-water','1')
+    other.locator('[data-dew=free]').tap()
+    expect(other.locator('[data-dew-pot="0"]')).to_have_attribute('data-water','1')
+    expect(other.locator('.dew-board [data-awake=true]')).to_have_count(1)
+    other.locator('[data-dew=home]').tap()
     other.locator('[data-act=pet-clothes]').tap()
     other.locator('[data-category=scarves]').tap()
     other.locator('[data-owned-only]').tap()
     expect(other.locator('.outfit-rack [data-outfit]')).to_have_count(1)
     expect(other.locator('.outfit-rack [data-outfit]')).to_have_attribute('data-outfit','scarves-chime-deer-0')
     assert not errors, errors
-    print(engine, 'OK: guest, LAN setup, register, login, sync, conflict, offline, logout, isolation, adventure, small view, wardrobe sync')
+    print(engine, 'OK: guest, LAN setup, register, login, sync, conflict, offline, logout, isolation, adventure, small view, wardrobe and garden sync')
 
 
 with tempfile.TemporaryDirectory(prefix='aoao-qa-') as directory:

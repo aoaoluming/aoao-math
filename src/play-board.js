@@ -75,6 +75,7 @@ function mountPage(
     restore,
     answer,
     art,
+    backdrop,
     guide,
     previewMove,
     release,
@@ -107,7 +108,7 @@ function mountPage(
     <h1>${story.title}</h1>${run.questions.length > 1 ? milestones(run.questions.length, run.step) : ""}<button data-yard-help aria-label="要一点提示">${actionArt("help")}</button>
     <button data-yard-listen aria-label="重听和看动作">${actionArt("listen")}</button></header>
     <div class="story-math-stage"><svg class="story-math-board" id="yard" viewBox="0 0 1000 480" aria-label="${story.title}">
-    <g id="scene"></g><g id="guide" pointer-events="none"></g></svg></div>
+    ${backdrop?.(q) || ""}<g id="scene"></g><g id="guide" pointer-events="none"></g></svg></div>
     <footer><p class="story-math-line" id="line"></p><span class="yard-prize"></span>
     <button data-yard-again aria-label="再玩一次" hidden>${gardenReplayArt()}</button><button id="next"></button></footer></section>`;
   const find = (sel) => root.querySelector(sel);
@@ -393,7 +394,7 @@ function mountPage(
       activeMs: Math.round(d.activeMs),
     });
     if (await commit()) {
-      if (afterMove) afterMove(g, d, paint, sound);
+      if (afterMove) afterMove(g, d, paint, sound, scene);
       else sound.effect("place");
       if (
         (d.phase === "free" && d.operations === 1) ||

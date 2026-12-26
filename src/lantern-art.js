@@ -1,3 +1,16 @@
+import { nightScene, nightColors } from "./night-scenes.js";
+import {
+  nightPieces,
+  truck as wagon,
+  carriage,
+  kiteProp as kite,
+  darkLamp,
+  lampPost,
+  coolFish,
+  sleepingCap,
+  bud,
+  stem,
+} from "./night-props.js";
 import { rabbit } from "./art.js";
 import { positions, parkedCloud } from "./night-explore.js";
 import { giftPoint } from "./share-picnic.js";
@@ -31,65 +44,12 @@ const face =
   circle(10, 0, 3, ink) +
   path("M-5 6Q0 13 5 6", "none", ink, 3);
 const hit = (role, i, x, y, s, w = 102, h = 110) =>
-  `<g data-yard="${role}" data-index="${i}" data-x="${x}" data-y="${y}">${at(x, y, s)}${box(x - w / 2, y - h / 2, w, h, 12, "transparent")}</g>`;
-const wheel = (x) => circle(x, 26, 12, ink) + circle(x, 26, 5, cream);
-const wagon =
-  box(-40, -12, 80, 37, 10, pink, ink) +
-  box(-33, -37, 40, 29, 8, mint, ink) +
-  wheel(-23) +
-  wheel(23);
-const kite =
-  path("M0 -43L37 -9L0 46L-37 -9Z", pink, cream) +
-  path("M0 -42V44L36 -9H-36Z", gold, cream, 3);
+  `<g data-yard="${role}" data-index="${i}" data-x="${x}" data-y="${y}">${at(x, y, `<g class="night-object">${s}</g>`)}${box(x - w / 2, y - h / 2, w, h, 12, "transparent")}</g>`;
 const stamp =
   circle(0, -22, 26, pink, ink) +
   box(-35, -6, 70, 32, 9, "#d78458", ink) +
   box(-40, 18, 80, 14, 6, mint, ink);
-function icon(k) {
-  return [
-    each(6, (i) =>
-      at(
-        25 * Math.cos((i * Math.PI) / 3),
-        25 * Math.sin((i * Math.PI) / 3),
-        circle(0, 0, 16, pink),
-      ),
-    ) +
-      circle(0, 0, 21, gold) +
-      face,
-    box(-24, -29, 48, 58, 17, gold, cream) +
-      box(-18, -36, 36, 11, 5, pink) +
-      face,
-    path("M0 0Q-48 -39 -37 0Q-48 39 0 0Q48 39 37 0Q48 -39 0 0", pink, cream) +
-      circle(0, 0, 11, gold),
-    box(-23, -5, 46, 40, 14, cream, ink) +
-      at(0, 9, face) +
-      path("M-40 0Q-38 -63 0 -44Q38 -55 40 0Z", pink, ink) +
-      circle(-16, -19, 7, cream) +
-      circle(10, -28, 9, cream),
-    path(
-      "M-17 32Q-62 -6 -29 -19Q-24 -38 -11 -29Q0 -49 12 -29Q26 -36 30 -17Q62 -6 17 32Z",
-      pink,
-      cream,
-    ) + path("M-23 -12L-7 24M0 -20V24M23 -12L7 24", "none", cream, 4),
-    star,
-    path("M-19 0L-46 -24V24Z", pink, cream) +
-      circle(4, 0, 29, gold, cream) +
-      circle(14, -4, 5, ink) +
-      path("M-8 1L-18 -8V10Z", pink),
-    path(
-      "M0 -20Q-47 -42 -30 9Q-21 41 0 31Q30 44 34 0Q36 -33 0 -20",
-      pink,
-      cream,
-    ) +
-      path("M0 -20Q4 -48 23 -39Q18 -19 0 -20", mint, ink, 3) +
-      face,
-    box(-38, -29, 76, 52, 10, "#b66565", ink) +
-      box(-22, -20, 44, 33, 7, gold, cream) +
-      wheel(-21) +
-      wheel(21),
-  ][k];
-}
-const icons = Array.from({ length: 9 }, (_, k) => icon(k));
+const icons = nightPieces(star);
 const glow = circle(0, 0, 52, "#ffed8b36") + circle(0, 0, 45, "#ffe98345");
 const ring = circle(0, 0, 37, "#39486c", "#a2cbea", 4);
 function card(q) {
@@ -247,24 +207,6 @@ function card(q) {
     );
   return line(a);
 }
-const sky =
-  box(4, 4, 992, 472, 46, "#343566") +
-  each(36, (i) =>
-    circle(
-      28 + ((i * 251) % 940),
-      23 + ((i * 67) % 375),
-      (i % 3) + 1,
-      "#c3c7ff",
-    ),
-  ) +
-  path(
-    "M5 392Q160 290 450 390T995 350V425Q995 475 945 475H55Q5 475 5 425Z",
-    "#40558a",
-  ) +
-  path(
-    "M6 420Q280 340 621 424T994 395Q995 475 940 475H60Q6 475 6 420",
-    "#34777e",
-  );
 function echoShelf(kind, d, n) {
   const ready = n >= 2;
   const rabbitAt = at(0, 0, bunny(ready ? 102 : 91));
@@ -280,7 +222,12 @@ function echoShelf(kind, d, n) {
         143,
       )
     : hit("demo", 0, 98, 81, rabbitAt, 127, 139);
-  let s = box(181, 12, 600, 136, 43, "#574c82", "#aca0d1", 4) + rabbit;
+  const colors = nightColors(kind);
+  let s =
+    box(181, 12, 600, 136, 43, colors[6], colors[2], 4) +
+    box(189, 20, 584, 120, 37, "#ffffff12", "#ffffff35") +
+    path("M223 25H743", "none", "#fff2c84a", 3) +
+    rabbit;
   const cloudX = d.cloudX ?? parkedCloud;
   const items = positions(n, d.formation);
   for (const [i, [x, y]] of items.entries()) {
@@ -325,7 +272,7 @@ function echoShelf(kind, d, n) {
   } else s += at(884, 75, moon, 0.98);
   return s;
 }
-function picnic(q, d, g) {
+function picnic(q, d, g, sky) {
   const fill = (side) =>
     g?.dest === side ? "#fff4ac" : side ? "#e6f5fe" : "#ffeed7";
   const transfer = q.stage === 2 && !d.split.includes(-1);
@@ -347,7 +294,24 @@ function picnic(q, d, g) {
     const x = 257 + 486 * side;
     const rim = side ? "#79c7db" : "#fa9a85";
     s +=
-      at(x, transfer ? 126 : 184, bunny(transfer ? 145 : 79)) +
+      at(
+        x,
+        transfer ? 126 : 184,
+        `<g data-guest="${side}">${
+          bunny(transfer ? 145 : 79) +
+          at(
+            0,
+            transfer ? 26 : 15,
+            path(
+              "M-22-5Q-16-13-4-4L0-1L9-7Q23-16 21 2Q21 16 2 6L-8 8Q-23 13-22-5Z",
+              rim,
+              ink,
+              2,
+            ) + circle(0, 0, 5, cream, ink, 1.5),
+            transfer ? 0.94 : 0.55,
+          )
+        }</g>`,
+      ) +
       hit(
         "dish",
         side,
@@ -372,8 +336,9 @@ function picnic(q, d, g) {
   if (g?.role === "gift" && g.moved) s += at(g.x, g.y - 23, piece, 1.08);
   return s;
 }
-export function art(q, d, g) {
+export function art(q, d, g, standalone = true) {
   const k = q.kind,
+    sky = standalone ? nightScene(k) : "",
     n = count(d.mask),
     active = (i) => !!(d.mask & (1 << i)),
     lit = glow + icons[k];
@@ -407,7 +372,7 @@ export function art(q, d, g) {
       hit("ride", 0, x, height(d.travel / 780), bunny(136), 146, 176)
     );
   }
-  if (q.giftStart) return picnic(q, d, g);
+  if (q.giftStart) return picnic(q, d, g, sky);
   let s =
     sky +
     (d.phase === "free"
@@ -435,7 +400,7 @@ export function art(q, d, g) {
       ) +
       path(`M500 ${y}L635 ${y + 12}V436`, "none", cream, 3) +
       each(n, (i) => at(635 + (i % 2 ? 32 : -32), 424 - i * 36, lit, 0.57)) +
-      tool("kite", 0, 500, y, kite, 160, 107)
+      tool("kite", 0, 500, y, at(0, 0, kite, 0.9), 160, 107)
     );
   }
   if (k === 5)
@@ -475,9 +440,19 @@ export function art(q, d, g) {
       )
     );
   if (k === 6) {
+    const pool = (x, w, c, edge) =>
+      box(x, 186, w, 258, 72, c, edge) +
+      box(x + 11, 197, w - 22, 236, 64, "none", edge + "70") +
+      each(7, (i) =>
+        at(
+          x + 38 + ((i * 125) % (w - 97)),
+          220 + ((i * 73) % 188),
+          path("M0 0q14-7 28 0t24 0", "none", "#efffff40", 4),
+        ),
+      );
     s +=
-      box(42, 186, 397, 258, 78, "#345892", "#83afdf") +
-      box(501, 186, 453, 258, 78, "#947858", gold) +
+      pool(42, 397, "#26567b", "#81ccd8") +
+      pool(501, 453, "#776249", gold) +
       at(
         470,
         314,
@@ -502,7 +477,7 @@ export function art(q, d, g) {
           ? ""
           : on
             ? lit
-            : '<g opacity=".62">' + icons[k] + "</g>",
+            : coolFish,
         118,
         110,
       );
@@ -521,10 +496,24 @@ export function art(q, d, g) {
         at(
           tilt,
           -61,
-          circle(0, 0, 83, mint, ink) +
-            circle(-55, 17, 44, mint) +
-            circle(55, 17, 44, mint) +
-            face,
+          path(
+            "M-70 54Q-133 11-76-33Q-74-84-26-77Q15-115 53-69Q111-71 88-6Q132 55 56 65Q-23 96-70 54Z",
+            "#269675",
+            ink,
+            5,
+          ) +
+            path(
+              "M-75 9Q-115-11-69-30Q-50-79-16-57Q28-94 61-36Q88-35 83-1Q50 36 3 16Q-29 42-75 9Z",
+              "#60c981",
+              "none",
+            ) +
+            path(
+              "M-51-43q14-17 24-10M30-35q19 11 13 20M-36 46q16 12 23 0",
+              "none",
+              "#b9ee83",
+              8,
+            ) +
+            at(0, 0, face, 1.32),
         ),
       216,
       271,
@@ -549,7 +538,7 @@ export function art(q, d, g) {
   if (k === 8) {
     const a = count(d.mask & 7),
       b = n - a,
-      engine = wagon.replace(pink, "#7997bb").replace(mint, "#46648a");
+      engine = carriage;
     return (
       s +
       path("M52 350H949M52 369H949", "none", "#af9bc0", 7) +
@@ -571,20 +560,21 @@ export function art(q, d, g) {
       )
     );
   }
-  if (k === 1) s += path("M102 395H921", "none", cream, 10);
+  if (k === 1) s += path("M102 395H921", "none", "#ffe6a9", 5);
   s += each(6, (i) => {
     const [x, y] = row(i),
       on = active(i);
-    const base =
-      k === 0 ? path("M0 15Q-14 71 0 112M0 83L28 53", "none", mint, 10) : "";
+    const base = k === 0 ? stem : k === 1 ? lampPost : "";
     const off =
       k === 0
-        ? circle(0, 3, 23, mint, ink)
-        : k === 3
-          ? at(0, 42, icons[k], 0.65)
-          : k === 4
-            ? circle(0, 0, 29, "#555c91")
-            : ring;
+        ? bud
+        : k === 1
+          ? darkLamp
+          : k === 3
+            ? at(0, 41, sleepingCap, 0.92)
+            : k === 4
+              ? '<circle r="37" fill="#253768" stroke="#ffd4ad" stroke-width="4" stroke-dasharray="9 6"/>'
+              : ring;
     return tool(
       ["bloom", "count", "", "cap", on ? "shell" : "slot"][k],
       i,
@@ -718,8 +708,48 @@ export function guide(q, d, board, step) {
     gestureHand(+a.x, +a.y, dx, dy, a.yard === "cap" && !dy ? "tap" : "drag")
   );
 }
+// The big object tells the child what to move. The narrow strip recalls
+// the particular relationship, without drawing this run's answer.
+function storyStrip(rule) {
+  const s = (x, y = 0, z = 0.35) => at(x, y, star, z);
+  const bead = (x) => circle(x, 0, 6, mint, cream, 2);
+  const mark = (d) => path(d, "none", cream, 4);
+  const cloud = path(
+    "M-12 10Q-29 3-14-6Q-9-21 6-10Q29-9 23 6Q21 11 9 11Z",
+    "#b1daf5",
+    cream,
+    2,
+  );
+  const strip = [
+    () => s(-31) + mark("M-9 -5H9M-9 5H9") + s(31),
+    () => s(-32) + mark("M-10 0H10M0-10V10") + s(32),
+    () =>
+      s(-32) +
+      mark("M-10 0H10") +
+      s(32) +
+      path("M20 12L44-11", "none", "#ff8b85", 5),
+    () =>
+      s(-32) +
+      circle(0, 0, 10, "none", cream, 3) +
+      circle(32, 0, 10, "none", cream, 3),
+    () => s(-25, -6, 0.24) + s(0, -6, 0.24) + s(25, -6, 0.24) + s(-25, 9, 0.2),
+    () => s(-32) + mark("M-10 0H10M0-10V10") + bead(32),
+    () => s(-32) + mark("M-10 0H10") + bead(32),
+    () => at(-27, 0, bunny(27)) + at(27, 0, bunny(27)) + mark("M0-12V12"),
+    () =>
+      s(-33) + mark("M-13 0H4L-2-6M4 0L-2 6") + s(20, 0, 0.28) + s(40, 0, 0.28),
+    () => s(-20) + at(7, 0, cloud),
+    () => bead(-31) + s(0) + bead(31),
+    () => s(-32, 0, 0.24) + at(0, 0, moon, 0.4) + s(32, 0, 0.24),
+    () => s(-38, 0, 0.28) + s(-19, 0, 0.28) + s(18, 0, 0.28) + s(37, 0, 0.28),
+    () => s(-37, 0, 0.3) + bead(-12) + s(12, 0, 0.3) + bead(37),
+  ][rule];
+  return strip
+    ? `<g class="night-story-strip">${at(72, 29, box(-53, -19, 106, 38, 18, "#24254baa", "none") + strip())}</g>`
+    : "";
+}
 export function lanternCover(level, saved) {
-  const { kind, rule } = saved ?? variants[level][0][0];
+  const { kind, rule, giftStart } = saved ?? variants[level][0][0];
   if (kind === 8 && [153, 180, 189, 198].includes(level)) {
     const stars = (n, y) =>
       each(n, (i) => at(72 + (i - (n - 1) / 2) * 31, y, star, 0.39));
@@ -745,12 +775,40 @@ export function lanternCover(level, saved) {
     const slot = [153, 180, 189, 198].indexOf(level);
     return `<svg viewBox="0 0 145 145" aria-hidden="true">${box(4, 4, 137, 137, 42, backgrounds[slot]) + badges[slot] + at(72, 108, icons[kind], 0.82)}</svg>`;
   }
-  return `<svg viewBox="0 0 145 145">${at(72, 72, circle(0, 0, 66, ["#414174", "#506689", "#34777e"][rule % 3]) + at(0, 0, icons[kind], 1.32))}</svg>`;
+  const colors = nightColors(kind);
+  const bg =
+    box(4, 4, 137, 137, 38, colors[1]) +
+    path(
+      "M5 92Q29 63 73 98T140 85V109Q138 140 108 140H36Q7 139 5 108Z",
+      colors[5],
+      "none",
+    );
+  const prop = [
+    icons[0],
+    wagon,
+    kite,
+    icons[3],
+    stamp,
+    moon,
+    icons[6],
+    icons[7],
+    carriage,
+  ][kind];
+  const item = giftStart
+    ? at(
+        72,
+        79,
+        box(-48, -41, 96, 85, 18, cream, ink) +
+          path("M-32-39Q-45-81 0-42Q45-81 32-39Z", pink, ink, 4) +
+          at(0, 0, icons[kind], 0.92),
+      )
+    : storyStrip(rule) + at(72, 92, prop, kind === 5 ? 1.06 : 0.91);
+  return `<svg viewBox="0 0 145 145" aria-hidden="true">${bg + item}</svg>`;
 }
 export {
   icons as nightIcons,
   bunny as moonRabbit,
-  sky as nightSky,
+  nightScene,
   star as goldStar,
   moon as crescent,
   wagon as littleCar,

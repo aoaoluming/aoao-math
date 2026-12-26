@@ -1,3 +1,5 @@
+import {mountGarden} from "./dew.js";
+import {gardenIcon,gardenView} from "./dew-ui.js";
 import {workshopView,mountWorkshop,workIcons} from "./moon-create.js";
 import { duetView, mountDuet } from "./companion-duet.js";
 import { studioEntry, mountStudio, windLines } from "./starlight/studio.js";
@@ -163,18 +165,20 @@ const categoryIcon = {
   scarves: itemIcon("scarves-chime-deer-0"),
 };
 const entryArt = { ...workIcons,
-  clothes: itemIcon("berry"),
+  garden: gardenIcon,
+  clothes:'<svg viewBox="0 0 64 64"><g stroke="#8b4360" stroke-width="3" stroke-linejoin="round"><path d="M23 7Q32 21 41 7L54 13L59 26L48 31L43 25L44 31Q57 46 57 54Q31 66 7 54Q8 46 20 31L21 25L16 31L5 26L10 13Z" fill="#ff839b"/><path d="M20 27H44V33H20Z" fill="#ffc668"/><path d="M22 26Q18 16 32 24Q46 16 42 26Q48 34 32 28Q16 35 22 26Z" fill="#ffe5ae"/></g><path d="M14 49Q32 57 50 49" fill="none" stroke="#fff2d4" stroke-width="5"/></svg>',
   music:
     '<svg viewBox="0 0 48 48"><path d="M13 33V9L39 4V30H34V15L18 18V33Z" fill="#815ea3"/><g fill="#ab72b0"><ellipse cx="10" cy="35" rx="9" ry="7"/><ellipse cx="31" cy="31" rx="9" ry="7"/></g></svg>',
 };
 export const companionEntries = () =>
-  `<div class="companion-links">${Object.entries({build:{title:"搭积木"}, clothes:modes.clothes,draw:{title:"画画"},music:modes.music})
+  `<div class="companion-links">${Object.entries({build:{title:"搭积木"}, clothes:modes.clothes,draw:{title:"画画"},music:modes.music,garden:{title:"露珠花房"}})
     .map(
       ([id, m]) =>
-        `<button data-act="pet-${id}" aria-label="${m.title}"><span aria-hidden="true">${entryArt[id] || m.icon}</span> ${{ build:"积木", clothes: "试衣", music: "合奏", draw:"画画" }[id]}</button>`,
+        `<button data-act="pet-${id}" aria-label="${m.title}"><span aria-hidden="true">${entryArt[id] || m.icon}</span> ${{ build:"积木", clothes: "试衣", music: "合奏", draw:"画画",garden:"花房" }[id]}</button>`,
     )
     .join("")}${boxEntry}</div>`;
 export function companionView(mode, state) {
+  if (mode === "garden") return gardenView();
   if (workIcons[mode]) return workshopView(mode);
   if (mode === "walk") return walkView();
   if (mode === "toys") return '<section class="moon-box"></section>';
@@ -201,6 +205,7 @@ export function companionView(mode, state) {
 }
 
 export function mountCompanion(root, mode, state, options) {
+  if (mode === "garden") return mountGarden(root,state,options,dressRabbit);
   if (workIcons[mode]) return mountWorkshop(root, mode, state, options);
   if (mode === "walk") return mountWalk(root, state, options, dressRabbit);
   if (mode === "toys") return mountBox(root, state, options, dressRabbit);

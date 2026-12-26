@@ -2,7 +2,7 @@ import { gestureHand } from "./interaction-art.js";
 import {
   nightIcons,
   moonRabbit,
-  nightSky,
+  nightScene,
   goldStar,
   crescent,
   littleCar,
@@ -154,7 +154,7 @@ function hull(i, flash) {
 }
 function boats(q, d, g, delivering) {
   const item = nightIcons[q.kind];
-  let s = nightSky + each(7, (i) => wave(66 + i * 145, 450 - (i % 2) * 9));
+  let s = each(7, (i) => wave(66 + i * 145, 450 - (i % 2) * 9));
   if (!delivering) {
     s += request(q) + rect(66, 146, 868, 107, "#424c80", "#7d8fcc", 50);
     s += each(2, (i) =>
@@ -230,7 +230,6 @@ function chain(q, d, g, delivering) {
     const y = (t) =>
       ends[0] * (1 - t) + ends[1] * t + 34 * Math.sin(Math.PI * t);
     return (
-      nightSky +
       at(500, 66, crescent, 1.06) +
       each(
         2,
@@ -276,55 +275,53 @@ function chain(q, d, g, delivering) {
       )
     );
   }
-  let s =
-    nightSky +
-    (q.repeat
-      ? line("M39 128H961", "#d7bb8d", 8) +
-        dot(40, 128, 10, gold) +
-        dot(960, 128, 10, gold) +
-        q.sequence
-          .map((value, i) =>
-            at(
-              lightPoint(q, i - q.sequence.length)[0],
-              167,
-              lantern(value) +
-                // A short brass fastener identifies lamps that belong to the example.
-                rect(-11, -53, 22, 15, gold, ink, 5) +
-                dot(0, -46, 3, ink),
-            ),
-          )
-          .join("") +
-        each(
-          Math.ceil((q.sequence.length + q.answer.length) / q.answer.length),
-          (group) => {
-            const start = group * q.answer.length - q.sequence.length;
-            const x = lightPoint(q, start)[0] - 34;
-            const x2 =
-              lightPoint(
-                q,
-                Math.min(q.answer.length - 1, start + q.answer.length - 1),
-              )[0] + 34;
-            return line(
-              `M${x} 229Q${(x + x2) / 2} 261 ${x2} 229`,
-              group >= 2 ? gold : "#a19ad9",
-              5,
-            );
-          },
-        )
-      : rect(77, 18, 846, 119, paper, ink, 33) +
-        banner(q.sequence.length, (i) => lantern(q.sequence[i]), 78, 500, 111) +
-        at(
-          500,
-          162,
-          line(
-            q.mirror
-              ? "M40 0H-40L-25 -12M-40 0L-25 12"
-              : "M-40 0H40L25 -12M40 0L25 12",
-            paper,
-            6,
+  let s = q.repeat
+    ? line("M39 128H961", "#d7bb8d", 8) +
+      dot(40, 128, 10, gold) +
+      dot(960, 128, 10, gold) +
+      q.sequence
+        .map((value, i) =>
+          at(
+            lightPoint(q, i - q.sequence.length)[0],
+            167,
+            lantern(value) +
+              // A short brass fastener identifies lamps that belong to the example.
+              rect(-11, -53, 22, 15, gold, ink, 5) +
+              dot(0, -46, 3, ink),
           ),
-        ) +
-        line("M178 208H822", "#d7bb8d", 8));
+        )
+        .join("") +
+      each(
+        Math.ceil((q.sequence.length + q.answer.length) / q.answer.length),
+        (group) => {
+          const start = group * q.answer.length - q.sequence.length;
+          const x = lightPoint(q, start)[0] - 34;
+          const x2 =
+            lightPoint(
+              q,
+              Math.min(q.answer.length - 1, start + q.answer.length - 1),
+            )[0] + 34;
+          return line(
+            `M${x} 229Q${(x + x2) / 2} 261 ${x2} 229`,
+            group >= 2 ? gold : "#a19ad9",
+            5,
+          );
+        },
+      )
+    : rect(77, 18, 846, 119, paper, ink, 33) +
+      banner(q.sequence.length, (i) => lantern(q.sequence[i]), 78, 500, 111) +
+      at(
+        500,
+        162,
+        line(
+          q.mirror
+            ? "M40 0H-40L-25 -12M-40 0L-25 12"
+            : "M-40 0H40L25 -12M40 0L25 12",
+          paper,
+          6,
+        ),
+      ) +
+      line("M178 208H822", "#d7bb8d", 8);
   s += each(d.places.length, (i) => {
     const [x, y, half] = lightPoint(q, i),
       value = d.places[i];
@@ -396,7 +393,6 @@ function board(n, i) {
 function bridge(q, d, g, delivering) {
   const start = 500 - 41 * q.length;
   let s =
-    nightSky +
     rect(135, 13, 730, 97, paper, ink, 36) +
     banner(q.pieces, goldStar, 62) +
     rect(25, 191, start - 23, 75, "#a18170", ink) +
@@ -465,11 +461,7 @@ function bridge(q, d, g, delivering) {
 function parcelArt(q, d, g) {
   const delivering = ["action", "done"].includes(d.phase);
   if (distribution(q) && q.type !== "boats")
-    return (
-      nightSky +
-      (delivering ? "" : request(q)) +
-      deliveryScene(q, d, g, delivering)
-    );
+    return (delivering ? "" : request(q)) + deliveryScene(q, d, g, delivering);
   return { boats, chain, bridge }[q.type](q, d, g, delivering);
 }
 function parcelGuide(q, d, svg, step) {
@@ -521,6 +513,13 @@ function parcelGuide(q, d, svg, step) {
 export function parcelBoard(q, story) {
   return {
     key: "parcel",
+    // The last task can take place somewhere else entirely. In particular
+    // keep the train and bridge surfaces clear of a second set of tracks.
+    backdrop: () =>
+      nightScene(
+        { boats: 2, bridge: 6, dew: 0, post: 7, train: 9, chain: 5 }[q.type] ??
+          0,
+      ),
     stories: { [q.level]: { ...story, hint: q.hint, action: q.action } },
     restore: (question, old) => old ?? parcelDraft(question),
     selectSocket(d, index) {

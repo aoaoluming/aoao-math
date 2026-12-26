@@ -1,3 +1,4 @@
+import { valley, fitValley } from "./town-scenery.js";
 import { bindTap } from "./direct-drag.js";
 import { actionArt } from "./interaction-art.js";
 import {
@@ -54,13 +55,14 @@ export function mountDrive(
     ${key("build", "回到搭建", bridgeIcon + "<span>积木</span>")}
    </header>
    <main><svg viewBox="0 0 1080 570" aria-label="左右移车，往上推过门洞，往下拉回来" preserveAspectRatio="none">
-    <g data-drive-world></g><g data-drive-guide pointer-events="none"></g>
+    ${valley(true)}<g data-drive-world></g><g data-drive-guide pointer-events="none"></g>
    </svg></main><aside aria-live="polite"></aside>`;
   workshop.replaceWith(stage);
   const svg = stage.querySelector("svg[viewBox='0 0 1080 570']");
   const scene = svg.querySelector("[data-drive-world]"),
     hand = svg.querySelector("[data-drive-guide]");
   const label = stage.querySelector("aside");
+  const unfit = fitValley(svg);
   const button = (id) => stage.querySelector('[data-drive-tool="' + id + '"]');
   let grip,
     timer,
@@ -316,6 +318,7 @@ export function mountDrive(
   }
   function destroy() {
     dead = true;
+    unfit();
     clear();
     pause();
     sound.stop();

@@ -8,7 +8,7 @@ import {
   capture,
   previewMove,
 } from "./lantern-model.js";
-import { art, guide } from "./lantern-art.js";
+import { art, guide, nightScene } from "./lantern-art.js";
 export function mountLantern(root, options) {
   return mountPlayBoard(root, options, {
     key: "lantern",
@@ -36,7 +36,8 @@ export function mountLantern(root, options) {
     release,
     capture,
     previewMove,
-    art,
+    backdrop: (q) => nightScene(q.kind),
+    art: (q, d, g) => art(q, d, g, false),
     guide,
     countingGroup(d, g) {
       if (g.role === "gift") return "dish-" + d.split[g.index];
@@ -48,7 +49,40 @@ export function mountLantern(root, options) {
       )
         return "lit";
     },
-    afterMove(g, d, paint, sound) {
+    afterMove(g, d, paint, sound, scene) {
+      // Celebrate a physical action, never a candidate answer. A rabbit
+      // reacts to receiving any gift, including on an uneven plate.
+      const rabbitTarget =
+        g.dest === 0 || g.dest === 1
+          ? '[data-guest="' + g.dest + '"]'
+          : d.phase === "free"
+            ? '[data-yard="rearrange"],[data-yard="demo"]'
+            : '[data-yard="ride"]';
+      const friend = scene.querySelector(rabbitTarget);
+      if (friend) {
+        friend.classList.add("night-delighted");
+        setTimeout(() => friend.classList.remove("night-delighted"), 940);
+      }
+      for (const el of scene.querySelectorAll("[data-yard]")) {
+        const { yard, index } = el.dataset;
+        const changed = (g.startMask ^ d.mask) & (1 << Number(index));
+        if (
+          (changed &&
+            [
+              "bloom",
+              "fruit",
+              "fish",
+              "shell",
+              "cap",
+              "starPoint",
+              "count",
+            ].includes(yard)) ||
+          (yard === g.role &&
+            Number(index) === g.index &&
+            !["rearrange", "veil", "ride"].includes(yard))
+        )
+          el.classList.add("night-response");
+      }
       sound.effect(
         g.role === "veil"
           ? "slide"

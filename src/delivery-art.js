@@ -1,5 +1,5 @@
 import { gestureHand } from "./interaction-art.js";
-import { nightSky, moonRabbit, goldStar, crescent } from "./lantern-art.js";
+import { moonRabbit, goldStar, crescent } from "./lantern-art.js";
 import {
   ink,
   paper,

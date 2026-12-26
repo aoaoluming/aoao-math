@@ -56,8 +56,12 @@ def audit(r, width, height):
 if __name__=="__main__":
     out,engine=sys.argv[1:3]
     results=[]
-    with game(engine,sys.argv[3] if len(sys.argv)>3 else '') as (browser, base):
-        for width,height in [(1024,650),(1180,820),(1024,768),(1366,1024)]:
+    path=next((arg for arg in sys.argv[3:] if not arg.startswith("--")), "")
+    with game(engine,path) as (browser, base):
+        sizes=[(1024,650),(1180,820),(1024,768),(1366,1024)]
+        if "--compact" in sys.argv[3:]:
+            sizes=[(844,390),(760,360),(960,462),(1024,570)]
+        for width,height in sizes:
             r=Replay(browser,base,out,width,height)
             try:
                 results.append(audit(r,width,height))
