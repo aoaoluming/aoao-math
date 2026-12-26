@@ -81,7 +81,7 @@ def run(t, chapter):
 
 
 out=sys.argv[1]
-with game(path="release/" if "--release" in sys.argv else "") as (b,base):
+with game(path="release/" if "--release" in sys.argv else "dist/" if "--dist" in sys.argv else "") as (b,base):
     t=Trip(b,base,out)
     try:
         result=run(t,43 if '--share' in sys.argv else 26)

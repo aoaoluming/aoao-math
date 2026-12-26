@@ -3,12 +3,14 @@
 !index.html
 !style.css
 !package.json
+!package-lock.json
 !server/
 !server/*.mjs
 !parent/
 !parent/*.js
 !scripts/
 !scripts/serve.mjs
+!scripts/browser-build.mjs
 !scripts/preflight.mjs
 !src/
 !src/**/*.js

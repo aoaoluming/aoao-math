@@ -33,6 +33,9 @@ export default {
       headers.set("X-Aoao-Edge","1");
     } else if(path.endsWith(".mp3") && request.headers.has("Range")) {
       headers.set("Range",request.headers.get("Range"));
+    } else if(!path.endsWith(".mp3")) {
+      const tag=request.headers.get("If-None-Match");
+      if(/^W\/"[a-f0-9]{32}"$/.test(tag||"")) headers.set("If-None-Match",tag);
     }
     const target=front?env.NAS:env.GAME;
     if(!target) return stop(503);
@@ -45,7 +48,8 @@ export default {
       const out=new Headers({
         "X-Robots-Tag":"noindex, nofollow","Referrer-Policy":"no-referrer","X-Game-Origin":"nas",
         "X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY",
-        "Cache-Control":api?"private, no-store":path.endsWith(".mp3")?"public, max-age=86400":"no-cache"
+        "Cache-Control":api?"private, no-store":!origin.ok&&origin.status!==304?"no-store":path.endsWith(".mp3")?"public, max-age=86400":
+          /^\/src\/packs\/[a-f0-9]{16}\/[a-z0-9_-]+\.js$/.test(path)?"public, max-age=31536000, immutable":"no-cache"
       });
       for(const name of ["content-type","content-encoding","content-range","accept-ranges","content-security-policy"]) {
         if(origin.headers.has(name)) out.set(name,origin.headers.get(name));
@@ -54,7 +58,8 @@ export default {
         const value=origin.headers.get("Set-Cookie");
         if(value && /^__Host-aoao=[\w-]*; Path=\/; HttpOnly; SameSite=Strict; Max-Age=\d+; Secure$/i.test(value)) out.set("Set-Cookie",value);
       }
-      return new Response(method==="HEAD"?null:origin.body,{status:origin.status,headers:out});
+      if(!api&&origin.headers.has("ETag"))out.set("ETag",origin.headers.get("ETag"));
+      return new Response(method==="HEAD"||origin.status===304?null:origin.body,{status:origin.status,headers:out});
     } catch {
       return stop(502);
     }

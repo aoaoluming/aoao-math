@@ -1,6 +1,5 @@
 // Object-relative light stays attached to each shape during touch transforms.
 // Share one paint server per pigment across the mirror, thumbnails and actors.
-import { wardrobeItems } from "./wardrobe-art.js";
 
 function tint(hex, light, amount) {
   const rgb = hex
@@ -14,7 +13,7 @@ function tint(hex, light, amount) {
   );
 }
 
-export function storyLight() {
+export function storyLight(wardrobeItems = {}) {
   const fabric = new Set(
     Object.values(wardrobeItems)
       .flatMap((o) => [o.color, o.trim])

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { levels } from "../src/content.js";
 import { wardrobeItems } from "../src/wardrobe-art.js";
 import { build } from "esbuild";
+import { writeBrowserBuild } from "./browser-build.mjs";
 const manifest = JSON.parse(
   fs.readFileSync("assets/audio/manifest.json", "utf8"),
 );
@@ -43,9 +44,23 @@ let html = fs
       `\n<script>${result.outputFiles[0].text.replaceAll("</script", "<\\/script")}</script>`,
   );
 fs.writeFileSync("release/index.html", html);
+
+// Keep the portable HTML intact. HTTP users of the static image get the
+// on-demand site, never a multi-megabyte inline audio dictionary.
+await writeBrowserBuild("release/web");
+fs.copyFileSync("style.css", "release/web/style.css");
+fs.copyFileSync("nginx.conf", "release/site.conf");
+fs.mkdirSync("release/web/assets/audio", { recursive: true });
+for (const name of ["manifest.json", ...new Set(Object.values(manifest))]) {
+  fs.copyFileSync("assets/audio/" + name, "release/web/assets/audio/" + name);
+}
+fs.writeFileSync(
+  "release/.dockerignore",
+  "**\n!Dockerfile\n!site.conf\n!web/\n!web/**\n",
+);
 fs.writeFileSync(
   "release/Dockerfile",
-  "FROM nginx:alpine\nCOPY index.html /usr/share/nginx/html/index.html\n",
+  "FROM nginx:alpine\nCOPY site.conf /etc/nginx/conf.d/default.conf\nCOPY web/ /usr/share/nginx/html/\n",
 );
 fs.writeFileSync(
   "release/compose.yaml",
@@ -54,7 +69,7 @@ fs.writeFileSync(
 fs.copyFileSync("docs/economy.md", "release/ECONOMY.md");
 fs.writeFileSync(
   "release/README.md",
-  `# 月团团 · 数学小冒险\n\n可直接部署的家庭自用 iPad 横屏数学游戏。\n\n- index.html：完整游戏，包含程序、平涂矢量角色和本地普通话音频，250 关的新局正式题干可在本地播放。部分操作提示、旧题和音频异常时使用设备中文朗读。\n- ECONOMY.md：胡萝卜产出与消耗的数值方案。\n\n## 部署\n\n运行 \`docker compose up -d --build\`，访问 NAS 的8088端口，也可将 index.html 放到现有静态网页服务。建议固定 HTTPS 入口。\n\n## 玩法\n\n${levels.length}个情境数学关卡，含实物拼装、手控驾驶与触摸料理。每章四关练习加一场守护战。地图中可以按加法、减法、找规律等主题进入，也可以选未领奖优先。新守护战可切换只投弹，原版算术守菜园仍在第35关。点关卡角上的绿色箭头可以续玩，翻到其他页也能点地图旁的小图。散步和 52 件玩具都可以免费玩。首页点「花房」可以免费浇花，点白云落一滴水，按住让它连续下雨。压低叶尖改变方向，点蝴蝶让叶子轮流翻面。按花愿把六滴水分给三盆花，多放了可以往上推回去。花册里选一朵花摆在月团团身旁。自由玩和花愿分别保存，不记作答或胡萝卜。积木小镇里点小车可试开高、矮两辆车，空地会提供独立的示范桥。玩具每页至多 12 件，点箭头或左右划动翻页。动手玩过的放在末页，点小爪印直达，超过一屏可以继续翻组。月团团每天吃2根。复玩沿用每关次数限制与跨关每天8根总预算。朋友晚饭6根、生日会12根。衣服、首饰、鞋和围巾共${Object.keys(wardrobeItems).length}款。点星星衣架进搭配间，可以免费试整套、逐件混搭、撤回，左右划动让衣摆和围巾飘起来。回衣柜后，图册可跳转主题，默认只看没买的，点“我”换穿收藏。单件确认购买后永久收藏。花式泡泡棒2根。购买预留当天口粮，具体数值见ECONOMY.md。\n\n单文件为游客版，进度只在当前浏览器。使用账号同步、注册管理和家长观察室请部署仓库根目录的完整 NAS 版。不同网址不共享浏览器数据。\n\n浏览器若提示不支持内嵌语音，可将 npm run build 生成的 dist 目录放在固定的静态服务地址，使用独立 MP3。真 iPad 的声音与触摸仍需现场验收。\n`,
+  `# 月团团 · 数学小冒险\n\n可直接部署的家庭自用 iPad 横屏数学游戏。\n\n- 通过网络玩请使用 web/ 目录。它按当前页面和游戏加载程序，朗读时再下载语音。静态镜像默认使用这个目录。\n- 离线携带请单独保留 index.html。它包含完整程序、平涂矢量角色和本地普通话音频，250 关的新局正式题干可在本地播放。部分操作提示、旧题和音频异常时使用设备中文朗读。\n- ECONOMY.md：胡萝卜产出与消耗的数值方案。\n\n## 部署\n\n运行 \`docker compose up -d --build\`，访问 NAS 的8088端口，也可将 web/ 内的全部文件放到现有静态网页服务，目录结构保持不变。index.html 是离线单文件，直接托管这份文件会完整下载所有语音。建议固定 HTTPS 入口。\n\n## 玩法\n\n${levels.length}个情境数学关卡，含实物拼装、手控驾驶与触摸料理。每章四关练习加一场守护战。地图中可以按加法、减法、找规律等主题进入，也可以选未领奖优先。新守护战可切换只投弹，原版算术守菜园仍在第35关。点关卡角上的绿色箭头可以续玩，翻到其他页也能点地图旁的小图。散步和 52 件玩具都可以免费玩。首页点「花房」可以免费浇花，点白云落一滴水，按住让它连续下雨。压低叶尖改变方向，点蝴蝶让叶子轮流翻面。按花愿把六滴水分给三盆花，多放了可以往上推回去。花册里选一朵花摆在月团团身旁。自由玩和花愿分别保存，不记作答或胡萝卜。积木小镇里点小车可试开高、矮两辆车，空地会提供独立的示范桥。玩具每页至多 12 件，点箭头或左右划动翻页。动手玩过的放在末页，点小爪印直达，超过一屏可以继续翻组。月团团每天吃2根。复玩沿用每关次数限制与跨关每天8根总预算。朋友晚饭6根、生日会12根。衣服、首饰、鞋和围巾共${Object.keys(wardrobeItems).length}款。点星星衣架进搭配间，可以免费试整套、逐件混搭、撤回，左右划动让衣摆和围巾飘起来。回衣柜后，图册可跳转主题，默认只看没买的，点“我”换穿收藏。单件确认购买后永久收藏。花式泡泡棒2根。购买预留当天口粮，具体数值见ECONOMY.md。\n\n单文件为游客版，进度只在当前浏览器。使用账号同步、注册管理和家长观察室请部署仓库根目录的完整 NAS 版。不同网址不共享浏览器数据。\n\n浏览器若提示不支持内嵌语音，可将 npm run build 生成的 dist 目录放在固定的静态服务地址，使用独立 MP3。真 iPad 的声音与触摸仍需现场验收。\n`,
 );
 console.log(
   `Standalone HTML: ${Math.round(Buffer.byteLength(html) / 1024)} KiB`,

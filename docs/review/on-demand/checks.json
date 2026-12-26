@@ -1,0 +1,482 @@
+{
+  "baseline": "80cb8b870f41eb7122bef8495235dc33066e980d",
+  "environment": {
+    "host": "Windows, Node 24, separate loopback servers and temporary test databases",
+    "browser": "Chromium",
+    "screen": [
+      1024,
+      650
+    ],
+    "latencyMs": 60,
+    "downloadBytesPerSec": 1200000,
+    "uploadBytesPerSec": 600000,
+    "unitTests": 424,
+    "realIPad": false,
+    "childPlaytest": false,
+    "deployed": false,
+    "dockerRun": false
+  },
+  "metric": "Fresh browser contexts. Two animation frames after the welcome UI is mounted, counts and transferSize after idle. Warm means the same origin and version in that context.",
+  "timings": {
+    "before": {
+      "median": {
+        "cold": {
+          "readyMs": 3144,
+          "resources": 178,
+          "network": 178,
+          "js": 174,
+          "cachedJs": 0,
+          "voices": 0,
+          "bytes": 2143660
+        },
+        "home": {
+          "readyMs": 3144,
+          "resources": 179,
+          "network": 179,
+          "js": 174,
+          "cachedJs": 0,
+          "voices": 1,
+          "bytes": 2183704
+        },
+        "warm": {
+          "readyMs": 3043,
+          "resources": 178,
+          "network": 178,
+          "js": 174,
+          "cachedJs": 0,
+          "voices": 0,
+          "bytes": 2143660
+        },
+        "firstRoom": {
+          "elapsedMs": 68,
+          "scripts": 0,
+          "transferBytes": 0
+        },
+        "reopen": {
+          "elapsedMs": 58,
+          "scripts": 0,
+          "transferBytes": 0
+        }
+      },
+      "observations": [
+        {
+          "coldMs": 3217,
+          "coldBytes": 2143660,
+          "warmMs": 3043,
+          "warmBytes": 2143660,
+          "firstGardenMs": 77,
+          "reopenGardenMs": 64
+        },
+        {
+          "coldMs": 3144,
+          "coldBytes": 2143660,
+          "warmMs": 3059,
+          "warmBytes": 2143660,
+          "firstGardenMs": 74,
+          "reopenGardenMs": 58
+        },
+        {
+          "coldMs": 3117,
+          "coldBytes": 2143660,
+          "warmMs": 3042,
+          "warmBytes": 2143660,
+          "firstGardenMs": 63,
+          "reopenGardenMs": 64
+        },
+        {
+          "coldMs": 3118,
+          "coldBytes": 2143660,
+          "warmMs": 3086,
+          "warmBytes": 2143660,
+          "firstGardenMs": 67,
+          "reopenGardenMs": 53
+        },
+        {
+          "coldMs": 3205,
+          "coldBytes": 2143660,
+          "warmMs": 3035,
+          "warmBytes": 2143660,
+          "firstGardenMs": 68,
+          "reopenGardenMs": 55
+        }
+      ]
+    },
+    "after": {
+      "median": {
+        "cold": {
+          "readyMs": 459,
+          "resources": 5,
+          "network": 5,
+          "js": 2,
+          "cachedJs": 0,
+          "voices": 0,
+          "bytes": 138527
+        },
+        "home": {
+          "readyMs": 459,
+          "resources": 7,
+          "network": 7,
+          "js": 2,
+          "cachedJs": 0,
+          "voices": 1,
+          "bytes": 219944
+        },
+        "warm": {
+          "readyMs": 287,
+          "resources": 5,
+          "network": 3,
+          "js": 2,
+          "cachedJs": 2,
+          "voices": 0,
+          "bytes": 955
+        },
+        "firstRoom": {
+          "elapsedMs": 265,
+          "scripts": 3,
+          "transferBytes": 13136
+        },
+        "reopen": {
+          "elapsedMs": 95,
+          "scripts": 0,
+          "transferBytes": 0
+        }
+      },
+      "observations": [
+        {
+          "coldMs": 458,
+          "coldBytes": 138527,
+          "warmMs": 301,
+          "warmBytes": 955,
+          "firstGardenMs": 268,
+          "reopenGardenMs": 85
+        },
+        {
+          "coldMs": 459,
+          "coldBytes": 138527,
+          "warmMs": 279,
+          "warmBytes": 955,
+          "firstGardenMs": 265,
+          "reopenGardenMs": 96
+        },
+        {
+          "coldMs": 457,
+          "coldBytes": 138527,
+          "warmMs": 287,
+          "warmBytes": 955,
+          "firstGardenMs": 254,
+          "reopenGardenMs": 95
+        },
+        {
+          "coldMs": 471,
+          "coldBytes": 138527,
+          "warmMs": 280,
+          "warmBytes": 955,
+          "firstGardenMs": 266,
+          "reopenGardenMs": 85
+        },
+        {
+          "coldMs": 462,
+          "coldBytes": 138527,
+          "warmMs": 290,
+          "warmBytes": 955,
+          "firstGardenMs": 252,
+          "reopenGardenMs": 97
+        }
+      ]
+    }
+  },
+  "generatedAssets": {
+    "cold": {
+      "readyMs": 582,
+      "resources": 5,
+      "network": 5,
+      "js": 2,
+      "cachedJs": 0,
+      "voices": 0,
+      "bytes": 138527
+    },
+    "home": {
+      "readyMs": 582,
+      "resources": 7,
+      "network": 7,
+      "js": 2,
+      "cachedJs": 0,
+      "voices": 1,
+      "bytes": 219944
+    },
+    "warm": {
+      "readyMs": 281,
+      "resources": 5,
+      "network": 3,
+      "js": 2,
+      "cachedJs": 2,
+      "voices": 0,
+      "bytes": 955
+    },
+    "firstRoom": {
+      "elapsedMs": 273,
+      "scripts": 3,
+      "transferBytes": 13136
+    },
+    "reopen": {
+      "elapsedMs": 83,
+      "scripts": 0,
+      "transferBytes": 0
+    }
+  },
+  "preview": [
+    {
+      "engine": "chromium",
+      "entry": [
+        "library.js",
+        "app-wnosyvbe.js"
+      ],
+      "later": [
+        "dew-ui-psj763qb.js",
+        "dew-gcc6bgbh.js",
+        "chunk-3ahlsdow.js",
+        "adventure-wvqrxo2i.js",
+        "first-trip-b43ojfsq.js",
+        "chunk-hufjdhac.js",
+        "chunk-aiub6din.js"
+      ],
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "entry": [
+        "library.js",
+        "app-wnosyvbe.js"
+      ],
+      "later": [
+        "dew-ui-psj763qb.js",
+        "dew-gcc6bgbh.js",
+        "chunk-3ahlsdow.js",
+        "adventure-wvqrxo2i.js",
+        "first-trip-b43ojfsq.js",
+        "chunk-aiub6din.js",
+        "chunk-hufjdhac.js"
+      ],
+      "errors": []
+    }
+  ],
+  "comparison": {
+    "levels": 250,
+    "decks": 2102,
+    "questions": 7178,
+    "replays": 6306,
+    "covers": 250,
+    "savedCovers": 1082
+  },
+  "liveEntries": {
+    "chromium": 250,
+    "webkit": 250,
+    "nightReplays": 93,
+    "chapters": [
+      {
+        "levels": [
+          123,
+          151,
+          162,
+          171,
+          226
+        ],
+        "earned": 20,
+        "questions": 18,
+        "checkpoint": {
+          "chapter": 26,
+          "level": 226,
+          "attempts": 6,
+          "moves": [
+            "turn",
+            "turn",
+            "trail",
+            "trail",
+            "launch",
+            "launch"
+          ],
+          "lives": 4,
+          "hits": 6,
+          "reward": 4,
+          "lossAndResume": false,
+          "speechAPI": true
+        },
+        "allCorrect": true,
+        "after": [
+          123,
+          151,
+          162,
+          171,
+          226
+        ],
+        "reloadUnchanged": true,
+        "historyIntact": true
+      },
+      {
+        "levels": [
+          172,
+          173,
+          174,
+          175,
+          243
+        ],
+        "earned": 20,
+        "questions": 18,
+        "checkpoint": {
+          "chapter": 43,
+          "level": 243,
+          "attempts": 6,
+          "moves": [
+            "trail",
+            "trail",
+            "turn",
+            "turn",
+            "launch",
+            "launch"
+          ],
+          "lives": 4,
+          "hits": 6,
+          "reward": 4,
+          "lossAndResume": false,
+          "speechAPI": true
+        },
+        "allCorrect": true,
+        "after": [
+          181,
+          182,
+          183,
+          184,
+          244
+        ],
+        "reloadUnchanged": true,
+        "historyIntact": true
+      }
+    ],
+    "wishes": [
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        2,
+        1,
+        3
+      ],
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        1,
+        4,
+        1
+      ],
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        4
+      ]
+    ]
+  },
+  "rooms": {
+    "chromium": {
+      "music": true,
+      "bubbles": true,
+      "walk": true,
+      "box": true,
+      "sharedDrawingAndBlocks": true,
+      "wardrobeAfterTap": true,
+      "wearRestored": true,
+      "charges": [
+        -2,
+        -1
+      ],
+      "noDuplicate": true
+    },
+    "webkit": {
+      "music": true,
+      "bubbles": true,
+      "walk": true,
+      "box": true,
+      "sharedDrawingAndBlocks": true,
+      "wardrobeAfterTap": true,
+      "wearRestored": true,
+      "charges": [
+        -2,
+        -1
+      ],
+      "noDuplicate": true
+    }
+  },
+  "interruptions": {
+    "chromium": {
+      "cancelled": true,
+      "hidden": true,
+      "lateImportIgnored": true,
+      "sameQuestion": true,
+      "failedImportNoDebit": true,
+      "duplicatePressSingleDebit": true,
+      "reopenNoDebit": true
+    },
+    "webkit": {
+      "cancelled": true,
+      "hidden": true,
+      "lateImportIgnored": true,
+      "sameQuestion": true,
+      "failedImportNoDebit": true,
+      "duplicatePressSingleDebit": true,
+      "reopenNoDebit": true
+    }
+  },
+  "audio": {
+    "chromiumScenarios": 13,
+    "webkitScenarios": 13,
+    "web": 20,
+    "singleFile": 20,
+    "embeddedClips": 1380
+  },
+  "accounts": {
+    "chromium": true,
+    "webkit": true,
+    "temporaryDatabase": true,
+    "realUsers": false
+  },
+  "offline": {
+    "browser": "Chromium",
+    "tested": [
+      "home",
+      "garden",
+      "wish",
+      "level 1",
+      "return"
+    ],
+    "httpRequests": 0
+  }
+}

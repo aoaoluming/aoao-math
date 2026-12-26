@@ -7,7 +7,7 @@ import {
   themes,
 } from "./level-order.js";
 import { routesFor } from "./checkpoint-model.js";
-import { homeCover } from "./home-art.js";
+import { homeCover, fillCovers } from "./home-art.js";
 import {
   lanternStory,
   lanternStories,
@@ -154,6 +154,13 @@ export function makeShelf(levels, getState, begin) {
   function bind(app) {
     const root = app.querySelector(".adventure");
     if (!root) return;
+    fillCovers(root, (id) => {
+      if (!lanternStories[id]) return null;
+      const run = Object.values(getState().runs).find(
+        (r) => r.level === id && !r.settled && r.adventure?.version === 2,
+      );
+      return savedLanternQuestion(run?.questions?.[0]);
+    });
     const link = (sel, fn) =>
       root
         .querySelectorAll(sel)

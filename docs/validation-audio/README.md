@@ -87,3 +87,7 @@ python -X utf8 scripts/test-rabbit-completion-audio.py
 - 自动化在导航前使用 `quiet_playback`。Windows WebKit 缺 Web Audio 和系统朗读接口，只核对调用与交互。听过的是生成素材和剪好的音频，真实 iPad 的解码、外放、耳机和锁屏恢复仍待现场核验。旧关少量手势依赖系统中文朗读的情况未调整。
 
 [花房语音与触摸检查](../review/moon-workshop/checks.json)
+
+## 2026-12-26　按需播放
+
+联网版在第一次需要朗读时才取语音索引。切到静音后调用朗读不会启动下载，重叠请求共用一次索引读取。保留整句、分句与系统中文回退顺序。两套引擎分别通过 13 项调度和中止检查。花房在网页目录和单文件中各验证 20 次播放选择。两种发布格式均逐文件比对 1380 段音频。离线 Chromium 用单文件进入花房和第一关，没有 HTTP 请求。Safari 真机外放、自动播放策略和锁屏恢复仍待现场听测。[构建与验证](../review/on-demand/README.md)

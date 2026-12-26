@@ -1,4 +1,3 @@
-import { dressRabbit } from "./pet-companion.js";
 import {
   fruitArt,
   creamBagArt,
@@ -55,7 +54,7 @@ export const PARTY_LINES = {
 
 export function mountPartyPlay(
   host,
-  { state, save, log, canPlay = () => true },
+  { state, save, log, dressRabbit, canPlay = () => true },
 ) {
   const p = state.party,
     d = partyPlay(p),

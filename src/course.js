@@ -118,6 +118,7 @@ export const reviewTitle = (id) =>
   id === 63
     ? "算术守菜园"
     : chapters[course.get(id).chapter - 1].title + " · 守护战";
+export const hasInterlude = id => id >= 4 && id <= 32 && ![9, 22].includes(id);
 export const isCheckpoint = (id) => checkpoints.has(id);
 export const isNewCheckpoint = (id) => id !== 63 && isCheckpoint(id);
 // The night games teach both a repeated quantity and a matching ribbon

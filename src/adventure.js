@@ -22,7 +22,7 @@ import {
   operate,
   parkNodes,
   neighbors,
-} from "./adventure-model.js";
+} from "./first-trip.js";
 import { classify } from "./model.js";
 import * as sound from "./audio.js";
 export function mountAdventure(root, { run: r, save, log, home, complete }) {

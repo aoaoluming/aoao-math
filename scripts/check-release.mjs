@@ -39,3 +39,27 @@ console.log(
   "Standalone script syntax valid; bundled audio files:",
   Object.keys(manifest).length,
 );
+
+const web = "release/web";
+const entry = fs.readFileSync(web + "/index.html", "utf8");
+const chunks = [
+  ...entry.matchAll(
+    /(?:src|href)="\.(\/src\/packs\/[a-f0-9]{16}\/[\w-]+\.js)"/g,
+  ),
+];
+if (
+  chunks.length !== 2 ||
+  entry.includes("data:audio") ||
+  entry.includes("__AOAO_AUDIO__")
+)
+  throw Error("HTTP entry must load only the menu and its library");
+for (const [, path] of chunks) fs.accessSync(web + path);
+for (const path of [
+  "style.css",
+  "assets/audio/manifest.json",
+  ...new Set(Object.values(manifest).map((f) => "assets/audio/" + f)),
+]) {
+  if (!fs.readFileSync(path).equals(fs.readFileSync(web + "/" + path)))
+    throw Error("Static release mismatch " + path);
+}
+console.log("On-demand web entry and voice files verified");

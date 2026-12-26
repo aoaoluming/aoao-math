@@ -29,7 +29,7 @@ with sync_playwright() as pw:
       const {studioPages,wornLook,tryPiece} = await import('./src/starlight/studio-model.js');
       const {wardrobeItems,itemIcon} = await import('./src/wardrobe-art.js');
       const items = Object.values(wardrobeItems);
-      document.body.innerHTML = storyLight()+'<div id="sheet"></div>';
+      document.body.innerHTML = storyLight(wardrobeItems)+'<div id="sheet"></div>';
       const sheet = document.querySelector('#sheet');
       window.measure = index => {
         const batch = items.slice(index,index+50);

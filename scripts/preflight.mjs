@@ -34,6 +34,17 @@ try {
   ]) {
     assert.equal((await fetch(url + p, { method: "HEAD" })).status, 200, p);
   }
+  const entry = await (await fetch(url + "/")).text();
+  const imports = [
+    ...entry.matchAll(
+      /(?:href|src)="(\.\/src\/packs\/[a-f0-9]{16}\/[a-z0-9_-]+\.js)"/g,
+    ),
+  ];
+  for (const [, file] of imports) {
+    const r = await fetch(new URL(file, url), { method: "HEAD" });
+    assert.equal(r.status, 200, file);
+    assert.match(r.headers.get("cache-control"), /immutable/);
+  }
   const edge = { headers: { "X-Aoao-Edge": "1" } };
   assert.equal(
     (await fetch(url + "/api/session", edge).then((r) => r.json())).lan,

@@ -1,35 +1,15 @@
-import {homeSky,moonWindow} from "./moon-postcards.js";
-import {homeFlower} from "./dew-flowers.js";
-import { mountNest } from "./nest.js";
-import { lanternStories } from "./lantern-model.js";
-import { mountLantern } from "./lantern.js";
-import { nestStories } from "./nest-model.js";
-import { storyLight } from "./story-light.js";
-import { trackStories } from "./track-model.js";
-import { windowStories } from "./window-model.js";
-import { dockStories } from "./dock-model.js";
-import { mountTrack } from "./track.js";
-import { mountWindow } from "./window.js";
-import { mountDock } from "./dock.js";
-import { mountCourtyard } from "./courtyard.js";
-import { courtyardStories } from "./courtyard-model.js";
-import { mountFamilyGames } from './family-games.js';
-import { familyStories } from './family-games-model.js';
-import { mountGardenChallenge } from "./garden-challenge.js";
-import { failGarden } from "./garden-challenge-model.js";
+import { homeSky, moonWindow } from "./moon-postcards.js";
+import { homeFlower } from "./dew-flowers.js";
 import { isCheckpoint } from "./course.js";
+import { storyLight } from "./story-light.js";
+import { failGarden } from "./garden-challenge-model.js";
+import { openActivity } from "./open-activity.js";
+import { loadCompanion, loadLevel } from "./activity-loaders.js";
+import { companionEntries } from "./companion-entries.js";
 import { displayLevel, formerNumber } from "./level-order.js";
 import { makeShelf } from "./course-shelf.js";
 import { partyEntryArt,partyAlbumArt } from "./party-studio-art.js";
 import { savedParty, openParty } from "./party-studio-model.js";
-import { storyMathStories } from "./story-math-model.js";
-import { companionEntries, companionView, dressRabbit, mountCompanion } from "./pet-companion.js";
-import { mountStoryMath } from "./story-math.js";
-import { withInterlude } from "./play-interlude.js";
-import { actionArt } from "./interaction-art.js";
-import { mountWeekend } from "./weekend.js";
-import { mountBonus } from "./bonus.js";
-import { bonusStories } from "./bonus-model.js";
 import {
   initial,
   uid,
@@ -47,20 +27,13 @@ import { ECONOMY } from "./economy.js";
 import { openStore } from "./store.js";
 import { createSync, request, hasPlay, summary } from "./cloud.js";
 import { accountDialog, parentGate, choose } from "./account-ui.js";
-import { levels, questions, choices } from "./content.js";
+import { levels } from "./level-kind.js";
 import { character, storyProp } from "./art.js";
 import * as sound from "./audio.js";
-import { mountAdventure } from "./adventure.js";
-import {
-  adventureQuestions,
-  newAdventure,
-  adventureTitles,
-} from "./adventure-model.js";
-import { mountPartyPlay } from "./party-play.js";
 import { mountPet } from "./pet-life.js";
 import { bindTap } from "./direct-drag.js";
 let petLife;
-let companionMode = "walk";
+let companion, mountPartyPlay;
 let destroyCompanion = () => {};
 let savingCompanionPurchase = false;
 let storageFailed = false;
@@ -68,6 +41,36 @@ let destroyParty = () => {};
 let destroyAdventure = () => {};
 const app = document.querySelector("#app");
 app.insertAdjacentHTML("beforebegin", storyLight());
+let lights = app.previousElementSibling,
+  dressing;
+function wears(pet) {
+  return (
+    (pet?.outfit && pet.outfit !== "bare") ||
+    pet?.shoes ||
+    Object.values(pet?.accessories || {}).some(Boolean)
+  );
+}
+async function loadOutfit() {
+  const loaded = await import("./dressed-rabbit.js");
+  if (!dressing) {
+    lights.outerHTML = storyLight(loaded.wardrobeItems);
+    lights = app.previousElementSibling;
+    dressing = loaded;
+  }
+  return loaded;
+}
+function dressRabbit(svg, pet) {
+  if (!svg || !wears(pet)) return;
+  if (dressing) return dressing.dressRabbit(svg, pet);
+  // A slow wardrobe response must never paint the previous profile's clothes.
+  loadOutfit()
+    .then((m) => {
+      if (svg.isConnected && pet === state.pet) m.dressRabbit(svg, pet);
+    })
+    .catch(() => {
+      /* The room and account remain usable when offline. */
+    });
+}
 // Keep system text and image gestures outside the play surface.
 for (const type of ["selectstart", "dragstart", "contextmenu"]) {
   document.addEventListener(type, (event) => {
@@ -246,15 +249,15 @@ function render() {
             ? finishView()
             : view === "party"
               ? partyView()
-              : view === "companion" ? companionView(companionMode,state) : parentRoom.parent({state, parentFilter, levels, displayLevel, esc, ECONOMY, account:sync.user?.name});
+              : view === "companion" ? companion.view(state) : parentRoom.parent({state, parentFilter, levels, displayLevel, esc, ECONOMY, account:sync.user?.name});
   bind();
   if (view === "parent") parentRoom.mountManager(app.querySelector(".account-manager"), {request, esc, expired:lockParent});
   if (view === "party") {
     if (!state.party.version) bindPartyExtras();
-    else destroyParty = mountPartyPlay(app.querySelector(".party-play-host"), { state, save: persist, log: event, canPlay: () => !busy });
+    else destroyParty = mountPartyPlay(app.querySelector(".party-play-host"), { state, save: persist, log: event, dressRabbit, canPlay: () => !busy });
   }
   if (view === "companion")
-    destroyCompanion = mountCompanion(app, companionMode, state, {save:persist,savePurchase:persistCompanionPurchase,log:event,home:goHome,openPet:act});
+    destroyCompanion = companion.mount(app, state, {save:persist,savePurchase:persistCompanionPurchase,log:event,home:goHome,openPet:act});
   if (view === "home") {
     dressRabbit(app.querySelector(".rabbit-button svg"), state.pet);
     petLife = mountPet(app.querySelector(".pet-stage"), {
@@ -340,19 +343,36 @@ function hintText(q) {
 function finishView() {
   return `<section class="screen">${top()}<div class="confetti"></div><div class="finish"><div>${character(level().character)}</div><h1>今天的小冒险，完成！</h1><p>${level().ending}</p><div class="prize">🥕 获得 ${run().reward} 根胡萝卜</div><p class="small-help">已经放进你的胡萝卜篮，可以回月亮喂团团啦。</p><button class="primary" data-act="home">回家喂月团团</button></div></section>`;
 }
+// Keep the original board, save and wallet untouched until its replacement is ready.
+async function prepare(load) {
+  if (busy || storageFailed || document.hidden) return null;
+  busy = true;
+  const before = state;
+  try {
+    const result = await openActivity(load);
+    return before === state && !storageFailed && !document.hidden
+      ? result
+      : null;
+  } finally {
+    busy = storageFailed;
+  }
+}
 async function startLevel(id, repeatShots = false) {
   if (busy) return;
-  busy = true;
-  destroyAdventure();
-  petLife?.destroy();
   const existing = Object.values(state.runs).find(
     (r) => r.level === id && !r.settled && r.adventure?.version === 2,
   );
+  const ready = await prepare(() => loadLevel(id, existing));
+  if (!ready) return;
+  const { mount, withInterlude, model } = ready;
+  busy = true;
+  destroyAdventure();
+  petLife?.destroy();
   const r = existing || {
     id: uid(),
     level: id,
     step: 0,
-    questions: adventureQuestions(
+    questions: model.adventureQuestions(
       id,
       Object.values(state.runs)
         .filter((x) => x.level === id)
@@ -360,7 +380,7 @@ async function startLevel(id, repeatShots = false) {
     ),
     startedAt: new Date().toISOString(),
     settled: false,
-    adventure: newAdventure(id),
+    adventure: model.newAdventure(id),
   };
   if (!existing && repeatShots && r.adventure.garden) r.adventure.garden.slingOnly = true;
   r.lastPlayedAt = new Date().toISOString();
@@ -371,7 +391,6 @@ async function startLevel(id, repeatShots = false) {
   view = "adventure";
   app.setAttribute("data-play-surface", "");
   sound.stop();
-  const mount = lanternStories[id] ? mountLantern : nestStories[id] ? mountNest : trackStories[id] ? mountTrack : windowStories[id] ? mountWindow : dockStories[id] ? mountDock : courtyardStories[id] ? mountCourtyard : familyStories[id] ? mountFamilyGames : isCheckpoint(id) ? mountGardenChallenge : storyMathStories[id] ? mountStoryMath : bonusStories[id] ? mountBonus : id >= 4 ? mountWeekend : mountAdventure;
   const showLevel = r.adventure.sideTrip ? withInterlude(mount,level().title) : mount;
   destroyAdventure = showLevel(app, {
     run: r,
@@ -628,8 +647,28 @@ async function act(a) {
   sound.unlock();
   if (busy) return;
   if (a === "home") return goHome();
-  if (["pet-build", "pet-garden", "pet-draw", "pet-walk", "pet-clothes", "pet-music", "pet-bubbles", "pet-toys"].includes(a)) {
-    companionMode = a.slice(4);
+  if (
+    [
+      "pet-build",
+      "pet-garden",
+      "pet-draw",
+      "pet-walk",
+      "pet-clothes",
+      "pet-music",
+      "pet-bubbles",
+      "pet-toys",
+    ].includes(a)
+  ) {
+    const mode = a.slice(4);
+    const next = await prepare(async () => {
+      const [scene] = await Promise.all([
+        loadCompanion(mode, dressRabbit),
+        mode === "clothes" || wears(state.pet) ? loadOutfit() : null,
+      ]);
+      return scene;
+    });
+    if (!next) return;
+    companion = next;
     return transition("companion");
   }
   if (a === "account") return account();
@@ -944,6 +983,15 @@ async function boot() {
 }
 async function enterSelectedParty(kind,fresh=false,dialog=null,partyId=null){
   if(busy)return;
+  const ready = await prepare(async () => {
+    const [party] = await Promise.all([
+      import("./party-play.js"),
+      wears(state.pet) ? loadOutfit() : null,
+    ]);
+    return party;
+  });
+  if (!ready || (dialog && !dialog.isConnected)) return;
+  mountPartyPlay = ready.mountPartyPlay;
   const fields=['party','partyShelves','partyAlbums'];
   const before=Object.fromEntries(fields.map(k=>[k,structuredClone(state[k])])),balance=state.balance,ledgerSize=state.ledger.length,eventSize=state.events.length;
   const result=openParty(state,kind,fresh,partyId);

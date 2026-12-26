@@ -1,4 +1,5 @@
 import http from "node:http";
+import { publicAssets } from "./web-assets.mjs";
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -87,8 +88,10 @@ async function body(req, max = 4096) {
     fail(400, "请求格式错误。");
   return data;
 }
-async function serve(req, res, path) {
+async function serve(req, res, path, web) {
   const file = join(root, path);
+  if (web && !path.endsWith(".mp3"))
+    return web(req, res, path, file, mime[extname(file)]);
   const { size } = await stat(file);
   const audio = path.endsWith(".mp3");
   let start = 0,
@@ -161,7 +164,9 @@ export function createGameServer({
   lanHost = "",
   external = "https://aoao-nas.pages.dev",
   dev = false,
+  browserAssets,
 } = {}) {
+  const web = publicAssets(browserAssets);
   const db = openAccounts(database, setupDigest);
   const limited = limiter();
   const server = http.createServer(
@@ -182,7 +187,12 @@ export function createGameServer({
           (method === "GET" || method === "HEAD") &&
           (path === "/" || publicFiles.test(path))
         )
-          return await serve(req, res, path === "/" ? "/index.html" : path);
+          return await serve(
+            req,
+            res,
+            path === "/" ? "/index.html" : path,
+            web,
+          );
         const lan = localRequest(req, lanHost);
         const edge = req.headers["x-aoao-edge"] === "1";
         const admin =

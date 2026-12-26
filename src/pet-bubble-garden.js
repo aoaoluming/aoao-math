@@ -2,7 +2,10 @@ import { basketIcon, bowlIcon } from "./wardrobe-ui-art.js";
 import { wandArt } from "./bubble-wand-art.js";
 import { bindTap } from "./direct-drag.js";
 import { carrotArt } from "./interaction-art.js";
-import { reserveForPet, buyBubbleToy } from "./wardrobe-model.js";
+import { reserveForPet, buyBubbleToy } from "./pet-budget.js";
+import { BUBBLE_LINE } from "./pet-bubbles.js";
+import { companionRoom, rabbitAt } from "./companion-room.js";
+import { purchaseGate } from "./companion-purchase.js";
 import * as sound from "./audio.js";
 export function mountBubbles(board, state, { transaction, log }) {
   const garden = board.querySelector(".bubble-garden"),
@@ -187,5 +190,39 @@ export function mountBubbles(board, state, { transaction, log }) {
     timers.forEach(clearTimeout);
     field.replaceChildren();
     document.removeEventListener("visibilitychange", hide);
+  };
+}
+
+export function bubbleRoom(dress) {
+  const meta = { title: "月团团的泡泡花园", words: BUBBLE_LINE },
+    bubbleWand = wandArt();
+  return {
+    view: (state) =>
+      companionRoom(
+        "bubbles",
+        state,
+        meta,
+        "",
+        `<div class="bubble-garden"><div class="bubble-field"></div>${rabbitAt("data-bubble-rabbit")}<button data-wand aria-label="拿起泡泡棒，按住挥动">${bubbleWand}<span class="wand-hand" aria-hidden="true">☝</span></button><nav class="bubble-shapes"><button data-bubble-shape="round" aria-label="圆泡泡">○</button><button data-bubble-shape="heart" aria-label="爱心泡泡">♡</button><button data-bubble-shape="flower" aria-label="花朵泡泡">✿</button><button data-bubble-shape="star" aria-label="星星泡泡">☆</button></nav><aside class="bubble-shop"><button data-buy-bubbles></button><p data-bubble-hint></p></aside><div class="bubble-trail" aria-hidden="true"></div></div>`,
+      ),
+    mount(root, state, options) {
+      const board = root.querySelector(".companion-shell");
+      dress(board.querySelector(".companion-rabbit svg"), state.pet);
+      let closed = false;
+      const { transaction } = purchaseGate(board, state, options, () => closed);
+      bindTap(board.querySelector("[data-companion-repeat]"), () => {
+        sound.unlock();
+        sound.say(meta.words);
+      });
+      sound.say(meta.words);
+      const destroy = mountBubbles(board, state, {
+        transaction,
+        log: options.log,
+      });
+      return () => {
+        closed = true;
+        destroy();
+      };
+    },
   };
 }

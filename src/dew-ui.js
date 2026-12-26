@@ -1,6 +1,6 @@
 import { actionArt, gestureHand } from "./interaction-art.js";
 import { dot, group as at, line, spark } from "./moon-art.js";
-import { beadArt, flowerArt } from "./dew-art.js";
+import { beadArt, flowerArt } from "./flower-art.js";
 import {
   leaves,
   pots,
@@ -20,17 +20,6 @@ const fresh = card(at(0, 0, beadArt(), "scale(1.88)"));
 const wish = card(at(0, -4, flowerArt(1)));
 const next = card(path("M-35 0H31L3-28M31 0L3 28"));
 const undo = card(path("M-13-30L-36-5L-13 18M-33-5H12Q42-5 35 14Q31 32 6 32"));
-export const gardenIcon = card(
-  line(
-    "M0 21Q-47 12-45-14Q-12-12 0 14Q8-29 43-21Q48 11 0 21",
-    "#77c991",
-    "#326e5d",
-    4,
-  ) +
-    at(-4, -19, flowerArt(0), "scale(.84)") +
-    line("M-31 12H31L22 42H-22Z", "#f5b270", "#8b5847", 4) +
-    at(29, 10, beadArt(), "scale(.8)"),
-);
 const button = (part, name, art, word = "") =>
   `<button data-dew="${part}" aria-label="${name}">${art}${word ? "<span>" + word + "</span>" : ""}</button>`;
 export function gardenView() {

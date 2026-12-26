@@ -95,7 +95,7 @@ def play(t,level):
 if __name__=="__main__":
     out=sys.argv[1]
     rows=[]
-    with game(path="release/" if "--release" in sys.argv else "") as (b,base):
+    with game(path="release/" if "--release" in sys.argv else "dist/" if "--dist" in sys.argv else "") as (b,base):
         chosen=[int(n) for n in sys.argv[2:] if n.isdigit()]
         if "--levels" not in sys.argv and len(chosen)==2:
             chosen=range(chosen[0],chosen[1]+1)

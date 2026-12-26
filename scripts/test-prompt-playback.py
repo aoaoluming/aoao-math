@@ -31,10 +31,17 @@ def check(browser, url):
             return play.apply(this,args);
           };
           const rows=[];
-          let resolveManifest;
-          window.fetch=()=>new Promise(ok=>resolveManifest=()=>ok({json:async()=>dict}));
+          let resolveManifest,requests=0;
+          window.fetch=path=>{
+            if(!String(path).endsWith('/assets/audio/manifest.json'))throw Error('unexpected request');
+            requests++;
+            return new Promise(ok=>resolveManifest=()=>ok({ok:true,json:async()=>dict}));
+          };
           const sound=await import('./src/audio.js');
-          window.fetch=fetchLocal;
+          sound.mute(true);
+          await sound.say(target);
+          if(requests)throw Error('loaded catalogue on import or when muted');
+          sound.mute(false);
           const validate=(title,expected,utterances=[])=>{
             const actual=__clips.splice(0);
             const tts=(window.__prompts||[]).splice(0);
@@ -50,6 +57,8 @@ def check(browser, url):
           const cold=sound.say(prompt);
           await wait(120);
           if(__clips.length || window.__prompts?.length) throw Error("spoke before catalog loaded");
+          if(requests!==1)throw Error('simultaneous prompts must share one catalogue request');
+          window.fetch=fetchLocal;
           resolveManifest();
           await Promise.all([cold,stale]);
           validate("cold local, three sentences",series);

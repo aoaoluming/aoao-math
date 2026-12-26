@@ -1,7 +1,8 @@
 import { wardrobe, wardrobeItems } from "./wardrobe-art.js";
 import { ECONOMY } from "./economy.js";
 import { rollDay, dayKey, uid } from "./model.js";
-export const reserveForPet = (s) => Math.max(0, ECONOMY.dailyFood - s.pet.fed);
+import { reserveForPet } from "./pet-budget.js";
+export { reserveForPet, buyBubbleToy } from "./pet-budget.js";
 export const hasOutfit = (s, id) =>
   id === "bare" ||
   (Object.hasOwn(wardrobeItems, id) &&
@@ -50,28 +51,6 @@ export function removeWear(s, slot) {
     delete s.pet.accessories[slot];
   }
 }
-export function buyBubbleToy(s, shape = "flower") {
-  rollDay(s);
-  if (s.pet.toys?.includes("flower-bubbles")) return true;
-  if (s.balance - 2 < reserveForPet(s)) return false;
-  s.balance -= 2;
-  s.pet.bubbleStyle = ["round", "heart", "flower", "star"].includes(shape)
-    ? shape
-    : "flower";
-  s.pet.toys = [...(s.pet.toys || []), "flower-bubbles"];
-  s.ledger.push({
-    id: uid(),
-    kind: "pet-toy",
-    amount: -2,
-    item: "flower-bubbles",
-    reason: "永久花式泡泡棒",
-    at: new Date().toISOString(),
-    day: dayKey(),
-    economyVersion: ECONOMY.version,
-  });
-  return true;
-}
-
 // Keep shop pages stable while an item moves into the newest-first closet.
 export function wardrobePages(s, category, mine) {
   const catalog = wardrobe[category];

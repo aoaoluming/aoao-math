@@ -70,16 +70,24 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) stop();
 });
 window.addEventListener("pagehide", stop);
-const loading = manifest
-  ? null
-  : fetch("./assets/audio/manifest.json")
-      .then((r) => r.json())
-      .then((m) => {
-        manifest = m || {};
-      })
-      .catch(() => {
-        manifest = {};
-      });
+// The catalogue is only needed once someone asks for speech. The offline
+// edition already has the same entries embedded in its single document.
+let loading;
+function loadVoices() {
+  if (manifest) return Promise.resolve();
+  loading ??= fetch("./assets/audio/manifest.json")
+    .then((r) => {
+      if (!r.ok) throw Error("Missing speech catalogue");
+      return r.json();
+    })
+    .then((m) => {
+      manifest = m;
+    })
+    .catch(() => {
+      loading = null;
+    });
+  return loading;
+}
 export function mute(v) {
   muted = v;
   if (v) stop();
@@ -270,7 +278,7 @@ export async function say(text, { preserveEffects = false } = {}) {
     // without delaying an embedded clip or queuing speech after navigation.
     if (!manifest) {
       await Promise.race([
-        loading,
+        loadVoices(),
         new Promise((resolve) => setTimeout(resolve, 1500)),
       ]);
       if (id !== token || muted || document.hidden) return;

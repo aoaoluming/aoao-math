@@ -1,3 +1,5 @@
+import { companionLines } from "./companion-lines.js";
+import { companionRoom, rabbitAt, react } from "./companion-room.js";
 import { mountLessons } from "./moon-lessons.js";
 import * as sound from "./audio.js";
 import { familyLines } from "./family-games-model.js";
@@ -365,5 +367,31 @@ export function mountDuet(board, { pet, bounce, log, save, hint }) {
     document.removeEventListener("visibilitychange", visibility);
     window.removeEventListener("pagehide", leave);
     window.removeEventListener("aoao-storage-failed", leave);
+  };
+}
+
+export function musicRoom(dress) {
+  const meta = { title: "和月团团一起弹", words: companionLines.music };
+  return {
+    view: (state) =>
+      companionRoom(
+        "music",
+        state,
+        meta,
+        '<button data-ear aria-pressed="false">👂 听一听</button><button data-album>📒 保存</button>',
+        duetView(rabbitAt("data-music-rabbit")),
+      ),
+    mount(root, state, { log, save }) {
+      const board = root.querySelector(".companion-shell");
+      const art = board.querySelector(".companion-rabbit svg");
+      dress(art, state.pet);
+      return mountDuet(board, {
+        pet: state.pet,
+        bounce: (mode) => react(art, mode),
+        log,
+        save,
+        hint: meta.words,
+      });
+    },
   };
 }

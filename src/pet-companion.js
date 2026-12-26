@@ -1,7 +1,5 @@
-import {mountGarden} from "./dew.js";
-import {gardenIcon,gardenView} from "./dew-ui.js";
-import {workshopView,mountWorkshop,workIcons} from "./moon-create.js";
-import { duetView, mountDuet } from "./companion-duet.js";
+import { dressRabbit } from "./dressed-rabbit.js";
+export { dressRabbit };
 import { studioEntry, mountStudio, windLines } from "./starlight/studio.js";
 import { fittingGestures } from "./starlight/gestures.js";
 import { fittingLines } from "./starlight/lines.js";
@@ -12,13 +10,8 @@ import {
   wornLook,
 } from "./starlight/studio-model.js";
 import { fittingRoom, runway, fittingCue } from "./fitting-room.js";
-import { boxEntry, mountBox } from "./moon-box.js";
-import { walkView, mountWalk } from "./moon-walk.js";
 import { hangerIcon, basketIcon, bowlIcon } from "./wardrobe-ui-art.js";
-import { wandArt } from "./bubble-wand-art.js";
-import { BUBBLE_LINE } from "./pet-bubbles.js";
-import { mountBubbles } from "./pet-bubble-garden.js";
-import { wardrobeItems, itemArt, itemIcon, sleeveArt } from "./wardrobe-art.js";
+import { wardrobeItems, itemIcon } from "./wardrobe-art.js";
 import {
   reserveForPet,
   hasOutfit,
@@ -28,9 +21,9 @@ import {
   wardrobePages,
 } from "./wardrobe-model.js";
 export { reserveForPet, hasOutfit, keepOutfit } from "./wardrobe-model.js";
-import { rabbit } from "./art.js";
-import { companionLines, walkLines } from "./companion-lines.js";
-import { actionArt, carrotArt } from "./interaction-art.js";
+import { companionRoom, rabbitAt, react } from "./companion-room.js";
+import { purchaseGate } from "./companion-purchase.js";
+import { carrotArt } from "./interaction-art.js";
 import { rollDay } from "./model.js";
 import { bindTap } from "./direct-drag.js";
 import * as sound from "./audio.js";
@@ -65,93 +58,9 @@ const paper = (i) =>
     : i >= 30
       ? "#fce5ec"
       : "#ddf2ee";
-const modes = {
-  walk: {
-    title: "陪月团团去散步",
-    icon: "👣",
-    words: walkLines.walk,
-  },
-  clothes: {
-    title: "月团团的衣柜",
-    icon: "🧣",
-    words: lines.shop,
-  },
-  bubbles: { title: "月团团的泡泡花园", icon: "○", words: BUBBLE_LINE },
-  music: {
-    title: "和月团团一起弹",
-    icon: "♪",
-    words: companionLines.music,
-  },
-};
+const closet = { title: "月团团的衣柜", words: lines.shop };
 const activeOutfit = (state) =>
   hasOutfit(state, state.pet.outfit) ? state.pet.outfit : "bare";
-export function dressRabbit(svg, pet) {
-  if (!svg) return;
-  const wear = typeof pet === "string" ? { outfit: pet } : pet || {};
-  svg
-    .querySelectorAll(
-      "[data-pet-outfit],[data-pet-wear],[data-pet-sleeve],[data-pet-ankles]",
-    )
-    .forEach((e) => e.remove());
-  const add = (host, id, tag = "data-pet-wear") => {
-    if (Object.hasOwn(wardrobeItems, id))
-      host?.insertAdjacentHTML(
-        "beforeend",
-        `<g ${tag} pointer-events="none">${itemArt(id)}</g>`,
-      );
-  };
-  add(svg.querySelector(".bunny-body"), wear.outfit, "data-pet-outfit");
-  // The original blue scarf is a clothing purchase. When both layers are
-  // worn, tuck its striped end across the opposite shoulder, below the knot.
-  if (
-    wear.outfit === "sky" &&
-    wardrobeItems[wear.accessories?.scarf]?.slot === "scarf"
-  ) {
-    svg
-      .querySelector("[data-pet-outfit] > [data-wear-item]")
-      ?.setAttribute("transform", "translate(258 7) scale(-1 1)");
-  }
-  for (const side of ["left", "right"])
-    svg
-      .querySelector(`.bunny-arm.${side}`)
-      ?.insertAdjacentHTML("beforeend", sleeveArt(wear.outfit, side));
-  // Only adjust the fur behind the clothing. The touch hosts stay in place.
-  const clothing = wardrobeItems[wear.outfit];
-  svg.classList.toggle(
-    "tailored",
-    clothing?.category === "clothes" &&
-      !["scarf", "kerchief", "cape", "rainbow"].includes(clothing.shape),
-  );
-  const shoes = wardrobeItems[wear.shoes];
-  svg.classList.toggle("shod", shoes?.category === "shoes");
-  // A short jacket or a raised hem can expose the gap above a low shoe.
-  // The ankle sits behind the hem so it cannot cover a skirt or a pocket.
-  if (svg.classList.contains("tailored") || svg.classList.contains("shod"))
-    svg
-      .querySelector(".bunny-body")
-      ?.insertAdjacentHTML(
-        "beforebegin",
-        '<g data-pet-ankles pointer-events="none" fill="url(#moon-fur) #fff5df" stroke="#926f7b" stroke-width="2"><path d="M77 232Q71 243 76 262H101L109 234Z"/><path d="M179 232Q185 243 180 262H155L147 234Z"/></g>',
-      );
-  add(svg, wear.shoes, "data-pet-wear data-pet-shoes");
-  // The scarf always rests under the necklace, regardless of purchase order.
-  add(svg, wear.accessories?.scarf, "data-pet-wear data-pet-scarf");
-  for (const [slot, id] of Object.entries(wear.accessories || {})) {
-    if (slot === "scarf") continue;
-    add(
-      slot === "ear" && wardrobeItems[id]?.theme
-        ? svg.querySelector(".bunny-ear.left")
-        : slot === "head" || slot === "ear"
-          ? svg.querySelector(".bunny-head")
-          : slot === "wrist" && wardrobeItems[id]?.theme
-            ? svg.querySelector(".bunny-arm.left")
-            : svg,
-      id,
-    );
-  }
-}
-
-const bubbleWand = wandArt();
 const categories = {
   clothes: "衣服",
   jewelry: "首饰",
@@ -164,60 +73,35 @@ const categoryIcon = {
   shoes: itemIcon("shoes-boots"),
   scarves: itemIcon("scarves-chime-deer-0"),
 };
-const entryArt = { ...workIcons,
-  garden: gardenIcon,
-  clothes:'<svg viewBox="0 0 64 64"><g stroke="#8b4360" stroke-width="3" stroke-linejoin="round"><path d="M23 7Q32 21 41 7L54 13L59 26L48 31L43 25L44 31Q57 46 57 54Q31 66 7 54Q8 46 20 31L21 25L16 31L5 26L10 13Z" fill="#ff839b"/><path d="M20 27H44V33H20Z" fill="#ffc668"/><path d="M22 26Q18 16 32 24Q46 16 42 26Q48 34 32 28Q16 35 22 26Z" fill="#ffe5ae"/></g><path d="M14 49Q32 57 50 49" fill="none" stroke="#fff2d4" stroke-width="5"/></svg>',
-  music:
-    '<svg viewBox="0 0 48 48"><path d="M13 33V9L39 4V30H34V15L18 18V33Z" fill="#815ea3"/><g fill="#ab72b0"><ellipse cx="10" cy="35" rx="9" ry="7"/><ellipse cx="31" cy="31" rx="9" ry="7"/></g></svg>',
-};
-export const companionEntries = () =>
-  `<div class="companion-links">${Object.entries({build:{title:"搭积木"}, clothes:modes.clothes,draw:{title:"画画"},music:modes.music,garden:{title:"露珠花房"}})
-    .map(
-      ([id, m]) =>
-        `<button data-act="pet-${id}" aria-label="${m.title}"><span aria-hidden="true">${entryArt[id] || m.icon}</span> ${{ build:"积木", clothes: "试衣", music: "合奏", draw:"画画",garden:"花房" }[id]}</button>`,
-    )
-    .join("")}${boxEntry}</div>`;
 export function companionView(mode, state) {
-  if (mode === "garden") return gardenView();
-  if (workIcons[mode]) return workshopView(mode);
-  if (mode === "walk") return walkView();
-  if (mode === "toys") return '<section class="moon-box"></section>';
-  const m = modes[mode],
-    equipped = activeOutfit(state);
-  const rabbitAt = (tag) =>
-    `<div class="companion-rabbit" ${tag}>${rabbit()}</div>`;
-  const body =
-    mode === "clothes"
-      ? `<div class="companion-dress"><div class="dressing-mirror">${fittingRoom}<button data-pose aria-label="和月团团摆姿势">${runway}${rabbitAt("data-dress-rabbit")}${windLines}</button><div class="wear-slots" aria-label="身上搭配"></div><div class="mirror-caption" data-preview-label></div></div><div class="wardrobe-browser"><nav class="wardrobe-tabs">${Object.keys(
-          categories,
-        )
-          .map(
-            (c) =>
-              `<button data-category="${c}" aria-label="${categories[c]}">${categoryIcon[c]}<span>${categories[c]}</span></button>`,
-          )
-          .join(
-            "",
-          )}<button data-owned-only aria-label="我，切换已买和未买">${faceIcon}<span>我</span></button></nav><div class="outfit-rack"></div><nav class="wardrobe-pages"><button data-page="-1" aria-label="前一页">◀</button><button data-bare data-outfit="bare" aria-label="取消试穿">${hangerIcon()}<span>放回</span></button><button data-atlas aria-label="打开或收起图册">${bookIcon}<span>图册</span></button><span data-page-label></span><button data-page="1" aria-label="后一页">▶</button></nav></div><aside class="outfit-action"><div class="food-reserve"></div><div class="spending-basket"></div><button data-keep-outfit></button><p data-outfit-hint aria-live="polite"></p></aside></div>`
-      : mode === "bubbles"
-        ? `<div class="bubble-garden"><div class="bubble-field"></div>${rabbitAt("data-bubble-rabbit")}<button data-wand aria-label="拿起泡泡棒，按住挥动">${bubbleWand}<span class="wand-hand" aria-hidden="true">☝</span></button><nav class="bubble-shapes"><button data-bubble-shape="round" aria-label="圆泡泡">○</button><button data-bubble-shape="heart" aria-label="爱心泡泡">♡</button><button data-bubble-shape="flower" aria-label="花朵泡泡">✿</button><button data-bubble-shape="star" aria-label="星星泡泡">☆</button></nav><aside class="bubble-shop"><button data-buy-bubbles></button><p data-bubble-hint></p></aside><div class="bubble-trail" aria-hidden="true"></div></div>`
-        : duetView(rabbitAt("data-music-rabbit"));
-  return `<section class="companion-shell" data-companion="${mode}" data-equipped="${equipped}"><header><button data-act="home" aria-label="回家">${actionArt("home")}</button><h1>${m.title}</h1>${mode === "music" ? '<button data-ear aria-pressed="false">👂 听一听</button><button data-album>📒 保存</button>' : mode === "clothes" ? studioEntry : ""}<span data-companion-balance aria-label="胡萝卜库存">🥕 ${state.balance}</span><button data-companion-repeat aria-label="重听玩法">${actionArt("listen")}</button></header>${body}<p class="companion-line">${m.words}</p></section>`;
+  const body = `<div class="companion-dress"><div class="dressing-mirror">${fittingRoom}<button data-pose aria-label="和月团团摆姿势">${runway}${rabbitAt("data-dress-rabbit")}${windLines}</button><div class="wear-slots" aria-label="身上搭配"></div><div class="mirror-caption" data-preview-label></div></div><div class="wardrobe-browser"><nav class="wardrobe-tabs">${Object.keys(
+    categories,
+  )
+    .map(
+      (c) =>
+        `<button data-category="${c}" aria-label="${categories[c]}">${categoryIcon[c]}<span>${categories[c]}</span></button>`,
+    )
+    .join(
+      "",
+    )}<button data-owned-only aria-label="我，切换已买和未买">${faceIcon}<span>我</span></button></nav><div class="outfit-rack"></div><nav class="wardrobe-pages"><button data-page="-1" aria-label="前一页">◀</button><button data-bare data-outfit="bare" aria-label="取消试穿">${hangerIcon()}<span>放回</span></button><button data-atlas aria-label="打开或收起图册">${bookIcon}<span>图册</span></button><span data-page-label></span><button data-page="1" aria-label="后一页">▶</button></nav></div><aside class="outfit-action"><div class="food-reserve"></div><div class="spending-basket"></div><button data-keep-outfit></button><p data-outfit-hint aria-live="polite"></p></aside></div>`;
+  return companionRoom(
+    mode,
+    state,
+    closet,
+    studioEntry,
+    body,
+    activeOutfit(state),
+  );
 }
 
 export function mountCompanion(root, mode, state, options) {
-  if (mode === "garden") return mountGarden(root,state,options,dressRabbit);
-  if (workIcons[mode]) return mountWorkshop(root, mode, state, options);
-  if (mode === "walk") return mountWalk(root, state, options, dressRabbit);
-  if (mode === "toys") return mountBox(root, state, options, dressRabbit);
-  const { save, savePurchase, log } = options;
   const board = root.querySelector(".companion-shell");
   const bunny = board.querySelector(".companion-rabbit");
   const art = bunny.querySelector("svg");
   dressRabbit(art, state.pet);
   let dead = false,
     selected = null,
-    hint = modes[mode].words,
-    buying = false;
+    hint = closet.words;
   let studio = null,
     releaseFitting,
     repeatFitting;
@@ -227,57 +111,10 @@ export function mountCompanion(root, mode, state, options) {
     if (repeatFitting) repeatFitting();
     else sound.say(hint);
   }
-  if (mode === "music") return mountDuet(board, { pet:state.pet, bounce, log, save, hint });
   bindTap(board.querySelector("[data-companion-repeat]"), repeat);
-  if (mode !== "clothes") sound.say(hint);
-  function bounce(mode = "contented") {
-    art.classList.remove("contented", "face-react", "ear-react", "trying-on");
-    void art.getBoundingClientRect();
-    art.classList.add(mode);
-  }
-  // All paid changes use the existing atomic persistence gate. No preview is saved.
-  let failed = false;
-  async function transaction(change, details) {
-    if (buying || failed || dead) return false;
-    buying = true;
-    const fields = [
-      "outfit",
-      "wardrobe",
-      "accessories",
-      "shoes",
-      "toys",
-      "bubbleStyle",
-    ];
-    const before = Object.fromEntries(
-      fields.map((k) => [k, structuredClone(state.pet[k])]),
-    );
-    const balance = state.balance,
-      ledgerSize = state.ledger.length,
-      eventSize = state.events.length;
-    if (!change()) {
-      buying = false;
-      return false;
-    }
-    log("pet_interact", details);
-    const ok = await savePurchase();
-    if (!ok) {
-      failed = true;
-      state.balance = balance;
-      for (const k of fields) {
-        if (before[k] === undefined) delete state.pet[k];
-        else state.pet[k] = before[k];
-      }
-      state.ledger.splice(ledgerSize);
-      state.events.splice(eventSize);
-    }
-    buying = false;
-    if (!dead) {
-      board.querySelector("[data-companion-balance]").textContent =
-        `🥕 ${state.balance}`;
-      if (ok) sound.effect("sparkle");
-    }
-    return ok;
-  }
+  const bounce = (mode) => react(art, mode);
+  const gate = purchaseGate(board, state, options, () => dead);
+  const { transaction } = gate;
   if (mode === "clothes") {
     const confirm = board.querySelector("[data-keep-outfit]"),
       tip = board.querySelector("[data-outfit-hint]");
@@ -293,7 +130,7 @@ export function mountCompanion(root, mode, state, options) {
       shopPage = 0;
     const fresh = new Set();
     function cancel() {
-      if (buying || failed) return;
+      if (gate.buying || gate.failed) return;
       sound.effect("return");
       changeView(page);
     }
@@ -305,7 +142,7 @@ export function mountCompanion(root, mode, state, options) {
       say(hint, talk || !!rack.querySelector(".empty-wardrobe"));
     }
     function toggleMine() {
-      if (buying || failed) return;
+      if (gate.buying || gate.failed) return;
       if (!ownedOnly) shopPage = page;
       ownedOnly = !ownedOnly;
       album = false;
@@ -351,7 +188,7 @@ export function mountCompanion(root, mode, state, options) {
           .join("");
         rack.querySelectorAll("[data-chapter]").forEach((b) =>
           bindTap(b, () => {
-            if (buying || failed) return;
+            if (gate.buying || gate.failed) return;
             album = false;
             changeView(Number(b.dataset.position));
           }),
@@ -419,13 +256,14 @@ export function mountCompanion(root, mode, state, options) {
           '<i class="budget-lock" aria-hidden="true">🔒</i>',
         );
       confirm.hidden = !item;
-      confirm.disabled = buying || failed || !item || wearing || limited;
+      confirm.disabled =
+        gate.buying || gate.failed || !item || wearing || limited;
       confirm.toggleAttribute("data-wearing", wearing);
       board
         .querySelector(".outfit-action")
         .classList.toggle("reserve-limited", !!limited);
       tip.hidden = empty || album;
-      tip.textContent = failed
+      tip.textContent = gate.failed
         ? "衣柜暂时无法存档"
         : ownedOnly
           ? "我的装扮，免费穿"
@@ -468,7 +306,7 @@ export function mountCompanion(root, mode, state, options) {
         )
         .join("");
       async function remove(slot) {
-        if (studio || buying || failed) return;
+        if (studio || gate.buying || gate.failed) return;
         await transaction(
           () => {
             removeWear(state, slot);
@@ -478,17 +316,15 @@ export function mountCompanion(root, mode, state, options) {
         );
         if (!dead) changeView(page);
       }
-      board
-        .querySelectorAll("[data-remove-slot]")
-        .forEach((b) =>
-          bindTap(b, () => remove(b.dataset.removeSlot), {
-            requireInside: true,
-          }),
-        );
+      board.querySelectorAll("[data-remove-slot]").forEach((b) =>
+        bindTap(b, () => remove(b.dataset.removeSlot), {
+          requireInside: true,
+        }),
+      );
     }
     board.querySelectorAll("[data-category]").forEach((b) =>
       bindTap(b, () => {
-        if (buying || failed) return;
+        if (gate.buying || gate.failed) return;
         category = b.dataset.category;
         album = false;
         shopPage = 0;
@@ -497,14 +333,14 @@ export function mountCompanion(root, mode, state, options) {
     );
     board.querySelectorAll("[data-page]").forEach((b) =>
       bindTap(b, () => {
-        if (buying || failed || b.disabled) return;
+        if (gate.buying || gate.failed || b.disabled) return;
         if (album) sheet += Number(b.dataset.page);
         changeView(album ? page : page + Number(b.dataset.page));
       }),
     );
     bindTap(mineButton, toggleMine);
     bindTap(book, () => {
-      if (buying || failed) return;
+      if (gate.buying || gate.failed) return;
       album = !album;
       sheet = Math.floor(page / 20);
       changeView(page, album);
@@ -575,7 +411,7 @@ export function mountCompanion(root, mode, state, options) {
       room.classList.remove("in-studio");
       door.innerHTML = entrance;
       door.setAttribute("aria-pressed", "false");
-      title.textContent = modes.clothes.title;
+      title.textContent = closet.title;
       board.querySelector("[data-companion-balance]").hidden = false;
       if (!piece) return changeView(page, true);
       category = piece.category;
@@ -591,7 +427,7 @@ export function mountCompanion(root, mode, state, options) {
     bindTap(
       door,
       () => {
-        if (buying || failed || dead) return;
+        if (gate.buying || gate.failed || dead) return;
         if (studio) return exitStudio();
         const piece = wardrobeItems[selected];
         album = false;
@@ -617,7 +453,7 @@ export function mountCompanion(root, mode, state, options) {
       { requireInside: true },
     );
     releaseFitting = fittingGestures(board, {
-      blocked: () => buying || failed || dead,
+      blocked: () => gate.buying || gate.failed || dead,
       start: () => {
         door.querySelector(".fitting-demo")?.removeAttribute("data-gesture");
         studio?.stopDemo();
@@ -654,7 +490,14 @@ export function mountCompanion(root, mode, state, options) {
     bindTap(
       confirm,
       async () => {
-        if (studio || confirm.disabled || !selected || buying || failed || dead)
+        if (
+          studio ||
+          confirm.disabled ||
+          !selected ||
+          gate.buying ||
+          gate.failed ||
+          dead
+        )
           return;
         const id = selected;
         const purchase = !hasOutfit(state, id);
@@ -691,14 +534,9 @@ export function mountCompanion(root, mode, state, options) {
     render();
     say(hint);
   }
-  const destroyBubbles =
-    mode === "bubbles"
-      ? mountBubbles(board, state, { transaction, log })
-      : () => {};
   return () => {
     dead = true;
     releaseFitting?.();
     studio?.destroy();
-    destroyBubbles();
   };
 }

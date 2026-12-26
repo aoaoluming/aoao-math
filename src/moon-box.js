@@ -28,7 +28,6 @@ const toys = {
   clay,
   rain,
 };
-export const boxEntry = `<button data-act="pet-toys" aria-label="月亮玩具箱">${box}</button>`;
 const arrow = (again) =>
   `<svg viewBox="0 0 80 80">${line(again ? "M20 23A26 26 0 1 1 17 52M17 10L17 29L36 29" : "M11 35H47Q70 35 68 61M29 15L10 35L29 54", "none", "#4c7473", 9)}</svg>`;
 const button = (id, label, art) =>

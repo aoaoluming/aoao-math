@@ -130,3 +130,48 @@ test("real backend behind both gateways: private registration, secure public log
   assert.match(logout.headers.get("set-cookie"), /Max-Age=0/);
   assert.equal((await send("/api/save", { headers })).status, 401);
 });
+
+test("the two gateways cache only versioned assets and keep update checks private", async () => {
+  const tag = 'W/"0123456789abcdef0123456789abcdef"';
+  const seen = [];
+  const send = gateway({
+    async fetch(path, { headers }) {
+      seen.push(new Headers(headers));
+      if (path.includes("/absent.js"))
+        return new Response(null, { status: 404 });
+      return new Response(
+        headers.has("If-None-Match") ? null : "export const version=1",
+        {
+          status: headers.has("If-None-Match") ? 304 : 200,
+          headers: { ETag: tag, "Content-Type": "text/javascript" },
+        },
+      );
+    },
+  });
+  const prefix = "/src/packs/badbeef0ff12ff55/";
+  const common = await send(prefix + "library.js", {
+    headers: { Cookie: "test=value" },
+  });
+  assert.equal(
+    common.headers.get("Cache-Control"),
+    "public, max-age=31536000, immutable",
+  );
+  assert.equal(common.headers.get("ETag"), tag);
+  assert(!seen[0].has("Cookie"));
+  const same = await send("/style.css", {
+    headers: { "If-None-Match": tag, Cookie: "test=value" },
+  });
+  assert.equal(same.status, 304);
+  assert.equal(same.headers.get("Cache-Control"), "no-cache");
+  assert.equal(await same.text(), "");
+  assert.equal(seen[1].get("If-None-Match"), tag);
+  assert(!seen[1].has("Cookie"));
+  assert.equal(
+    (await send("/src/app.js")).headers.get("Cache-Control"),
+    "no-cache",
+  );
+  assert.equal(
+    (await send(prefix + "absent.js")).headers.get("Cache-Control"),
+    "no-store",
+  );
+});
