@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="718" viewBox="0 0 950 718" font-size="20" font-family="Microsoft YaHei,sans-serif" fill="#245956">
+<title>第二版分镜 · 三十二个位置和一键浇水</title>
+<defs><g id="pot"><path d="M-31 5H31L23 37H-23Z" fill="#e5814f" stroke="#82442d" stroke-width="3"/><ellipse rx="34" ry="10" cy="4" fill="#8a5234" stroke="#ffb15e" stroke-width="5"/></g>
+<g id="bloom"><path d="M0 4Q-39 6-34-16Q-13-19 0 4Q14-13 31-12Q32 12 0 4" fill="#6daa48" stroke="#295745" stroke-width="3"/><path d="M0-33C9-62 37-33 18-27C48-14 17 10 10-10C5 16-27 0-15-16C-46-17-25-50-12-33Q-9-55 0-33" stroke="#6d4861" stroke-width="2"/><circle cy="-24" r="10" fill="#ffe57a" stroke="#996b36"/></g></defs>
+<rect width="950" height="718" rx="25" fill="#e5f2db"/><text x="25" y="36">月团团的大花房　·　首页独立入口，露珠花房留在原位</text>
+<text x="27" y="88">⌂　　两张四列花架　　8 / 32　　花图鉴　　　　　　胡萝卜篮　　重听</text>
+<rect x="23" y="117" width="904" height="403" rx="24" fill="#497b6f"/>
+<g transform="translate(83 174)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#ffd248"><use href="#bloom"/></g></g>
+<g transform="translate(187 174)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#e694d7"><use href="#bloom"/></g></g>
+<g transform="translate(291 174)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#ffa88d"><use href="#bloom"/></g></g>
+<g transform="translate(395 174)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/></g>
+<g transform="translate(553 174)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/></g>
+<g transform="translate(657 174)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/></g>
+<g transform="translate(761 174)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/></g>
+<g transform="translate(865 174)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/></g>
+<g transform="translate(83 269)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><circle r="20" fill="none" stroke="#ac763c" stroke-width="2" stroke-dasharray="6 6"/><path d="M0-12V12M-12 0H12" stroke="#1c6352" stroke-width="6"/></g>
+<g transform="translate(187 269)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><circle r="20" fill="none" stroke="#ac763c" stroke-width="2" stroke-dasharray="6 6"/></g>
+<g transform="translate(291 269)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><circle r="20" fill="none" stroke="#ac763c" stroke-width="2" stroke-dasharray="6 6"/></g>
+<g transform="translate(395 269)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><circle r="20" fill="none" stroke="#ac763c" stroke-width="2" stroke-dasharray="6 6"/></g>
+<g transform="translate(553 269)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><circle r="20" fill="none" stroke="#ac763c" stroke-width="2" stroke-dasharray="6 6"/></g>
+<g transform="translate(657 269)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><circle r="20" fill="none" stroke="#ac763c" stroke-width="2" stroke-dasharray="6 6"/></g>
+<g transform="translate(761 269)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><circle r="20" fill="none" stroke="#ac763c" stroke-width="2" stroke-dasharray="6 6"/></g>
+<g transform="translate(865 269)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><circle r="20" fill="none" stroke="#ac763c" stroke-width="2" stroke-dasharray="6 6"/></g>
+<g transform="translate(83 364)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#fa7d68"><use href="#bloom"/></g></g>
+<g transform="translate(187 364)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#98a4ff"><use href="#bloom"/></g></g>
+<g transform="translate(291 364)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#ffd248"><use href="#bloom"/></g></g>
+<g transform="translate(395 364)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#e694d7"><use href="#bloom"/></g></g>
+<g transform="translate(553 364)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#ffa88d"><use href="#bloom"/></g></g>
+<g transform="translate(657 364)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#ddd8fa"><use href="#bloom"/></g></g>
+<g transform="translate(761 364)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#fa7d68"><use href="#bloom"/></g></g>
+<g transform="translate(865 364)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#98a4ff"><use href="#bloom"/></g></g>
+<g transform="translate(83 459)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#ffd248"><use href="#bloom"/></g></g>
+<g transform="translate(187 459)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#e694d7"><use href="#bloom"/></g></g>
+<g transform="translate(291 459)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#ffa88d"><use href="#bloom"/></g></g>
+<g transform="translate(395 459)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#ddd8fa"><use href="#bloom"/></g></g>
+<g transform="translate(553 459)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#fa7d68"><use href="#bloom"/></g></g>
+<g transform="translate(657 459)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#98a4ff"><use href="#bloom"/></g></g>
+<g transform="translate(761 459)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#ffd248"><use href="#bloom"/></g></g>
+<g transform="translate(865 459)"><rect x="-48" y="-39" width="96" height="86" fill="#f2c38a" rx="10" stroke="#aa753e"/><use href="#pot"/><g fill="#e694d7"><use href="#bloom"/></g></g>
+<rect x="35" y="534" width="178" height="72" rx="24" fill="#5dccc6"/><text x="61" y="579">水壶 · 全部浇</text>
+<text x="250" y="577">‹　金线菊　　　郁金香　　　风信子　　　›　　　月团团</text>
+<text x="25" y="646">上排示意刚进入，中间为添盆位置，下两排示意长大后。成熟可留着看，点它才采收。</text>
+<text x="25" y="684">拖或点花种放进盆。水壶点一次就够。拖盆换位置。买新盆另看价格，确认后才扣。</text></svg>

@@ -1,3 +1,4 @@
+import { seedPrize } from "./seed-entry.js";
 import { bindTap } from "./direct-drag.js";
 import { actionArt, carrotArt, gestureHand } from "./interaction-art.js";
 import { dog } from "./art.js";
@@ -711,7 +712,7 @@ export function mountBonus(root, { run, save, log, home, complete, interlude }) 
     if (destroyed) return;
     root.innerHTML = `<section class="weekend-ending"><div>${dog("dad")}${dog("bingo")}</div>
       <h1>${story.ending}</h1><div class="weekend-result-art">${discovery ? discoveryResult(run.level, run.questions.at(-1)) : workshop ? roomCover(run.level) : coverBonus(run.level)}</div>
-      <div class="reward-carrots" aria-label="获得${run.reward}根胡萝卜">${Array.from({ length: run.reward }, carrotArt).join("")}</div>
+      <div class="reward-carrots" aria-label="获得${run.reward}根胡萝卜">${Array.from({ length: run.reward }, carrotArt).join("")}${seedPrize(run)}</div>
       <button data-bonus="home">${actionArt("home")}回家看看月团团</button></section>`;
     bindTap(root.querySelector("button"), home);
     sound.say(story.ending);

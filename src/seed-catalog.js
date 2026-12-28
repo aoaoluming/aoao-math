@@ -1,0 +1,202 @@
+// Only the catalogue and drop rule travel with the menu. The room, gesture
+// controller and botanical drawings are loaded together on first visit.
+// Keep IDs stable in saves even if the shelves or album are rearranged.
+const seasons = [
+  [
+    2,
+    1,
+    {
+      gold: "金线菊",
+      daisy: "雏菊",
+      pansy: "三色堇",
+      mossrose: "太阳花",
+      cosmos: "波斯菊",
+      plumbago: "蓝雪花",
+      cornflower: "矢车菊",
+      primrose: "月见草",
+      dandelion: "蒲公英",
+      buttercup: "毛茛花",
+      flax: "蓝亚麻",
+      forget: "勿忘我",
+    },
+  ],
+  [
+    3,
+    2,
+    {
+      tulip: "郁金香",
+      sunflower: "向日葵",
+      glory: "牵牛花",
+      violet: "紫罗兰",
+      pink: "石竹",
+      bells: "铃兰",
+      poppy: "虞美人",
+      daffodil: "水仙花",
+      freesia: "小苍兰",
+      zinnia: "百日菊",
+      balloon: "桔梗",
+      clover: "红三叶",
+    },
+  ],
+  [
+    4,
+    2,
+    {
+      hyacinth: "风信子",
+      lily: "百合花",
+      lavender: "薰衣草",
+      rose: "玫瑰",
+      calla: "马蹄莲",
+      hydrangea: "绣球花",
+      iris: "鸢尾花",
+      snapdragon: "金鱼草",
+      cactus: "仙人掌花",
+      clematis: "铁线莲",
+      fuchsia: "倒挂金钟",
+      lupine: "鲁冰花",
+    },
+  ],
+  [
+    5,
+    3,
+    {
+      peony: "牡丹",
+      orchid: "蝴蝶兰",
+      lotus: "荷花",
+      camellia: "山茶花",
+      hibiscus: "扶桑花",
+      bird: "天堂鸟",
+      dahlia: "大丽花",
+      cyclamen: "仙客来",
+      wisteria: "紫藤",
+      hearts: "荷包牡丹",
+      waterlily: "睡莲",
+      protea: "帝王花",
+    },
+  ],
+];
+export const flowers = Object.fromEntries(
+  seasons.flatMap(([days, yieldCount, group]) =>
+    Object.entries(group).map(([id, name]) => [
+      id,
+      { id, name, days, yieldCount },
+    ]),
+  ),
+);
+export const varieties = Object.keys(flowers);
+export const rackSize = 32;
+export const freePots = 8;
+export const dropPolicy = { first: 0.6, repeat: 0.4, maxMisses: 2, daily: 4 };
+export const seedAnnouncement = "找到花种啦，去大花房种花吧！";
+
+export function newNursery() {
+  // false = bare stand. null = an owned, empty pot. The three welcome
+  // plants are a one-time gift, never granted again on an empty shelf.
+  const pots = Array(rackSize).fill(false);
+  for (let i = 0; i < freePots; i++) pots[i] = null;
+  const gift = (seed, water) => ({
+    id: "welcome-" + seed,
+    seed,
+    water,
+    last: "",
+  });
+  pots[0] = gift("sunflower", 3);
+  pots[2] = gift("rose", 2);
+  pots[5] = gift("dandelion", 1);
+  const seeds = { lotus: 1, gold: 1, tulip: 1, hyacinth: 1, glory: 1 };
+  const supplied = [
+    ...Object.keys(seeds),
+    ...pots.filter(Boolean).map((p) => p.seed),
+  ];
+  return {
+    version: 1,
+    pots,
+    seeds,
+    album: ["sunflower"],
+    pool: varieties.filter((k) => !supplied.includes(k)),
+    day: "",
+    drops: 0,
+    misses: 0,
+    newest: null,
+  };
+}
+
+const isVariety = (k) => typeof k === "string" && Object.hasOwn(flowers, k);
+const date = (d) =>
+  typeof d === "string" && (!d || /^\d{4}-\d\d-\d\d$/.test(d));
+const within = (n, max) => Number.isSafeInteger(n) && n >= 0 && n <= max;
+const unique = (a) =>
+  Array.isArray(a) &&
+  a.length <= varieties.length &&
+  a.every(isVariety) &&
+  new Set(a).size === a.length;
+export const potCount = (g) => g.pots.filter((p) => p !== false).length;
+export const ripe = (p) => !!p && p.water === flowers[p.seed].days;
+export const thirsty = (p, day) => !!p && !ripe(p) && p.last < day;
+
+export function validNursery(g) {
+  if (g === undefined) return true; // Backups made before this room existed.
+  if (
+    !g ||
+    g.version !== 1 ||
+    !Array.isArray(g.pots) ||
+    g.pots.length !== rackSize ||
+    potCount(g) < freePots ||
+    !date(g.day) ||
+    !within(g.drops, dropPolicy.daily) ||
+    !within(g.misses, dropPolicy.maxMisses) ||
+    !unique(g.pool) ||
+    !unique(g.album) ||
+    (g.newest != null && !isVariety(g.newest)) ||
+    !g.seeds ||
+    typeof g.seeds !== "object" ||
+    Array.isArray(g.seeds)
+  )
+    return false;
+  for (const [k, n] of Object.entries(g.seeds))
+    if (!isVariety(k) || !within(n, Number.MAX_SAFE_INTEGER)) return false;
+  const ids = new Set();
+  for (const p of g.pots) {
+    if (p === false || p === null) continue;
+    if (
+      !p ||
+      !isVariety(p.seed) ||
+      !within(p.water, flowers[p.seed].days) ||
+      !date(p.last) ||
+      typeof p.id !== "string" ||
+      !p.id ||
+      ids.has(p.id)
+    )
+      return false;
+    ids.add(p.id);
+  }
+  return true;
+}
+
+// Called inside the existing successful run settlement, never by a render,
+// pending level, failed defence or replay of a receipt. No extra wallet row.
+export function awardSeed(s, kind, day, random = Math.random) {
+  const g = (s.pet.nursery ??= newNursery());
+  if (day < g.day || day < s.pet.day) return null;
+  const firstVisit = !g.day;
+  if (day > g.day) {
+    g.day = day;
+    g.drops = 0;
+  }
+  if (g.drops >= dropPolicy.daily) return null;
+  if (
+    !firstVisit &&
+    g.misses < dropPolicy.maxMisses &&
+    random() >= dropPolicy[kind]
+  ) {
+    g.misses++;
+    return null;
+  }
+  if (!g.pool.length) g.pool = [...varieties];
+  const [seed] = g.pool.splice(Math.floor(random() * g.pool.length), 1);
+  g.seeds[seed] = (g.seeds[seed] || 0) + 1;
+  g.newest = seed;
+  g.misses = 0;
+  g.drops++;
+  return seed;
+}

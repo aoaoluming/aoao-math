@@ -1,0 +1,452 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  initial,
+  finish,
+  feed,
+  dayKey,
+  validBackup,
+  rollDay,
+} from "../src/model.js";
+import { ECONOMY, quoteReward } from "../src/economy.js";
+import { hasPlay } from "../src/cloud.js";
+import { rewardedLevels } from "../src/level-order.js";
+import {
+  newNursery,
+  validNursery,
+  flowers,
+  varieties,
+  potCount,
+  awardSeed,
+  dropPolicy,
+  thirsty,
+  ripe,
+} from "../src/seed-catalog.js";
+import {
+  nursery,
+  sow,
+  quotePot,
+  takeBackSeed,
+  buyPot,
+  arrange,
+  waterPlants,
+  harvest,
+  potPrice,
+} from "../src/nursery-model.js";
+import { blossom } from "../src/botany.js";
+import { habitat, plantArt, envelope } from "../src/nursery-art.js";
+import {
+  bagKeys,
+  bagView,
+  placeView,
+  albumPage,
+  specimenView,
+  potOffer,
+} from "../src/nursery-view.js";
+import { nurseryEntry, seedPrize } from "../src/seed-entry.js";
+import { words, nameOf } from "../src/nursery-lines.js";
+import { readFileSync } from "node:fs";
+import { voicePlan } from "../src/voice-plan.js";
+
+const today = dayKey();
+function plus(n) {
+  const d = new Date(today + "T02:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d;
+}
+const day = (n) => dayKey(plus(n));
+const fixed = (n) => () => n;
+const restore = (s) => JSON.parse(JSON.stringify(s));
+const wallet = (s) =>
+  assert.equal(
+    s.ledger.reduce((a, e) => a + e.amount, 0),
+    s.balance,
+  );
+function saved(amount = 200) {
+  const s = initial();
+  s.ledger.push({ id: "test", amount: amount - s.balance });
+  s.balance = amount;
+  return s;
+}
+
+test("the new room is optional, with three welcome plants and no migration reward", () => {
+  const s = initial(),
+    old = restore(s);
+  assert.equal(hasPlay(s), false);
+  assert.equal(potCount(nursery(s)), 8);
+  assert.equal(nursery(s).pots.length, 32);
+  assert.deepEqual(bagKeys(nursery(s)), [
+    "lotus",
+    "gold",
+    "tulip",
+    "hyacinth",
+    "glory",
+  ]);
+  assert.deepEqual(s, old);
+  s.pet.dewGarden = { pick: 3, flowers: 8 };
+  const before = restore(s.pet.dewGarden);
+  assert.equal(sow(s, 1, "lotus"), true);
+  assert.equal(hasPlay(s), true);
+  assert.ok(validBackup(restore(s)));
+  assert.deepEqual(s.pet.dewGarden, before);
+  assert.equal(s.ledger.length, 1);
+  assert.equal(s.events.length, 0);
+  assert.equal(s.balance, 3);
+});
+
+test("first successful completion drops once, even with a cloned run ID; failures never roll", () => {
+  const s = initial(),
+    fail = { id: "failed", level: 1, failed: true };
+  assert.equal(finish(s, fail), 0);
+  assert.equal(s.pet.nursery, undefined);
+  const r = { id: "1", level: 1 };
+  assert.equal(finish(s, r), 3);
+  assert.equal(nursery(s).seeds[r.seed], 1);
+  assert.equal(s.ledger.at(-1).seed, r.seed);
+  assert.ok(seedPrize(r).includes(flowers[r.seed].name));
+  assert.equal(bagKeys(nursery(s))[0], r.seed);
+  assert.ok(nurseryEntry(nursery(s), today).includes(flowers[r.seed].name));
+  assert.equal(r.rewardKind, "first");
+  const before = restore(s);
+  assert.equal(finish(s, r), 0);
+  assert.equal(finish(s, { id: r.id, level: 1 }), 0);
+  assert.deepEqual(s, before);
+  assert.equal(sow(s, 1, r.seed), true);
+  assert.equal(nursery(s).newest, null);
+  wallet(s);
+});
+
+test("a legacy profile can get its first pack on a zero-carrot replay", () => {
+  const s = initial();
+  s.completed[1] = 4;
+  s.ledger.push({
+    id: "previous",
+    day: today,
+    level: 2,
+    amount: 8,
+    kind: "repeat",
+  });
+  s.balance += 8;
+  const r = { id: "first-day", level: 1 };
+  assert.equal(finish(s, r), 0);
+  assert.ok(flowers[r.seed]);
+  assert.equal(r.rewardKind, "repeat");
+  assert.equal(s.balance, 11);
+  assert.equal(s.ledger.length, 3);
+  wallet(s);
+});
+
+test("drop thresholds, a two-miss safety net across days and a shared four-pack limit", () => {
+  const s = initial();
+  assert.ok(awardSeed(s, "repeat", today, fixed(0.999)));
+  assert.equal(awardSeed(s, "first", today, fixed(0.6)), null);
+  assert.equal(awardSeed(s, "repeat", day(1), fixed(0.4)), null);
+  assert.ok(awardSeed(s, "repeat", day(1), fixed(0.999)));
+  assert.ok(awardSeed(s, "first", day(1), fixed(0.599)));
+  assert.ok(awardSeed(s, "repeat", day(1), fixed(0.399)));
+  assert.ok(awardSeed(s, "first", day(1), fixed(0)));
+  assert.equal(nursery(s).drops, dropPolicy.daily);
+  const snapshot = restore(s);
+  for (let i = 0; i < 99; i++)
+    assert.equal(
+      awardSeed(s, "repeat", day(1), () => {
+        throw Error("should not roll");
+      }),
+      null,
+    );
+  assert.equal(awardSeed(s, "first", today, fixed(0)), null);
+  assert.deepEqual(s, snapshot);
+  assert.ok(awardSeed(s, "repeat", day(2), fixed(0.01)));
+  assert.equal(nursery(s).drops, 1);
+});
+
+test("shuffle bag covers all 48 without a duplicate, including the original presents", () => {
+  const s = initial();
+  const g = (s.pet.nursery = newNursery());
+  const found = new Set([
+    ...Object.keys(g.seeds),
+    ...g.pots.filter(Boolean).map((p) => p.seed),
+  ]);
+  assert.equal(found.size, 8);
+  for (let i = 0; i < 40; i++) {
+    const seed = awardSeed(s, "first", day(Math.floor(i / 4)), fixed(0.53));
+    assert.ok(seed && !found.has(seed));
+    found.add(seed);
+  }
+  assert.equal(found.size, 48);
+  assert.equal(g.pool.length, 0);
+  const secondRound = new Set();
+  for (let i = 0; i < 48; i++)
+    secondRound.add(
+      awardSeed(s, "repeat", day(10 + Math.floor(i / 4)), fixed(0.06)),
+    );
+  assert.equal(secondRound.size, 48);
+  assert.equal(validBackup(restore(s)), true);
+});
+
+test("all 250 old first payments stay at 1,002, and replays still share eight", () => {
+  const s = initial();
+  assert.equal(Object.keys(ECONOMY.levels).length, 250);
+  let first = 0,
+    again = 0;
+  for (let i = 1; i <= 250; i++)
+    first += finish(s, { level: i, id: "new" + i });
+  for (let i = 1; i <= 250; i++)
+    again += finish(s, { level: i, id: "repeat" + i });
+  assert.equal(first, 1002);
+  assert.equal(again, 8);
+  assert.equal(s.ledger.length, 501);
+  assert.equal(s.ledger.filter((x) => x.seed).length, 4);
+  assert.equal(quoteReward(s, 1, today).amount, 0);
+  assert.ok(harvest(s, 0, "welcome-sunflower"));
+  assert.equal(quoteReward(s, 1, today).amount, 0);
+  assert.equal(s.ledger.at(-1).kind, "flower-harvest");
+  assert.equal(rewardedLevels(s).size, 250);
+  assert.ok(validBackup(restore(s)));
+  wallet(s);
+});
+
+test("pots require an empty stand, the displayed price, and unspent pet food", () => {
+  const s = initial();
+  assert.deepEqual(quotePot(s), {
+    count: 8,
+    reserve: 2,
+    available: 1,
+    price: 2,
+    canBuy: false,
+  });
+  assert.equal(buyPot(s, 8, 2), false);
+  assert.equal(s.pet.nursery, undefined);
+  assert.ok(harvest(s, 0, "welcome-sunflower"));
+  assert.equal(s.balance, 5);
+  assert.equal(buyPot(s, 1, 2), false);
+  assert.equal(buyPot(s, 8, 1), false);
+  assert.ok(buyPot(s, 8, 2));
+  assert.equal(buyPot(s, 8, 2), false);
+  assert.equal(buyPot(s, 9, 2), false);
+  assert.ok(feed(s));
+  assert.ok(feed(s));
+  assert.equal(s.balance, 1);
+  assert.equal(s.ledger.filter((x) => x.kind === "flower-pot").length, 1);
+  assert.equal(rewardedLevels(s).size, 0);
+  wallet(s);
+});
+
+test("opening a pot offer before midnight cannot spend the next day's ration", () => {
+  const s = saved(4);
+  feed(s);
+  feed(s);
+  assert.equal(quotePot(s).canBuy, true);
+  assert.equal(quotePot(s, day(1)).canBuy, false);
+  assert.equal(buyPot(s, 8, 2, plus(1)), false);
+  assert.equal(s.balance, 2);
+  assert.equal(s.pet.nursery, undefined);
+});
+
+test("fill all 32 positions for 96; moving a pot retains its receipt and last watering", () => {
+  const s = saved(),
+    count = s.ledger.length;
+  for (let i = 8; i < 32; i++) {
+    assert.equal(potPrice(i), i < 16 ? 2 : i < 24 ? 4 : 6);
+    assert.equal(buyPot(s, i, potPrice(i)), true);
+  }
+  assert.equal(s.balance, 104);
+  assert.equal(s.ledger.length, count + 24);
+  assert.equal(quotePot(s).canBuy, false);
+  assert.equal(quotePot(s).price, null);
+  assert.equal(buyPot(s, 32, null), false);
+  assert.equal(buyPot(s, 0, null), false);
+  assert.equal(potCount(nursery(s)), 32);
+  assert.ok(sow(s, 31, "hyacinth"));
+  assert.ok(waterPlants(s, 31));
+  const original = structuredClone(nursery(s).pots[31]);
+  assert.ok(arrange(s, 31, 0));
+  assert.equal(waterPlants(s, 0), false);
+  assert.deepEqual(nursery(s).pots[0], original);
+  assert.equal(harvest(s, 0, "welcome-sunflower"), false);
+  assert.ok(harvest(s, 31, "welcome-sunflower"));
+  assert.ok(validBackup(s));
+  wallet(s);
+});
+
+test("sowing, rearranging, returning and watering are reversible only until the first drink", () => {
+  const s = initial();
+  for (const key of ["__proto__", "not-a-flower", "rose", "constructor"])
+    assert.equal(sow(s, 1, key), false);
+  for (const i of [-1, 1.5, 32, 0, 8, "0", null])
+    assert.equal(sow(s, i, "tulip"), false);
+  assert.equal(s.pet.nursery, undefined);
+  assert.ok(sow(s, 1, "gold"));
+  assert.equal(sow(s, 1, "tulip"), false);
+  assert.equal(sow(s, 3, "gold"), false);
+  assert.ok(arrange(s, 1, 30));
+  assert.equal(nursery(s).pots[1], false);
+  assert.equal(potCount(nursery(s)), 8);
+  assert.ok(takeBackSeed(s, 30));
+  assert.equal(takeBackSeed(s, 30), false);
+  assert.ok(sow(s, 30, "gold"));
+  assert.ok(waterPlants(s, 30));
+  assert.equal(takeBackSeed(s, 30), false);
+  assert.equal(waterPlants(s, 30), false);
+  assert.equal(harvest(s, 30, nursery(s).pots[30].id), false);
+  assert.equal(s.ledger.length, 1);
+  assert.deepEqual(s.events, []);
+});
+
+test("all 48 varieties pass every growth stage, survive a skipped week and harvest only once", () => {
+  const s = initial();
+  let expected = s.balance;
+  const g = (s.pet.nursery = newNursery());
+  g.album = [];
+  g.pots = g.pots.map((_, i) => (i < 8 ? null : false));
+  let offset = 0;
+  for (const f of Object.values(flowers)) {
+    g.seeds[f.id] = 2;
+    assert.ok(sow(s, 1, f.id));
+    const token = g.pots[1].id;
+    assert.ok(thirsty(g.pots[1], day(offset)));
+    assert.ok(waterPlants(s, "all", day(offset)));
+    assert.ok(!waterPlants(s, 1, day(offset)));
+    assert.equal(g.pots[1].water, 1);
+    offset += 7;
+    assert.equal(g.pots[1].water, 1);
+    assert.equal(harvest(s, 1, token), false);
+    for (let n = 2; n <= f.days; n++, offset++) {
+      assert.ok(waterPlants(s, 1, day(offset)));
+      assert.equal(g.pots[1].water, n);
+      assert.ok(!waterPlants(s, 1, day(offset - 1)));
+      assert.equal(validBackup(restore(s)), true);
+    }
+    assert.ok(ripe(g.pots[1]) && g.album.includes(f.id));
+    assert.ok(!waterPlants(s, 1, day(offset + 50)));
+    assert.ok(harvest(s, 1, token, plus(offset)));
+    assert.equal(g.pots[1], null);
+    expected += f.yieldCount;
+    assert.equal(s.balance, expected);
+    assert.equal(s.ledger.at(-1).amount, f.yieldCount);
+    assert.equal(harvest(s, 1, token), false);
+    assert.ok(sow(s, 1, f.id));
+    assert.equal(harvest(s, 1, token), false);
+    assert.ok(takeBackSeed(s, 1));
+  }
+  assert.equal(g.album.length, 48);
+  assert.equal(s.ledger.length, 49);
+  assert.equal(hasPlay(s), true);
+  assert.equal(validBackup(restore(s)), true);
+  wallet(s);
+});
+
+test("one press covers all 32 without fast-forwarding, including a new plant on harvest day", () => {
+  const s = saved();
+  for (let i = 8; i < 32; i++) buyPot(s, i, potPrice(i));
+  const g = nursery(s);
+  g.seeds.gold = 60;
+  assert.ok(harvest(s, 0, g.pots[0].id));
+  for (let i = 0; i < 32; i++) if (!g.pots[i]) assert.ok(sow(s, i, "gold"));
+  assert.ok(waterPlants(s));
+  assert.equal(waterPlants(s), false);
+  const reloaded = restore(s);
+  assert.equal(waterPlants(reloaded, 1, day(-1)), false);
+  assert.ok(waterPlants(reloaded, "all", day(1)));
+  const old = reloaded.pet.nursery.pots[31].id;
+  assert.ok(harvest(reloaded, 31, old, plus(1)));
+  assert.ok(sow(reloaded, 31, "gold"));
+  assert.ok(waterPlants(reloaded, "all", day(1)));
+  assert.equal(waterPlants(reloaded, "all", day(1)), false);
+  assert.equal(reloaded.pet.nursery.pots[31].water, 1);
+  assert.equal(harvest(reloaded, 31, old, plus(1)), false);
+  rollDay(reloaded, day(5));
+  assert.equal(waterPlants(reloaded, 31, day(2)), false);
+  wallet(reloaded);
+});
+
+test("reject malformed backup pots, duplicate plants, invalid flowers, prices and water levels", () => {
+  const invalid = [
+    (g) => g.pots.push(null),
+    (g) => (g.pots[0].seed = "unknown"),
+    (g) => (g.pots[0].last = 7),
+    (g) => (g.pots[2].water = 5),
+    (g) => (g.pots[0].id = ""),
+    (g) => (g.pots[3] = g.pots[0]),
+    (g) => g.album.push("sunflower"),
+    (g) => (g.seeds.lotus = -1),
+    (g) => (g.seeds.gold = 2.5),
+    (g) => (g.seeds.bad = 1),
+    (g) => g.pool.push("constructor"),
+    (g) => (g.drops = 5),
+    (g) => (g.misses = 3),
+    (g) => (g.pots[0] = false),
+    (g) => (g.newest = "__proto__"),
+  ];
+  assert.ok(validNursery(undefined));
+  assert.equal(validNursery(null), false);
+  for (const corrupt of invalid) {
+    const s = initial();
+    s.pet.nursery = newNursery();
+    corrupt(s.pet.nursery);
+    assert.equal(validBackup(restore(s)), false);
+  }
+});
+
+test("the illustrated catalogue covers every stage, packet and album page", () => {
+  const g = newNursery(),
+    all = new Set();
+  assert.equal(varieties.length, 48);
+  assert.equal(habitat("lotus"), "pond");
+  assert.equal(habitat("waterlily"), "pond");
+  assert.equal(habitat("cactus"), "sand");
+  for (const k of ["clematis", "wisteria", "glory"])
+    assert.equal(habitat(k), "vine");
+  for (const [i, k] of varieties.entries()) {
+    const f = flowers[k];
+    all.add(blossom(k));
+    assert.match(albumPage(g, Math.floor(i / 12)).html, new RegExp(f.name));
+    assert.match(specimenView(k, null, today).html, /data-grow="book-back"/);
+    assert.ok(
+      !specimenView(k, null, today).html.includes('data-grow="harvest"'),
+    );
+    for (let n = 0; n <= f.days; n++) {
+      const p = { seed: k, water: n, id: "a", last: n ? today : "" };
+      const art =
+        plantArt(p, { today }) +
+        placeView(p, 1, today, false, 2).art +
+        envelope(k);
+      assert.doesNotMatch(art, /NaN|undefined|Infinity|<script/);
+      if (n === f.days)
+        assert.match(specimenView(k, p, today).html, /data-grow="harvest"/);
+    }
+  }
+  assert.equal(all.size, varieties.length);
+  assert.match(bagView(g, 0, null, today).html, /data-seed="lotus"/);
+  assert.match(potOffer(quotePot(initial())).html, /disabled/);
+  const files = JSON.parse(
+    readFileSync(new URL("../assets/audio/manifest.json", import.meta.url)),
+  );
+  for (const intro of Object.values(nameOf)) {
+    for (const prompt of [
+      "gather",
+      "full",
+      "pick",
+      "plant",
+      "watch",
+      "ripple",
+      "blow",
+      "sleep",
+      "visitor",
+      "hearts",
+      "lantern",
+    ])
+      assert.ok(
+        voicePlan(intro + words[prompt], files).length >= 2,
+        intro + words[prompt],
+      );
+  }
+  for (const key of [...Object.values(words), ...Object.values(nameOf)]) {
+    const file = files[key];
+    assert.ok(file, key);
+    assert.ok(
+      readFileSync(new URL("../assets/audio/" + file, import.meta.url)).length >
+        1400,
+    );
+  }
+});

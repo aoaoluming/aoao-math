@@ -66,6 +66,8 @@ export async function loadLevel(id, existing) {
 // Each pair returns the original view and controller. No controller is
 // mounted before all resources needed for its first interaction have arrived.
 export async function loadCompanion(mode, dress) {
+  if (mode === "nursery")
+    return (await import("./nursery.js")).nurseryRoom(dress);
   if (mode === "garden") {
     const [{ gardenView }, { mountGarden }] = await Promise.all([
       import("./dew-ui.js"),

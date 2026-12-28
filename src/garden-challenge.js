@@ -1,3 +1,4 @@
+import { seedPrize } from "./seed-entry.js";
 import * as sound from "./audio.js";
 import { bindTap } from "./direct-drag.js";
 import { actionArt, gestureHand } from "./interaction-art.js";
@@ -136,7 +137,7 @@ export function mountGardenChallenge(
     clock = 0;
     if (["won", "lost"].includes(s.phase)) {
       const won = s.phase === "won";
-      root.innerHTML = `<section class="garden-ending"><header><button data-garden-home aria-label="回家">${actionArt("home")}</button><h1>${title}</h1></header><svg viewBox="0 0 1000 540">${gardenWorld({ ...s, phase: won ? "hit" : "steal" }, { pose: wolfPose(0), impact: won ? { age: 1, origin: wolfPose(0), point: { x: 780, y: 330 }, blastAge: 1 } : null, stealAge: 1.3 })}${gardenHud(s)}${!won ? gardenTheft({ ...s, phase: "steal" }, { stealAge: 1.3 }) : ""}</svg><div class="garden-result"><p>${won ? "菜园守住啦！" : "这次没守住，再来吧！"}</p><p>${won ? `🥕 +${run.reward || 0}` : "+0"}</p>${gardenReward(won ? run.reward || 0 : 0)}<div class="garden-result-actions"><button data-garden-home aria-label="回家找月团团">${actionArt("home")}</button><button data-garden-restart aria-label="重新挑战">${gardenReplayArt()}</button></div></div></section>`;
+      root.innerHTML = `<section class="garden-ending"><header><button data-garden-home aria-label="回家">${actionArt("home")}</button><h1>${title}</h1></header><svg viewBox="0 0 1000 540">${gardenWorld({ ...s, phase: won ? "hit" : "steal" }, { pose: wolfPose(0), impact: won ? { age: 1, origin: wolfPose(0), point: { x: 780, y: 330 }, blastAge: 1 } : null, stealAge: 1.3 })}${gardenHud(s)}${!won ? gardenTheft({ ...s, phase: "steal" }, { stealAge: 1.3 }) : ""}</svg><div class="garden-result"><p>${won ? "菜园守住啦！" : "这次没守住，再来吧！"}</p><p>${won ? `🥕 +${run.reward || 0}${seedPrize(run)}` : "+0"}</p>${gardenReward(won ? run.reward || 0 : 0)}<div class="garden-result-actions"><button data-garden-home aria-label="回家找月团团">${actionArt("home")}</button><button data-garden-restart aria-label="重新挑战">${gardenReplayArt()}</button></div></div></section>`;
       board = null;
       root
         .querySelectorAll("[data-garden-home]")

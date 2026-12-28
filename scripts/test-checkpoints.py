@@ -68,6 +68,9 @@ def play(replay, number):
     run=s["runs"][s["active"]]
     attempts=[e for e in s["events"] if e["type"]=="attempt" and e["runId"]==run["id"]]
     assert run["settled"] and run["reward"]==4 and s["balance"]==balance+4
+    seed=run["seed"]
+    assert p.locator("[data-seed-prize]").get_attribute("data-seed-prize")==seed
+    assert s["pet"]["nursery"]["seeds"][seed]==1
     assert len([r for r in s["ledger"] if r["id"]==run["id"]])==1
     assert sum(int(e["correct"]) for e in attempts)==len(actions)
     if number!=7:
@@ -84,6 +87,8 @@ def play(replay, number):
             if i!=3:replay.waiting("[data-garden-answer]")
         replay.waiting(".garden-ending")
         assert replay.run()["failed"] and replay.run()["reward"]==0
+        assert "seed" not in replay.run() and not p.locator("[data-seed-prize]").count()
+        assert replay.state()["pet"]["nursery"]==s["pet"]["nursery"]
         assert replay.state()["balance"]==balance+4 and replay.state()["completed"][str(level)]==1
         replay.snap(f"{number}-lost")
     replay.tap("[data-garden-home]")

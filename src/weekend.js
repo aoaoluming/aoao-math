@@ -1,3 +1,4 @@
+import { seedPrize } from "./seed-entry.js";
 import {
   weekendTitles,
   weekendIntros,
@@ -629,7 +630,7 @@ export function mountWeekend(root, { run: r, save, log, home, complete, interlud
   async function ending() {
     if (!r.settled && !(await complete())) return;
     if (dead) return;
-    root.innerHTML = `<section class="weekend-ending"><div>${dog("dad")}${dog("bingo")}</div><h1>${weekendEndings[r.level - 4]}</h1><div class="weekend-result-art">${weekendCover(r.level)}</div><p>胡萝卜已放进月团团的篮子：${r.reward} 根</p><div class="reward-carrots" aria-label="获得${r.reward}根胡萝卜">${Array.from({ length: r.reward || 0 }, carrotArt).join("")}</div><button data-weekend="home">${actionArt("home")}回家看看月团团</button></section>`;
+    root.innerHTML = `<section class="weekend-ending"><div>${dog("dad")}${dog("bingo")}</div><h1>${weekendEndings[r.level - 4]}</h1><div class="weekend-result-art">${weekendCover(r.level)}</div><p>胡萝卜已放进月团团的篮子：${r.reward} 根</p><div class="reward-carrots" aria-label="获得${r.reward}根胡萝卜">${Array.from({ length: r.reward || 0 }, carrotArt).join("")}${seedPrize(r)}</div><button data-weekend="home">${actionArt("home")}回家看看月团团</button></section>`;
     bindTap(root.querySelector("button"), home);
     sound.say(weekendEndings[r.level - 4]);
   }

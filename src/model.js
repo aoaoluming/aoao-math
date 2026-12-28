@@ -1,5 +1,6 @@
 import { displayLevel } from "./level-order.js";
 import { ECONOMY, quoteReward } from "./economy.js";
+import { awardSeed, validNursery } from "./seed-catalog.js";
 export const VERSION = 1;
 export const uid = () =>
   globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
@@ -59,8 +60,10 @@ export function feed(s) {
   return true;
 }
 export function finish(s, run) {
-  if (run.settled || run.failed) return 0;
-  const day = dayKey(),
+  if (run.settled || run.failed || s.ledger.some((e) => e?.id === run.id))
+    return 0;
+  const now = new Date(),
+    day = dayKey(now),
     quote = quoteReward(s, run.level, day),
     amount = quote.amount;
   s.balance += amount;
@@ -68,9 +71,12 @@ export function finish(s, run) {
   run.settled = true;
   run.reward = amount;
   run.rewardKind = quote.kind;
-  run.finishedAt = new Date().toISOString();
+  run.finishedAt = now.toISOString();
+  const seed = awardSeed(s, quote.kind, day);
+  if (seed) run.seed = seed;
   s.ledger.push({
     id: run.id,
+    ...(seed ? { seed } : {}),
     amount,
     reason: `第${displayLevel(run.level)}关${quote.label}`,
     kind: quote.kind,
@@ -130,6 +136,7 @@ export function validBackup(s) {
     Number.isInteger(s.balance) &&
     s.balance >= 0 &&
     s.pet &&
+    validNursery(s.pet.nursery) &&
     Number.isInteger(s.pet.fed) &&
     s.pet.fed >= 0 &&
     s.pet.fed <= 3 &&

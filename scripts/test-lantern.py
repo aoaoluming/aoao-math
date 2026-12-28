@@ -83,6 +83,9 @@ def play(t,level):
     assert [e["questionIndex"] for e in answers]==[0,0,1,2]
     assert [e["hintLevel"] for e in answers]==[0,1,0,0]
     assert len([e for e in s["ledger"] if e["id"]==r["id"]])==1 and r["reward"]==4
+    assert s["pet"]["nursery"]["seeds"][r["seed"]]==1
+    assert t.page.locator("[data-seed-prize]").get_attribute("data-seed-prize")==r["seed"]
+    if level==109:t.snap("seed-prize")
     t.tap("[data-yard-again]")
     t.waiting('#yard[data-phase="free"]')
     redraw=t.run()["questions"][0]

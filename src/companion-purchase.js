@@ -1,12 +1,18 @@
 import * as sound from "./audio.js";
-export function purchaseGate(board, state, { savePurchase, log }, isClosed) {
+export function purchaseGate(
+  board,
+  state,
+  { savePurchase, log },
+  isClosed,
+  options = {},
+) {
   let buying = false;
   // All paid changes use the existing atomic persistence gate. No preview is saved.
   let failed = false;
   async function transaction(change, details) {
     if (buying || failed || isClosed()) return false;
     buying = true;
-    const fields = [
+    const fields = options.fields ?? [
       "outfit",
       "wardrobe",
       "accessories",
@@ -37,7 +43,7 @@ export function purchaseGate(board, state, { savePurchase, log }, isClosed) {
       state.events.splice(eventSize);
     }
     buying = false;
-    if (!isClosed()) {
+    if (!isClosed() && !options.customFeedback) {
       board.querySelector("[data-companion-balance]").textContent =
         `🥕 ${state.balance}`;
       if (ok) sound.effect("sparkle");

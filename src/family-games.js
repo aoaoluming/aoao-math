@@ -1,3 +1,4 @@
+import { seedPrize } from "./seed-entry.js";
 import { gardenReward, gardenReplayArt } from "./garden-challenge-art.js";
 import * as sound from "./audio.js";
 import { bindTap } from "./direct-drag.js";
@@ -121,7 +122,7 @@ export function mountFamilyGames(
     time = 0;
     clock = 0;
     if (s.phase === "done") {
-      root.innerHTML = `<section class="family-ending"><header><button data-family-home aria-label="回家">${actionArt("home")}</button><h1>${story.title}</h1></header><svg viewBox="0 0 1000 540">${familyActionArt(q(), s.actions[`${s.episode}-action`] || familyActionDraft(q()), null, 0)}</svg><div class="family-result"><p>和家人一起做好啦！</p>${gardenReward(run.reward || 0)}<p>🥕 +${run.reward || 0}</p><div><button data-family-home aria-label="回家找月团团">${actionArt("home")}</button><button data-family-restart aria-label="重新玩">${gardenReplayArt()}</button></div></div></section>`;
+      root.innerHTML = `<section class="family-ending"><header><button data-family-home aria-label="回家">${actionArt("home")}</button><h1>${story.title}</h1></header><svg viewBox="0 0 1000 540">${familyActionArt(q(), s.actions[`${s.episode}-action`] || familyActionDraft(q()), null, 0)}</svg><div class="family-result"><p>和家人一起做好啦！</p>${gardenReward(run.reward || 0)}<p>🥕 +${run.reward || 0}${seedPrize(run)}</p><div><button data-family-home aria-label="回家找月团团">${actionArt("home")}</button><button data-family-restart aria-label="重新玩">${gardenReplayArt()}</button></div></div></section>`;
       board = null;
       root
         .querySelectorAll("[data-family-home]")

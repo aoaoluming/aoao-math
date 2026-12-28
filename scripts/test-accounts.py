@@ -226,6 +226,37 @@ def run(browser):
     other.locator('[data-owned-only]').tap()
     expect(other.locator('.outfit-rack [data-outfit]')).to_have_count(1)
     expect(other.locator('.outfit-rack [data-outfit]')).to_have_attribute('data-outfit','scarves-chime-deer-0')
+    other.locator('[data-act=home]').tap()
+    other.locator('[data-act=pet-nursery]').tap()
+    expect(other.locator('.nursery-bunny [data-wear-item]')).to_have_count(1)
+    other.locator('[data-seed=lotus]').tap()
+    other.locator('[data-slot="1"]').tap()
+    expect(other.locator('[data-slot="1"]')).to_have_attribute('data-bed','pond')
+    other.locator('[data-grow=water]').tap()
+    expect(other.locator('[data-slot="1"]')).to_have_attribute('data-kind','rest')
+    other.locator('[data-slot="0"]').tap()
+    other.locator('[data-grow=harvest]').tap()
+    expect(other.locator('.nursery-wallet')).to_contain_text('4')
+    other.locator('[data-slot="31"]').tap()
+    other.locator('[data-grow=buy]').tap()
+    expect(other.locator('[data-slot="31"]')).to_have_attribute('data-kind','empty')
+    other.locator('[data-grow=home]').tap()
+    expect(other.locator('.player-pill')).to_contain_text('已同步')
+    terrace = device(browser,1024,650)
+    with terrace.expect_response(lambda r:r.url==base+'/api/save' and r.request.method=='GET') as synced:
+        login(terrace,'围巾')
+    new_state=synced.value.json()['state']
+    assert [item['amount'] for item in new_state['ledger']]==[3,-1,2,-2]
+    # The second device explicitly switched the dew toy back to free play.
+    assert new_state['pet']['dewGarden']==dict(garden, mode='free') and new_state['balance']==2
+    shelf=new_state['pet']['nursery']
+    assert shelf['pots'][0] is None and shelf['pots'][31] is None
+    assert shelf['pots'][1]['seed']=='lotus' and shelf['pots'][1]['water']==1
+    assert not [e for e in new_state['events'] if e['type']=='attempt']
+    terrace.locator('[data-act=pet-nursery]').tap()
+    expect(terrace.locator('[data-slot="1"]')).to_have_attribute('data-kind','rest')
+    expect(terrace.locator('[data-slot="31"]')).to_have_attribute('data-kind','empty')
+    shot(terrace,'nursery-synced')
     assert not errors, errors
     print(engine, 'OK: guest, LAN setup, register, login, sync, conflict, offline, logout, isolation, adventure, small view, wardrobe and garden sync')
 

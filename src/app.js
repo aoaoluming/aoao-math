@@ -1,5 +1,7 @@
 import { homeSky, moonWindow } from "./moon-postcards.js";
 import { homeFlower } from "./dew-flowers.js";
+import { nurseryEntry, seedPrize } from "./seed-entry.js";
+import { seedAnnouncement } from "./seed-catalog.js";
 import { isCheckpoint } from "./course.js";
 import { storyLight } from "./story-light.js";
 import { failGarden } from "./garden-challenge-model.js";
@@ -274,7 +276,7 @@ function render() {
 function home() {
   rollDay(state);
   const p = state.pet;
-  return `<section class="home animate-in"><div class="stars"></div>${homeSky}<header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button>${playerEntry()}</div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage">${moonWindow}<div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button>${homeFlower(p.dewGarden)}<span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><div class="home-party-links"><button class="birthday-link" data-act="birthday" aria-label="月团团生日会，装饰蛋糕和吹蜡烛">${partyEntryArt("birthday")}<span>生日会</span></button><button class="party-link" data-act="party-menu">${partyEntryArt("dinner")}<span>兔子聚会</span></button></div>${companionEntries()}</div></section>${shelf.view()}</div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
+  return `<section class="home animate-in"><div class="stars"></div>${homeSky}<header class="topbar"><div class="brand">☾ 月团团 <small>和布鲁伊一起 · 数学小冒险</small></div><div class="top-actions"><span class="pill balance" aria-label="胡萝卜库存 ${state.balance}">🥕 ${state.balance}</span><button class="pill" data-act="mute" aria-label="${state.muted ? "开启" : "关闭"}声音">${state.muted ? "🔇" : "🔊"}</button>${playerEntry()}</div></header><div class="home-grid"><section class="pet-zone"><p class="overline">我的月亮小伙伴</p><h1>${p.fed >= ECONOMY.dailyFood ? "吃饱饱，去冒险！" : "月团团在等你呀"}</h1><p class="intro">${p.boarding ? "正在托管，安心休息吧" : p.weak ? "团团有点没精神，喂它就会慢慢恢复" : p.fed >= ECONOMY.dailyFood ? "谢谢你的胡萝卜！摸摸我的耳朵吧" : "今天也一起收集胡萝卜吧"}</p><div class="pet-stage">${moonWindow}<div class="earth"></div><span class="tiny-star one">✦</span><span class="tiny-star two">✧</span><div class="moon"><i class="crater a"></i><i class="crater b"></i></div><button class="rabbit-button ${p.weak ? "weak" : ""}" aria-label="摸摸月团团的耳朵、脸或肚子">${character("rabbit")}</button>${homeFlower(p.dewGarden)}<span class="pet-name">月团团 · 月亮居民</span></div><div class="pet-controls"><div class="feed-label">今天的小肚子 <span class="food-dots">${Array.from({ length: ECONOMY.dailyFood }, (_, i) => `<span class="food-dot ${i < p.fed ? "full" : ""}">🥕</span>`).join("")}</span><span>${Math.min(p.fed, ECONOMY.dailyFood)}/${ECONOMY.dailyFood}</span></div><button class="primary" data-act="feed">${p.fed >= ECONOMY.dailyFood ? "♡ 已经吃饱啦" : "🥕 喂一根胡萝卜"}</button><div class="home-party-links"><button class="birthday-link" data-act="birthday" aria-label="月团团生日会，装饰蛋糕和吹蜡烛">${partyEntryArt("birthday")}<span>生日会</span></button><button class="party-link" data-act="party-menu">${partyEntryArt("dinner")}<span>兔子聚会</span></button>${nurseryEntry(p.nursery, p.day)}</div>${companionEntries()}</div></section>${shelf.view()}</div><p class="home-foot">不着急，慢慢想。每一次尝试，都在长大。</p></section>`;
 }
 function top() {
   return `<header class="game-top"><button class="back" data-act="home" aria-label="保存并返回月亮">⌂</button><div class="game-name">${level().title}<small>布鲁伊家的周末 · 第 ${level().id} 个故事</small></div><div class="game-tools"><button class="icon-btn" data-act="repeat" aria-label="再听一遍">🔊</button><span class="pill" style="color:#997340">🥕 ${state.balance}</span></div></header>`;
@@ -341,7 +343,7 @@ function hintText(q) {
   }[q.type];
 }
 function finishView() {
-  return `<section class="screen">${top()}<div class="confetti"></div><div class="finish"><div>${character(level().character)}</div><h1>今天的小冒险，完成！</h1><p>${level().ending}</p><div class="prize">🥕 获得 ${run().reward} 根胡萝卜</div><p class="small-help">已经放进你的胡萝卜篮，可以回月亮喂团团啦。</p><button class="primary" data-act="home">回家喂月团团</button></div></section>`;
+  return `<section class="screen">${top()}<div class="confetti"></div><div class="finish"><div>${character(level().character)}</div><h1>今天的小冒险，完成！</h1><p>${level().ending}</p><div class="prize">🥕 获得 ${run().reward} 根胡萝卜${seedPrize(run())}</div><p class="small-help">已经放进你的胡萝卜篮，可以回月亮喂团团啦。</p><button class="primary" data-act="home">回家喂月团团</button></div></section>`;
 }
 // Keep the original board, save and wallet untouched until its replacement is ready.
 async function prepare(load) {
@@ -398,6 +400,10 @@ async function startLevel(id, repeatShots = false) {
     log: event,
     home: () => {
       transition("home");
+      if (r.settled && r.seed) {
+        app.querySelector(".nursery-link")?.classList.add("studio-earned");
+        sound.say(seedAnnouncement);
+      }
       if (id >= 21 && r.settled && r.reward > 0)
         app.querySelector(".balance")?.classList.add("studio-earned");
     },
@@ -406,7 +412,7 @@ async function startLevel(id, repeatShots = false) {
     complete: async () => {
       if (storageFailed || r.settled) return false;
       finish(state, r);
-      event("run_finished", { reward: r.reward });
+      event("run_finished", { reward: r.reward, ...(r.seed ? { seed: r.seed } : {}) });
       return await persist();
     },
   });
@@ -651,6 +657,7 @@ async function act(a) {
     [
       "pet-build",
       "pet-garden",
+      "pet-nursery",
       "pet-draw",
       "pet-walk",
       "pet-clothes",

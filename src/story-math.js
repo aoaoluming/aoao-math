@@ -1,3 +1,4 @@
+import { seedPrize } from "./seed-entry.js";
 import {
   isWolfLaunch,
   wolfPose,
@@ -723,7 +724,7 @@ export function mountStoryMath(root, { run, save, log, home, complete }) {
     clear();
     if (dead) return;
     if (s.phase === "done") {
-      root.innerHTML = `<section class="weekend-ending story-math-ending"><h1>${story.ending}</h1><div class="weekend-result-art">${storyMathCover(run.level)}</div><div class="reward-carrots">${Array.from({ length: run.reward || 0 }, carrotArt).join("")}</div><button data-story-home>${actionArt("home")}回家看看月团团</button></section>`;
+      root.innerHTML = `<section class="weekend-ending story-math-ending"><h1>${story.ending}</h1><div class="weekend-result-art">${storyMathCover(run.level)}</div><div class="reward-carrots">${Array.from({ length: run.reward || 0 }, carrotArt).join("")}${seedPrize(run)}</div><button data-story-home>${actionArt("home")}回家看看月团团</button></section>`;
       bindTap(root.querySelector("[data-story-home]"), home);
       speak(story.ending);
       return;

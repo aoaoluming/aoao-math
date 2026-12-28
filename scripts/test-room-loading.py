@@ -38,6 +38,16 @@ def check(t, base):
     enter("garden", ".dew-board")
     assert loaded("dew") and not loaded("moon-create")
     t.tap("[data-dew=home]")
+    assert not loaded("nursery")
+    enter("nursery", ".flower-rack")
+    assert loaded("nursery")
+    assert t.page.locator("[data-slot]").count()==32
+    t.tap("[data-grow=home]")
+    assert not t.state()["pet"].get("nursery")
+    count=len(traffic)
+    enter("nursery", ".flower-rack")
+    assert len(traffic)==count
+    t.tap("[data-grow=home]")
     enter("build", ".atelier.build")
     assert loaded("moon-create")
     back()
@@ -108,7 +118,7 @@ def check(t, base):
     assert p.locator('.companion-rabbit [data-wear-item]').count()==1
     assert t.state()['ledger']==purchased['ledger']
     assert not t.state()['runs']
-    return dict(music=True,bubbles=True,walk=True,box=True,sharedDrawingAndBlocks=True,
+    return dict(music=True,bubbles=True,walk=True,box=True,sharedDrawingAndBlocks=True,nurseryCached=True,
                 wardrobeAfterTap=True,wearRestored=True,charges=[-2,-1],noDuplicate=True)
 
 

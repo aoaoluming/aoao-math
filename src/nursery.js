@@ -1,0 +1,661 @@
+import { dayKey } from "./model.js";
+import {
+  flowers,
+  varieties,
+  rackSize,
+  ripe,
+  thirsty,
+  dropPolicy,
+} from "./seed-catalog.js";
+import {
+  nursery,
+  quotePot,
+  sow,
+  waterPlants,
+  takeBackSeed,
+  arrange,
+  buyPot,
+  harvest,
+} from "./nursery-model.js";
+import {
+  nurseryView,
+  placeView,
+  bagKeys,
+  bagView,
+  albumPage,
+  specimenView,
+  potOffer,
+  albumSize,
+  pageSize,
+} from "./nursery-view.js";
+import { gardenTouches } from "./nursery-touch.js";
+import {
+  habitat,
+  carrotIcon,
+  waterIcon,
+  flowerIcon,
+  parachute,
+  heartPetal,
+  visitor,
+} from "./nursery-art.js";
+import { words, nameOf } from "./nursery-lines.js";
+import { gestureHand } from "./interaction-art.js";
+import { purchaseGate } from "./companion-purchase.js";
+import * as sound from "./audio.js";
+
+export const nurseryRoom = (dress) => ({
+  view: nurseryView,
+  mount: (root, state, options) => mount(root, state, options, dress),
+});
+
+function mount(root, state, options, dress) {
+  const room = root.querySelector(".nursery");
+  const get = (s) => room.querySelector(s);
+  const tool = (part) => get(`[data-grow="${part}"]`);
+  const slot = (i) => get(`[data-slot="${i}"]`);
+  const base = get(".nursery-base"),
+    line = get(".nursery-line"),
+    hand = get(".grow-demo");
+  const wallet = get(".nursery-wallet"),
+    effects = get(".greenhouse-effects"),
+    bunny = get(".nursery-bunny");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  dress(bunny.querySelector("svg"), state.pet);
+  let g = nursery(state),
+    today = dayKey(),
+    selected = null,
+    page = 0,
+    sheet = 0;
+  let modal = null,
+    dead = false,
+    frozen = false,
+    leaving = false;
+  let idle,
+    clock,
+    smile,
+    lastVoice = "",
+    saidAt = 0;
+  const closed = () => dead || frozen || leaving;
+  const gate = purchaseGate(room, state, options, closed, {
+    fields: ["nursery", "day", "weak", "fed"],
+    customFeedback: true,
+  });
+  const ready = () =>
+    !closed() && !gate.buying && !gate.failed && !document.hidden;
+  const undo = [];
+  const slotMemo = [];
+  const pending = () => g.pots.findIndex((p) => thirsty(p, today));
+  const touch = gardenTouches(room, {
+    ready,
+    awake: clearGuide,
+    rest: guide,
+    tap,
+    drop,
+  });
+
+  function paint() {
+    g = nursery(state);
+    today = dayKey();
+    const q = quotePot(state, today);
+    const first = g.pots.indexOf(false);
+    let dry = 0;
+    g.pots.forEach((p, i) => {
+      const el = slot(i);
+      if (thirsty(p, today)) dry++;
+      const signature =
+        p === false
+          ? "stand:" + q.price + ":" + (i === first)
+          : p
+            ? [p.id, p.water, thirsty(p, today)].join(":")
+            : "empty";
+      if (slotMemo[i] !== signature) {
+        slotMemo[i] = signature;
+        const v = placeView(p, i, today, i === first, q.price);
+        el.innerHTML = v.art;
+        el.dataset.kind = v.kind;
+        el.dataset.bed = habitat(p?.seed);
+        el.dataset.plant = p?.seed || "";
+        el.setAttribute("aria-label", v.name);
+      }
+    });
+    get(".nursery-capacity").textContent = `${q.count} / ${rackSize} 盆`;
+    wallet.querySelector("b").textContent = state.balance;
+    wallet.setAttribute("aria-label", "胡萝卜库存 " + state.balance);
+    tool("water").dataset.count = String(dry);
+    tool("water").querySelector("i").textContent = dry || "✓";
+    tool("water").querySelector("span").textContent = dry
+      ? "一起浇水"
+      : "浇好啦";
+    tool("water").setAttribute(
+      "aria-label",
+      dry ? `一键浇水，${dry}盆需要水` : "今天浇好啦",
+    );
+    updateUndo();
+    paintBag();
+  }
+  function paintBag() {
+    if (selected && !g.seeds[selected]) selected = null;
+    const bag = bagView(g, page, selected, today);
+    page = bag.page;
+    const pages = bag.pages;
+    room.classList.toggle("can-plant", !!selected);
+    get(".seed-packets").innerHTML = bag.html;
+    tool("prev").hidden = tool("next").hidden = pages <= 1;
+    tool("prev").disabled = page === 0;
+    tool("next").disabled = page >= pages - 1;
+  }
+  function hints() {
+    if (modal) return [modal.line, modal.target];
+    const empty = g.pots.indexOf(null);
+    const fresh = g.pots.findIndex((p) => p && p.water === 0);
+    const open = g.pots.findIndex(ripe);
+    if (selected && empty !== -1) return [words.pick, slot(empty)];
+    if (fresh !== -1) return [words.water, tool("water")];
+    if (empty !== -1 && get("[data-seed]"))
+      return [words.plant, get("[data-seed]"), slot(empty)];
+    if (pending() !== -1) return [words.water, tool("water")];
+    if (open !== -1) return [words.ripe, slot(open)];
+    if (!bagKeys(g).length && empty !== -1) {
+      const max = g.day === today && g.drops >= dropPolicy.daily;
+      return [max ? words.tomorrow : words.explore, max ? null : tool("hunt")];
+    }
+    if (empty === -1 && g.pots.some(Boolean)) {
+      const from = g.pots.findIndex(Boolean),
+        to = g.pots.indexOf(false);
+      if (to !== -1) return [words.arrange, slot(from), slot(to)];
+    }
+    return [words.sleep];
+  }
+  function speak(text, force = false) {
+    const now = performance.now();
+    if (
+      !document.hidden &&
+      !closed() &&
+      (force || lastVoice !== text || now - saidAt > 6500)
+    ) {
+      lastVoice = text;
+      saidAt = now;
+      sound.say(text, { preserveEffects: true });
+    }
+  }
+  function clearGuide() {
+    clearTimeout(idle);
+    hand.replaceChildren();
+  }
+  function guide(delay = 4700) {
+    clearGuide();
+    if (!ready() || touch.held) return;
+    idle = setTimeout(() => {
+      if (!ready() || touch.held) return;
+      const [sentence, from, to] = hints();
+      if (!modal) line.textContent = sentence;
+      if (!from || !from.isConnected || from.disabled) return;
+      const middle = (el) => {
+        const r = el.getBoundingClientRect();
+        return [r.left + r.width * 0.5, r.top + r.height * 0.5 + 5];
+      };
+      const [x, y] = middle(from),
+        [ex, ey] = to ? middle(to) : [x, y];
+      // Give the moving hand an unambiguous destination even when several
+      // unowned shelves lie between the packet and the first available pot.
+      const route = to
+        ? `<path d="M${x} ${y} L${ex} ${ey}" fill="none" stroke="#24695688" stroke-width="7" stroke-dasharray="1 14" stroke-linecap="round"/>
+           <path d="M${x} ${y} L${ex} ${ey}" fill="none" stroke="#fffebe" stroke-width="4" stroke-dasharray="1 14" stroke-linecap="round"/>
+           <circle cx="${ex}" cy="${ey}" r="19" stroke="#fff9c4" stroke-width="4" fill="#32cf8d5e"/>`
+        : "";
+      hand.innerHTML =
+        route + gestureHand(x, y, ex - x, ey - y, to ? "drag" : "tap");
+      idle = setTimeout(() => guide(3600), 2700);
+    }, delay);
+  }
+  function tell(text = null, force = false) {
+    const sentence = text || hints()[0];
+    if (!modal) line.textContent = sentence;
+    speak(sentence, force);
+    guide(!text || force ? 380 : 4100);
+  }
+  function react(element, tag) {
+    if (!element) return;
+    element.classList.remove(tag);
+    void element.offsetWidth;
+    element.classList.add(tag);
+  }
+  function happy() {
+    clearTimeout(smile);
+    react(bunny, "delighted");
+    smile = setTimeout(() => bunny.classList.remove("delighted"), 1150);
+  }
+  function scatter(
+    art,
+    element,
+    { count = 4, to = null, rain = false, size = 30, drift = false } = {},
+  ) {
+    if (reduced.matches || !element?.animate) return;
+    const a = element.getBoundingClientRect(),
+      b = to?.getBoundingClientRect();
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement("span");
+      dot.className = "grow-spark";
+      dot.style.width = dot.style.height = size + "px";
+      dot.innerHTML = art;
+      effects.append(dot);
+      const pos = (x, y, angle, s = 1) =>
+        `translate(${x - size / 2}px,${y - size / 2}px) rotate(${angle}deg) scale(${s})`;
+      const edge = (i - (count - 1) / 2) * 0.19;
+      const x = a.left + a.width * (0.5 + edge),
+        y = a.top + a.height * (drift ? 0.34 : 0.53);
+      const targetX = b ? b.left + 30 : x + edge * a.width,
+        targetY = b ? b.top + b.height * 0.5 : y - (rain ? 0 : a.height * 0.6);
+      const anim = dot.animate(
+        [
+          {
+            opacity: 0.1,
+            transform: pos(x, y - (rain ? a.height * 0.6 : 0), -28, 0.6),
+          },
+          {
+            opacity: 1,
+            transform: pos(
+              x + (drift ? 25 : 0),
+              y - (rain ? a.height * 0.3 : 32),
+              0,
+              1.1,
+            ),
+            offset: 0.32,
+          },
+          {
+            opacity: b ? 0.82 : 0,
+            transform: pos(targetX + (drift ? 50 : 0), targetY, 32, 0.8),
+          },
+        ],
+        {
+          duration: drift ? 1730 : rain ? 490 : 820,
+          delay: i * 65,
+          fill: "both",
+          easing: "ease-out",
+        },
+      );
+      anim.oncancel = anim.onfinish = () => dot.remove();
+    }
+  }
+
+  async function change(action, fn, data = {}) {
+    if (!ready()) return false;
+    const ok = await gate.transaction(fn, {
+      part: "nursery",
+      action,
+      runId: null,
+      level: null,
+      displayLevel: null,
+      questionIndex: null,
+      ...data,
+    });
+    if (closed() || !ok) return false;
+    closePanel();
+    selected = null;
+    paint();
+    return true;
+  }
+  function closePanel() {
+    effects.replaceChildren();
+    get(".nursery-modal")?.remove();
+    base.inert = false;
+    modal = null;
+    clearGuide();
+  }
+  function showPanel(info, data, voice) {
+    closePanel();
+    base.inert = true;
+    room.insertAdjacentHTML("beforeend", info.html);
+    modal = { ...data, line: info.line };
+    // A second tap on the same stand must not unexpectedly buy a pot or
+    // pick a flower. Keep the explicit confirmation on the opposite side.
+    if (data.index != null && data.index % 8 >= 4)
+      get(".nursery-modal").classList.add("confirm-left");
+    if (data.type === "flower") modal.target = get("[data-grow=touch]");
+    // No automated hand over a payment or a harvest.
+    if (room.matches(":focus-within"))
+      get(".nursery-modal [data-grow=close]").focus({ preventScroll: true });
+    tell(voice || info.line, true);
+  }
+  function openFlower(seed, index = null) {
+    const plant = index === null ? null : g.pots[index];
+    const info = specimenView(seed, plant, today);
+    showPanel(
+      info,
+      { type: "flower", seed, index, id: plant?.id, message: info.message },
+      nameOf[seed] + info.line,
+    );
+  }
+  function album() {
+    showPanel(albumPage(g, sheet), { type: "book" }, words.album);
+  }
+  function dismiss() {
+    const back = modal?.type === "flower" && modal.index === null;
+    closePanel();
+    sound.stopSpeech();
+    if (back) return album();
+    line.textContent = hints()[0];
+    guide();
+  }
+  function openShop(index) {
+    const q = quotePot(state);
+    if (g.pots[index] !== false || q.price === null) return;
+    showPanel(potOffer(q), { type: "shop", index, price: q.price });
+  }
+  async function confirmPot() {
+    const { index, price } = modal;
+    if (
+      await change("buy-pot", () => buyPot(state, index, price), {
+        index,
+        price,
+      })
+    ) {
+      blank();
+      react(slot(index), "just-planted");
+      sound.effect("sparkle");
+      tell(words.bought);
+    } else if (ready()) openShop(index);
+  }
+  async function pick() {
+    const { id, index, seed } = modal;
+    if (
+      !(await change("harvest", () => harvest(state, index, id), {
+        seed,
+        index,
+      }))
+    )
+      return;
+    blank();
+    sound.effect("sparkle");
+    scatter(carrotIcon, slot(index), {
+      count: flowers[seed].yieldCount,
+      to: wallet,
+      size: 47,
+    });
+    react(wallet, "received");
+    happy();
+    tell(words.gathered);
+  }
+  function admire() {
+    const b = tool("touch"),
+      k = modal.seed;
+    react(b, "play");
+    const wet = habitat(k) === "pond";
+    const message = modal.message;
+    sound.effect(
+      wet
+        ? "water"
+        : message === words.blow
+          ? "silk"
+          : message === words.lantern
+            ? "sparkle"
+            : "bunny-content",
+    );
+    effects.replaceChildren();
+    if (message === words.visitor && !reduced.matches) {
+      b.querySelector(".garden-visitor")?.remove();
+      b.insertAdjacentHTML("beforeend", visitor);
+    } else if (message === words.blow)
+      scatter(parachute, b, { count: 4, drift: true, size: 38 });
+    else if (message === words.hearts)
+      scatter(heartPetal, b, { count: 4, size: 39 });
+    else if (!wet) scatter(flowerIcon(k), b, { count: 4, size: 31 });
+    modal.line = message;
+    get(".grow-instruction").textContent = message;
+    speak(nameOf[k]);
+    guide();
+  }
+
+  function updateUndo() {
+    tool("undo").disabled =
+      !undo.length && !g.pots.some((p) => p && p.water === 0);
+  }
+  function remember(step) {
+    undo.push(step);
+    if (undo.length > 32) undo.shift();
+    updateUndo();
+  }
+  function blank() {
+    undo.length = 0;
+    updateUndo();
+  }
+  function giveBack(on = null) {
+    sound.effect("return");
+    if (on !== null) react(slot(on), "bounce");
+    paintBag();
+    if (on === null) guide();
+    else tell(g.pots[on] === false ? words.stand : words.wrong);
+  }
+  async function plant(index, seed) {
+    if (g.pots[index] !== null) return giveBack(index);
+    if (
+      !(await change("plant", () => sow(state, index, seed), { seed, index }))
+    )
+      return;
+    remember({ type: "plant", index, id: g.pots[index].id });
+    react(slot(index), "just-planted");
+    sound.effect("place");
+    const message =
+      seed === "lotus"
+        ? words.pond
+        : habitat(seed) === "vine"
+          ? words.trellis
+          : seed === "cactus"
+            ? words.sand
+            : words.water;
+    tell(message);
+  }
+  async function unplant(index, isUndo = false) {
+    const seed = g.pots[index]?.seed;
+    if (
+      !seed ||
+      !(await change("return-seed", () => takeBackSeed(state, index), {
+        seed,
+        index,
+      }))
+    )
+      return giveBack();
+    if (isUndo) {
+      undo.pop();
+      updateUndo();
+    } else blank();
+    page = Math.floor(bagKeys(g).indexOf(seed) / pageSize);
+    paintBag();
+    sound.effect("return");
+    tell(words.returned);
+  }
+  async function relocate(from, to, isUndo = false) {
+    if (
+      from === to ||
+      !(await change("move-pot", () => arrange(state, from, to), { from, to }))
+    )
+      return giveBack();
+    if (isUndo) {
+      undo.pop();
+      updateUndo();
+    } else remember({ type: "move", from, to });
+    react(slot(to), "just-planted");
+    sound.effect("place");
+    line.textContent = words.arrange;
+    guide();
+  }
+  function takeBack() {
+    const op = undo.at(-1);
+    if (op?.type === "move") return relocate(op.to, op.from, true);
+    if (op?.type === "plant" && op.id === g.pots[op.index]?.id)
+      return unplant(op.index, true);
+    return unplant(g.pots.findIndex((p) => p && p.water === 0));
+  }
+  async function water(target = "all") {
+    const day = dayKey();
+    const ids = g.pots.flatMap((p, i) =>
+      (target === "all" || target === i) && thirsty(p, day) ? [i] : [],
+    );
+    if (!ids.length) {
+      selected = null;
+      paintBag();
+      return tell(g.pots.some(Boolean) ? words.sleep : hints()[0]);
+    }
+    if (
+      !(await change("water", () => waterPlants(state, target, day), {
+        slots: ids,
+      }))
+    )
+      return;
+    blank();
+    sound.effect("water");
+    for (const i of ids) {
+      const elm = slot(i);
+      react(elm, "just-grown");
+      scatter(waterIcon, elm, {
+        count: ids.length > 10 ? 2 : 4,
+        rain: true,
+        size: Math.max(14, Math.min(30, elm.clientHeight * 0.26)),
+      });
+    }
+    const bloomed = ids.some((i) => ripe(g.pots[i]));
+    if (bloomed) happy();
+    tell(
+      bloomed
+        ? words.bloom
+        : ids.some((i) => g.pots[i].water === 1)
+          ? words.grow
+          : words.sleep,
+    );
+  }
+  function handleSlot(index) {
+    const p = g.pots[index];
+    if (selected) return plant(index, selected);
+    if (p === false) return openShop(index);
+    if (!p) {
+      react(slot(index), "bounce");
+      return tell(get("[data-seed]") ? words.plant : hints()[0]);
+    }
+    if (thirsty(p, today)) return water(index);
+    openFlower(p.seed, index);
+  }
+  function drop(button, index, back) {
+    if (modal || !ready()) return;
+    const from = Number(button.dataset.slot);
+    if (back && g.pots[from]?.water === 0) return unplant(from);
+    if (index === null) return giveBack();
+    if (button.dataset.seed) return plant(index, button.dataset.seed);
+    return relocate(from, index);
+  }
+  function tap(button) {
+    if (!ready() || button.disabled) return;
+    checkDate();
+    if (!button.isConnected) return;
+    const key = button.dataset.grow;
+    if (key === "listen") {
+      if (modal?.type === "flower") tell(nameOf[modal.seed] + modal.line, true);
+      else tell(null, true);
+      return;
+    }
+    if (modal) {
+      if (!button.closest(".nursery-modal")) return;
+      if (["close", "no", "book-back"].includes(key)) return dismiss();
+      if (key === "buy" && modal.type === "shop") return confirmPot();
+      if (key === "touch" && modal.type === "flower") return admire();
+      if (key === "harvest" && modal.type === "flower" && modal.index !== null)
+        return pick();
+      if (modal.type === "book") {
+        if (button.dataset.specimen) return openFlower(button.dataset.specimen);
+        if (key === "album-prev" || key === "album-next") {
+          sheet = Math.max(
+            0,
+            Math.min(
+              Math.ceil(varieties.length / albumSize) - 1,
+              sheet + (key === "album-prev" ? -1 : 1),
+            ),
+          );
+          return album();
+        }
+      }
+      return;
+    }
+    if (key === "home" || key === "hunt") {
+      leaving = true;
+      stop();
+      return options.home();
+    }
+    if (key === "album") return album();
+    if (key === "undo") return takeBack();
+    if (key === "water") return water();
+    if (key === "prev" || key === "next") {
+      selected = null;
+      page += key === "prev" ? -1 : 1;
+      paintBag();
+      sound.effect("tap");
+      line.textContent = hints()[0];
+      return guide();
+    }
+    if (button.dataset.seed) {
+      sound.effect("pickup");
+      const seed = button.dataset.seed;
+      selected = selected === seed ? null : seed;
+      if (g.pots.indexOf(null) === -1) selected = null;
+      paintBag();
+      const sentence = selected
+        ? words.pick
+        : g.pots.includes(null)
+          ? words.plant
+          : words.full;
+      line.textContent = flowers[seed].name + "　" + sentence;
+      speak(nameOf[seed] + sentence);
+      return guide(390);
+    }
+    if (button.hasAttribute("data-slot"))
+      return handleSlot(Number(button.dataset.slot));
+  }
+  function checkDate() {
+    if (!ready() || today === dayKey()) return;
+    touch.cancel();
+    paint();
+    if (modal?.type === "shop") openShop(modal.index);
+    else if (modal?.type === "flower" && modal.index !== null) dismiss();
+    if (!modal) line.textContent = hints()[0];
+  }
+  function stop() {
+    touch.cancel();
+    clearGuide();
+    clearTimeout(smile);
+    clearInterval(clock);
+    effects.replaceChildren();
+    sound.stop();
+  }
+  function wake() {
+    if (document.hidden) return stop();
+    if (closed()) return;
+    checkDate();
+    clearInterval(clock);
+    clock = setInterval(checkDate, 30000);
+    guide();
+  }
+  function freeze() {
+    frozen = true;
+    stop();
+  }
+  document.addEventListener("visibilitychange", wake, true);
+  window.addEventListener("pagehide", stop, true);
+  window.addEventListener("pageshow", wake, true);
+  window.addEventListener("aoao-storage-failed", freeze);
+  window.addEventListener("resize", resize);
+  function resize() {
+    touch.cancel();
+    guide();
+  }
+  paint();
+  wake();
+  tell(null, true);
+  return () => {
+    dead = true;
+    stop();
+    touch.destroy();
+    document.removeEventListener("visibilitychange", wake, true);
+    window.removeEventListener("pagehide", stop, true);
+    window.removeEventListener("pageshow", wake, true);
+    window.removeEventListener("aoao-storage-failed", freeze);
+    window.removeEventListener("resize", resize);
+  };
+}

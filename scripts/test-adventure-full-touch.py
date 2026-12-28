@@ -89,6 +89,8 @@ with sync_playwright() as playwright:
     def settle(level, reward):
         page.locator('[data-world="home-final"]').wait_for()
         photo(f"{level}-ending")
+        packet = page.locator("[data-seed-prize]")
+        receipt = packet.get_attribute("data-seed-prize") if packet.count() else None
         button("home-final")
         page.locator('.adventure [data-level]').first.wait_for()
         visible = page.locator('.adventure [data-level]').evaluate_all(
@@ -98,6 +100,24 @@ with sync_playwright() as playwright:
         assert state["completed"][str(level)] == 1
         run = next(run for run in state["runs"].values() if run["level"] == level)
         assert run["settled"] and run["reward"] == reward
+        assert receipt == run.get("seed")
+        if level==1:
+            assert receipt and state["pet"]["nursery"]["seeds"][receipt]==1
+            assert state["ledger"][-1]["seed"]==receipt
+            tap('[data-act=pet-nursery]')
+            bag=page.locator("[data-seed]").first
+            assert bag.get_attribute('data-seed')==receipt
+            photo("1-seed")
+            tap('[data-seed="'+receipt+'"]')
+            tap('[data-slot="1"]')
+            page.locator('[data-slot="1"][data-kind=dry]').wait_for()
+            tap('[data-grow=water]')
+            page.locator('[data-slot="1"][data-kind=rest]').wait_for()
+            tap('[data-grow=home]')
+            page.reload()
+            tap("#welcome-start")
+            assert saved()["pet"]["nursery"]["pots"][1]["seed"]==receipt
+            assert saved()["balance"]==state["balance"]
         attempts = [row for row in state["events"]
                     if row["level"] == level and row["type"] == "attempt"]
         results[str(level)] = {"reward": reward, "homeAfterReward": visible, "attempts": len(attempts),

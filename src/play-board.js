@@ -1,3 +1,4 @@
+import { seedPrize } from "./seed-entry.js";
 import * as sound from "./audio.js";
 import { actionArt } from "./interaction-art.js";
 import { bindTap } from "./direct-drag.js";
@@ -240,7 +241,7 @@ function mountPage(
     next.setAttribute("aria-label", math ? "确认" : done ? "回家" : "继续故事");
     again.hidden = !done;
     if (done) {
-      find(".yard-prize").innerHTML = gardenReward(run.reward || 0);
+      find(".yard-prize").innerHTML = gardenReward(run.reward || 0) + seedPrize(run);
       const stamps = find(".journey-stamps");
       if (stamps) {
         stamps.setAttribute("aria-label", "三幕都完成啦");

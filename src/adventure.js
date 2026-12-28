@@ -1,3 +1,4 @@
+import { seedPrize } from "./seed-entry.js";
 import { actionArt } from "./interaction-art.js";
 import { bindTap, directDrag } from "./direct-drag.js";
 import {
@@ -299,7 +300,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
   }
   function pondScene(final = false) {
     base(final ? "还可以继续玩一会儿" : "池塘边的自由时光");
-    stage().innerHTML = `<canvas class="pond-canvas"></canvas><div class="pond-bank"><div>${dog("bingo")}</div><div>${dog("bluey")}</div></div><div class="pond-label"><small>THE LITTLE POND</small><h2>${final ? "小鱼也来庆祝啦" : "把鱼食撒在哪里？"}</h2></div><div class="food-picker">${[0, 1].map((i) => `<button data-grain="${i}" aria-label="选择${i ? "鱼粮薄片" : "鱼粮颗粒"}" class="${a.choice % 2 === i ? "selected" : ""}">${foodTin(i)}<span class="food-selected" aria-hidden="true">✓</span></button>`).join("")}</div>${final ? '<div class="earned-badge">★ 小冒险完成 · 胡萝卜已入篮</div>' : ""}`;
+    stage().innerHTML = `<canvas class="pond-canvas"></canvas><div class="pond-bank"><div>${dog("bingo")}</div><div>${dog("bluey")}</div></div><div class="pond-label"><small>THE LITTLE POND</small><h2>${final ? "小鱼也来庆祝啦" : "把鱼食撒在哪里？"}</h2></div><div class="food-picker">${[0, 1].map((i) => `<button data-grain="${i}" aria-label="选择${i ? "鱼粮薄片" : "鱼粮颗粒"}" class="${a.choice % 2 === i ? "selected" : ""}">${foodTin(i)}<span class="food-selected" aria-hidden="true">✓</span></button>`).join("")}</div>${final ? `<div class="earned-badge">★ 小冒险完成 · 🥕 +${r.reward}${seedPrize(r)}</div>` : ""}`;
     const chooseFood = (b) => {
       a.choice = +b.dataset.grain;
       root.querySelectorAll("[data-grain]").forEach((x) => {
@@ -434,7 +435,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
     base(final ? "生日快乐，小伙伴" : "布置我们的生日花园");
     stage().innerHTML =
       picnicArt() +
-      `<div class="garden-family">${family()}</div><div class="balloon-field"></div><div class="garden-table"><div class="cake"><i></i><b>${a.toppings?.length ? "" : "★"}</b><div class="saved-toppings">${(a.toppings || []).map((p) => `<span class="kind-${p.kind}" style="left:${p.x}%;top:${p.y}%">${p.realFruit ? fruitIcon(p.kind) : ["★", "●", "✿"][p.kind]}</span>`).join("")}</div><button class="candle" data-world="candle" aria-label="点亮或吹灭蜡烛"><em></em></button></div></div><div class="garden-tools">${[0, 1, 2].map((i) => `<button data-balloon="${i}" aria-label="放飞${["金", "蓝", "粉"][i]}色气球" style="--choice:${["#efc67e", "#88bccb", "#e6a0b0"][i]}"><span class="mini-balloon"></span></button>`).join("")}</div>${final ? '<div class="earned-badge">★ 生日花园 · 胡萝卜已入篮</div>' : ""}`;
+      `<div class="garden-family">${family()}</div><div class="balloon-field"></div><div class="garden-table"><div class="cake"><i></i><b>${a.toppings?.length ? "" : "★"}</b><div class="saved-toppings">${(a.toppings || []).map((p) => `<span class="kind-${p.kind}" style="left:${p.x}%;top:${p.y}%">${p.realFruit ? fruitIcon(p.kind) : ["★", "●", "✿"][p.kind]}</span>`).join("")}</div><button class="candle" data-world="candle" aria-label="点亮或吹灭蜡烛"><em></em></button></div></div><div class="garden-tools">${[0, 1, 2].map((i) => `<button data-balloon="${i}" aria-label="放飞${["金", "蓝", "粉"][i]}色气球" style="--choice:${["#efc67e", "#88bccb", "#e6a0b0"][i]}"><span class="mini-balloon"></span></button>`).join("")}</div>${final ? `<div class="earned-badge">★ 生日花园 · 🥕 +${r.reward}${seedPrize(r)}</div>` : ""}`;
     function balloon(i) {
       const el = document.createElement("button");
       el.className = "floating-balloon";
@@ -723,7 +724,7 @@ export function mountAdventure(root, { run: r, save, log, home, complete }) {
       base("终点站 · 回家的路");
       stage().innerHTML =
         parkArt(2) +
-        `<div class="bus-stage end-bus">${busArt(r.questions[2].answer)}</div><div class="earned-badge">★ 小车长完成旅行 · 胡萝卜已入篮</div><button class="horn" data-world="horn" aria-label="按喇叭">♬</button>`;
+        `<div class="bus-stage end-bus">${busArt(r.questions[2].answer)}</div><div class="earned-badge">★ 小车长完成旅行 · 🥕 +${r.reward}${seedPrize(r)}</div><button class="horn" data-world="horn" aria-label="按喇叭">♬</button>`;
       bind("horn", () => {
         sound.effect("horn");
         root.querySelector(".toy-bus").classList.toggle("honk");

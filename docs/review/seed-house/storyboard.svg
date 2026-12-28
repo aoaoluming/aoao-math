@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 740" width="1080" height="740" font-family="Microsoft YaHei,sans-serif" font-size="18" fill="#20494b">
+<title>月团团的花房 · 触摸分镜</title>
+<defs>
+ <g id="pot" stroke="#95482d" stroke-width="3"><path d="M-39 0L-30 54Q0 64 30 54L39 0" fill="#ee8b54"/><rect x="-47" y="-6" width="94" height="18" rx="8" fill="#ffbf7c"/><ellipse cy="-6" rx="40" ry="8" fill="#824d37"/></g>
+ <g id="leaf" stroke="#186044" stroke-width="3" fill="#69c257"><path d="M0 2V-42M0-14Q-36-10-34-39Q-8-40 0-14Q0-40 32-42Q31-19 0-14"/></g>
+ <g id="flower" stroke="#ac591d" stroke-width="2.5" fill="#ffbf2d"><path d="M-9-12C-8-37 12-38 10-12C29-33 41-4 16 0C44 13 13 32 9 14C13 42-15 36-11 14C-30 36-40 7-17 0C-45-9-24-32-9-12Z"/><circle r="11" fill="#ffeb91"/></g>
+ <g id="pack"><rect x="-36" y="-42" width="72" height="84" fill="#fff8d9" stroke="#93663b" stroke-width="3" rx="10"/><path d="M-34-30H34" stroke="#e28e5b" stroke-width="11"/><use href="#flower" transform="translate(0 2) scale(.8)"/><ellipse cx="0" cy="31" rx="9" ry="5" fill="#885343"/></g>
+ <g id="carrot" stroke="#9b5328" stroke-width="2"><path d="M0 0Q-23-14-6-22L1-10Q8-34 16-16L5 1" fill="#60b849"/><path d="M-13 0Q0-10 13 0L0 33Z" fill="#ff873b"/></g>
+ <g id="can" stroke="#115b80" stroke-width="3" fill="#53cfe9"><path d="M-27-36Q0-79 26-36M-22-27Q-69-31-26 10" fill="none" stroke-width="8"/><path d="M-28-36H28V-13L59-36L65-26L28 13H-28Z"/></g>
+ <g id="card"><rect width="332" height="301" rx="24" fill="#fffae6"/><rect x="12" y="49" width="308" height="185" rx="16" fill="#ccebdd"/><path d="M12 188H320V216Q320 234 302 234H29Q12 234 12 216" fill="#f3c388"/></g>
+ <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6" fill="#215869"/></marker>
+ <path id="hand" d="M4-4V-28Q10-38 15-28V-15L36-10Q45 18 21 28L-5 5Q-14-8 4-4Z" fill="#fff6d6" stroke="#9f5532" stroke-width="3"/>
+</defs>
+<rect width="1080" height="740" fill="#25655f" rx="18"/><text x="30" y="46" fill="#fffae6" font-size="29" font-weight="bold">月团团的花房　·　从种子到胡萝卜</text>
+<g transform="translate(24 72)"><use href="#card"/><text x="17" y="33">1　闯关带回一包种子</text>
+<use href="#carrot" x="55" y="112"/><use href="#carrot" x="89" y="112"/><use href="#pack" x="150" y="118"/><path d="M186 96Q270 78 261 146" fill="none" stroke="#215869" stroke-width="4" marker-end="url(#arrow)"/><use href="#pot" x="259" y="162"/><use href="#leaf" x="259" y="161"/>
+<text x="17" y="260">通关看见种子袋，回家找同样的图。</text><text x="17" y="284">花房里还可以玩原来的露珠。</text></g>
+<g transform="translate(374 72)"><use href="#card"/><text x="17" y="33">2　把种子袋送进空盆</text>
+<use href="#pack" x="70" y="170"/><use href="#pot" x="171" y="113"/><use href="#pot" x="269" y="113"/><path d="M85 119Q107 77 153 98" fill="none" stroke="#215869" stroke-width="4" marker-end="url(#arrow)"/><use href="#hand" x="93" y="170"/>
+<text x="17" y="260">也可先点种子，再点空盆。</text><text x="17" y="284">松错放回。没浇水还能拿回来。</text></g>
+<g transform="translate(724 72)"><use href="#card"/><text x="17" y="33">3　水壶划过，两盆一起浇</text>
+<use href="#pot" x="117" y="151"/><use href="#pot" x="238" y="151"/><use href="#leaf" x="117" y="148"/><ellipse cx="240" cy="140" rx="11" ry="8" fill="#8f5c38"/>
+<use href="#can" transform="translate(70 98) rotate(22) scale(.8)"/><path d="M134 88Q214 61 264 96" fill="none" stroke="#215869" stroke-width="4" marker-end="url(#arrow)"/>
+<g fill="#4bd2ed" stroke="#287196"><circle cx="112" cy="181" r="9"/><circle cx="137" cy="181" r="9" fill="white"/></g>
+<text x="17" y="260">或点小水滴，长出第一对叶子。</text><text x="17" y="284">今天浇过的花露出月亮。</text></g>
+<g transform="translate(24 394)"><use href="#card"/><text x="17" y="33">4　隔天再来，看花开</text>
+<use href="#pot" x="75" y="157"/><use href="#leaf" x="75" y="150"/><path d="M124 117H174" stroke="#215869" stroke-width="4" marker-end="url(#arrow)"/><use href="#pot" x="237" y="157"/><use href="#leaf" x="237" y="150"/><use href="#flower" x="237" y="93"/><use href="#carrot" x="267" y="140"/>
+<text x="17" y="260">每浇一天，添一滴。攒齐就开花。</text><text x="17" y="284">漏浇不枯萎，成熟后等孩子来摘。</text></g>
+<g transform="translate(374 394)"><use href="#card"/><text x="17" y="33">5　把胡萝卜摘进篮子</text>
+<use href="#pot" x="81" y="154"/><use href="#leaf" x="81" y="147"/><use href="#flower" x="81" y="94"/><use href="#carrot" x="150" y="113"/><path d="M172 113Q233 90 253 138" fill="none" stroke="#215869" stroke-width="4" marker-end="url(#arrow)"/><path d="M204 152H301L287 202H217Z M219 151Q252 77 286 151" fill="#f6bf57" fill-rule="evenodd" stroke="#975623" stroke-width="5"/><use href="#hand" x="140" y="137"/>
+<text x="17" y="260">也可以点成熟的花直接收。</text><text x="17" y="284">胡萝卜进背包，空盆可以再种。</text></g>
+<g transform="translate(724 394)"><use href="#card"/><text x="17" y="33">6　想多种，再添一个盆</text>
+<use href="#pot" x="79" y="119"/><text x="64" y="159" font-size="34" font-weight="bold">+</text>
+<rect x="141" y="63" width="166" height="150" rx="17" fill="#fffae6" stroke="#996749" stroke-width="3"/><use href="#carrot" x="190" y="113"/><text x="216" y="120" font-size="27">× 6</text>
+<circle cx="184" cy="175" r="25" fill="#fad2c9"/><circle cx="259" cy="175" r="25" fill="#8ed7a4"/><path d="M173 166L195 184M195 166L173 184M245 174L255 185L274 164" stroke="#295447" stroke-width="6" fill="none"/>
+<text x="17" y="260">点加号先看价格，点勾才买。</text><text x="17" y="284">小兔的饭钱留好，不够先去玩。</text></g></svg>

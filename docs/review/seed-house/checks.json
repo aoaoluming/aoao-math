@@ -1,0 +1,463 @@
+{
+  "date": "2026-12-28",
+  "baseline": "0710a93",
+  "node": "24.14.0",
+  "total": 438,
+  "failed": 0,
+  "nurseryTests": 14,
+  "layouts": {
+    "chromium": [
+      {
+        "view": {
+          "width": 1024,
+          "height": 650
+        },
+        "engine": "chromium",
+        "count": 42,
+        "min": 52
+      },
+      {
+        "view": {
+          "width": 760,
+          "height": 360
+        },
+        "engine": "chromium",
+        "count": 42,
+        "min": 44
+      },
+      {
+        "view": {
+          "width": 1180,
+          "height": 820
+        },
+        "engine": "chromium",
+        "count": 42,
+        "min": 65.59375
+      },
+      {
+        "view": {
+          "width": 1024,
+          "height": 768
+        },
+        "engine": "chromium",
+        "count": 42,
+        "min": 61.4375
+      },
+      {
+        "view": {
+          "width": 1366,
+          "height": 1024
+        },
+        "engine": "chromium",
+        "count": 42,
+        "min": 73
+      },
+      {
+        "view": {
+          "width": 844,
+          "height": 390
+        },
+        "engine": "chromium",
+        "count": 42,
+        "min": 44
+      }
+    ],
+    "webkit": [
+      {
+        "view": {
+          "width": 1024,
+          "height": 650
+        },
+        "engine": "webkit",
+        "count": 42,
+        "min": 52
+      },
+      {
+        "view": {
+          "width": 760,
+          "height": 360
+        },
+        "engine": "webkit",
+        "count": 42,
+        "min": 44
+      },
+      {
+        "view": {
+          "width": 1180,
+          "height": 820
+        },
+        "engine": "webkit",
+        "count": 42,
+        "min": 65.59375
+      },
+      {
+        "view": {
+          "width": 1024,
+          "height": 768
+        },
+        "engine": "webkit",
+        "count": 42,
+        "min": 61.4375
+      },
+      {
+        "view": {
+          "width": 1366,
+          "height": 1024
+        },
+        "engine": "webkit",
+        "count": 42,
+        "min": 73
+      },
+      {
+        "view": {
+          "width": 844,
+          "height": 390
+        },
+        "engine": "webkit",
+        "count": 42,
+        "min": 44
+      }
+    ]
+  },
+  "exercised": {
+    "chromium": [
+      {
+        "method": "safety",
+        "engine": "chromium",
+        "multi": true,
+        "cancel": true,
+        "capture": true,
+        "edge": 9,
+        "pause": true,
+        "holds": true,
+        "swapped": true,
+        "disjoint": true,
+        "midnight": true,
+        "rollback": true,
+        "skipped": true,
+        "harvest": 3,
+        "pot": -2,
+        "dew": true
+      },
+      {
+        "method": "failures",
+        "engine": "chromium",
+        "buy": true,
+        "harvest": true,
+        "plant": true,
+        "water": true,
+        "backup": true
+      },
+      {
+        "method": "audio",
+        "engine": "chromium",
+        "files": 10,
+        "muted": true,
+        "local": true,
+        "compound": true
+      },
+      {
+        "method": "fill",
+        "engine": "chromium",
+        "full": 32,
+        "flowerNames": 48,
+        "spent": 96,
+        "earned": 68,
+        "ledger": 58,
+        "days": 21
+      }
+    ],
+    "webkit": [
+      {
+        "method": "audio",
+        "engine": "webkit",
+        "files": 10,
+        "muted": true,
+        "local": true,
+        "compound": true
+      },
+      {
+        "method": "safety",
+        "engine": "webkit",
+        "multi": false,
+        "cancel": false,
+        "capture": false,
+        "edge": 9,
+        "pause": false,
+        "holds": true,
+        "swapped": true,
+        "disjoint": true,
+        "midnight": true,
+        "rollback": true,
+        "skipped": true,
+        "harvest": 3,
+        "pot": -2,
+        "dew": true
+      },
+      {
+        "method": "failures",
+        "engine": "webkit",
+        "buy": true,
+        "harvest": true,
+        "plant": true,
+        "water": true,
+        "backup": true
+      },
+      {
+        "method": "fill",
+        "engine": "webkit",
+        "full": 32,
+        "flowerNames": 48,
+        "spent": 96,
+        "earned": 68,
+        "ledger": 58,
+        "days": 21
+      }
+    ]
+  },
+  "opening": {
+    "levels": {
+      "1": {
+        "reward": 3,
+        "homeAfterReward": [
+          1,
+          2,
+          3,
+          4,
+          202
+        ],
+        "attempts": 3,
+        "correct": 2
+      },
+      "2": {
+        "reward": 5,
+        "homeAfterReward": [
+          1,
+          2,
+          3,
+          4,
+          202
+        ],
+        "attempts": 3,
+        "correct": 3
+      },
+      "3": {
+        "reward": 8,
+        "homeAfterReward": [
+          1,
+          2,
+          3,
+          4,
+          202
+        ],
+        "attempts": 2,
+        "correct": 2
+      }
+    },
+    "balance": 19,
+    "errors": [],
+    "input": "Chromium touch",
+    "seeded_stages": false
+  },
+  "guard": [
+    {
+      "chapter": 1,
+      "level": 202,
+      "attempts": 7,
+      "moves": [
+        "catch",
+        "catch",
+        "sweep",
+        "sweep",
+        "launch",
+        "launch"
+      ],
+      "lives": 3,
+      "hits": 6,
+      "reward": 4,
+      "lossAndResume": true,
+      "speechAPI": true
+    },
+    {
+      "chapter": 7,
+      "level": 63,
+      "attempts": 7,
+      "moves": [
+        "launch",
+        "launch",
+        "launch",
+        "launch",
+        "launch",
+        "launch"
+      ],
+      "lives": 3,
+      "hits": 6,
+      "reward": 4,
+      "lossAndResume": true,
+      "speechAPI": true
+    },
+    {
+      "chapter": 50,
+      "level": 250,
+      "attempts": 7,
+      "moves": [
+        "turn",
+        "turn",
+        "trail",
+        "trail",
+        "launch",
+        "launch"
+      ],
+      "lives": 3,
+      "hits": 6,
+      "reward": 4,
+      "lossAndResume": true,
+      "speechAPI": true
+    }
+  ],
+  "night": [
+    {
+      "id": 109,
+      "route": "gather",
+      "finale": "boats",
+      "variant": 2,
+      "attempts": 4,
+      "correct": 3,
+      "earned": 4
+    },
+    {
+      "id": 151,
+      "route": "gather",
+      "finale": "chain",
+      "variant": 0,
+      "attempts": 4,
+      "correct": 3,
+      "earned": 4
+    },
+    {
+      "id": 201,
+      "route": "rail",
+      "finale": "train",
+      "variant": 2,
+      "attempts": 4,
+      "correct": 3,
+      "earned": 4
+    }
+  ],
+  "dew": [
+    {
+      "view": {
+        "width": 1024,
+        "height": 650
+      },
+      "layout": {
+        "min": 51,
+        "width": 977.265625,
+        "top": 80,
+        "height": 509,
+        "inside": true,
+        "selected": "",
+        "scroll": 0
+      },
+      "touch": true,
+      "engine": "chromium",
+      "modeRestored": true,
+      "midwayReload": true,
+      "autoRain": [
+        2,
+        2,
+        2
+      ],
+      "twoModes": true,
+      "album": true,
+      "orderCounts": true,
+      "noAttempts": true,
+      "noPayment": true
+    }
+  ],
+  "lazy": {
+    "music": true,
+    "bubbles": true,
+    "walk": true,
+    "box": true,
+    "sharedDrawingAndBlocks": true,
+    "nurseryCached": true,
+    "wardrobeAfterTap": true,
+    "wearRestored": true,
+    "charges": [
+      -2,
+      -1
+    ],
+    "noDuplicate": true
+  },
+  "accounts": {
+    "chromium": true,
+    "webkit": true,
+    "temporaryDB": true,
+    "profileLedger": [
+      3,
+      -1,
+      2,
+      -2
+    ],
+    "lotusWater": 1,
+    "slot32": "empty",
+    "oldDewRestored": true
+  },
+  "audio": {
+    "summary": {
+      "lines": 1466,
+      "manifest": 1466,
+      "decoded": 1466,
+      "sampleRate": 48000,
+      "peak": 0.98458,
+      "filesReachingFullScale": 0,
+      "longestRunAtFullScale": 0
+    },
+    "original": 1380,
+    "added": 86,
+    "synth": "Microsoft Huihui Desktop",
+    "nameCues": 48,
+    "extraSentences": 4,
+    "shortestSeconds": 1.097,
+    "longestSeconds": 5.46,
+    "maxNewPeak": 0.84393
+  },
+  "builds": {
+    "modules": 94,
+    "standaloneBytes": 74187683,
+    "httpAndEmbeddedAudioMatched": true,
+    "offline": [
+      {
+        "view": {
+          "width": 1024,
+          "height": 650
+        },
+        "engine": "chromium",
+        "count": 42,
+        "min": 52,
+        "offlineRequests": 0
+      },
+      {
+        "view": {
+          "width": 760,
+          "height": 360
+        },
+        "engine": "chromium",
+        "count": 42,
+        "min": 44,
+        "offlineRequests": 0
+      }
+    ],
+    "preview": "http://localhost:4174/",
+    "status": 200
+  },
+  "limitations": {
+    "liveIPad": false,
+    "childPlay": false,
+    "liveSpeaker": false,
+    "windowsWebkitDrag": "mouse",
+    "neon": "approval rejected before submission",
+    "claude": "not submitted"
+  }
+}

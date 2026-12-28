@@ -27,6 +27,11 @@ def prompts():
     if "--wardrobe" in sys.argv:
         source = """import {fittingLines} from './src/starlight/lines.js';
         console.log(JSON.stringify(Object.values(fittingLines)))"""
+    if "--nursery" in sys.argv:
+        source = """import {words,nameOf} from './src/nursery-lines.js';
+        const actions = [words.gather, words.full];
+        const sentences = actions.flatMap(line=>line.match(/[^。！？]+[。！？]?/gu));
+        console.log(JSON.stringify([...Object.values(words),...Object.values(nameOf),...sentences]))"""
     return json.loads(subprocess.check_output(
         ["node", "--input-type=module", "-e", source], encoding="utf8", cwd=ROOT))
 

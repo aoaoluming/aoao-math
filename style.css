@@ -7739,3 +7739,35 @@ canvas:focus-visible {
 .activity-wait button[hidden]{display:none;}
 .activity-wait button svg {width:43px;height:43px;}
 @media(prefers-reduced-motion:no-preference) {.activity-wait:not(.load-error) i{animation:valley-sway .9s infinite ease-in-out;}}
+
+/* Planting has its own door. The original six toy controls keep their positions. */
+.home .home-party-links{grid-template-columns:repeat(3,minmax(0,1fr));max-width:450px}
+.home .pet-controls .home-party-links button{gap:3px;padding:2px;min-width:0;font-size:clamp(13px,1.4vw,17px);white-space:nowrap}
+.home .pet-controls .home-party-links svg{width:clamp(34px,4.2vw,59px);height:clamp(35px,4.5vw,56px)}
+.home .home-party-links .nursery-link{position:relative;background:linear-gradient(#feffcf,#9be1ba);border-color:#fffabe;color:#26594c}
+.home .home-party-links .nursery-link i{position:absolute;right:-4px;top:-8px;display:grid;place-items:center;background:#ffe590;border-radius:50%;width:25px;height:25px;box-shadow:0 2px 1px #92533f44;font:normal 16px/1 sans-serif;pointer-events:none}
+.home .pet-controls .home-party-links .nursery-link i svg{width:21px;height:22px}
+@media(max-width:1000px),(max-height:599px){
+ .home .pet-controls .home-party-links button{font-size:13px;gap:1px}
+ .home .pet-controls .home-party-links svg{width:33px;height:35px}
+ .home .home-party-links .nursery-link i{width:20px;height:20px;font-size:13px}
+}
+.seed-prize{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;gap:3px;white-space:nowrap;background:#e1f6be;color:#305b45;border:2px solid #aad679;border-radius:14px;font-size:clamp(13px,1.7vw,21px);padding:1px 9px 1px 3px;margin-left:8px;line-height:1.1}
+.seed-prize b{font-size:inherit;line-height:1.2;color:inherit}
+#app .seed-prize>svg{width:clamp(30px,4vw,46px)!important;height:clamp(34px,4.5vw,50px)!important}
+.courtyard .yard-prize:not(:empty){display:flex;justify-content:center;align-items:center}
+.courtyard .yard-prize>svg{min-width:0;flex:1}
+.yard-prize .seed-prize{font-size:14px;margin-left:0;max-width:49%;white-space:normal;text-align:center;padding-right:4px}
+.yard-prize .seed-prize>svg{flex-shrink:0}
+.earned-badge .seed-prize{font-size:16px}
+@media(prefers-reduced-motion:no-preference){.seed-prize{animation:dew-pop .55s ease-out}}
+@media(max-height:540px){
+ .family-ending .family-result,.garden-ending .garden-result{top:16%;padding:5px 8px}
+ .family-result p,.garden-result p{margin:2px 0;font-size:18px}
+ .weekend-ending>div:first-child{max-height:24dvh}
+ .weekend-ending>div:first-child svg{max-height:24dvh}
+ .weekend-ending .weekend-result-art,.weekend-ending .weekend-result-art svg{max-height:16dvh;margin:0}
+ .weekend-ending :is(h1,p){margin:4px 0;font-size:18px}
+ .weekend-ending button{height:56px}
+ .weekend-ending button svg{height:48px}
+}
