@@ -7,11 +7,10 @@ import {
   rackSize,
   ripe,
   thirsty,
-  newNursery,
+  nursery,
 } from "./seed-catalog.js";
 
-// Reading the room should not turn an untouched guest into a played profile.
-export const nursery = (s) => s.pet.nursery ?? newNursery();
+export { nursery };
 const inRack = (i) => Number.isInteger(i) && i >= 0 && i < rackSize;
 export const potPrice = (count) =>
   count >= rackSize ? null : count < 16 ? 2 : count < 24 ? 4 : 6;

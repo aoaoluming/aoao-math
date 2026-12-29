@@ -13,6 +13,8 @@ import { hasPlay } from "../src/cloud.js";
 import { rewardedLevels } from "../src/level-order.js";
 import {
   newNursery,
+  wishSeeds,
+  fruitSeeds,
   validNursery,
   flowers,
   varieties,
@@ -38,13 +40,14 @@ import { habitat, plantArt, envelope } from "../src/nursery-art.js";
 import {
   bagKeys,
   bagView,
+  seedPages,
   placeView,
   albumPage,
   specimenView,
   potOffer,
 } from "../src/nursery-view.js";
 import { nurseryEntry, seedPrize } from "../src/seed-entry.js";
-import { words, nameOf } from "../src/nursery-lines.js";
+import { words, nameOf, flavors } from "../src/nursery-lines.js";
 import { readFileSync } from "node:fs";
 import { voicePlan } from "../src/voice-plan.js";
 
@@ -76,6 +79,7 @@ test("the new room is optional, with three welcome plants and no migration rewar
   assert.equal(potCount(nursery(s)), 8);
   assert.equal(nursery(s).pots.length, 32);
   assert.deepEqual(bagKeys(nursery(s)), [
+    ...wishSeeds,
     "lotus",
     "gold",
     "tulip",
@@ -160,27 +164,27 @@ test("drop thresholds, a two-miss safety net across days and a shared four-pack 
   assert.equal(nursery(s).drops, 1);
 });
 
-test("shuffle bag covers all 48 without a duplicate, including the original presents", () => {
+test("shuffle bag covers all 60 without a duplicate, including the original and wish presents", () => {
   const s = initial();
   const g = (s.pet.nursery = newNursery());
   const found = new Set([
     ...Object.keys(g.seeds),
     ...g.pots.filter(Boolean).map((p) => p.seed),
   ]);
-  assert.equal(found.size, 8);
+  assert.equal(found.size, 20);
   for (let i = 0; i < 40; i++) {
     const seed = awardSeed(s, "first", day(Math.floor(i / 4)), fixed(0.53));
     assert.ok(seed && !found.has(seed));
     found.add(seed);
   }
-  assert.equal(found.size, 48);
+  assert.equal(found.size, 60);
   assert.equal(g.pool.length, 0);
   const secondRound = new Set();
-  for (let i = 0; i < 48; i++)
+  for (let i = 0; i < 60; i++)
     secondRound.add(
       awardSeed(s, "repeat", day(10 + Math.floor(i / 4)), fixed(0.06)),
     );
-  assert.equal(secondRound.size, 48);
+  assert.equal(secondRound.size, 60);
   assert.equal(validBackup(restore(s)), true);
 });
 
@@ -293,7 +297,7 @@ test("sowing, rearranging, returning and watering are reversible only until the 
   assert.deepEqual(s.events, []);
 });
 
-test("all 48 varieties pass every growth stage, survive a skipped week and harvest only once", () => {
+test("all 60 varieties pass every growth stage, survive a skipped week and harvest only once", () => {
   const s = initial();
   let expected = s.balance;
   const g = (s.pet.nursery = newNursery());
@@ -329,8 +333,8 @@ test("all 48 varieties pass every growth stage, survive a skipped week and harve
     assert.equal(harvest(s, 1, token), false);
     assert.ok(takeBackSeed(s, 1));
   }
-  assert.equal(g.album.length, 48);
-  assert.equal(s.ledger.length, 49);
+  assert.equal(g.album.length, 60);
+  assert.equal(s.ledger.length, 61);
   assert.equal(hasPlay(s), true);
   assert.equal(validBackup(restore(s)), true);
   wallet(s);
@@ -362,6 +366,7 @@ test("one press covers all 32 without fast-forwarding, including a new plant on 
 
 test("reject malformed backup pots, duplicate plants, invalid flowers, prices and water levels", () => {
   const invalid = [
+    (g) => (g.version = 3),
     (g) => g.pots.push(null),
     (g) => (g.pots[0].seed = "unknown"),
     (g) => (g.pots[0].last = 7),
@@ -388,10 +393,158 @@ test("reject malformed backup pots, duplicate plants, invalid flowers, prices an
   }
 });
 
+function previousGarden() {
+  const s = saved(18);
+  const g = (s.pet.nursery = newNursery());
+  g.version = 1;
+  for (const k of wishSeeds) delete g.seeds[k];
+  g.seeds.lotus = 3;
+  g.seeds.gold = 0;
+  g.pots[1] = { id: "older", seed: "gold", water: 1, last: today };
+  g.newest = "lotus";
+  g.day = today;
+  g.drops = 2;
+  g.misses = 1;
+  g.pool = ["bells", "rose", "orchid"];
+  g.album = ["sunflower", "lotus", "gold"];
+  return s;
+}
+test("old saves receive only the twelve wishes once, without changing the current deck or past growth", () => {
+  let s = previousGarden();
+  const before = restore(s);
+  assert.ok(validBackup(s));
+  assert.equal(nursery(s).version, 2);
+  assert.equal(nursery(s).seeds.rainbow, 1);
+  assert.equal(nursery(s).seeds.moon, 1);
+  assert.deepEqual(s, before);
+  assert.equal(sow(s, 1, "rainbow"), false);
+  assert.deepEqual(s, before);
+  assert.equal(sow(s, 3, "rainbow"), true);
+  s = restore(s);
+  const g = nursery(s);
+  assert.ok(validBackup(s));
+  assert.equal(g.version, 2);
+  for (const key of ["newest", "pool", "album", "day", "drops", "misses"])
+    assert.deepEqual(g[key], before.pet.nursery[key]);
+  for (const [k, n] of Object.entries(before.pet.nursery.seeds))
+    assert.equal(g.seeds[k], n);
+  for (const [i, p] of before.pet.nursery.pots.entries())
+    if (i !== 3) assert.deepEqual(g.pots[i], p);
+  assert.equal(g.seeds.rainbow, 0);
+  for (const k of wishSeeds.slice(1)) assert.equal(g.seeds[k], 1);
+  assert.equal(sow(s, 4, "rainbow"), false);
+  assert.equal(takeBackSeed(s, 3), true);
+  assert.equal(nursery(restore(s)).seeds.rainbow, 1);
+  assert.deepEqual(s.ledger, before.ledger);
+  assert.deepEqual(s.completed, before.completed);
+  assert.deepEqual(s.events, before.events);
+});
+test("a level completion before visiting the new room upgrades old saves and retains pity and cap", () => {
+  let s = previousGarden();
+  assert.equal(awardSeed(s, "repeat", today, fixed(0.91)), null);
+  assert.equal(s.pet.nursery.version, 2);
+  assert.equal(nursery(s).misses, 2);
+  assert.equal(awardSeed(s, "repeat", today, fixed(0.99)), "orchid");
+  assert.equal(sow(s, 3, "grape"), true);
+  s = restore(s);
+  assert.equal(awardSeed(s, "first", today, fixed(0.01)), "bells");
+  assert.equal(awardSeed(s, "first", today, fixed(0.01)), null);
+  assert.equal(s.pet.nursery.seeds.grape, 0);
+  assert.equal(s.pet.nursery.seeds.apple, 1);
+  assert.equal(s.pet.nursery.drops, 4);
+  const g = s.pet.nursery;
+  g.pool = [];
+  assert.equal(awardSeed(s, "repeat", day(1), fixed(0)), "rainbow");
+  assert.equal(g.pool.length, 59);
+  assert.equal(g.seeds.rainbow, 2);
+  wallet(s);
+});
+test("the first two trays and album share the same twelve named plants with distinct mature art and a balanced yield", () => {
+  const g = newNursery();
+  assert.deepEqual(
+    wishSeeds.map((k) => flowers[k].name),
+    [
+      "彩虹花",
+      "月亮花",
+      "香蕉",
+      "苹果",
+      "草莓",
+      "葡萄",
+      "泡泡花",
+      "风车花",
+      "小伞花",
+      "灯笼花",
+      "纸船花",
+      "冰淇淋花",
+    ],
+  );
+  assert.deepEqual(fruitSeeds, ["banana", "apple", "strawberry", "grape"]);
+  const ids = (html, attr) =>
+    Array.from(
+      html.matchAll(new RegExp("data-" + attr + '="([a-z]+)"', "g")),
+      (m) => m[1],
+    );
+  assert.deepEqual(ids(albumPage(g, 0).html, "specimen"), wishSeeds);
+  assert.deepEqual(
+    ids(bagView(g, 0, null, today).html, "seed"),
+    wishSeeds.slice(0, 6),
+  );
+  assert.deepEqual(
+    ids(bagView(g, 1, null, today).html, "seed"),
+    wishSeeds.slice(6),
+  );
+  assert.equal(
+    wishSeeds.reduce((n, k) => n + flowers[k].yieldCount, 0),
+    24,
+  );
+  assert.equal(
+    wishSeeds.reduce((n, k) => n + flowers[k].days, 0),
+    42,
+  );
+  assert.equal(
+    varieties.reduce((n, k) => n + flowers[k].yieldCount, 0),
+    120,
+  );
+  assert.equal(habitat("grape"), "vine");
+  assert.equal(habitat("boat"), "pond");
+  for (const k of wishSeeds) {
+    const f = flowers[k],
+      seen = new Set();
+    assert.equal(specimenView(k, null, today).message, words[k]);
+    for (let water = 0; water <= f.days; water++) {
+      const p = { seed: k, water, id: "new", last: today };
+      const art = plantArt(p, { detail: true });
+      seen.add(art);
+      if (water === f.days) {
+        assert.ok(ripe(p));
+        assert.match(specimenView(k, p, today).html, /data-grow="harvest"/);
+        if (fruitSeeds.includes(k))
+          assert.match(placeView(p, 0, today, false, 2).name, /成熟了/);
+      }
+    }
+    assert.equal(seen.size, f.days + 1, k);
+  }
+});
+
+test("using one wish keeps the other seed pages stable, with the newest reward easy to find", () => {
+  const g = newNursery();
+  const [first, toys, original] = seedPages(g);
+  g.seeds.rainbow = 0;
+  assert.deepEqual(seedPages(g), [first.slice(1), toys, original]);
+  g.seeds.daisy = 1;
+  g.newest = "daisy";
+  const pages = seedPages(g);
+  assert.deepEqual(pages[0], ["daisy", ...original]);
+  assert.deepEqual(pages[1], first.slice(1));
+  assert.deepEqual(pages[2], toys);
+  assert.equal(new Set(pages.flat()).size, bagKeys(g).length);
+  assert.deepEqual(seedPages({ ...g, seeds: {} }), []);
+});
+
 test("the illustrated catalogue covers every stage, packet and album page", () => {
   const g = newNursery(),
     all = new Set();
-  assert.equal(varieties.length, 48);
+  assert.equal(varieties.length, 60);
   assert.equal(habitat("lotus"), "pond");
   assert.equal(habitat("waterlily"), "pond");
   assert.equal(habitat("cactus"), "sand");
@@ -417,7 +570,7 @@ test("the illustrated catalogue covers every stage, packet and album page", () =
     }
   }
   assert.equal(all.size, varieties.length);
-  assert.match(bagView(g, 0, null, today).html, /data-seed="lotus"/);
+  assert.match(bagView(g, 2, null, today).html, /data-seed="lotus"/);
   assert.match(potOffer(quotePot(initial())).html, /disabled/);
   const files = JSON.parse(
     readFileSync(new URL("../assets/audio/manifest.json", import.meta.url)),
@@ -435,13 +588,20 @@ test("the illustrated catalogue covers every stage, packet and album page", () =
       "visitor",
       "hearts",
       "lantern",
+      "chime",
+      "fruitSleep",
+      ...wishSeeds,
     ])
       assert.ok(
         voicePlan(intro + words[prompt], files).length >= 2,
         intro + words[prompt],
       );
   }
-  for (const key of [...Object.values(words), ...Object.values(nameOf)]) {
+  for (const key of [
+    ...Object.values(words),
+    ...Object.values(nameOf),
+    ...flavors,
+  ]) {
     const file = files[key];
     assert.ok(file, key);
     assert.ok(

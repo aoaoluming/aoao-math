@@ -41,6 +41,10 @@ def tour(t):
     })""")
     print('GEOMETRY',p.viewport_size, [el for el in geo if not el['ok'] or el['h']<44 or el['w']<44][:3],flush=True)
     assert all(e["ok"] and min(e["w"],e["h"])>=43.9 for e in geo),geo
+    assert p.locator("[data-seed]").count()==6
+    tool("next")
+    step("toy-seeds",100)
+    tool("next")
     t.tap("[data-seed=lotus]")
     step("chosen")
     assert p.locator(".nursery.can-plant [data-kind=empty]").count()==5
@@ -67,7 +71,7 @@ def tour(t):
     assert garden()['pots'][8] is None
     tool('album')
     step('album')
-    for k in range(1,4):
+    for k in range(1,5):
         tool("album-next")
         step(f'album{k}',200)
     t.tap('[data-specimen=lotus]')

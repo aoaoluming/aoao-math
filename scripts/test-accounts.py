@@ -229,6 +229,11 @@ def run(browser):
     other.locator('[data-act=home]').tap()
     other.locator('[data-act=pet-nursery]').tap()
     expect(other.locator('.nursery-bunny [data-wear-item]')).to_have_count(1)
+    other.locator('[data-seed=rainbow]').tap()
+    other.locator('[data-slot="3"]').tap()
+    expect(other.locator('[data-slot="3"]')).to_have_attribute('data-plant','rainbow')
+    other.locator('[data-grow=next]').tap()
+    other.locator('[data-grow=next]').tap()
     other.locator('[data-seed=lotus]').tap()
     other.locator('[data-slot="1"]').tap()
     expect(other.locator('[data-slot="1"]')).to_have_attribute('data-bed','pond')
@@ -252,9 +257,15 @@ def run(browser):
     shelf=new_state['pet']['nursery']
     assert shelf['pots'][0] is None and shelf['pots'][31] is None
     assert shelf['pots'][1]['seed']=='lotus' and shelf['pots'][1]['water']==1
+    assert shelf['version']==2 and shelf['pots'][3]['seed']=='rainbow'
+    assert shelf['pots'][3]['water']==1 and shelf['seeds']['rainbow']==0
+    assert shelf['seeds']['icecream']==1
     assert not [e for e in new_state['events'] if e['type']=='attempt']
     terrace.locator('[data-act=pet-nursery]').tap()
     expect(terrace.locator('[data-slot="1"]')).to_have_attribute('data-kind','rest')
+    expect(terrace.locator('[data-slot="3"]')).to_have_attribute('data-plant','rainbow')
+    expect(terrace.locator('[data-slot="3"]')).to_have_attribute('data-kind','rest')
+    expect(terrace.locator('[data-seed=rainbow]')).to_have_count(0)
     expect(terrace.locator('[data-slot="31"]')).to_have_attribute('data-kind','empty')
     shot(terrace,'nursery-synced')
     assert not errors, errors

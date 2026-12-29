@@ -1,4 +1,5 @@
 import { blossom, goldenPuff } from "./botany.js";
+import { wishPlant } from "./nursery-wishes.js";
 import { dot, oval, group as at, line, spark } from "./moon-art.js";
 import { flowers, ripe } from "./seed-catalog.js";
 
@@ -9,8 +10,8 @@ const cream = "#fff8d9",
   dark = "#754037";
 const svg = (art, view = "-60 -60 120 120", extra = "") =>
   `<svg viewBox="${view}" aria-hidden="true" ${extra}>${art}</svg>`;
-export const waterFlowers = ["lotus", "waterlily"];
-export const climbers = ["glory", "wisteria", "clematis"];
+export const waterFlowers = ["lotus", "waterlily", "boat"];
+export const climbers = ["glory", "wisteria", "clematis", "grape"];
 export function habitat(seed) {
   return waterFlowers.includes(seed)
     ? "pond"
@@ -285,6 +286,8 @@ function leavesFor(id, progress) {
   );
 }
 function sprout(p) {
+  const wish = wishPlant(p);
+  if (wish) return wish;
   const spec = flowers[p.seed],
     type = habitat(p.seed),
     wet = type === "pond";
@@ -457,12 +460,21 @@ export const basket = svg(
   "-55 -53 110 101",
 );
 export function envelope(seed) {
-  const color = {
-    pond: "#83e4eb",
-    vine: "#b0df82",
-    soil: "#ffbc68",
-    sand: "#ff9279",
-  }[habitat(seed)];
+  const color =
+    {
+      rainbow: "#f597cc",
+      moon: "#baa8f8",
+      apple: "#ff8776",
+      strawberry: "#ff90a6",
+      banana: "#ffd24a",
+      grape: "#c7a9f7",
+    }[seed] ??
+    {
+      pond: "#83e4eb",
+      vine: "#b0df82",
+      soil: "#ffbc68",
+      sand: "#ff9279",
+    }[habitat(seed)];
   return svg(
     line(
       "M-37-46H37L45-33L43 41Q43 48 36 48H-36Q-43 48-43 41L-45-33Z",

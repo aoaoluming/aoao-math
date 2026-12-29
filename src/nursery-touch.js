@@ -123,7 +123,7 @@ export function gardenTouches(room, actions) {
       at(e.clientX, e.clientY, p.box) &&
       p.button.contains(document.elementFromPoint(e.clientX, e.clientY))
     )
-      actions.tap(p.button);
+      actions.tap(p.button, { x: e.clientX, y: e.clientY });
     else actions.rest();
   }
   function cancel(e) {

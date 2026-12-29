@@ -75,14 +75,46 @@ const seasons = [
     },
   ],
 ];
-export const flowers = Object.fromEntries(
-  seasons.flatMap(([days, yieldCount, group]) =>
+// The new wishes include fruit. Keep the old IDs, their order and the
+// unfinished draw bag intact. A full new cycle still averages two carrots.
+const wishes = [
+  ["rainbow", "彩虹花", 3, 2],
+  ["moon", "月亮花", 3, 2],
+  ["banana", "香蕉", 4, 2],
+  ["apple", "苹果", 4, 2],
+  ["strawberry", "草莓", 2, 1],
+  ["grape", "葡萄", 5, 3],
+  ["bubbles", "泡泡花", 2, 1],
+  ["pinwheel", "风车花", 3, 2],
+  ["umbrella", "小伞花", 4, 2],
+  ["lantern", "灯笼花", 4, 2],
+  ["boat", "纸船花", 3, 2],
+  ["icecream", "冰淇淋花", 5, 3],
+];
+export const wishSeeds = wishes.map(([id]) => id);
+export const fruitSeeds = ["banana", "apple", "strawberry", "grape"];
+const giftPackets = Object.fromEntries(wishSeeds.map((id) => [id, 1]));
+const starterPackets = {
+  ...giftPackets,
+  lotus: 1,
+  gold: 1,
+  tulip: 1,
+  hyacinth: 1,
+  glory: 1,
+};
+export const starterCount = Object.keys(starterPackets).length;
+export const flowers = Object.fromEntries([
+  ...wishes.map(([id, name, days, yieldCount]) => [
+    id,
+    { id, name, days, yieldCount },
+  ]),
+  ...seasons.flatMap(([days, yieldCount, group]) =>
     Object.entries(group).map(([id, name]) => [
       id,
       { id, name, days, yieldCount },
     ]),
   ),
-);
+]);
 export const varieties = Object.keys(flowers);
 export const rackSize = 32;
 export const freePots = 8;
@@ -103,13 +135,13 @@ export function newNursery() {
   pots[0] = gift("sunflower", 3);
   pots[2] = gift("rose", 2);
   pots[5] = gift("dandelion", 1);
-  const seeds = { lotus: 1, gold: 1, tulip: 1, hyacinth: 1, glory: 1 };
+  const seeds = { ...starterPackets };
   const supplied = [
     ...Object.keys(seeds),
     ...pots.filter(Boolean).map((p) => p.seed),
   ];
   return {
-    version: 1,
+    version: 2,
     pots,
     seeds,
     album: ["sunflower"],
@@ -119,6 +151,19 @@ export function newNursery() {
     misses: 0,
     newest: null,
   };
+}
+
+// Visiting a room must not dirty a guest profile. Commit the upgrade with
+// the first real action or level settlement, just like the original gifts.
+// An explicit zero in a seed inventory means it has already been used.
+export function nursery(s) {
+  const old = s.pet.nursery;
+  if (!old) return newNursery();
+  if (old.version === 2) return old;
+  const next = structuredClone(old);
+  next.version = 2;
+  next.seeds = { ...giftPackets, ...old.seeds };
+  return next;
 }
 
 const isVariety = (k) => typeof k === "string" && Object.hasOwn(flowers, k);
@@ -138,7 +183,7 @@ export function validNursery(g) {
   if (g === undefined) return true; // Backups made before this room existed.
   if (
     !g ||
-    g.version !== 1 ||
+    (g.version !== 1 && g.version !== 2) ||
     !Array.isArray(g.pots) ||
     g.pots.length !== rackSize ||
     potCount(g) < freePots ||
@@ -176,8 +221,9 @@ export function validNursery(g) {
 // Called inside the existing successful run settlement, never by a render,
 // pending level, failed defence or replay of a receipt. No extra wallet row.
 export function awardSeed(s, kind, day, random = Math.random) {
-  const g = (s.pet.nursery ??= newNursery());
+  const g = nursery(s);
   if (day < g.day || day < s.pet.day) return null;
+  s.pet.nursery = g;
   const firstVisit = !g.day;
   if (day > g.day) {
     g.day = day;

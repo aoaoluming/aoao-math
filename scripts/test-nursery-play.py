@@ -6,8 +6,8 @@ import sys
 from adventure_replay import Replay,game,record,ROOT
 
 facts = json.loads(subprocess.check_output(["node","--input-type=module","-e", """
-import { newNursery, flowers } from './src/seed-catalog.js';
-console.log(JSON.stringify({garden:newNursery(),flowers}));
+import { newNursery, flowers, wishSeeds } from './src/seed-catalog.js';
+console.log(JSON.stringify({garden:newNursery(),flowers,wishSeeds}));
 """],cwd=ROOT,encoding="utf-8"))
 manifest=json.loads((ROOT/"assets/audio/manifest.json").read_text(encoding="utf8"))
 names=facts["flowers"]
@@ -57,7 +57,16 @@ class House(Replay):
         self.page.reload()
         self.welcome()
         self.enter_room()
-    def setup(self,base,extra=0,empty=False):
+    def show_seed(self,key):
+        if self.page.locator(seed(key)).count():return
+        while self.page.locator(tool("prev")).is_enabled() and self.page.locator(tool("prev")).is_visible():
+            self.press("prev")
+        for _ in range(12):
+            if self.page.locator(seed(key)).count():return
+            if not self.page.locator(tool("next")).is_enabled():break
+            self.press('next')
+        raise AssertionError("Seed packet not found: "+key)
+    def setup(self,base,extra=0,empty=False,legacy=False):
         p=self.page
         s=self.state()
         # Write only on an inert same-origin page so an old pagehide cannot
@@ -71,6 +80,13 @@ class House(Replay):
         if empty:
             g=json.loads(json.dumps(facts['garden']))
             g.update(pots=[None]*8+[False]*24, album=[],seeds={k:1 for k in self.order})
+            s['pet']['nursery']=g
+        if legacy:
+            g=json.loads(json.dumps(facts['garden']))
+            for key in facts["wishSeeds"]:del g["seeds"][key]
+            g.update(version=1,day="2029-12-31",drops=2,misses=1)
+            g['seeds']['lotus']=3
+            g['seeds']['glory']=0
             s['pet']['nursery']=g
         p.evaluate("""s=>new Promise((resolve,reject)=>{
           const request=indexedDB.open('aoao-math',1);
@@ -126,16 +142,249 @@ class House(Replay):
           };
         }""")
 
+
+def wishes(t,base):
+    p=t.page
+    ids=facts['wishSeeds']
+    assert len(ids)==12
+    t.enter_room()
+    assert t.saved() is None
+    for n in range(2):
+        keys=p.locator('[data-seed]').evaluate_all("bs=>bs.map(b=>b.dataset.seed)")
+        assert keys==ids[6*n:6*n+6],keys
+        visible(p)
+        t.snap('packets-'+str(n))
+        t.press('next')
+    t.press('album')
+    assert p.locator('.wish-page [data-specimen]').count()==12
+    visible(p)
+    t.snap('wish-page')
+    tested=[]
+    for key in ids:
+        t.tap(f'[data-specimen="{key}"]')
+        assert not p.locator(tool('harvest')).count()
+        visible(p)
+        assert p.locator(".grow-look h2").inner_text()==names[key]["name"]
+        assert p.evaluate("s=>__clips.includes(s[0])||__clips.includes(s[1])",
+            [manifest["这是"+names[key]["name"]+"。"],"这是"+names[key]["name"]+"。"]),key
+        b=p.locator(tool('touch'))
+        if key=='bubbles':
+            for i in [0,1,2]:
+                a=position(p,f'[data-orb="{i}"] circle')
+                p.touchscreen.tap(a["x"],a["y"])
+                wait_ui(t)
+                assert b.get_attribute("data-popped")==str(i)
+            t.snap('popped')
+            p.wait_for_timeout(910)
+            assert p.locator(".wish-bubble").evaluate_all("els=>els.every(e=>getComputedStyle(e).opacity==='1')")
+        elif key=='icecream':
+            tones=[]
+            for n in range(1,8):
+                t.press('touch')
+                assert b.get_attribute('data-candies')==str(min(5,n))
+                assert p.locator('.wish-candy').evaluate_all("els=>els.filter(e=>getComputedStyle(e).opacity==='1').length")==min(5,n)
+                tones.append(b.get_attribute("data-flavor"))
+                if n in (1,5):
+                    p.wait_for_timeout(510)
+                    t.snap('candies-'+str(n))
+            assert len(set(tones))==5
+        else:
+            t.press('touch')
+            if key=='umbrella':
+                assert b.get_attribute('data-folded')=='true'
+                p.wait_for_timeout(405)
+                t.snap("folded")
+                t.press('touch')
+                assert b.get_attribute('data-folded')=='false'
+                assert p.locator('.wish-drip').count()==2
+            if key=='umbrella':
+                p.wait_for_function("""()=>[...document.querySelectorAll('.wish-drip')].filter(
+                    e=>+getComputedStyle(e).opacity>.35).length===2""")
+            elif key=='lantern':
+                p.wait_for_function("()=>+getComputedStyle(document.querySelector('.wish-light')).opacity>.6")
+            else:
+                p.wait_for_timeout({'rainbow':490,'moon':370,'pinwheel':305,'boat':300}.get(key,290))
+            if key=='pinwheel':
+                assert p.locator('.wish-rotor').evaluate("e=>getComputedStyle(e).transform!=='none'")
+        t.snap(key)
+        t.press('book-back')
+        tested.append(key)
+    t.press('close')
+    assert t.saved() is None
+    t.press('home')
+    assert len(t.state()['ledger'])==1
+    t.setup(base,50,legacy=True)
+    old=t.saved()
+    assert old['version']==1 and not any(k in old['seeds'] for k in ids)
+    t.press('album')
+    t.tap('[data-specimen="rainbow"]')
+    t.press("touch")
+    t.press("book-back")
+    t.press("close")
+    assert t.saved()==old
+    if t.cdp:
+        t.stroke_to(seed('rainbow'),stand(1),second=True,cancel=True)
+        assert t.saved()==old
+    t.stroke_to(seed('rainbow'),stand(1),offset=(13,8),slow=True)
+    g=t.saved()
+    assert g['version']==2 and g['seeds']['rainbow']==0
+    assert g['seeds']['lotus']==3 and g['seeds']['glory']==0
+    assert all(g[k]==old[k] for k in ('day','drops','misses','pool','album'))
+    t.press("undo")
+    t.again()
+    assert all(t.saved()['seeds'][k]==1 for k in ids)
+    for old_pos in (0,2,5):
+        assert t.saved()['pots'][old_pos]==old['pots'][old_pos]
+    positions=[1,3,4,6,7]+list(range(8,15))
+    for i in positions[5:]:
+        t.tap(stand(i))
+        t.press('buy')
+    for i,(pos,k) in enumerate(zip(positions,ids)):
+        if i%2:t.stroke_to(seed(k),stand(pos),offset=(-13,14))
+        else:
+            t.tap(seed(k))
+            t.tap(stand(pos))
+        assert t.saved()['pots'][pos]['seed']==k
+    assert t.saved()['pots'][2]==old['pots'][2]
+    p.wait_for_timeout(420)
+    t.snap('just-planted')
+    for day in range(1,6):
+        t.day(day)
+        t.press('water')
+        state=t.saved()
+        assert [state['pots'][i]['water'] for i in positions]==[min(names[k]['days'],day) for k in ids]
+        t.press('water')
+        assert state==t.saved()
+        if day in (1,3,5):
+            t.again()
+            assert t.saved()==state
+        p.wait_for_timeout(795)
+        t.snap(f'day-{day}')
+    assert all(k in t.saved()['album'] for k in ids)
+    t.press('album')
+    assert p.locator('.wish-page [data-grown=true]').count()==12
+    t.snap("all-twelve")
+    t.press('close')
+    before=t.state()
+    for i,(pos,k) in enumerate(zip(positions,ids)):
+        t.tap(stand(pos))
+        assert p.locator(tool("harvest")).is_visible()
+        t.press("touch")
+        if k in ("moon","rainbow","banana","icecream"):
+            p.wait_for_timeout(405)
+            t.snap("ripe-"+k)
+        t.press('close')
+        assert t.saved()['pots'][pos] is not None
+    assert t.state()['ledger']==before['ledger']
+    assert t.state()['balance']==before['balance']
+    for pos,k in zip(positions,ids):
+        t.tap(stand(pos))
+        t.press("harvest")
+        assert t.saved()['pots'][pos] is None
+        receipt=t.state()['ledger'][-1]
+        assert receipt["seed"]==k and receipt["amount"]==names[k]['yieldCount']
+    t.again()
+    after=t.state()
+    assert after['balance']-before['balance']==24 and len(after['ledger'])==len(before['ledger'])+12
+    assert sum(item['amount'] for item in after['ledger'])==after['balance']
+    assert all(after['pet']['nursery']['seeds'][k]==0 for k in ids)
+    assert not after['runs'] and not any(e['type'] in ('attempt','hint') for e in after['events'])
+    return dict(preview=tested,legacyGiftOnce=True,inventoryKept=True,days=5,allHarvested=12,carrots=24,noAttempts=True)
+
+def rapid(t,base):
+    """Replay quick taps on the new toys without touching a harvest control."""
+    p=t.page
+    t.enter_room()
+    t.press("album")
+    def focus(k):
+        t.tap(f'[data-specimen="{k}"]')
+        visible(p)
+        return p.locator(tool("touch"))
+    panel=focus('bubbles')
+    centers=[position(p,f'[data-orb="{i}"] circle') for i in range(3)]
+    center=centers[0]
+    radius=p.locator('[data-orb="0"] circle').bounding_box()["width"]/2
+    # The small orb is closer by centre, but it sits behind the large one.
+    p.touchscreen.tap(center['x']+radius*.85,center['y'])
+    wait_ui(t)
+    assert panel.get_attribute("data-popped")=="0"
+    for a in centers[1:]:
+        p.touchscreen.tap(a['x'],a['y'])
+        wait_ui(t)
+    assert panel.get_attribute("data-popped")=="2"
+    p.wait_for_timeout(1100)
+    assert p.locator('.wish-bubble').evaluate_all("els=>els.every(e=>getComputedStyle(e).opacity==='1')")
+    t.press("book-back")
+    panel=focus("umbrella")
+    t.repeat_position(tool("touch"),7)
+    assert panel.get_attribute('data-folded')=='true'
+    t.press("touch")
+    assert panel.get_attribute('data-folded')=='false'
+    t.press("book-back")
+    panel=focus("pinwheel")
+    p.evaluate("""()=>{
+      const rotor=document.querySelector('.wish-rotor')
+      window.spin={samples:[],maxActive:0,stop:false}
+      function track(){
+        const m=getComputedStyle(rotor).transform
+        const x=m==='none'?new DOMMatrix():new DOMMatrix(m)
+        spin.samples.push([performance.now(),Math.atan2(x.b,x.a)*180/Math.PI])
+        spin.maxActive=Math.max(spin.maxActive,rotor.getAnimations().length)
+        if(!spin.stop)requestAnimationFrame(track)
+      }
+      track()
+    }""")
+    pos=position(p,tool("touch"))
+    for _ in range(40):
+        p.touchscreen.tap(pos['x'],pos['y'])
+        p.wait_for_timeout(225)
+    p.wait_for_timeout(2560)
+    track=p.evaluate("()=>{spin.stop=true;return spin}")
+    angles=track["samples"]
+    assert track['maxActive']==1 and len(angles)>35
+    assert max(abs(a[1]) for a in angles[-6:])-min(abs(a[1]) for a in angles[-6:])<.1
+    # Count motion even through the -180 to +180 wrapping point.
+    total=sum((b[1]-a[1]+180)%360-180 for a,b in zip(angles,angles[1:]))
+    assert total>600 and total/(angles[-1][0]-angles[0][0]) < .55
+    t.press("book-back")
+    panel=focus('icecream')
+    colors=set()
+    for i in range(5):
+        t.press("touch")
+        colors.add(panel.evaluate("el=>getComputedStyle(el.querySelector('.wish-scoop path')).fill"))
+    assert len(colors)==5,colors
+    t.repeat_position(tool('touch'),7)
+    assert panel.get_attribute('data-candies')=='5'
+    t.press("book-back")
+    p.wait_for_timeout(460)
+    assert not p.locator('.grow-look').count()
+    panel=focus("icecream")
+    assert panel.get_attribute('data-candies') is None
+    t.press("book-back")
+    p.emulate_media(reduced_motion="reduce")
+    panel=focus("pinwheel")
+    t.press("touch")
+    assert not p.locator('.wish-rotor').evaluate("e=>e.getAnimations().length")
+    t.press("book-back")
+    t.press("close")
+    assert t.saved() is None and t.state()["balance"]==3 and len(t.state()['ledger'])==1
+    return dict(bubbles=3,frontWins=True,umbrellaTaps=8,pinwheelTaps=40,
+      simultaneous=track['maxActive'],revolutions=round(total/360,2),stopped=True,flavors=len(colors),maxCandies=5,reduced=True)
+
 def fill(t,base):
     p=t.page
     # Start with a clean set of owned pots, then buy the rest explicitly.
     choices="lotus sunflower hyacinth tulip bells hearts dandelion gold glory iris daisy hydrangea orchid poppy lavender rose cactus waterlily cosmos lily snapdragon bird wisteria fuchsia daffodil hibiscus pansy dahlia cyclamen peony calla cornflower".split()
     t.order=choices+[k for k in names if k not in choices]
     t.setup(base,100,True)
-    assert len(t.order)==48 and len(set(t.order))==48
+    assert len(t.order)==60 and len(set(t.order))==60
     t.press("next")
-    t.waiting(seed(t.order[5]))
+    t.waiting(seed('bubbles'))
+    t.press("next")
+    t.waiting(seed(t.order[0]))
     t.press("prev")
+    t.press("prev")
+    t.show_seed(t.order[0])
     for i in range(8,32):
         t.tap(stand(i))
         visible(p)
@@ -193,17 +442,20 @@ def fill(t,base):
     total=sum(names[k]["yieldCount"] for k in choices)
     assert all(pot is None for pot in t.saved()['pots'])
     assert t.state()['balance']==7+total
-    # All 16 other species go through the same real gestures, even when the
+    # The remaining species go through the same real gestures, even when the
     # packets list contracts to the last page.
     for i,k in enumerate(t.order[32:]):
+        t.show_seed(k)
         t.tap(seed(k))
         t.tap(stand(i))
     assert p.locator('[data-seed]').count()==0
     for day in range(17,22):
         t.day(day); t.press("water")
+    p.wait_for_timeout(720)
+    t.snap("second-crop")
     assert set(t.saved()['album'])==set(names)
     t.press("album")
-    for page in range(4):
+    for page in range(5):
         assert p.locator('[data-grown=true][data-specimen]').count()==12
         visible(p)
         t.snap('book'+str(page))
@@ -214,7 +466,7 @@ def fill(t,base):
             assert p.evaluate("a=>__clips.slice(-2).includes(a[0])||__clips.slice(-2).includes(a[1])",
                 [manifest["这是"+names[k]['name']+"。"],"这是"+names[k]['name']+"。"]),k
             t.press("book-back")
-        if page<3:t.press("album-next")
+        if page<4:t.press("album-next")
     t.press("close")
     t.press("home")
     t.enter_room()
@@ -222,12 +474,13 @@ def fill(t,base):
     assert not s["runs"] and not s["completed"]
     assert not any(e['type'] in ('attempt','hint') for e in s["events"])
     assert sum(e['amount'] for e in s['ledger'])==s['balance']
-    return dict(full=32,flowerNames=48,spent=96,earned=total,ledger=len(s['ledger']),days=21)
+    return dict(full=32,flowerNames=len(names),spent=96,earned=total,ledger=len(s['ledger']),days=21)
 
 
 def safety(t,base):
     p=t.page
     t.setup(base,30)
+    t.show_seed('lotus')
     before=t.state()
     assert not t.saved()
     # Chasing a moving click, pressing an occupied pot, missing the wooden
@@ -322,6 +575,7 @@ def safety(t,base):
     assert t.saved()['pots'][28] is None
     t.again()
     assert t.saved()['pots'][28] is None
+    t.show_seed('gold')
     t.stroke_to(seed('gold'),stand(28),delay=500)
     t.press("water")
     assert t.saved()['pots'][28]['water']==1
@@ -356,7 +610,9 @@ def failures(t,base):
     for key in ("buy","harvest","sow","water"):
         if key=="buy":t.tap(stand(8))
         if key=="harvest":t.tap(stand(0))
-        if key=="sow":t.tap(seed("gold"))
+        if key=="sow":
+            t.show_seed("gold")
+            t.tap(seed("gold"))
         before=t.state()
         t.abort_write()
         if key=="sow":t.tap(stand(1))
@@ -378,12 +634,52 @@ def failures(t,base):
         assert t.saved()==before["pet"].get("nursery")
     return dict(buy=True,harvest=True,plant=True,water=True,backup=True)
 
+def flavor_audio(t,base):
+    """Check the actual local clips played after rapid taps, dismissal and leaving."""
+    p=t.page
+    flavors=['草莓味。','香草味。','芒果味。','薄荷味。','巧克力味。']
+    def played():
+        return [i for file in p.evaluate("__clips") for i,line in enumerate(flavors)
+                if file in (line,manifest[line])]
+    def open_cone():
+        t.tap('[data-specimen=icecream]')
+        return position(p,tool('touch'))
+    def press_at(pos):
+        p.touchscreen.tap(pos['x'],pos['y'])
+    t.enter_room()
+    t.press('album')
+    cone=open_cone()
+    for _ in range(4):press_at(cone)
+    assert p.locator('.grow-instruction').inner_text()==flavors[4]
+    p.wait_for_function("a=>a.some(x=>__clips.includes(x))",arg=[flavors[4],manifest[flavors[4]]])
+    assert played()==[4],played()
+    press_at(cone)
+    p.wait_for_function("a=>a.some(x=>__clips.includes(x))",arg=[flavors[0],manifest[flavors[0]]])
+    assert played()==[4,0],played()
+    back=position(p,tool('book-back'))
+    press_at(cone)
+    press_at(back)
+    p.wait_for_timeout(550)
+    assert not p.locator('.grow-look').count() and played()==[4,0]
+    cone=open_cone()
+    press_at(cone)
+    p.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    p.wait_for_timeout(550)
+    p.evaluate("window.dispatchEvent(new Event('pageshow'))")
+    assert played()==[4,0],played()
+    t.press('book-back')
+    t.press('close')
+    assert t.saved() is None and not t.errors
+    return dict(lastOnly=True,wrap=True,dismiss=True,pagehide=True,clips=played())
+
+
 def audio(t,base):
     p=t.page
     t.enter_room()
     def heard(line):
         p.wait_for_function("a=>__clips.includes(a[0])||__clips.includes(a[1])",arg=[line,manifest[line]])
     heard("把种子袋拖进空花盆吧！")
+    t.show_seed('lotus')
     t.tap(seed("lotus"))
     heard("这是荷花。")
     t.tap(stand(1))
@@ -403,6 +699,7 @@ def audio(t,base):
     t.enter_room()
     t.press("water")
     t.press("album")
+    t.press("album-next")
     t.tap('[data-specimen=gold]')
     t.tap(".grow-look [data-grow=listen]")
     t.press("touch")
@@ -422,7 +719,8 @@ if __name__=="__main__":
             t=House(browser,base,out/name,1180,820)
             t.page.set_default_timeout(7000)
             try:
-                tests = dict(fill=fill,safety=safety,failures=failures,audio=audio)
+                tests = dict(fill=fill,safety=safety,failures=failures,audio=audio,wishes=wishes,
+                             rapid=rapid,flavors=flavor_audio)
                 result=tests[name](t,base)
                 rows.append(dict(method=name,engine=engine,**result))
                 record(out,rows)

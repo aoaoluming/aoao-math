@@ -74,6 +74,7 @@ export const nurserySkin = `
 .nursery :is([data-grow=prev],[data-grow=album-prev]) svg{transform:scaleX(-1)}
 .nursery [data-seed]{height:100%;width:20%;max-width:137px;flex-direction:column;color:#fffbe1;font-size:clamp(13px,2.25dvh,22px);white-space:nowrap;border-radius:16px;line-height:1.08}
 .nursery [data-seed] svg{height:76%;width:98%;filter:drop-shadow(0 2px 0 #163a3580)}
+.nursery .seed-packets [data-seed]{flex:0 1 calc((100% - 20px)/6)}
 .nursery [data-seed][aria-pressed=true]{background:#ffe497;box-shadow:0 0 0 3px #fff6c7;color:#815437}
 .nursery [data-seed][aria-pressed=true] svg{transform:translateY(-7%) rotate(-5deg)}
 .nursery [data-seed][data-new=true]:not([aria-pressed=true]){background:#ffde8361;box-shadow:inset 0 0 0 2px #ffe3a5}
@@ -106,6 +107,18 @@ export const nurserySkin = `
 .flora-page{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));height:min(57dvh,620px);gap:1.2dvh;flex:1}
 .nursery .flora-page button{border-radius:19px;flex-direction:column;min-height:0;background:#f8e6c2;border:2px solid #eabf87;font-size:clamp(14px,2.15dvh,22px);line-height:1.1;padding:2px}
 .nursery .flora-page button[data-grown=true]{background:#e7f7ce;border-color:#66b78a}
+.nursery .wish-page button[data-grown=false]{background:linear-gradient(#fffdf0,#ffe9c6);border-color:#efbf76}
+.nursery .wish-page button[data-specimen=moon],.nursery [data-grow=touch][data-species=moon]{background:radial-gradient(ellipse at 55% 32%,#6867aa,#283962);color:#fffae2}
+.nursery .wish-page button[data-specimen=rainbow],.nursery [data-grow=touch][data-species=rainbow]{background:linear-gradient(#aee5ff,#f0fff9 75%,#d1f2c0)}
+.nursery .wish-page button[data-specimen=bubbles],.nursery [data-grow=touch][data-species=bubbles]{background:linear-gradient(#c5effa,#e7fff9)}
+.nursery .wish-page button[data-grown=true]{border-color:#469e75}
+.nursery .wish-fold,.nursery .wish-bud .wish-canopy,.nursery .wish-drip,.nursery .wish-mist,.nursery .wish-traveler,.nursery .wish-candy,.nursery [data-folded=true] .wish-canopy{opacity:0}
+.nursery .wish-light{opacity:.13}
+.nursery .wish-wake{opacity:.6}
+.nursery .wish-page button[data-grown=true] i{background:#0b7258;border:2px solid #fff8d9;line-height:1.08}
+.nursery .wish-bud .wish-fold,.nursery [data-folded=true] .wish-fold{opacity:1}
+.nursery [data-grow=touch][data-species=lantern]{background:radial-gradient(ellipse,#ffe6a5,#f5b482 50%,#fff0c900 73%)}
+.nursery [data-species=icecream] .wish-scoop path{transition:fill .22s}
 .nursery .flora-page i{position:absolute;right:3px;top:3px;color:#fff;background:#288e62;font-size:19px;font-style:normal;width:24px;border-radius:30px}
 .flora-page svg{height:78%;width:90%}
 .grow-page-dots{margin-top:1.8dvh;letter-spacing:3px;color:#277d67}

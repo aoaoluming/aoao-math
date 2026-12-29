@@ -1,0 +1,343 @@
+{
+  "date": "2026-12-29",
+  "platform": "Windows",
+  "base": "6fe0fdc",
+  "node": {
+    "version": "v24.14.0",
+    "passed": 442,
+    "failed": 0,
+    "nurseryTests": 18
+  },
+  "offlineBytes": 75011092,
+  "audio": {
+    "lines": 1499,
+    "manifest": 1499,
+    "decoded": 1499,
+    "sampleRate": 48000,
+    "peak": 0.98458,
+    "filesReachingFullScale": 0,
+    "longestRunAtFullScale": 0,
+    "unchanged": 1466,
+    "newRecordings": 33,
+    "newDurationsSeconds": [
+      0.888,
+      3.918
+    ]
+  },
+  "browser": [
+    {
+      "method": "wishes",
+      "engine": "chromium",
+      "preview": [
+        "rainbow",
+        "moon",
+        "banana",
+        "apple",
+        "strawberry",
+        "grape",
+        "bubbles",
+        "pinwheel",
+        "umbrella",
+        "lantern",
+        "boat",
+        "icecream"
+      ],
+      "legacyGiftOnce": true,
+      "inventoryKept": true,
+      "days": 5,
+      "allHarvested": 12,
+      "carrots": 24,
+      "noAttempts": true
+    },
+    {
+      "method": "rapid",
+      "engine": "chromium",
+      "bubbles": 3,
+      "frontWins": true,
+      "umbrellaTaps": 8,
+      "pinwheelTaps": 40,
+      "simultaneous": 1,
+      "revolutions": 13.8,
+      "stopped": true,
+      "flavors": 5,
+      "maxCandies": 5,
+      "reduced": true
+    },
+    {
+      "method": "safety",
+      "engine": "chromium",
+      "multi": true,
+      "cancel": true,
+      "capture": true,
+      "edge": 9,
+      "pause": true,
+      "holds": true,
+      "swapped": true,
+      "disjoint": true,
+      "midnight": true,
+      "rollback": true,
+      "skipped": true,
+      "harvest": 3,
+      "pot": -2,
+      "dew": true
+    },
+    {
+      "method": "failures",
+      "engine": "chromium",
+      "buy": true,
+      "harvest": true,
+      "plant": true,
+      "water": true,
+      "backup": true
+    },
+    {
+      "method": "audio",
+      "engine": "chromium",
+      "files": 10,
+      "muted": true,
+      "local": true,
+      "compound": true
+    },
+    {
+      "method": "fill",
+      "engine": "chromium",
+      "full": 32,
+      "flowerNames": 60,
+      "spent": 96,
+      "earned": 68,
+      "ledger": 58,
+      "days": 21
+    },
+    {
+      "method": "wishes",
+      "engine": "webkit",
+      "preview": [
+        "rainbow",
+        "moon",
+        "banana",
+        "apple",
+        "strawberry",
+        "grape",
+        "bubbles",
+        "pinwheel",
+        "umbrella",
+        "lantern",
+        "boat",
+        "icecream"
+      ],
+      "legacyGiftOnce": true,
+      "inventoryKept": true,
+      "days": 5,
+      "allHarvested": 12,
+      "carrots": 24,
+      "noAttempts": true
+    },
+    {
+      "method": "flavors",
+      "engine": "chromium",
+      "lastOnly": true,
+      "wrap": true,
+      "dismiss": true,
+      "pagehide": true,
+      "clips": [
+        4,
+        0
+      ]
+    },
+    {
+      "method": "flavors",
+      "engine": "webkit",
+      "lastOnly": true,
+      "wrap": true,
+      "dismiss": true,
+      "pagehide": true,
+      "clips": [
+        4,
+        0
+      ]
+    }
+  ],
+  "layout": [
+    {
+      "view": {
+        "width": 1024,
+        "height": 650
+      },
+      "engine": "chromium",
+      "count": 45,
+      "min": 46
+    },
+    {
+      "view": {
+        "width": 760,
+        "height": 360
+      },
+      "engine": "chromium",
+      "count": 45,
+      "min": 44
+    },
+    {
+      "view": {
+        "width": 1180,
+        "height": 820
+      },
+      "engine": "chromium",
+      "count": 45,
+      "min": 47.1875
+    },
+    {
+      "view": {
+        "width": 1024,
+        "height": 768
+      },
+      "engine": "chromium",
+      "count": 45,
+      "min": 46
+    },
+    {
+      "view": {
+        "width": 1366,
+        "height": 1024
+      },
+      "engine": "chromium",
+      "count": 45,
+      "min": 54.625
+    },
+    {
+      "view": {
+        "width": 844,
+        "height": 390
+      },
+      "engine": "chromium",
+      "count": 45,
+      "min": 44
+    },
+    {
+      "view": {
+        "width": 1024,
+        "height": 650
+      },
+      "engine": "webkit",
+      "count": 45,
+      "min": 46
+    },
+    {
+      "view": {
+        "width": 760,
+        "height": 360
+      },
+      "engine": "webkit",
+      "count": 45,
+      "min": 44
+    },
+    {
+      "view": {
+        "width": 1180,
+        "height": 820
+      },
+      "engine": "webkit",
+      "count": 45,
+      "min": 47.1875
+    },
+    {
+      "view": {
+        "width": 1024,
+        "height": 768
+      },
+      "engine": "webkit",
+      "count": 45,
+      "min": 46
+    },
+    {
+      "view": {
+        "width": 1366,
+        "height": 1024
+      },
+      "engine": "webkit",
+      "count": 45,
+      "min": 54.625
+    },
+    {
+      "view": {
+        "width": 844,
+        "height": 390
+      },
+      "engine": "webkit",
+      "count": 45,
+      "min": 44
+    }
+  ],
+  "offline": [
+    {
+      "view": {
+        "width": 1024,
+        "height": 650
+      },
+      "engine": "chromium",
+      "count": 45,
+      "min": 46,
+      "offlineRequests": 0
+    },
+    {
+      "view": {
+        "width": 760,
+        "height": 360
+      },
+      "engine": "chromium",
+      "count": 45,
+      "min": 44,
+      "offlineRequests": 0
+    }
+  ],
+  "adventure": {
+    "levels": {
+      "1": {
+        "reward": 3,
+        "homeAfterReward": [
+          1,
+          2,
+          3,
+          4,
+          202
+        ],
+        "attempts": 3,
+        "correct": 2
+      },
+      "2": {
+        "reward": 5,
+        "homeAfterReward": [
+          1,
+          2,
+          3,
+          4,
+          202
+        ],
+        "attempts": 3,
+        "correct": 3
+      },
+      "3": {
+        "reward": 8,
+        "homeAfterReward": [
+          1,
+          2,
+          3,
+          4,
+          202
+        ],
+        "attempts": 2,
+        "correct": 2
+      }
+    },
+    "balance": 19,
+    "errors": [],
+    "input": "Chromium touch",
+    "seeded_stages": false
+  },
+  "temporaryAccounts": [
+    "chromium",
+    "webkit"
+  ],
+  "realDevice": false,
+  "childPlaytestOfUpdate": false,
+  "systemAudioAudition": false
+}
