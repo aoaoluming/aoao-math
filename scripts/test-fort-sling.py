@@ -1,50 +1,86 @@
-"""Physics and input regression through a real game, isolated and silent."""
-import sys
+"""Silent end-to-end tests of the unassisted sling on disposable profiles."""
 from pathlib import Path
 from math import hypot
-from adventure_replay import game, Replay, record
-from parade_edges import finger, visibility
-out=Path(sys.argv[1])
-engine='webkit' if '--webkit' in sys.argv else 'chromium'
-fork=(244,319)
+import sys
+
+from adventure_replay import Replay, game, record
+from parade_edges import GRIP, finger, fort_pull, visibility
+
+out = Path(sys.argv[1])
+engine = 'webkit' if '--webkit' in sys.argv else 'chromium'
 
 
 def observe_flight(page):
-    # Read the actual SVG transforms rather than the annotated prediction.
+    # The flight itself is the only feedback. Sample the transforms of the
+    # bird and its parents, independently of the persisted collision point.
     page.locator('[data-action]').evaluate("""layer=>{
         window.flightFrames=[];
+        window.fortImpact=null;
         const sample=()=>{
-            const bird=layer.querySelector('[data-bird-at] > g, [data-flying-bird] > g');
-            if(!bird)return;
-            const m=bird.transform.baseVal.getItem(0).matrix;
-            flightFrames.push([m.e,m.f]);
+            const node=layer.querySelector('[data-bird-at] > g, [data-flying-bird] > g');
+            if(!node)return;
+            const m=node.transform.baseVal.getItem(0).matrix;
+            const visible=node.ownerSVGElement.getScreenCTM().inverse().multiply(node.getScreenCTM());
+            flightFrames.push([m.e,m.f,visible.e,visible.f]);
         };
         sample();
         const observer=new MutationObserver(()=>{
-            if(layer.querySelector('[data-fort-boom]'))observer.disconnect();
-            else sample();
+            const boom=layer.querySelector('[data-fort-boom]');
+            if(!boom){sample();return;}
+            // The animation replaces the blast element on every frame.
+            // Capture its centre in the same callback that first sees it.
+            window.fortImpact={
+                centre:[+boom.dataset.x,+boom.dataset.y],
+                view:layer.closest('[data-fort-map]').getAttribute('transform')
+            };
+            observer.disconnect();
         });
         observer.observe(layer,{childList:true});
     }""")
 
 
-def check_flight(page):
+def check_flight(page, wave, saved):
     frames=page.evaluate('flightFrames')
-    x0,y0=frames[0]
-    vx=(fork[0]-x0)*6.5
-    vy=(fork[1]-y0)*6.5
-    assert vx>0 and len(frames)>6 and frames[-1][0]>fork[0]+100,frames
+    x0,y0,_,_=frames[0]
+    zoom=[.596,.508,.445][wave]
+    vx=(244-x0)*10.4*zoom
+    vy=(234-y0)*10.4*zoom
+    assert vx>0 and len(frames)>6 and frames[-1][0]>750,frames
     errors=[]
     prev=x0
-    for x,y in frames:
-        assert x>=prev-.1,(prev,x)
-        prev=x
-        # In the rubber the path is linear in x. Gravity starts at the fork.
-        t=(x-fork[0])/vx
-        expect=fork[1]+vy*t+520*max(t,0)**2
+    screen=0
+    for x,y,sx,sy in frames:
+        assert x>=prev-.1 and sx>=screen-.1,(prev,x,screen,sx)
+        prev,screen=x,sx
+        assert 38<sx<950 and 90<sy<500,(sx,sy)
+        t=(x-244)/vx
+        expect=234+vy*t+755*max(t,0)**2
         errors.append(abs(expect-y))
     assert max(errors)<.25,(errors,frames)
+    assert hypot(frames[-1][0]-saved['x'],frames[-1][1]-saved['y'])<.02
     return dict(samples=len(frames),maxArcError=round(max(errors),5))
+
+
+def observe_return(page):
+    # Measure the redraws in the page's clock. A screenshot or a slow
+    # round trip to WebKit must not subtract time from the real return.
+    page.locator('.garden-board').evaluate("""board=>{
+        window.birdReturn={};
+        const observer=new MutationObserver(()=>{
+            const state=board.dataset.gardenPhase;
+            if(state==='return'){
+                const splash=board.querySelector('[data-fort-landing]');
+                birdReturn.kind=splash?.dataset.fortLanding;
+                birdReturn.start=performance.now();
+                birdReturn.slack=!!board.querySelector('[data-slack]');
+                birdReturn.view=board.querySelector('[data-fort-map]').getAttribute('transform');
+            }else if(state==='loaded' && birdReturn.start){
+                birdReturn.elapsed=Math.round(performance.now()-birdReturn.start);
+                observer.disconnect();
+            }
+        });
+        observer.observe(board,{attributes:true,attributeFilter:['data-garden-phase']});
+    }""")
 
 
 def play(r,level):
@@ -60,66 +96,77 @@ def play(r,level):
         q=r.run()['questions'][guard()['index']]
         r.tap(f'[data-garden-answer="{q["answer"]}"]')
         check_loaded()
-    def pull(x,y,start=fork):
+    def pull(x,y,start=GRIP):
         finger(r,'Start',start)
         finger(r,'Move',(x,y))
-        p.wait_for_timeout(60)
-    def dots():
-        return p.locator('[data-trajectory]').evaluate("e=>[e.dataset.kind,+e.dataset.x,+e.dataset.y,+e.dataset.time]")
+        p.wait_for_timeout(65)
     def attempts():
         return len([e for e in r.state()['events'] if e['type']=='attempt'])
+    def camera():
+        return p.locator('[data-fort-map]').get_attribute('transform')
+    def bird():
+        return p.locator('[data-bird-at] > g').evaluate("""n=>{
+            const m=n.ownerSVGElement.getScreenCTM().inverse().multiply(n.getScreenCTM());
+            return [m.e,m.f];
+        }""")
+    def no_guide():
+        assert not p.locator('[data-trajectory],[data-sling-impact],[data-first-contact],[data-sling-demo]').count()
+        assert not p.locator('.garden-board').get_attribute('data-aim')
+        assert not p.locator('[data-focus] > *,[data-action] [stroke-dasharray]').count()
+
     answer()
-    p.wait_for_timeout(1020)
+    r.waiting('[data-sling-demo]')
     r.snap('ready')
+    home=camera()
     initial=r.run()['questions']
-    r.touch_point('.garden-board',(621,398))
-    p.wait_for_timeout(210)
+    r.touch_point('.garden-board',(679,395))
+    p.wait_for_timeout(190)
     assert guard()['hits']==0 and attempts()==1
-    # A near-vertical drag that crosses the fork must not jump upward.
-    pull(246,405)
-    def bird_position():
-        return p.locator('[data-bird-at]').evaluate("el=>el.dataset.birdAt.split(',').map(Number)")
-    east=bird_position()
-    finger(r,'Move',(242,405))
-    west=bird_position()
-    assert abs(east[1]-west[1])<2 and abs(west[1]-405)<2
-    finger(r,'Move',fork)
+    pull(214,395)
+    no_guide()
+    east=bird()
+    finger(r,'Move',(210,395))
+    west=bird()
+    assert abs(east[1]-west[1])<2 and abs(west[1]-395)<2
+    finger(r,'Move',GRIP)
     finger(r,'End')
     check_loaded()
-    # Grip near the outer edge. Move diagonally, pause, correct the angle
-    # slightly, then take the same path back to cancel.
-    start=(fork[0]+52,fork[1]+25)
-    finger(r,'Start',start)
+    # Ten successful grabs near the edge, pauses, a correction and a cancel.
     drag_errors=[]
-    offsets=[(31,12),(64,29),(87,52),(109,60),(107,62),(109,61),(109,-14),(66,8),(2,3)]
-    for dx,dy in offsets:
-        finger(r,'Move',(start[0]-dx,start[1]+dy))
-        p.wait_for_timeout(450 if dx==87 else 35)
-        x,y=bird_position()
-        drag_errors.append(hypot(x-fork[0]+dx,y-fork[1]-dy))
+    for i in range(10):
+        start=(GRIP[0]+(52 if i%2 else -52),GRIP[1]+(25 if i%3 else -25))
+        finger(r,'Start',start)
+        offsets=[(31,12),(64,29),(87,52),(109,60),(107,62),(109,61),(109,-14),(66,8),(2,3)] if i==0 else [(75,42)]
+        for dx,dy in offsets:
+            finger(r,'Move',(start[0]-dx,start[1]+dy))
+            p.wait_for_timeout(510 if dx==87 else 30)
+            x,y=bird()
+            no_guide()
+            assert camera()==home
+            drag_errors.append(hypot(x-GRIP[0]+dx,y-GRIP[1]-dy))
+        finger(r,'Move',start)
+        finger(r,'End')
+        check_loaded()
     assert max(drag_errors)<2,drag_errors
-    finger(r,'End')
-    check_loaded()
     pull(510,269)
-    assert not p.locator('[data-trajectory]').count()
+    no_guide()
     r.snap('forward')
     finger(r,'End')
     check_loaded()
-    pull(123,300)
-    assert p.locator('[data-trajectory]').count()==1
-    lower=dots()
+    pull(112,321)
+    no_guide()
     r.snap('low')
-    finger(r,'Move',(127,401))
-    p.wait_for_timeout(78)
-    higher=dots()
+    finger(r,'Move',(109,394))
+    p.wait_for_timeout(85)
+    no_guide()
     r.snap('high')
-    assert lower[2]>higher[2]+64,(lower,higher)
-    finger(r,'Move',fork)
+    assert camera()==home
+    finger(r,'Move',GRIP)
     finger(r,'End')
     check_loaded()
     assert guard()['hits']==0 and attempts()==1
     if r.cdp:
-        r.stroke('.garden-board',[fork,(120,424)],cancel=True,extra=True)
+        r.stroke('.garden-board',[GRIP,(120,424)],cancel=True,extra=True)
         check_loaded()
         pull(148,409)
         visibility(p,True)
@@ -128,63 +175,84 @@ def play(r,level):
         check_loaded()
         r.resume(level)
         check_loaded()
-        assert r.run()['questions']==initial
-    pull(211,311)
-    assert dots()[0]=='grass',dots()
-    finger(r,'End')
-    r.waiting('[data-garden-phase=return]')
-    r.snap('miss')
-    check_loaded()
-    assert guard()['hits']==0 and guard()['lives']==4 and attempts()==1
+        assert r.run()['questions']==initial and camera()==home
+
+    misses=[]
+    for name,dx,dy,expected in [('river',37,28,'water'),('bank',62,18,'grass'),('long',125,80,'grass')]:
+        pull(212-dx,310+dy)
+        no_guide()
+        observe_return(p)
+        finger(r,'End')
+        p.wait_for_function("()=>!!window.birdReturn.start")
+        landing=p.evaluate('birdReturn')
+        assert landing['kind']==expected and landing['slack'] and landing['view']!=home,landing
+        if name=='long':
+            # The home grip is empty until the camera returns.
+            finger(r,'Start',GRIP)
+            finger(r,'Move',(90,385))
+            assert p.locator('[data-garden-phase=return]').count()
+            finger(r,'End')
+        r.snap('miss-'+name)
+        check_loaded()
+        elapsed=p.evaluate('birdReturn.elapsed')
+        assert camera()==home and 800<=elapsed<1700,elapsed
+        assert guard()['hits']==guard()['shots']==0 and guard()['lives']==4 and attempts()==1
+        misses.append(dict(location=name,kind=expected,returnMs=elapsed))
+
     hits=[]
     for h in range(6):
         if h:answer()
+        wave=h//2
+        home=camera()
         if h%2==0:
-            p.wait_for_timeout(180)
-            r.snap('tower-'+str(h//2+1))
-        tx,ty={0:(123,300),2:(124,405),4:(114,323)}.get(h,(114,343))
-        grip=(261,334) if h==0 else fork
-        pull(tx+grip[0]-fork[0],ty+grip[1]-fork[1],grip)
-        before=dots()
-        assert before[0] not in ('grass','out')
-        assert not p.locator('[data-sling-demo]').count()
+            p.wait_for_timeout(210)
+            r.snap('tower-'+str(wave+1))
+        tx,ty=fort_pull(h,lower=h in (0,4))
+        grip=(229,325) if h==0 else GRIP
+        pull(tx+grip[0]-212,ty+grip[1]-310,grip)
+        no_guide()
+        assert camera()==home and hypot(bird()[0]-tx,bird()[1]-ty)<2
         if h==0:
             assert not p.evaluate('()=>String(getSelection())')
             r.snap('grip')
         observe_flight(p)
         finger(r,'End')
-        p.wait_for_timeout(94)
+        p.wait_for_timeout(80)
         if h==0:r.snap('release')
-        r.waiting('[data-fort-boom]')
-        centre=p.locator('[data-fort-boom]').evaluate("e=>[+e.dataset.x,+e.dataset.y]")
-        motion=check_flight(p)
-        assert hypot(centre[0]-before[1],centre[1]-before[2])<2,(centre,before)
+        p.wait_for_function("()=>!!window.fortImpact")
+        hit=p.evaluate("window.fortImpact")
+        view=hit['view']
+        assert view!=home
+        centre=hit['centre']
+        contact=guard()['parade']['contact']
+        assert contact['range'] and centre==[contact['x'],contact['y']]
+        motion=check_flight(p,wave,contact['stop'])
         if h in (0,2,4):
-            p.wait_for_timeout(38)
-            r.snap('boom-'+str(h//2+1))
-            p.wait_for_timeout(110)
-            r.snap('follow-'+str(h//2+1))
-            p.wait_for_timeout(487)
-            r.snap('land-'+str(h//2+1))
+            p.wait_for_timeout(48)
+            r.snap('boom-'+str(wave+1))
         assert guard()['hits']==h+1
-        hits.append(dict(aim=before,boom=centre,where=guard()['parade']['contact'],slot=guard()['parade']['cleared'][-1],**motion))
+        hits.append(dict(pull=[212-tx,ty-310],boom=centre,where=contact,
+                         slot=guard()['parade']['cleared'][-1],**motion))
         if h==0:
             r.resume(level)
-            r.waiting('[data-garden-answer]')
+            r.waiting('[data-fort-boom]')
+            assert camera()==view and guard()['parade']['contact']==contact
             assert guard()['hits']==1 and attempts()==1
         if h<5:
             r.waiting('[data-garden-answer]')
-            frozen=p.locator('[data-cast]').inner_html()
+            frozen=p.locator('[data-fort-map]').inner_html()
+            world=camera()
             r.tap('[data-garden-repeat]')
             p.wait_for_timeout(265)
-            assert p.locator('[data-cast]').inner_html()==frozen
+            assert p.locator('[data-fort-map]').inner_html()==frozen and camera()==world
     r.waiting('.garden-ending')
     assert r.run()['reward']==4 and attempts()==6 and len([e for e in r.state()['ledger'] if e.get('level')==level])==1
     assert [e['slot'] for e in hits]==[1,0,0,1,1,0]
     r.tap('[data-garden-home]')
     r.waiting('.adventure')
-    return dict(engine=engine,level=level,attempts=attempts(),hits=hits,missKeptBird=True,
-                maxDragError=round(max(drag_errors),5),cancel=bool(r.cdp),reward=4)
+    return dict(engine=engine,level=level,attempts=attempts(),hits=hits,misses=misses,
+                grips=10,maxDragError=round(max(drag_errors),5),cancel=bool(r.cdp),reward=4,
+                cameraRestored=True,noAimPreview=True,missKeptBird=True)
 
 
 if __name__=='__main__':
@@ -195,7 +263,7 @@ if __name__=='__main__':
         try:
             rows=play(r,next((int(s) for s in sys.argv[2:] if s.isdigit()),209))
             record(out,rows)
-            print('PASS',rows,flush=True)
+            print('PASS',engine,rows['grips'],'grips',sum(h['samples'] for h in rows['hits']),'flight samples',rows['misses'],flush=True)
         except Exception:
             r.snap('error')
             print(r.errors,r.run()['adventure'].get('garden'),flush=True)

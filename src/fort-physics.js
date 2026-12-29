@@ -1,33 +1,41 @@
-// Coordinates are in the 1000 x 540 playfield. Seconds, never frame counts.
-export const fork = { x: 244, y: 319 };
+// The hand moves in the 1000 × 540 board. The valley uses world units.
+// The grip stays put while the field of view changes between castles.
+export const fork = { x: 244, y: 234 };
+export const grip = { x: 212, y: 310 };
 export const ground = 484;
-export const pullLimit = 155;
-const gravity = 1040,
-  spring = 6.5;
-export const returnTime = Math.PI / (2 * spring);
+export const pullLimit = 166;
+export const viewScale = (wave) => [0.596, 0.508, 0.445][wave];
+const gravity = 1510,
+  power = 10.4;
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
-export const onBird = (pt) => Math.hypot(pt.x - fork.x, pt.y - fork.y) <= 66;
+export const onBird = (pt) => Math.hypot(pt.x - grip.x, pt.y - grip.y) <= 66;
 
-// Save where the finger first landed. A grip on the beak must not yank
-// the centre of the bird into the finger on the first move.
-export function stretch(start, pt) {
-  const dx = start.x - pt.x,
-    dy = pt.y - start.y;
-  // Vertical movement must be continuous even when the finger crosses
-  // the fork. Only the forward (wrong-way) stretch has extra resistance.
+export function stretch(start, pt, wave = 0) {
+  const dx = start.x - pt.x;
   const back = dx < 0 ? 24 * Math.tanh(dx / 24) : dx;
-  const down = clamp(dy, -99, 96);
-  const k = Math.min(1, pullLimit / Math.max(1, Math.hypot(back, down)));
-  const x = fork.x - back * k,
-    y = fork.y + down * k;
-  return { x, y, ready: fork.x - x >= 22 };
+  const down = clamp(pt.y - start.y, -95, 107);
+  const len = Math.hypot(back, down);
+  const k = Math.min(1, pullLimit / Math.max(1, len));
+  const zoom = viewScale(wave);
+  // One board unit of movement stays one board unit under the finger.
+  // Equal pulls always impart the same velocity in the world.
+  const spring = power * zoom;
+  return {
+    x: fork.x - (back * k) / zoom,
+    y: fork.y + (down * k) / zoom,
+    ready: back * k >= 22,
+    tension: (len * k) / pullLimit,
+    spring,
+    returnTime: Math.PI / (2 * spring),
+  };
 }
 
 const topY = [255, 252, 249];
 export function fortStorey(wave, seed, i, fallen) {
-  const drift = ((seed % 5) - 2) * 7;
+  const drift = (((seed * 7) % 11) - 5) * 4;
   const side = (seed + wave) % 2 ? 1 : -1;
-  const centre = [618, 692, 764][wave] + drift;
+  const yard = fork.x + [785, 1118, 1460][wave] + drift;
+  const base = [ground, 420, 336][wave];
   const offset = [21 * side, side > 0 ? 18 : -36, side > 0 ? -39 : -53][wave];
   const upper = i === 0;
   return {
@@ -35,12 +43,48 @@ export function fortStorey(wave, seed, i, fallen) {
     i,
     fallen,
     flipped: side,
-    x: centre + (upper ? offset : 0),
-    y: upper && !fallen ? topY[wave] : 399,
+    yard,
+    base,
+    x: yard + (upper ? offset : 0),
+    y: base - ground + (upper && !fallen ? topY[wave] : 399),
     drop: 399 - topY[wave],
     half: (upper ? [123, 105, 84] : [158, 142, 108])[wave],
     tint: (seed + wave) % 3,
   };
+}
+
+// The crown of the grass and the water surface are both painted and
+// collided against these exact same segments. The far bank rises each wave.
+export function valley(slot) {
+  const { wave, yard, base } = slot;
+  const span = yard - fork.x;
+  const water = fork.y + (490 - grip.y) / viewScale(wave);
+  const left = fork.x + span * [0.322, 0.25, 0.21][wave];
+  const right = fork.x + span * [0.48, 0.5, 0.565][wave];
+  const ledge = yard - [206, 191, 177][wave];
+  const terrace = (right + ledge) / 2;
+  const shelf = base + (water - base) * (wave === 2 ? 0.73 : 0.55);
+  const points = [
+    [-800, ground + 73],
+    [fork.x - 274, ground + 64],
+    [fork.x - 110, ground],
+    [fork.x + 92, ground],
+    [left - 32, water - 8],
+    [left, water],
+    [right, water],
+    [right + 42, water - 19],
+    ...(wave === 0
+      ? [[terrace, shelf]]
+      : [
+          [terrace - 72, shelf],
+          [terrace + 72, shelf],
+        ]),
+    [ledge, base],
+    [yard + 338, base],
+    [yard + 536, ground + 28],
+    [3800, ground + 28],
+  ];
+  return { points, water, left, right, ledge, terrace, shelf };
 }
 
 // Every beam is its own visible object. Open windows have no invisible
@@ -63,10 +107,9 @@ export function fortTimbers(s) {
       pillar(-99);
       crate(-w - 7, 12, 49);
     } else if (s.wave === 1) {
-      // A low breakwater leaves a real opening to the wolf's face.
       crate(-w - 6, 17, 44);
       pillar(w - 8, joint + 24);
-      pillar(67, joint + 24);
+      pillar(-w + 61, joint + 24);
       plank(-w - 9, joint, 2 * w + 18);
     } else {
       pillar(w - 8, joint + 24);
@@ -131,39 +174,71 @@ export function fortSolids(slots) {
       r: 4,
     });
   }
+  const { points, water } = valley(slots[1]);
+  for (let i = 1; i < points.length; i++) {
+    const [x, y] = points[i - 1],
+      [ex, ey] = points[i];
+    const vx = ex - x,
+      vy = ey - y;
+    solids.push({
+      type: y === water && ey === water ? "water" : "grass",
+      x,
+      y,
+      vx,
+      vy,
+      length2: vx * vx + vy * vy,
+    });
+  }
   return solids;
 }
-// Closest point on a ball or a timber with rounded corners. A hit records
-// the actual surface contact, not the bird or the building's centre.
-function contact(b, solid) {
-  const r = solid.r;
-  const x = solid.w
-    ? clamp(b.x, solid.left + r, solid.left + solid.w - r)
-    : solid.x;
-  const y = solid.h
-    ? clamp(b.y, solid.top + r, solid.top + solid.h - r)
-    : solid.y;
-  const dx = b.x - x,
-    dy = b.y - y,
-    rr = b.r + r;
-  if (dx * dx + dy * dy > rr * rr) return null;
-  const dist = Math.hypot(dx, dy) || 1;
-  return {
-    x: x + (dx * r) / dist,
-    y: y + (dy * r) / dist,
-    type: solid.type,
-    slot: solid.slot,
-    n: solid.n,
-  };
+// Signed surface distance from one bird circle to a piece of wood, a
+// character or the riverbank. The closest surface point is the blast centre.
+function nearest(b, solids, best) {
+  for (const o of solids) {
+    let x, y;
+    const r = o.r || 0;
+    if (o.length2) {
+      const u = clamp(
+        ((b.x - o.x) * o.vx + (b.y - o.y) * o.vy) / o.length2,
+        0,
+        1,
+      );
+      x = o.x + u * o.vx;
+      y = o.y + u * o.vy;
+    } else if (o.w) {
+      x = clamp(b.x, o.left + r, o.left + o.w - r);
+      y = clamp(b.y, o.top + r, o.top + o.h - r);
+    } else {
+      x = o.x;
+      y = o.y;
+    }
+    const dx = b.x - x,
+      dy = b.y - y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    const gap = dist - (r + b.r);
+    if (gap >= best.gap) continue;
+    best.gap = gap;
+    best.x = x + (dx * r) / (dist || 1);
+    best.y = y + (dy * r) / (dist || 1);
+    best.type = o.type;
+    best.slot = o.slot;
+    best.n = o.n;
+  }
+  return best;
 }
 export function fortTouch(slots, pt) {
-  const area = { ...pt, r: 13 };
-  return fortSolids(slots).find((o) => contact(area, o))?.slot;
+  const near = nearest(
+    { ...pt, r: 13 },
+    fortSolids(slots).filter((o) => o.slot !== undefined),
+    { gap: Infinity },
+  );
+  return near.gap <= 0 ? near.slot : undefined;
 }
 
 // Elastic recoil from the actual release point. At the fork, position
 // AND velocity are continuous as gravity takes over.
 export function birdAt(release, time) {
+  const { spring, returnTime } = release;
   const dx = fork.x - release.x,
     dy = fork.y - release.y;
   if (time < returnTime) {
@@ -184,55 +259,35 @@ export function birdAt(release, time) {
   };
 }
 
-function collision(p, solids) {
+function clearance(p, solids) {
   const a = (p.angle * Math.PI) / 180;
-  const centres = [
-    { x: p.x, y: p.y, r: 26 },
+  const best = nearest({ x: p.x, y: p.y, r: 26 }, solids, { gap: Infinity });
+  return nearest(
     { x: p.x + 32 * Math.cos(a), y: p.y + 32 * Math.sin(a), r: 5 },
-  ];
-  for (const b of centres) {
-    for (const o of solids) {
-      const c = contact(b, o);
-      if (c) return c;
-    }
-    if (b.y + b.r >= ground) return { x: b.x, y: ground, type: "grass" };
-  }
-  if (p.x > 1027) return { x: 1000, y: p.y, type: "out" };
-  return null;
+    solids,
+    best,
+  );
 }
+
 export function flightFor(release, solids) {
   if (!release.ready) return null;
-  // Samples are less than one beak-width apart at maximum speed. Refine
-  // the first contact before drawing the preview, independently of RAF.
-  const step = 1 / 240;
-  for (let i = 1; i <= 540; i++) {
-    let hi = returnTime + i * step;
-    const c = collision(birdAt(release, hi), solids);
-    if (!c) continue;
-    let lo = hi - step,
-      impact = c;
-    for (let j = 0; j < 13; j++) {
-      const mid = (hi + lo) / 2;
-      const hit = collision(birdAt(release, mid), solids);
-      if (hit) {
-        hi = mid;
-        impact = hit;
-      } else lo = mid;
-    }
-    return { release, duration: hi, impact, stop: birdAt(release, hi) };
+  const { returnTime, spring } = release;
+  const vx = (fork.x - release.x) * spring;
+  const vy = (fork.y - release.y) * spring;
+  // Conservative advancement. Even a glancing contact shorter than one
+  // display frame must be found. The speed bound includes the rotating
+  // beak (angular speed <= gravity / vx) and gravity over the next step.
+  const step = 1 / 30;
+  const beakSpeed = (32 * gravity) / vx;
+  let t = 0;
+  while (t < 2.5) {
+    const duration = returnTime + t;
+    const stop = birdAt(release, duration);
+    const { gap, ...impact } = clearance(stop, solids);
+    if (gap < 0.00001) return { release, duration, impact, stop };
+    const speed =
+      Math.hypot(vx, Math.abs(vy + gravity * t) + gravity * step) + beakSpeed;
+    t += Math.min(step, gap / speed);
   }
   throw Error("Unbounded fort shot");
-}
-export function dottedPath(plan) {
-  const points = [];
-  let last = fork;
-  for (let t = returnTime; t < plan.duration; t += 1 / 90) {
-    const p = birdAt(plan.release, t);
-    if (p.x > 972 || p.y > ground - 4) break;
-    if (Math.hypot(last.x - p.x, last.y - p.y) >= 20) {
-      points.push(p);
-      last = p;
-    }
-  }
-  return points;
 }

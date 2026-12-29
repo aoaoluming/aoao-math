@@ -1,0 +1,66 @@
+{
+  "board": [
+    1000,
+    540
+  ],
+  "seeds": 22,
+  "back": [
+    30,
+    190,
+    5
+  ],
+  "down": [
+    0,
+    125,
+    5
+  ],
+  "sweeps": 18876,
+  "uniformClears": 0,
+  "data": [
+    {
+      "castle": 1,
+      "samples": 18876,
+      "top": 7173,
+      "bottom": 1788,
+      "water": 712,
+      "short": 2596,
+      "beyond": 6607,
+      "otherGrass": 0,
+      "minGap": 351.64,
+      "maxGap": 375.48,
+      "minTowerLeftAfterOvershoot": 138.68,
+      "minHitTime": 0.583,
+      "maxHitTime": 1.898
+    },
+    {
+      "castle": 2,
+      "samples": 18876,
+      "top": 4653,
+      "bottom": 2470,
+      "water": 2082,
+      "short": 6146,
+      "beyond": 3525,
+      "otherGrass": 0,
+      "minGap": 477.012,
+      "maxGap": 497.332,
+      "minTowerLeftAfterOvershoot": 270.763,
+      "minHitTime": 0.822,
+      "maxHitTime": 1.853
+    },
+    {
+      "castle": 3,
+      "samples": 18876,
+      "top": 4388,
+      "bottom": 1218,
+      "water": 4234,
+      "short": 8604,
+      "beyond": 384,
+      "otherGrass": 48,
+      "minGap": 572.27,
+      "maxGap": 596.3,
+      "minTowerLeftAfterOvershoot": 324.348,
+      "minHitTime": 1.112,
+      "maxHitTime": 1.853
+    }
+  ]
+}

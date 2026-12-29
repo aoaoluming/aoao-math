@@ -2,6 +2,7 @@
 import sys
 import json
 from adventure_replay import ROOT, Replay, game, record
+from parade_edges import GRIP, fort_pull
 
 voices=json.loads((ROOT/"assets/audio/manifest.json").read_text("utf8"))
 
@@ -58,13 +59,12 @@ def play(replay, number):
             group=2 if kind=="fort" else 3
             assert current['parade']['wave']==current['hits']//group
             assert len(current['parade']['cleared'])==current['hits']%group
-            x,y=p.locator('[data-pack]').first.evaluate("""n=>{
-                const m=n.transform.baseVal.consolidate().matrix;return [m.e,m.f]
-            }""")
             if kind=="fort":
-                end=(124,402) if current['hits']%2==0 else (114,341)
-                replay.stroke(".garden-board",[(244,319),(189,333),end])
+                replay.stroke(".garden-board",[GRIP,(174,327),fort_pull(current['hits'])])
             else:
+                x,y=p.locator('[data-pack]').first.evaluate("""n=>{
+                    const m=n.transform.baseVal.consolidate().matrix;return [m.e,m.f]
+                }""")
                 replay.touch_point(".garden-board",(x,y))
             actions.append(kind)
         elif current.get("mission"):

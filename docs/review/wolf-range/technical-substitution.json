@@ -1,0 +1,14 @@
+{
+  "id": "d2dbfe2cdae3",
+  "backend": "claude",
+  "auth": "hub",
+  "model": "auto_claude_1m",
+  "effort": "medium",
+  "round": 1,
+  "session_id": "6328a9a8-d9f7-4181-b7ab-06ba70d69b9a",
+  "status": "completed",
+  "sha256": "76b5662d97264bd5b31a399c5d970d86820999c9ef5f5365bbc8b932a6db2c9b",
+  "init_model": "auto_claude_1m",
+  "reported_model": "gpt-6.2-sol",
+  "elapsed": 78.174
+}

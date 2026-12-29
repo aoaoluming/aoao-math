@@ -1,0 +1,177 @@
+{
+  "baseline": "3a8d68e2d3a778acc366ff2869ad8d8f9147f2d0",
+  "nodeTests": 459,
+  "logicTrials": 56628,
+  "guardWins": [
+    45,
+    65,
+    85,
+    105,
+    125,
+    145,
+    165,
+    185,
+    205,
+    225,
+    245,
+    35,
+    40,
+    50,
+    55
+  ],
+  "attemptsOnWins": 96,
+  "lossAndResume": [
+    45,
+    65,
+    35,
+    40,
+    50,
+    55
+  ],
+  "layouts": {
+    "chromium": {
+      "input": "CDP touch",
+      "checked": 48,
+      "viewports": [
+        "1024×650",
+        "1024×768",
+        "1133×744",
+        "1180×820",
+        "1194×834",
+        "1366×1024"
+      ],
+      "minButton": 52,
+      "secondFingerAndCancel": true,
+      "questionFrozen": true
+    },
+    "webkit": {
+      "input": "touch tap and mouse drag",
+      "checked": 48,
+      "viewports": [
+        "1024×650",
+        "1024×768",
+        "1133×744",
+        "1180×820",
+        "1194×834",
+        "1366×1024"
+      ],
+      "minButton": 52,
+      "secondFingerAndCancel": false,
+      "questionFrozen": true
+    }
+  },
+  "recovery": {
+    "chromium": [
+      "fort-hit",
+      "fort-legacy",
+      "fort-win",
+      "parade-hit"
+    ],
+    "webkit": [
+      "fort-hit",
+      "fort-legacy",
+      "fort-win"
+    ]
+  },
+  "motion": {
+    "directory": {
+      "engine": "webkit",
+      "grips": 10,
+      "maxDragError": 0.93101,
+      "noAimPreview": true,
+      "samples": 210,
+      "maxArcError": 8e-05,
+      "matchesSaved": 6,
+      "restoredHitCamera": true,
+      "misses": [
+        {
+          "location": "river",
+          "kind": "water",
+          "returnMs": 1039
+        },
+        {
+          "location": "bank",
+          "kind": "grass",
+          "returnMs": 1009
+        },
+        {
+          "location": "long",
+          "kind": "grass",
+          "returnMs": 964
+        }
+      ],
+      "attempts": 6,
+      "reward": 4
+    },
+    "offline": {
+      "engine": "chromium",
+      "grips": 10,
+      "maxDragError": 2e-05,
+      "noAimPreview": true,
+      "samples": 406,
+      "maxArcError": 6e-05,
+      "matchesSaved": 6,
+      "restoredHitCamera": true,
+      "misses": [
+        {
+          "location": "river",
+          "kind": "water",
+          "returnMs": 940
+        },
+        {
+          "location": "bank",
+          "kind": "grass",
+          "returnMs": 947
+        },
+        {
+          "location": "long",
+          "kind": "grass",
+          "returnMs": 949
+        }
+      ],
+      "attempts": 6,
+      "reward": 4
+    },
+    "preview": {
+      "engine": "chromium",
+      "grips": 10,
+      "maxDragError": 3e-05,
+      "noAimPreview": true,
+      "samples": 404,
+      "maxArcError": 8e-05,
+      "matchesSaved": 6,
+      "restoredHitCamera": true,
+      "misses": [
+        {
+          "location": "river",
+          "kind": "water",
+          "returnMs": 948
+        },
+        {
+          "location": "bank",
+          "kind": "grass",
+          "returnMs": 949
+        },
+        {
+          "location": "long",
+          "kind": "grass",
+          "returnMs": 948
+        }
+      ],
+      "attempts": 6,
+      "reward": 4
+    }
+  },
+  "standalone": {
+    "bytes": 82625041,
+    "voices": 1755
+  },
+  "module": "src/packs/04bd638160746184/library.js",
+  "demo": {
+    "frames": 796,
+    "duration": 26.533333333333335,
+    "audio": 26.533333333333335,
+    "peak": 0.5508291721343994,
+    "byteLength": 3896807
+  }
+}

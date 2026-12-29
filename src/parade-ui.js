@@ -1,4 +1,6 @@
 import { mountSling } from "./fort-play.js";
+import { rangeCamera } from "./fort-camera.js";
+import { valleySky, valleyFloor } from "./fort-valley.js";
 import { blastSpot, forkStand, relaxedBand } from "./fort-art.js";
 import { gestureHand } from "./interaction-art.js";
 import { gardenHud } from "./garden-challenge-art.js";
@@ -183,13 +185,17 @@ export function mountParade(board, run, say) {
   board.dataset.parade = kind;
   board.dataset.gardenPhase = opening ? "intro" : s.phase;
   board.dataset.wave = p.wave;
+  const fort = kind === "fort";
+  const background = fort
+    ? `<g clip-path="url(#fort-window)">${valleySky(p.wave)}<g data-fort-map>${valleyFloor(slots[1])}`
+    : landscape(kind);
   field.innerHTML =
-    landscape(kind) +
+    background +
     `<g data-focus></g>
    <g data-cast>${castMarkup(kind, slots)}</g>
-   <g data-launcher>${launcher(kind)}</g><g data-action></g>
+   <g data-launcher>${launcher(kind)}</g><g data-action></g>${fort ? "</g></g>" : ""}
    ${frozen || s.phase === "steal" ? box(0, 0, 1000, 540, 20, "#25355465") : ""}
-   <g data-quiz></g>${pennants(p)}<g data-progress>${gardenHud(s)}</g><g data-theft></g>
+   <g data-quiz></g><g${fort && !frozen && s.phase !== "steal" ? ' transform="translate(99 5) scale(.8)"' : ""}>${pennants(p)}<g data-progress>${gardenHud(s)}</g></g><g data-theft></g>
    ${s.phase === "loaded" ? '<rect data-aim-surface width="1000" height="540" fill="transparent" pointer-events="all" style="touch-action:none"/>' : ""}`;
   // Keep one stable hit surface over the animated art. On WebKit the new
   // highlight would otherwise replace the element under the finger and
@@ -201,9 +207,22 @@ export function mountParade(board, run, say) {
   const focusLayer = layer("focus"),
     quiz = layer("quiz"),
     theft = layer("theft");
+  const camera = fort ? rangeCamera(field, slots[1]) : null;
+  // A saved hit from the old version contains a point in the small field.
+  // Replay it on the same storey, in the new valley's coordinate space.
+  const contact = () => {
+    if (!fort || p.contact?.range) return p.contact;
+    const storey = slots[p.cleared.at(-1)];
+    return storey && { x: storey.x, y: storey.y, type: "wolf" };
+  };
+  let closeView;
+  if (camera && s.phase === "hit" && contact()) {
+    camera.follow(contact().stop || contact());
+    closeView = camera.current();
+  }
   const sling =
     kind === "fort" && s.phase === "loaded"
-      ? mountSling(board, slots, guide, tool, effects, focusLayer, say)
+      ? mountSling(board, slots, guide, tool, effects, camera, say)
       : null;
   const movable = () => s.phase === "loaded" && !shot;
   function math(q, mark) {
@@ -306,11 +325,15 @@ export function mountParade(board, run, say) {
   }
   function render() {
     const hit = s.phase === "hit" ? p.cleared.at(-1) : -1;
-    draw(slots, hit, time, p.contact);
+    draw(slots, hit, time, contact());
     if (s.phase === "steal") theft.innerHTML = stolen(s.lives, time);
     if (hit !== -1) {
       if (kind === "march") focusLayer.innerHTML = paintWave(slots[hit], time);
-      if (kind === "fort") effects.innerHTML = blastSpot(p.contact, time);
+      if (camera) {
+        effects.innerHTML = blastSpot(contact(), time);
+        if (closeView && time > 1.06)
+          camera.rewind(closeView, (time - 1.06) / 0.68);
+      }
       return;
     }
     if (shot) {
@@ -373,6 +396,7 @@ export function mountParade(board, run, say) {
   }
   function struck() {
     time = 0;
+    if (camera) closeView = camera.current();
     shot = null;
     board.dataset.gardenPhase = "hit";
     layer("progress").innerHTML = gardenHud(s);

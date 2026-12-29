@@ -12,8 +12,8 @@ def prompts():
         source = """import {fittingLines} from './src/starlight/lines.js';
         console.log(JSON.stringify(Object.values(fittingLines)))"""
     if "--parade" in sys.argv:
-        source = """import {paradeLines, instructions, shortRules, fortReminders, fortLow} from './src/parade-model.js';
-        console.log(JSON.stringify([paradeLines, instructions, shortRules].flatMap(group=>Object.values(group)).concat(fortReminders,fortLow)))"""
+        source = """import {paradeLines, instructions, shortRules, fortReminders} from './src/parade-model.js';
+        console.log(JSON.stringify([paradeLines, instructions, shortRules].flatMap(group=>Object.values(group)).concat(fortReminders)))"""
     if "--nursery" in sys.argv:
         source = """import {words,nameOf,flavors} from './src/nursery-lines.js';
         const actions = [words.gather, words.full];

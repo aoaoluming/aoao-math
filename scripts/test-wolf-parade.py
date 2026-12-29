@@ -1,6 +1,6 @@
 """Real pointer streams in isolated checkpoint games. No household data or live audio."""
 from adventure_replay import Replay, game, record
-from parade_edges import details
+from parade_edges import details, SOURCES, fort_pull
 import sys
 from pathlib import Path
 
@@ -24,7 +24,9 @@ class Patrol(Replay):
 
     def groups(self):
         return self.page.locator('[data-pack]').evaluate_all("""nodes=>nodes.map(n=>{
-          const v=n.transform.baseVal.consolidate().matrix;
+          const v=n.closest('[data-fort-map]') ?
+            n.ownerSVGElement.getScreenCTM().inverse().multiply(n.getScreenCTM()) :
+            n.transform.baseVal.consolidate().matrix;
           return {i:+n.dataset.pack,x:v.e,y:v.f,count:n.querySelectorAll('[data-member]').length}
         }).sort((a,b)=>a.i-b.i)""")
 
@@ -83,7 +85,7 @@ def play(r,level):
             r.snap(label+'-second')
         target=max(rows,key=lambda a:a['count']) if h==size else rows[-1]
         x,y=target['x'],target['y']
-        launch={'march':(62,310),'fort':(244,319),'fleet':(137,448),'sky':(500,467)}[kind]
+        launch=SOURCES[kind]
         path=[launch,((x+launch[0])/2,(y+launch[1])/2),(x,y)] if h%2==0 and '--tap-only' not in sys.argv else [(x,y)]
         if kind=='fort':
             if '--tap-only' in sys.argv:
@@ -91,7 +93,7 @@ def play(r,level):
                 pg.wait_for_timeout(500)
                 assert r.guard()['phase']=='loaded' and r.guard()['hits']==h
             target=rows[0]
-            path=[launch,(124,402) if h%2==0 else (114,341)]
+            path=[launch,fort_pull(h)]
         r.shoot(path,delay=160 if h==0 else 0)
         r.await_save(lambda:r.guard()['hits']==h+1,timeout=4)
         assert r.guard()['parade']['cleared'][-1]==target['i']

@@ -1,4 +1,4 @@
-import { fork, fortStorey } from "./fort-physics.js";
+import { grip, fortStorey } from "./fort-physics.js";
 
 // One saved encounter per new checkpoint. The old mode can still earn a
 // mark, so occupying a slot is part of the hit, not an animation callback.
@@ -40,7 +40,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const unit = (x) => clamp(x, 0, 1);
 export const origin = {
   march: { x: 62, y: 310 },
-  fort: fork,
+  fort: grip,
   fleet: { x: 137, y: 448 },
   sky: { x: 500, y: 467 },
 };
@@ -50,15 +50,9 @@ export const instructions = {
   fleet: "把水花弹拖到海盗船上！",
   sky: "左右移动小炮，松手打气球！",
 };
-export const fortLow = "拉住小鸟，往左拉。松手，飞！";
-export const fortReminders = [
-  "往左边拉一拉！",
-  "小鸟回来啦，再试一次！",
-  "往下压一压，小鸟飞得高。",
-  "拉远一点，试试看！",
-];
+export const fortReminders = ["往左边拉一拉！", "小鸟回来啦，再试一次！"];
 export function paradeInstruction(p) {
-  return p.kind === "fort" && p.cleared.length ? fortLow : instructions[p.kind];
+  return instructions[p.kind];
 }
 export const shortRules = {
   march: "狼来了！答对拿萝卜弹，一次炸一排。守住六排就赢啦！",

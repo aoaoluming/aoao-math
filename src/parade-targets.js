@@ -189,7 +189,7 @@ function pose(m, kind, slot, j, age) {
     kind === "fort" ? 13 : kind === "fleet" ? -14 : kind === "sky" ? 20 : 3;
   const house = kind === "fort";
   const lower = house && slot.i === 1;
-  const kick = kind === "march" ? 18 : house ? (916 - slot.x) / scale : 0;
+  const kick = march ? 18 : house ? (slot.yard + 231 - slot.x) / scale : 0;
   const soot = age >= 0.32;
   const x = j * 132;
   const h = kind === "march" && slot.arrived ? Math.sin(cycle * 4) * 3 : 0;
@@ -206,7 +206,7 @@ function pose(m, kind, slot, j, age) {
   visible(m.shade, kind === "march");
   const bob = active
     ? (lower ? -32 * 4 * tumble * (1 - tumble) : -arc * lift) +
-      (house ? (420 - slot.y) * k * k * k : 0)
+      (house ? (slot.base - 64 - slot.y) * k * k * k : 0)
     : -3 * Math.abs(step) + h;
   const recoil =
     kick *
@@ -227,9 +227,10 @@ function pose(m, kind, slot, j, age) {
   if (active) {
     const t = unit(age / 1.04);
     // Rotate around the hat itself. It should land beside the seated wolf.
+    const hatDrop = 81 + (house ? (slot.base - 85 - slot.y) / scale : 0);
     m.cap.setAttribute(
       "transform",
-      `translate(${recoil + 54 * t} ${-50 - 4 * t * (1 - t) * (march ? 48 : 76) + 81 * t * t}) rotate(${389 * t}) scale(${1 - 0.49 * t}) translate(0 50)`,
+      `translate(${recoil + 54 * t} ${-50 - 4 * t * (1 - t) * (march ? 48 : 76) + hatDrop * t * t}) rotate(${389 * t}) scale(${1 - 0.49 * t}) translate(0 50)`,
     );
     m.pop.innerHTML =
       (house ? "" : sparks(age, kind)) +

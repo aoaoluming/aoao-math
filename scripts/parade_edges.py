@@ -6,7 +6,18 @@ from math import hypot
 from time import monotonic
 
 VOICES=json.loads((ROOT/'assets/audio/manifest.json').read_text('utf8'))
-SOURCES={'march':(62,310),'fort':(244,319),'fleet':(137,448),'sky':(500,467)}
+GRIP=(212,310)
+SOURCES={'march':(62,310),'fort':GRIP,'fleet':(137,448),'sky':(500,467)}
+# Fixed finger gestures on the board. No aim/trajectory supplied by the game.
+FORT_HIGH=((100,52),(120,72),(116,96))
+FORT_LOW=((108,8),(136,36),(120,72))
+FORT_LAST=((116,24),(124,52),(120,88))
+
+
+def fort_pull(hit,lower=False):
+    wave=hit//2
+    dx,dy=(FORT_LAST if hit%2 else FORT_LOW if lower else FORT_HIGH)[wave]
+    return GRIP[0]-dx,GRIP[1]+dy
 VIEWPORTS=((1024,650),(1024,768),(1133,744),(1180,820),(1194,834),(1366,1024))
 
 
@@ -124,6 +135,8 @@ def details(r,level):
     r.shoot([source,(100,92),source])
     r.shoot([source,(954,22)])
     r.shoot([(501,43)])
+    if kind=='fort':
+        r.waiting('[data-garden-phase=loaded] [data-parade-ammo]')
     assert r.guard()['phase']=='loaded' and r.tries()==2
     # A full lift off the board and a background change must leave the round loaded.
     if r.cdp:
@@ -142,10 +155,14 @@ def details(r,level):
     for i in (0,1,2,0) if len(groups)>2 else (0,1,0):
         g=groups[i]
         x,y=point(g)
-        dest=((124,402) if i==0 else (123,300)) if kind=='fort' else (x+17,y-17)
+        dest=fort_pull(0,i==1) if kind=='fort' else (x+17,y-17)
         finger(r,'Move',dest)
         p.wait_for_timeout(48)
-        assert p.locator('.garden-board').get_attribute('data-aim')==str(g['i'])
+        if kind=='fort':
+            assert not p.locator('[data-trajectory],[data-first-contact],[data-sling-impact]').count()
+            assert not p.locator('.garden-board').get_attribute('data-aim')
+        else:
+            assert p.locator('.garden-board').get_attribute('data-aim')==str(g['i'])
         assert not p.locator('.garden-guide .bonus-gesture').count()
     # Freeze mid-gesture and check actual layout at the finger.
     r.snap(label+'-drag')
@@ -173,7 +190,7 @@ def details(r,level):
     assert r.guard()['lives']==3 and r.tries()==2
     # Upper rail, lower beam, offset gunwale, and top edge of a balloon.
     g=r.groups()[1 if kind=='fort' else 0]
-    target={'march':(62,165),'fort':(123,300),
+    target={'march':(62,165),'fort':fort_pull(0,True),
             'fleet':(g['x']+62,g['y']+31),'sky':(g['x'],g['y']-135)}[kind]
     r.shoot(([source,target] if kind in ('march','fleet','fort') else [target]))
     r.await_save(lambda:r.guard()['hits']==1,timeout=4)
@@ -193,7 +210,7 @@ def details(r,level):
     # A real touch on the remaining target and a second finger cannot double-fire.
     if r.guard()['phase']=='loaded' and p.locator('[data-parade-ammo]').count():
         g=r.groups()[0]
-        r.shoot([source,(114,341)] if kind=='fort' else [point(g)],extra=bool(r.cdp))
+        r.shoot([source,fort_pull(1)] if kind=='fort' else [point(g)],extra=bool(r.cdp))
     r.await_save(lambda:r.guard()['hits']==2,timeout=4)
     r.waiting('[data-garden-answer]')
     assert r.guard()['shots']==2 and r.tries()==3

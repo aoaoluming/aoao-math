@@ -1,84 +1,57 @@
 import {
   fork,
+  ground,
+  grip,
   onBird,
   stretch,
   fortSolids,
   fortTouch,
   flightFor,
-  dottedPath,
   birdAt,
-  returnTime,
 } from "./fort-physics.js";
 import {
   aimingBird,
   relaxedBand,
-  impactStar,
-  blastSpot,
+  landing,
   forkStand,
+  forkBend,
 } from "./fort-art.js";
-import { at, path, circle, bird } from "./parade-cast.js";
+import { at, bird } from "./parade-cast.js";
 import { gestureHand } from "./interaction-art.js";
+import { ease, unproject } from "./fort-camera.js";
 import * as sound from "./audio.js";
+import { fortReminders } from "./parade-model.js";
 
-import { fortReminders, fortLow } from "./parade-model.js";
-const [direction, again, higher, farther] = fortReminders;
-const ink = "#774335";
-const unit = (t) => Math.max(0, Math.min(1, t));
+const [direction, again] = fortReminders;
+const airborne = (p, size = 0.78) =>
+  `<g data-flying-bird>${at(p.x, p.y, bird(), size, p.angle)}</g>`;
 
-function prediction(plan) {
-  if (!plan) return "";
-  const { impact: c } = plan;
-  return `<g data-trajectory data-kind="${c.type}" data-x="${c.x}" data-y="${c.y}" data-time="${plan.duration}">${dottedPath(
-    plan,
-  )
-    .map((p, i) =>
-      circle(p.x, p.y, i % 3 ? 4.2 : 5.6, "#ffffd5", "#755038", 1.6),
-    )
-    .join("")}</g>`;
-}
-const airborne = (p, z = 0.78) =>
-  `<g data-flying-bird data-x="${p.x}" data-y="${p.y}">${at(p.x, p.y, bird(), z, p.angle)}</g>`;
-
-// Only the physical sling accepts a launch. Tapping the building replays
-// the backwards gesture. No screen coordinate is interpreted as a floor.
-export function mountSling(board, slots, guide, tool, fx, focus, say) {
-  const solids = fortSolids(slots);
+export function mountSling(board, slots, guide, tool, fx, camera, say) {
+  const solids = fortSolids(slots),
+    wave = slots[1].wave;
+  const mill = board.querySelector("[data-mill]");
+  let contact = null,
+    wheel = 0;
   let held = null,
     shot = null,
-    idle = 0,
-    elapsed = 0,
     returning = null,
-    misses = 0,
-    shown = false;
-  let lastHint = -Infinity,
-    clock = 0;
+    elapsed = 0;
+  let idle = 0,
+    shown = false,
+    hasTried = false,
+    clock = 0,
+    lastHint = -Infinity;
   tool.innerHTML = forkStand();
-  tool.setAttribute("visibility", "visible");
-  const marker = board.querySelector("[data-aim-surface]");
-  if (marker) marker.setAttribute("aria-label", "拉住小鸟，往左下拉，松手发射");
+  board
+    .querySelector("[data-aim-surface]")
+    ?.setAttribute("aria-label", "拉住小鸟，往左下拉，松手发射");
+
   function demonstrate() {
     if (held || shot || returning) return;
     idle = 0;
     shown = true;
-    const low = slots.some((s) => s.gone);
-    const dx = low ? -130 : -108,
-      dy = low ? 23 : 75;
-    const fromX = fork.x - 42,
-      fromY = fork.y + dy * 0.33;
-    const x = fork.x + dx,
-      y = fork.y + dy;
-    guide.innerHTML = `<g data-sling-demo>${
-      path(`M${fromX} ${fromY}L${x} ${y}`, "none", ink, 13) +
-      path(`M${fromX} ${fromY}L${x} ${y}`, "none", "#ffe98a", 7) +
-      at(
-        x,
-        y,
-        path("M-11 2L13-13L13 16Z", "#ffe98a", ink, 3),
-        1,
-        (Math.atan2(-dy, -dx) * 180) / Math.PI,
-      ) +
-      gestureHand(fork.x + 2, fork.y + 6, dx, dy)
-    }</g>`;
+    // Demonstrate the gesture only. It never changes to match the shot.
+    guide.innerHTML = `<g data-sling-demo>${gestureHand(grip.x + 2, grip.y + 6, -62, 34)}</g>`;
   }
   function clearGuide() {
     guide.replaceChildren();
@@ -91,63 +64,83 @@ export function mountSling(board, slots, guide, tool, fx, focus, say) {
       say(line, true);
     }
   }
-  function perch(pos = fork, plan = null) {
-    const c = plan?.impact;
-    const star = c && c.type !== "out" ? impactStar(c.x, c.y) : "";
-    fx.innerHTML = `<g data-parade-ammo>${aimingBird(pos)}<g data-sling-impact>${star}</g></g>`;
-    focus.innerHTML = prediction(plan);
-    const previous = board.querySelector("[data-first-contact]");
-    const next =
-      c?.n == null
-        ? null
-        : board.querySelector(`[data-pack="${c.slot}"] [data-timber="${c.n}"]`);
-    if (previous !== next) {
-      previous?.removeAttribute("data-first-contact");
-      next?.setAttribute("data-first-contact", "");
-    }
-    board.dataset.aim = String(plan?.impact.slot ?? "");
+  function perch(pos = fork) {
+    flex(forkBend(pos));
+    fx.innerHTML = `<g data-parade-ammo>${aimingBird(pos)}</g>`;
+  }
+  function flex(bend) {
+    const shear = bend / (ground - fork.y + 10);
+    tool.setAttribute(
+      "transform",
+      `matrix(1 0 ${shear} 1 ${-shear * ground} 0)`,
+    );
   }
   function paintFlight() {
-    const p = birdAt(shot.release, Math.min(elapsed, shot.duration));
-    const rest = elapsed - returnTime;
-    const rubber =
-      rest < 0
-        ? ""
-        : relaxedBand(Math.sin(rest * 50) * 17 * Math.exp(-rest * 12));
-    const tail =
-      rest <= 0
-        ? ""
-        : [1, 2, 3, 4]
-            .map((i) => {
-              const before = birdAt(
-                shot.release,
-                Math.max(returnTime, elapsed - 0.028 * i),
-              );
-              return circle(before.x, before.y, 8 - i, "#ffefab");
-            })
-            .join("");
-    const size = 0.93 - 0.15 * unit(elapsed / returnTime);
-    fx.innerHTML =
-      rubber +
-      tail +
-      (rest < 0 ? aimingBird(p, elapsed / returnTime) : airborne(p, size));
+    const { release, duration } = shot;
+    const p = birdAt(release, Math.min(elapsed, duration));
+    const rest = elapsed - release.returnTime;
+    flex(
+      forkBend(
+        { ...p, tension: release.tension },
+        Math.min(1, elapsed / release.returnTime),
+      ),
+    );
+    if (rest < 0) {
+      fx.innerHTML = aimingBird(
+        { ...p, tension: release.tension },
+        elapsed / release.returnTime,
+      );
+    } else {
+      camera.follow(p);
+      fx.innerHTML =
+        relaxedBand(Math.sin(rest * 50) * 17 * Math.exp(-rest * 12)) +
+        airborne(p);
+    }
   }
   function paintReturn() {
-    const { start, impact, duration } = returning;
-    const k = unit(elapsed / duration);
-    const x = start.x + (fork.x - start.x) * k,
-      y = start.y + (fork.y - start.y) * k;
-    const h = (impact ? 92 : 13) * Math.sin(Math.PI * k);
-    const angle = impact ? (1 - k) * start.angle + 360 * k : 0;
-    fx.innerHTML =
-      relaxedBand() +
-      airborne({ x, y: y - h, angle }, 0.78 + 0.15 * k) +
-      (impact && impact.type === "grass" ? blastSpot(impact, elapsed) : "");
+    const { start, impact, duration, view } = returning;
+    if (!impact) {
+      const f = ease(elapsed / duration);
+      const pos = {
+        x: start.x + (fork.x - start.x) * f,
+        y: start.y + (fork.y - start.y) * f,
+        tension: start.tension * (1 - f),
+      };
+      flex(forkBend(pos));
+      fx.innerHTML = aimingBird(pos);
+      return;
+    }
+    // Keep the splash at the genuine contact while the camera lingers.
+    // A missed bird must not travel back through the intact castle.
+    const k = (elapsed - 0.31) / (duration - 0.31);
+    const fade = ease((elapsed - 0.32) / 0.18);
+    const pop = ease((elapsed - 0.735) / (duration - 0.735));
+    camera.rewind(view, k);
+    const progress = Math.min(1, elapsed / 0.47);
+    const bounce =
+      (impact.type === "water" ? 52 : 77) * 4 * progress * (1 - progress);
+    const p = {
+      x: start.x,
+      y: start.y - bounce,
+      angle:
+        start.angle * (1 - ease(elapsed / 0.18)) -
+        15 * Math.sin(Math.PI * progress),
+    };
+    const last =
+      fade < 1
+        ? `<g opacity="${1 - fade}">${airborne(p, 0.78 - 0.32 * fade)}</g>`
+        : "";
+    const home =
+      pop > 0
+        ? `<g opacity="${pop}">${airborne({ x: fork.x, y: fork.y - 46 * (1 - pop), angle: 0 }, 0.55 + 0.38 * pop)}</g>`
+        : "";
+    fx.innerHTML = relaxedBand() + landing(impact, elapsed) + last + home;
   }
   function ready() {
     held = shot = returning = null;
     elapsed = 0;
     board.dataset.gardenPhase = "loaded";
+    camera.show(camera.home);
     clearGuide();
     perch();
   }
@@ -156,24 +149,21 @@ export function mountSling(board, slots, guide, tool, fx, focus, say) {
     returning = {
       start,
       impact,
-      duration:
-        impact?.type === "out" ? 0.65 : impact?.type === "grass" ? 0.61 : 0.16,
+      view: camera.current(),
+      duration: impact ? 0.94 : 0.16,
     };
     elapsed = 0;
     board.dataset.gardenPhase = "return";
-    board.dataset.aim = "";
-    focus.replaceChildren();
     paintReturn();
   }
   function down(pt) {
-    if (shot) return;
-    if (returning) {
-      if (!onBird(pt)) return;
-      ready();
-    }
+    if (shot || contact || returning) return;
     clearGuide();
     if (!onBird(pt)) {
-      held = { other: true, slot: fortTouch(slots, pt) };
+      held = {
+        other: true,
+        slot: fortTouch(slots, unproject(camera.home, pt)),
+      };
       return;
     }
     held = { start: pt, pos: fork };
@@ -183,10 +173,8 @@ export function mountSling(board, slots, guide, tool, fx, focus, say) {
   }
   function move(pt) {
     if (!held || held.other) return;
-    const pos = stretch(held.start, pt);
-    held.pos = pos;
-    held.plan = flightFor(pos, solids);
-    perch(pos, held.plan);
+    held.pos = stretch(held.start, pt, wave);
+    perch(held.pos);
   }
   function release(pt) {
     if (!held) return false;
@@ -209,71 +197,59 @@ export function mountSling(board, slots, guide, tool, fx, focus, say) {
       return false;
     }
     move(pt);
-    const { pos, plan } = held;
+    const { pos } = held;
     held = null;
-    if (!plan) {
-      if (Math.hypot(pos.x - fork.x, pos.y - fork.y) > 4) retreat(pos);
+    // Compute the trajectory exactly once, after the player's release.
+    shot = flightFor(pos, solids);
+    if (!shot) {
+      if (Math.hypot(pos.x - fork.x, pos.y - fork.y) * camera.home.k > 4)
+        retreat(pos);
       else {
         ready();
         demonstrate();
       }
-      if (pos.x > fork.x + 6) cue(direction);
+      if ((pos.x - fork.x) * camera.home.k > 6) cue(direction);
       return false;
     }
-    shot = plan;
     elapsed = 0;
-    board
-      .querySelector("[data-first-contact]")
-      ?.removeAttribute("data-first-contact");
     board.dataset.gardenPhase = "flight";
-    board.dataset.aim = "";
-    focus.replaceChildren();
     paintFlight();
     return true;
   }
   function frame(dt) {
     clock += dt;
-    if (held) return;
+    if (held || contact) return;
+    if (mill) {
+      wheel += dt * 17;
+      mill.setAttribute("transform", `rotate(${wheel})`);
+    }
     if (shot) {
       elapsed += dt;
       paintFlight();
       if (elapsed < shot.duration) return;
       const { impact, stop } = shot;
-      if (impact.slot !== undefined) return impact.slot;
-      misses++;
-      sound.effect("carrot-thud");
-      retreat(stop, impact);
-      if (misses === 1) cue(again);
-      else {
-        const first = Math.min(
-          ...slots.filter((s) => !s.gone).map((s) => s.x - s.half),
-        );
-        // A shot that carried over the last wall needs a flatter pull,
-        // while a short landing needs more distance or a higher arc.
-        cue(
-          impact.type === "out" || impact.x > first
-            ? fortLow
-            : impact.x < first - 113
-              ? farther
-              : higher,
-        );
+      if (impact.slot !== undefined) {
+        contact = { ...impact, stop };
+        shot = null;
+        return impact.slot;
       }
+      sound.effect(impact.type === "water" ? "water" : "carrot-thud");
+      retreat(stop, impact);
+      if (!hasTried) cue(again);
+      hasTried = true;
       return;
     }
     if (returning) {
       elapsed += dt;
       paintReturn();
-      if (elapsed >= returning.duration) {
-        ready();
-        demonstrate();
-      }
+      if (elapsed >= returning.duration) ready();
       return;
     }
     idle += dt;
-    if (!shown && idle >= 0.36) demonstrate();
-    else if (shown && idle >= 2.4) {
+    if (!shown && idle >= 0.65 && !hasTried) demonstrate();
+    else if (shown && idle >= 2.1) {
       clearGuide();
-      idle = -2.5;
+      idle = -4.5;
     }
   }
   perch();
@@ -286,7 +262,7 @@ export function mountSling(board, slots, guide, tool, fx, focus, say) {
     cancel: () => {
       if (held) ready();
     },
-    engaged: () => !!held || !!shot,
-    contact: () => shot?.impact,
+    engaged: () => !!held || !!shot || !!contact || !!returning,
+    contact: () => contact,
   };
 }

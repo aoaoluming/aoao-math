@@ -11,7 +11,7 @@ import { paradeCover } from "../src/parade-cover.js";
 import {
   fortSolids,
   fortTouch,
-  fork,
+  grip,
   stretch,
   flightFor,
 } from "../src/fort-physics.js";
@@ -253,7 +253,7 @@ test("a lower hit drops the intact upper storey to its new physical position", (
   assert.equal(targetAt("fort", after, after[0]), null);
   assert.equal(fortTouch(after, after[0]), 0);
   assert.equal(fortTouch(after, during[0]), undefined);
-  const shot = flightFor(stretch(fork, { x: 114, y: 342 }), fortSolids(after));
+  const shot = flightFor(stretch(grip, { x: 96, y: 334 }), fortSolids(after));
   assert.equal(shot.impact.slot, 0);
   assert(!resolveGardenThrow(r, true, 1));
   assert.equal(s.phase, "loaded");

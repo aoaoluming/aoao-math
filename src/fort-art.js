@@ -1,5 +1,5 @@
 import { box, circle, oval, path, at, glint, bird } from "./parade-cast.js";
-import { fork, fortTimbers, ground } from "./fort-physics.js";
+import { fork, fortTimbers } from "./fort-physics.js";
 const ink = "#553c4a";
 const dark = "#713f38";
 const tile = ["#db5944", "#358d99", "#865eaa"];
@@ -77,7 +77,7 @@ export function splinters(s, age, contact) {
       const vx = force * Math.cos(theta) + Math.sin(k * 17) * 75;
       const vy = force * Math.sin(theta) * 0.56 - 80 - (k % 5) * 20;
       const a = 580;
-      const base = ground - s.y - 6;
+      const base = s.base - s.y - 6;
       const floorTime =
         (-vy + Math.sqrt(vy * vy + 4 * a * Math.max(0, base - y))) / (2 * a);
       const since = Math.max(0, t - floorTime);
@@ -119,12 +119,12 @@ export function forkStand() {
   return at(
     fork.x,
     fork.y,
-    oval(0, 161, 82, 12, "#4c5e4255") +
-      wood("M0 152L-1 62Q-35 40-43-12", 26) +
+
+    wood("M0 241L-1 62Q-35 40-43-12", 26) +
       wood("M-2 60Q30 44 43-12", 26) +
-      box(-29, 133, 57, 25, 8, "#8b5054", dark, 4) +
-      path("M-16 72l32 6m-33 4 33 6m-33 4 33 6", "none", "#743e38", 8) +
-      path("M-16 72l32 6m-33 4 33 6m-33 4 33 6", "none", "#ffdb84", 4) +
+      box(-29, 212, 57, 35, 8, "#8b5054", dark, 4) +
+      path("M-16 76l32 6m-33 4 33 6m-33 4 33 6", "none", "#743e38", 8) +
+      path("M-16 76l32 6m-33 4 33 6m-33 4 33 6", "none", "#ffdb84", 4) +
       [-43, 43]
         .map((x) =>
           at(
@@ -137,22 +137,38 @@ export function forkStand() {
         .join(""),
   );
 }
-function band(x, y, birdX, birdY, taut) {
-  const d = `M${x} ${y}Q${(x + birdX) / 2} ${(y + birdY) / 2 + (taut ? 0 : 13)} ${birdX} ${birdY}`;
+export function forkBend(pos, progress = 0) {
   return (
-    path(d, "none", "#522c3c", 11) +
-    path(d, "none", taut ? "#ee7454" : "#b95956", 6) +
-    path(d, "none", "#ffb06d", 1.7)
+    21 *
+    (pos.tension || 0) ** 1.55 *
+    (1 - progress) *
+    Math.min(1, Math.max(0, (fork.x - pos.x) / 52))
+  );
+}
+function band(x, y, birdX, birdY, tension = 0) {
+  const d = `M${x} ${y}Q${(x + birdX) / 2} ${(y + birdY) / 2 + 16 * Math.max(0, 1 - tension * 5)} ${birdX} ${birdY}`;
+  const width = 13 - 3 * tension;
+  const color = `rgb(${234 - 60 * tension} ${142 - 89 * tension} ${72 - 22 * tension})`;
+  return (
+    path(d, "none", "#4c2232", width + 6) +
+    path(d, "none", color, width) +
+    path(d, "none", "#ffc774", width * 0.3)
   );
 }
 export function aimingBird(pos, releaseProgress = 0) {
-  const taut = Math.hypot(pos.x - fork.x, pos.y - fork.y) > 19;
-  const tilt = Math.min(18, Math.max(-32, (fork.y - pos.y) * 0.3));
-  const angle = tilt + ((pos.angle ?? tilt) - tilt) * releaseProgress;
+  const tension = (pos.tension || 0) * (1 - releaseProgress);
+  const bend = forkBend(pos, releaseProgress);
+  const tilt =
+    ((Math.atan2(fork.y - pos.y, Math.max(1, fork.x - pos.x)) * 180) /
+      Math.PI) *
+    Math.min(1, Math.max(0, fork.x - pos.x) / 34);
+  const angle = pos.angle ?? tilt;
+  const size = 0.93 - 0.15 * releaseProgress;
+  const squeeze = 0.1 * tension;
   return (
-    band(fork.x + 43, fork.y - 10, pos.x + 4, pos.y + 10, taut) +
-    band(fork.x - 43, fork.y - 10, pos.x - 6, pos.y + 12, taut) +
-    `<g data-bird-at="${pos.x},${pos.y}">${at(pos.x, pos.y, bird(), 0.93 - 0.15 * releaseProgress, angle)}</g>` +
+    band(fork.x + 43 - bend, fork.y - 10, pos.x + 4, pos.y + 10, tension) +
+    band(fork.x - 43 - bend, fork.y - 10, pos.x - 6, pos.y + 12, tension) +
+    `<g data-bird-at="${pos.x},${pos.y}">${at(pos.x, pos.y, `<g transform="scale(${1 - squeeze} ${1 + squeeze})">${bird()}</g>`, size, angle)}</g>` +
     at(
       pos.x,
       pos.y,
@@ -162,29 +178,62 @@ export function aimingBird(pos, releaseProgress = 0) {
         ink,
         3,
       ),
+      size,
+      angle,
     )
   );
 }
 export function relaxedBand(dy = 0) {
-  return (
-    band(fork.x - 43, fork.y - 10, fork.x, fork.y + 9 + dy, false) +
-    band(fork.x + 43, fork.y - 10, fork.x, fork.y + 9 + dy, false)
-  );
+  const d = `M-43-10Q0 ${57 + 2 * dy} 43-10`;
+  return `<g data-slack>${at(
+    fork.x,
+    fork.y,
+    path(d, "none", "#492833", 17) +
+      path(d, "none", "#c67340", 10) +
+      path(d, "none", "#ffbb6a", 3) +
+      box(-12, 16 + dy, 24, 14, 6, "#974931", "#532d37", 3),
+  )}</g>`;
 }
-export function impactStar(x, y) {
-  return at(
-    x,
-    y,
-    circle(0, 0, 18, "#ffe68a", "#fff6c8", 5) +
-      path(
-        "M0-23L6-7L22 0L7 6L0 22L-6 7L-22 0L-7-6Z",
-        "#ffdd48",
-        "#713c2a",
-        3.6,
-      ) +
-      glint(1, -1, 0.7),
-  );
+export function landing(p, t) {
+  if (!p || t > 0.54) return "";
+  const f = t / 0.54;
+  const wet = p.type === "water";
+  const spray = Array.from({ length: 11 }, (_, i) => {
+    const dx = (i - 5) * (11 + (i % 4)) * f;
+    const dy = -(42 + ((i * 29) % 53)) * 4 * f * (1 - f);
+    return at(
+      dx,
+      dy,
+      oval(
+        0,
+        0,
+        7,
+        wet ? 17 : 8,
+        wet ? (i % 2 ? "#fffcda" : "#71e1ec") : i % 2 ? "#ffe494" : "#be7546",
+        wet ? "#f3fffa" : "#a0684d",
+        3,
+      ),
+      1 - f * 0.73,
+      (i - 5) * 13,
+    );
+  }).join("");
+  const burst = wet
+    ? oval(0, 1, 18 + 84 * f, 6 + 14 * f, "none", "#ebffff", 6)
+    : at(
+        0,
+        -18 * f,
+        path(
+          "M-56 0Q-94-21-61-42Q-38-55-23-33Q-24-78 8-72Q35-69 30-40Q63-62 77-28Q85-5 48 1Z",
+          "#ffe3ae",
+          "#b6774a",
+          4,
+        ) +
+          path("M-58-27Q-52-38-40-32M-10-51Q-3-67 11-58", "none", "#fff5d6", 6),
+        Math.sin(Math.PI * Math.min(1, 1.2 * f)) ** 0.6,
+      );
+  return `<g data-fort-landing="${p.type}" transform="translate(${p.x} ${p.y})" opacity="${1 - f * f}">${burst + spray}</g>`;
 }
+
 export function blastSpot(p, t) {
   if (!p || t > 0.52) return "";
   const f = Math.min(1, t / 0.52);
@@ -197,7 +246,6 @@ export function blastSpot(p, t) {
     });
     return path("M" + points.join("L") + "Z", c, "none");
   };
-  const ember = p.type === "grass";
   const rays = Array.from({ length: 8 }, (_, i) => {
     const a = (i * Math.PI) / 4;
     const l = 24 + f * (i % 2 ? 78 : 61);
@@ -215,5 +263,5 @@ export function blastSpot(p, t) {
     star(69 * grow, "#ffca42", 0.12) +
     star(42 * grow, "#fff8bd") +
     circle(0, 0, 12 + 54 * f, "none", "#fff4af", 4);
-  return `<g data-fort-boom data-x="${p.x}" data-y="${p.y}" transform="translate(${p.x} ${p.y}) scale(${ember ? 0.56 : 1})" opacity="${1 - f * f}">${rays}${flash}</g>`;
+  return `<g data-fort-boom data-x="${p.x}" data-y="${p.y}" transform="translate(${p.x} ${p.y})" opacity="${1 - f * f}">${rays}${flash}</g>`;
 }

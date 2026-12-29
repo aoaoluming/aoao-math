@@ -120,7 +120,9 @@ export function resolveGardenThrow(run, hit, slot, contact) {
   if (hit && s.parade && !clearParadeTarget(s.parade, slot)) return false;
   if (hit && s.parade?.kind === "fort" && contact && contact.slot === slot) {
     const { x, y, type } = contact;
-    s.parade.contact = { x, y, type };
+    s.parade.contact = { x, y, type, range: true };
+    if (contact.stop)
+      s.parade.contact.stop = { x: contact.stop.x, y: contact.stop.y };
   }
   s.shots++;
   if (hit) s.hits++;

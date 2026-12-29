@@ -7352,7 +7352,6 @@ canvas:focus-visible {
 .garden-board[data-parade][data-garden-phase="loaded"] { cursor: grab; }
 .garden-board[data-parade][data-garden-phase="loaded"]:active { cursor: grabbing; }
 .garden-board[data-parade="fort"][data-garden-phase="pull"] { cursor: grabbing; }
-.garden-board [data-first-contact] > rect:first-child { stroke: #fff9b7; stroke-width: 6px; }
 .garden-board[data-parade][data-garden-phase="question"] [data-cast] { pointer-events: none; }
 .courtyard footer [data-yard-undo] {
   margin: 0 clamp(24px, 3vw, 52px) 0 0;
