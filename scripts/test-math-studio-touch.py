@@ -24,7 +24,7 @@ with sync_playwright() as p:
         page.set_default_timeout(16000)
         errors, heard = [], set()
         page.on("pageerror", lambda err: errors.append(str(err)))
-        page.on("request", lambda req: heard.add(req.url.rsplit("/", 1)[-1]))
+        page.on("request", lambda req: heard.add(req.url.partition('?')[0].rsplit("/", 1)[-1]))
         cdp = context.new_cdp_session(page)
         prefix = f"{width}-{height}"
 

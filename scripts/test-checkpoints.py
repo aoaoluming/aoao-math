@@ -61,7 +61,11 @@ def play(replay, number):
             x,y=p.locator('[data-pack]').first.evaluate("""n=>{
                 const m=n.transform.baseVal.consolidate().matrix;return [m.e,m.f]
             }""")
-            replay.touch_point(".garden-board",(x,y))
+            if kind=="fort":
+                end=(124,402) if current['hits']%2==0 else (114,341)
+                replay.stroke(".garden-board",[(244,319),(189,333),end])
+            else:
+                replay.touch_point(".garden-board",(x,y))
             actions.append(kind)
         elif current.get("mission"):
             replay.mission(current["mission"])
@@ -78,8 +82,8 @@ def play(replay, number):
     has_speech=p.evaluate("()=>typeof window.speechSynthesis!=='undefined'")
     if kind:
         p.wait_for_function("clip=>window.__clips.includes(clip)",arg=voices["大灰狼都被赶跑了！"])
-    elif number!=7 and (replay.cdp or has_speech):
-        assert p.evaluate("()=>window.__prompts.some(u=>u.text==='三轮都完成啦，菜园守住啦！')")
+    elif number!=7:
+        p.wait_for_function("clip=>window.__clips.includes(clip)",arg=voices["三轮都完成啦，菜园守住啦！"])
     s=replay.state()
     run=s["runs"][s["active"]]
     attempts=[e for e in s["events"] if e["type"]=="attempt" and e["runId"]==run["id"]]

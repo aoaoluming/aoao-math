@@ -21,7 +21,7 @@ document.addEventListener('audio-blocked',()=>blocked++);
 const play=HTMLMediaElement.prototype.play;
 HTMLMediaElement.prototype.play=function(){
   if(this.src){
-    const clip=this.src.split("/").at(-1);
+    const clip=new URL(this.src).pathname.split("/").at(-1);
     voices.push({clip,at:performance.now()});
     const current=voices.at(-1);
     this.addEventListener('playing',()=>current.start=performance.now(),{once:true});
@@ -116,6 +116,9 @@ def run():
     assert result['playing']==len(result['rows'])
     p.evaluate("async()=>{(await import('./src/audio.js')).stop();voices=[];noteStarts=[]}")
     p.locator('[data-act=pet-toys]').tap()
+    # The shelf module loads on the first visit. Wait for its page controls
+    # before looking up a toy which may be on a later page.
+    p.locator('.toy-shelf').wait_for()
     tap('echo')
     tap('hear')
     wait_for_voice(manifest[p.locator('.moon-box p').inner_text()])
@@ -150,6 +153,7 @@ def run():
     p.wait_for_timeout(210)
     before=p.evaluate('[voices.length,noteStarts.length]')
     p.locator('[data-act=pet-toys]').tap()
+    p.locator('.toy-shelf').wait_for()
     tap('hear')
     tap('harp')
     tap('hear')

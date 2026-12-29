@@ -1,6 +1,10 @@
 """Exercise map shortcuts, preserving the exact problem while switching actions."""
 from adventure_replay import Replay,game,record
 import sys
+import json
+from pathlib import Path
+
+voices=json.loads((Path(__file__).resolve().parents[1]/'assets/audio/manifest.json').read_text('utf8'))
 
 out=sys.argv[1]
 rows=[]
@@ -84,7 +88,7 @@ with game() as (browser,base):
                 r.stroke('.garden-board',[(220,390),(220,449),(220,390)])
                 r.await_save(lambda:s()['phase']!='loaded')
             r.waiting('.garden-ending')
-            assert p.evaluate("()=>__prompts.some(u=>u.text==='三轮都完成啦，菜园守住啦！')")
+            p.wait_for_function("clip=>window.__clips.includes(clip)",arg=voices["三轮都完成啦，菜园守住啦！"])
             assert s()['hits']==6 and r.run()['reward']==4 and r.state()['balance']==7
             r.tap("[data-garden-restart]")
             r.waiting('[data-guard-mode][aria-pressed=true]')

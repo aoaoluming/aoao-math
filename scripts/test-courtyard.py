@@ -32,7 +32,7 @@ def play(browser, base, out, level, engine, width, height, mode):
     errors = []
     pg.on('pageerror', lambda e: errors.append(str(e)))
     pg.add_init_script("""window.clips=[];const play=HTMLMediaElement.prototype.play;
-      HTMLMediaElement.prototype.play=function(){window.clips.push(this.src);return play.call(this)};""")
+      HTMLMediaElement.prototype.play=function(){window.clips.push(new URL(this.src).pathname);return play.call(this)};""")
     pg.goto(base)
     pg.locator('#welcome-start').tap()
     trip=Trip.attached(pg)

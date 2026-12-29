@@ -19,7 +19,7 @@ with sync_playwright() as p:
     cdp = context.new_cdp_session(page)
     errors, spoken = [], []
     page.on("pageerror", lambda error: (errors.append(str(error)), print("PAGEERROR", error, flush=True)))
-    page.on("request", lambda req: spoken.append(req.url.rsplit("/", 1)[-1])
+    page.on("request", lambda req: spoken.append(req.url.partition('?')[0].rsplit("/", 1)[-1])
             if "/assets/audio/" in req.url else None)
 
     def state():

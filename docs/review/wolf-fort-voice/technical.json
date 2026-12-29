@@ -1,0 +1,15 @@
+{
+  "id": "6332ed694ab4",
+  "backend": "claude",
+  "auth": "hub",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "round": 1,
+  "session_id": "a85456ec-bfc3-42c3-8b21-c4392658b20f",
+  "status": "agent_failed",
+  "sha256": "4d11a07f6076072220150cdd17abe986911dc868e56b3ca1fa5322d08328fb1d",
+  "init_model": "claude-haiku-5-5",
+  "reported_model": "<synthetic>",
+  "elapsed": 10.213,
+  "error": "HTTP 400 model_not_supported. No review result."
+}

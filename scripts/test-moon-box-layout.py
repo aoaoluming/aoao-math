@@ -12,7 +12,7 @@ with sync_playwright() as pw:
   context=b.new_context(viewport=dict(width=w,height=h),has_touch=True,is_mobile=True)
   p=context.new_page();p.set_default_timeout(5000)
   errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
-  p.add_init_script("""window.speech=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.speech.push(this.src.slice(-22));return play.call(this)}""")
+  p.add_init_script("""window.speech=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.speech.push(new URL(this.src).pathname.slice(-22));return play.call(this)}""")
   p.goto(os.environ.get('MOON_URL','http://127.0.0.1:4174/'))
   def tap(sel):p.locator(sel).tap()
   def act(key):find_toy(p,key).tap()

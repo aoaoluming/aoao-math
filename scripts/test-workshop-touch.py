@@ -22,8 +22,8 @@ with sync_playwright() as pw:
     cdp = context.new_cdp_session(page)
     errors, recordings = [], set()
     page.on("pageerror", lambda error: (errors.append(str(error)), print("PAGEERROR", error, flush=True)))
-    page.on("request", lambda request: recordings.add(request.url.rsplit("/", 1)[-1])
-            if request.url.endswith(".mp3") else None)
+    page.on("request", lambda request: recordings.add(request.url.partition('?')[0].rsplit("/", 1)[-1])
+            if request.url.partition('?')[0].endswith(".mp3") else None)
 
     def saved():
         return page.evaluate("async () => (await import('./src/store.js')).openStore()")

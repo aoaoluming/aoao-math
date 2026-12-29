@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 out=pathlib.Path('docs/validation-weekend/safety');out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
  b=p.chromium.launch(headless=True);c=b.new_context(viewport={'width':1180,'height':820},has_touch=True,is_mobile=True);pg=c.new_page();pg.set_default_timeout(10000);cdp=c.new_cdp_session(pg);errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
- pg.add_init_script("window.audioRequests=[];HTMLMediaElement.prototype.play=function(){window.audioRequests.push(this.src);setTimeout(()=>this.onended?.(),30);return Promise.resolve()}")
+ pg.add_init_script("window.audioRequests=[];HTMLMediaElement.prototype.play=function(){window.audioRequests.push(new URL(this.src).pathname);setTimeout(()=>this.onended?.(),30);return Promise.resolve()}")
  pg.goto('http://127.0.0.1:4174');pg.locator('#welcome-start').tap()
  def seed(level,stage):
   pg.evaluate('''async ({level,stage})=>{const st=await import('./src/store.js'),am=await import('./src/adventure-model.js'),m=await import('./src/model.js');const s=await st.openStore();const r={id:m.uid(),level,step:stage===3?1:0,questions:am.adventureQuestions(level),startedAt:new Date().toISOString(),settled:false,adventure:am.newAdventure(level)};r.adventure.weekend={version:1,stage,drafts:{}};s.runs={[r.id]:r};s.active=r.id;s.muted=false;await st.write(s)}''',{'level':level,'stage':stage})

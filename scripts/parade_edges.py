@@ -6,7 +6,7 @@ from math import hypot
 from time import monotonic
 
 VOICES=json.loads((ROOT/'assets/audio/manifest.json').read_text('utf8'))
-SOURCES={'march':(62,310),'fort':(160,379),'fleet':(137,448),'sky':(500,467)}
+SOURCES={'march':(62,310),'fort':(244,319),'fleet':(137,448),'sky':(500,467)}
 VIEWPORTS=((1024,650),(1024,768),(1133,744),(1180,820),(1194,834),(1366,1024))
 
 
@@ -142,7 +142,8 @@ def details(r,level):
     for i in (0,1,2,0) if len(groups)>2 else (0,1,0):
         g=groups[i]
         x,y=point(g)
-        finger(r,'Move',(x+17,y-17))
+        dest=((124,402) if i==0 else (123,300)) if kind=='fort' else (x+17,y-17)
+        finger(r,'Move',dest)
         p.wait_for_timeout(48)
         assert p.locator('.garden-board').get_attribute('data-aim')==str(g['i'])
         assert not p.locator('.garden-guide .bonus-gesture').count()
@@ -172,9 +173,9 @@ def details(r,level):
     assert r.guard()['lives']==3 and r.tries()==2
     # Upper rail, lower beam, offset gunwale, and top edge of a balloon.
     g=r.groups()[1 if kind=='fort' else 0]
-    target={'march':(62,165),'fort':(g['x']+211,g['y']+48),
+    target={'march':(62,165),'fort':(123,300),
             'fleet':(g['x']+62,g['y']+31),'sky':(g['x'],g['y']-135)}[kind]
-    r.shoot(([source,target] if kind in ('march','fleet') else [target]))
+    r.shoot(([source,target] if kind in ('march','fleet','fort') else [target]))
     r.await_save(lambda:r.guard()['hits']==1,timeout=4)
     assert r.guard()['parade']['cleared']==[g['i']]
     r.shoot([(436,437)])
@@ -192,7 +193,7 @@ def details(r,level):
     # A real touch on the remaining target and a second finger cannot double-fire.
     if r.guard()['phase']=='loaded' and p.locator('[data-parade-ammo]').count():
         g=r.groups()[0]
-        r.shoot([point(g)],extra=bool(r.cdp))
+        r.shoot([source,(114,341)] if kind=='fort' else [point(g)],extra=bool(r.cdp))
     r.await_save(lambda:r.guard()['hits']==2,timeout=4)
     r.waiting('[data-garden-answer]')
     assert r.guard()['shots']==2 and r.tries()==3

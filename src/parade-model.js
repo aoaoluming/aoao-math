@@ -1,3 +1,5 @@
+import { fork, fortStorey } from "./fort-physics.js";
+
 // One saved encounter per new checkpoint. The old mode can still earn a
 // mark, so occupying a slot is part of the hit, not an animation callback.
 export const newParade = (kind) => ({
@@ -19,6 +21,7 @@ export function clearParadeTarget(p, slot = remaining(p)[0]) {
 }
 export function nextParadeWave(p) {
   delete p.hitTime;
+  delete p.contact;
   if (p.cleared.length !== groupSize(p)) return;
   p.cleared = [];
   p.time = 0;
@@ -37,19 +40,29 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const unit = (x) => clamp(x, 0, 1);
 export const origin = {
   march: { x: 62, y: 310 },
-  fort: { x: 160, y: 379 },
+  fort: fork,
   fleet: { x: 137, y: 448 },
   sky: { x: 500, y: 467 },
 };
 export const instructions = {
   march: "把萝卜弹拖到路上，轰走一排狼！",
-  fort: "把小鸟拖向狼堡。松手，飞过去！",
+  fort: "拉住小鸟，往左下拉，松手发射！",
   fleet: "把水花弹拖到海盗船上！",
   sky: "左右移动小炮，松手打气球！",
 };
+export const fortLow = "拉住小鸟，往左拉。松手，飞！";
+export const fortReminders = [
+  "往左边拉一拉！",
+  "小鸟回来啦，再试一次！",
+  "往下压一压，小鸟飞得高。",
+  "拉远一点，试试看！",
+];
+export function paradeInstruction(p) {
+  return p.kind === "fort" && p.cleared.length ? fortLow : instructions[p.kind];
+}
 export const shortRules = {
   march: "狼来了！答对拿萝卜弹，一次炸一排。守住六排就赢啦！",
-  fort: "答对拿炸弹鸟，一起拆掉三座狼堡！",
+  fort: "答对拿炸弹鸟，拉开弹弓，拆掉三座狼堡！",
   fleet: "答对拿水花弹，赶跑六艘海盗船！",
   sky: "答对装好冲天炮，打破六个大气球！",
 };
@@ -91,15 +104,7 @@ export function formation(p, seed, replayHit = false) {
       return { ...base, x, y: lanes[i], count, arrived: x === 354 };
     }
     if (kind === "fort") {
-      const flipped = variation % 2 === 0 ? 1 : -1;
-      const fallen = gone.includes(1);
-      return {
-        ...base,
-        x: 607 + (i ? 0 : flipped * (21 + 15 * wave)),
-        y: i === 1 ? 398 : fallen ? 400 : 220,
-        fallen,
-        flipped,
-      };
+      return { ...base, ...fortStorey(wave, seed, i, gone.includes(1)) };
     }
     if (kind === "fleet") {
       const advance = unit((t + rank * 2.1) / 14);
@@ -128,6 +133,7 @@ export function byLauncher(kind, point) {
   return Math.hypot(point.x - o.x, point.y - o.y) <= 65;
 }
 export function targetAt(kind, slots, point, dragging = false) {
+  if (kind === "fort") return null; // Only the first physical contact scores.
   const { x, y } = point;
   if (x < 12 || x > 988 || y < 88 || y > 530 || byLauncher(kind, point))
     return null;
@@ -140,24 +146,13 @@ export function targetAt(kind, slots, point, dragging = false) {
     let valid;
     if (kind === "march")
       valid = (x >= 291 && dy <= 70) || (x <= 112 && dy <= 44);
-    else if (kind === "fort")
-      valid =
-        (dx <= (s.i ? 247 : 203) || (dragging && x >= 309 && x < s.x)) &&
-        dy <= 95;
     else if (kind === "fleet")
       valid = dx <= 105 * s.scale + 12 && dy <= 91 * s.scale + 13;
     else
       valid =
         dx <= 96 &&
         ((y >= s.y - 158 && y <= s.y + 83) || (dragging && y >= 385));
-    const d =
-      kind === "march"
-        ? dy
-        : kind === "sky"
-          ? dx
-          : kind === "fort"
-            ? dy
-            : Math.hypot(dx, dy);
+    const d = kind === "march" ? dy : kind === "sky" ? dx : Math.hypot(dx, dy);
     if (valid && d < distance) {
       distance = d;
       selected = s;
@@ -171,12 +166,11 @@ export function pathPoint(kind, slot, u) {
   // never travelling over the rabbit inside the fence.
   const startX = kind === "sky" ? slot.x : kind === "march" ? 321 : source.x;
   const startY = kind === "march" ? slot.y : source.y;
-  const h =
-    kind === "fort" ? Math.min(137, slot.y * 0.46) : kind === "fleet" ? 65 : 0;
+  const h = kind === "fleet" ? 65 : 0;
   return {
     x: startX + (slot.x - startX) * u,
     y: startY + (slot.y - startY) * u - h * 4 * u * (1 - u),
   };
 }
-export const airTime = { march: 0.29, fort: 0.57, fleet: 0.47, sky: 0.31 };
+export const airTime = { march: 0.29, fleet: 0.47, sky: 0.31 };
 export const impactDuration = (kind) => (kind === "march" ? 1.96 : 1.76);

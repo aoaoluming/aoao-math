@@ -8,7 +8,7 @@ def quiet_playback(context, *, record_prompts=False):
           const src = this.src;
           window.__clips.push(src.startsWith("data:")
             ? Object.keys(window.__AOAO_AUDIO__||{}).find(k=>window.__AOAO_AUDIO__[k]===src)
-            : src.split("/").pop());
+            : new URL(src, document.baseURI).pathname.split("/").pop());
         }
         this.defaultMuted=true;
         this.muted=true;

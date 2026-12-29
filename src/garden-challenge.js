@@ -28,7 +28,7 @@ import {
 } from "./wolf-play.js";
 import { flightPoint } from "./story-math-model.js";
 import { isNewCheckpoint, reviewTitle, paradeNames } from "./course.js";
-import { instructions, shortRules, paradeLines } from "./parade-model.js";
+import { paradeInstruction, shortRules, paradeLines } from "./parade-model.js";
 import { mountParade, paradeEnding } from "./parade-ui.js";
 import { routesFor } from "./checkpoint-model.js";
 import { checkpointMath, gateRound } from "./checkpoint-art.js";
@@ -261,7 +261,7 @@ export function mountGardenChallenge(
       if (active() && battle && (s.phase === "loaded" || battle.opening)) {
         if (battle.opening) return revealQuestion();
         battle.teach();
-        say(instructions[s.parade.kind]);
+        say(paradeInstruction(s.parade));
         return;
       }
       if (active() && mission) {
@@ -339,7 +339,7 @@ export function mountGardenChallenge(
       }
     });
     if (parade()) {
-      battle = mountParade(board, run);
+      battle = mountParade(board, run, say);
       board.setAttribute("aria-label", title);
     } else if (s.phase === "hit")
       impact = {
@@ -354,7 +354,7 @@ export function mountGardenChallenge(
     if (narrate) {
       if (s.phase === "question") say(q().prompt);
       else if (s.phase === "loaded")
-        say(battle ? instructions[s.parade.kind] : gardenLines.loaded);
+        say(battle ? paradeInstruction(s.parade) : gardenLines.loaded);
       else if (s.phase === "steal") say(gardenLines.wrong);
     }
   }
@@ -428,6 +428,10 @@ export function mountGardenChallenge(
       e.preventDefault();
       sound.stopSpeech();
       sound.unlock();
+      if (s.parade.kind === "fort")
+        root.querySelector(".garden-line").textContent = paradeInstruction(
+          s.parade,
+        );
       held = { id: e.pointerId, role: "parade" };
       board.setPointerCapture(e.pointerId);
       battle.down(point(e));
@@ -558,7 +562,7 @@ export function mountGardenChallenge(
   async function shotEnd(hit, p, slot) {
     flight = null;
     locked = true;
-    if (!resolveGardenThrow(run, hit, slot)) {
+    if (!resolveGardenThrow(run, hit, slot, battle?.contact())) {
       locked = false;
       show(false);
       return;

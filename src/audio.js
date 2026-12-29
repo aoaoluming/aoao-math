@@ -288,8 +288,12 @@ export async function say(text, { preserveEffects = false } = {}) {
     for (const file of files) {
       if (id !== token || muted || document.hidden) return;
       const ended = await new Promise((resolve) => {
+        // Clip names are hashes of the text. The same sentence can be in
+        // yesterday's HTTP cache with a different narrator.
         const a = new Audio(
-          file.startsWith("data:") ? file : "./assets/audio/" + file,
+          file.startsWith("data:")
+            ? file
+            : "./assets/audio/" + file + "?voice=xiaoxiao-1",
         );
         current = a;
         const timer = setTimeout(() => end(false), 20000);
@@ -328,8 +332,13 @@ export async function say(text, { preserveEffects = false } = {}) {
         const u = new SpeechSynthesisUtterance(text);
         u.lang = "zh-CN";
         u.rate = 0.85;
+        const mandarin = speechSynthesis
+          .getVoices()
+          .filter((v) => /^(?:zh|cmn)(?:[-_]Hans)?[-_]CN\b/i.test(v.lang));
         u.voice =
-          speechSynthesis.getVoices().find((v) => v.lang.startsWith("zh")) ||
+          mandarin.find((v) => /Xiaoxiao|晓晓/i.test(v.name)) ||
+          mandarin.find((v) => v.default) ||
+          mandarin[0] ||
           null;
         const timer = setTimeout(end, 15000);
         function end() {

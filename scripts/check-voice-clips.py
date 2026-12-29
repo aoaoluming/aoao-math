@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser()
 parser.add_argument("out", type=Path, nargs="?", default=Path("test-results/voice"))
+parser.add_argument("--staged",type=Path,help="Check the MP3s in a separate render directory before applying them")
 args = parser.parse_args()
 assets = Path(__file__).resolve().parents[1] / "assets" / "audio"
 lines = json.loads((assets / "lines.json").read_text(encoding="utf8"))
@@ -15,6 +16,11 @@ manifest = json.loads((assets / "manifest.json").read_text(encoding="utf8"))
 missing = set(lines) - manifest.keys()
 assert not missing, missing
 files = sorted(set(manifest.values()))
+if args.staged:
+    assets=args.staged
+    files=sorted(p.name for p in assets.glob("*.mp3"))
+    assert files, "No staged audio"
+    lines=manifest=files
 rows = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch()

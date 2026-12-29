@@ -83,8 +83,15 @@ def play(r,level):
             r.snap(label+'-second')
         target=max(rows,key=lambda a:a['count']) if h==size else rows[-1]
         x,y=target['x'],target['y']
-        launch={'march':(62,310),'fort':(160,379),'fleet':(137,448),'sky':(500,467)}[kind]
+        launch={'march':(62,310),'fort':(244,319),'fleet':(137,448),'sky':(500,467)}[kind]
         path=[launch,((x+launch[0])/2,(y+launch[1])/2),(x,y)] if h%2==0 and '--tap-only' not in sys.argv else [(x,y)]
+        if kind=='fort':
+            if '--tap-only' in sys.argv:
+                r.shoot([(x,y)])
+                pg.wait_for_timeout(500)
+                assert r.guard()['phase']=='loaded' and r.guard()['hits']==h
+            target=rows[0]
+            path=[launch,(124,402) if h%2==0 else (114,341)]
         r.shoot(path,delay=160 if h==0 else 0)
         r.await_save(lambda:r.guard()['hits']==h+1,timeout=4)
         assert r.guard()['parade']['cleared'][-1]==target['i']

@@ -114,10 +114,14 @@ export function answerGarden(run, value) {
     activeMs: s.activeMs,
   };
 }
-export function resolveGardenThrow(run, hit, slot) {
+export function resolveGardenThrow(run, hit, slot, contact) {
   const s = gardenState(run);
   if (s.phase !== "loaded") return false;
   if (hit && s.parade && !clearParadeTarget(s.parade, slot)) return false;
+  if (hit && s.parade?.kind === "fort" && contact && contact.slot === slot) {
+    const { x, y, type } = contact;
+    s.parade.contact = { x, y, type };
+  }
   s.shots++;
   if (hit) s.hits++;
   s.phase = hit ? "hit" : "miss";

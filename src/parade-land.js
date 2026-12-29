@@ -25,10 +25,6 @@ const bloom = (x, y, c, z = 1) =>
   );
 const rocks = (x, y, s = 1) =>
   at(x, y, oval(0, 0, 17, 6, "#e9d494") + oval(32, 0, 7, 4, "#e9d494"), s);
-const signpost =
-  box(-7, -18, 14, 55, 6, "#dfa169", "#854962") +
-  path("M-30-26H26L40-10L26 7H-30Z", "#ffc367", "#84505b", 3) +
-  path("M-16-9H17M7-17L17-9L7 0", "none", "#fff6cf", 5);
 const turf = (y, n) =>
   at(
     0,
@@ -74,7 +70,7 @@ const turf = (y, n) =>
       "</g>",
   );
 
-export function landscape(kind) {
+export function landscape(kind, ending = false) {
   const sea = kind === "fleet",
     night = kind === "sky";
   const sky =
@@ -204,11 +200,19 @@ export function landscape(kind) {
   return (
     sky +
     hills +
-    path("M0 463Q238 428 480 455Q784 415 1000 449V540H0Z", "#bfd778", "none") +
-    oval(612, 489, 295, 26, "#9ebd63") +
-    at(68, 414, rabbit(), 1.25) +
-    leaves(27, 481, 1.2) +
-    at(235, 464, signpost, 0.8, -9) +
+    path("M0 291Q24 185 72 217Q140 217 173 339L199 445H0Z", "#8ec39a", "none") +
+    (ending ? "" : at(78, 189, rabbit("#ff9264"), 0.92)) +
+    path("M0 225Q45 196 101 217Q159 236 188 386H0Z", "#83b97b", "none") +
+    leaves(37, 228, 0.83) +
+    bloom(111, 226, "#fff5b9", 0.65) +
+    path("M0 460Q250 433 405 462Q765 423 1000 448V540H0Z", "#b3d77c", "none") +
+    path("M0 484Q390 480 1000 484V540H0Z", "#e0b178", "none") +
+    path("M0 484H1000", "none", "#73a257", 10) +
+    path("M0 476H1000", "none", "#cde68a", 9) +
+    ids(19)
+      .map((i) => rocks(12 + i * 59, 493 + ((i * 31) % 39), 0.54))
+      .join("") +
+    leaves(27, 481, 0.94) +
     ids(9)
       .map((i) =>
         bloom(

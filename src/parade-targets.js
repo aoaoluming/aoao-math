@@ -1,6 +1,5 @@
 import {
   at,
-  box,
   circle,
   glint,
   oval,
@@ -9,57 +8,12 @@ import {
   hat,
   balloon,
 } from "./parade-cast.js";
+import { fortArt, splinters } from "./fort-art.js";
 import { ids, unit } from "./parade-model.js";
 import { wolfBlast } from "./wolf-play.js";
 import { cloud } from "./parade-land.js";
 
 const ink = "#574358";
-const timber = (x, y, w, h, c = "#db8a4e") =>
-  box(x, y, w, h, 6, c, "#824f41", 4) +
-  path(`M${x + 9} ${y + 8}h${w * 0.45}m9 0h${w * 0.13}`, "none", "#ffc878", 3) +
-  circle(x + 10, y + h - 8, 3, "#9d6044") +
-  circle(x + w - 10, y + h - 8, 3, "#9d6044");
-function fort(i, seed) {
-  const top = i === 0,
-    width = top ? 164 : 209;
-  const tile = ["#d26558", "#63969e", "#93649e"][seed % 3];
-  const roof =
-    path("M-189-39L-138-88H137L189-39L180-26H-180Z", tile, ink, 4) +
-    ids(9)
-      .map((j) =>
-        at(
-          -160 + j * 40,
-          -40,
-          path("M-20-1Q-18 26 0 15Q20 26 20-1L14-44H-14Z", tile, ink, 3) +
-            path("M-7-36L-10-5", "none", "#ffecb1", 3),
-        ),
-      )
-      .join("") +
-    path("M-150-87H148", "none", ink, 6);
-  return (
-    box(-width + 8, -45, width * 2 - 16, 118, 8, "#9c624e", ink) +
-    box(-65, -49, 130, 120, 32, "#594354", "#d8925d", 6) +
-    [-1, 1]
-      .map((d) =>
-        at(
-          d * (width - 49),
-          13,
-          box(-24, -34, 48, 61, 10, "#ffda81", "#654554", 4) +
-            path("M0-31V25M-22-5H22", "none", "#a66344", 5) +
-            timber(-34, 28, 68, 15),
-        ),
-      )
-      .join("") +
-    [-1, 1]
-      .map((d) => at(d * width, -5, timber(-17, -55, 34, 127, "#e7a966")))
-      .join("") +
-    timber(-width - 32, 62, width * 2 + 64, 26) +
-    (top ? roof : timber(-width - 19, -88, width * 2 + 38, 31, "#e5a257")) +
-    (!top
-      ? path("M-189-56L-156-26L-142-56M189-56L156-26L142-56", "#d28a42", ink)
-      : "")
-  );
-}
 const sail = (n) =>
   path("M18 8V-84", "none", "#72464c", 7) +
   path(
@@ -99,10 +53,10 @@ const actor = (kind, n, j) => `<g data-member="${j}">
  <g data-cap>${hat(kind, n)}</g>
  <g data-pop></g>
 </g>`;
-const backdrop = (kind, s, seed) => {
+const backdrop = (kind, s) => {
   switch (kind) {
     case "fort":
-      return fort(s.i, seed % 3);
+      return fortArt(s);
     case "sky":
       return at(0, -18, balloon(s.hat), 1.12);
     case "fleet":
@@ -111,13 +65,13 @@ const backdrop = (kind, s, seed) => {
       return "";
   }
 };
-export function castMarkup(kind, slots, seed) {
+export function castMarkup(kind, slots) {
   return slots
     .filter((s) => !s.gone)
     .sort((a, b) => b.i - a.i)
     .map(
       (s) =>
-        `<g data-pack="${s.i}"><g data-rig>${backdrop(kind, s, seed)}</g>
+        `<g data-pack="${s.i}"><g data-rig>${backdrop(kind, s)}</g>
     ${ids(s.count)
       .map((j) => actor(kind, (s.hat + j) % 3, j))
       .join("")}
@@ -157,7 +111,7 @@ const sparks = (age, kind) => {
       .join("")
   );
 };
-function fragments(kind, s, u) {
+function fragments(kind, s, u, contact) {
   const fall = unit(u / 0.96);
   if (kind === "march") return "";
   if (kind === "sky")
@@ -197,19 +151,7 @@ function fragments(kind, s, u) {
         )
         .join("")
     );
-  return ids(7)
-    .map((i) => {
-      const dx = (i - 3) * 53;
-      const t = unit(fall * (1.5 - 0.07 * i));
-      return at(
-        dx * (1 + 0.18 * t),
-        18 + Math.sin(Math.PI * t) * (-92 + 14 * (i % 4)) + t * t * 50,
-        timber(-29, -10, 58, 20, i % 3 === 0 ? "#d46352" : "#dd9947"),
-        1 - t * 0.33,
-        (i - 3) * t * 117,
-      );
-    })
-    .join("");
+  return splinters(s, u, contact);
 }
 
 function actorNodes(node) {
@@ -229,7 +171,8 @@ function pose(m, kind, slot, j, age) {
   const active = age >= 0,
     march = kind === "march";
   const cycle = slot.phase + j * 1.7;
-  const step = active || slot.arrived ? 0 : Math.sin(cycle * 2);
+  const step =
+    active || slot.arrived || kind === "fort" ? 0 : Math.sin(cycle * 2);
   const k = unit(age / 0.74);
   const lift = 4 * k * (1 - k);
   const arc =
@@ -244,22 +187,34 @@ function pose(m, kind, slot, j, age) {
           : 0.96;
   const y =
     kind === "fort" ? 13 : kind === "fleet" ? -14 : kind === "sky" ? 20 : 3;
-  const lower = kind === "fort" && slot.i === 1;
-  const kick = kind === "march" ? 18 : lower ? 282 : 0;
+  const house = kind === "fort";
+  const lower = house && slot.i === 1;
+  const kick = kind === "march" ? 18 : house ? (916 - slot.x) / scale : 0;
   const soot = age >= 0.32;
   const x = j * 132;
   const h = kind === "march" && slot.arrived ? Math.sin(cycle * 4) * 3 : 0;
+  // Move out from under the falling storey before starting the tumble.
+  const tumble = lower ? unit((age - 0.135) / 0.56) : k;
   const a = active
-    ? 360 * k + (age > 1 ? Math.sin(24 * age) * 2 : 0)
+    ? 360 * tumble + (age > 1 ? Math.sin(24 * age) * 2 : 0)
     : march
       ? -7 + 3 * step
-      : Math.sin(cycle) * 4;
+      : kind === "fort"
+        ? 0
+        : Math.sin(cycle) * 4;
   transform(m.node, x, y, 0, scale);
   visible(m.shade, kind === "march");
   const bob = active
-    ? -arc * lift + (lower ? 23 * k * k : 0)
+    ? (lower ? -32 * 4 * tumble * (1 - tumble) : -arc * lift) +
+      (house ? (420 - slot.y) * k * k * k : 0)
     : -3 * Math.abs(step) + h;
-  const recoil = kick * k;
+  const recoil =
+    kick *
+    (lower
+      ? 1 - (1 - unit(age / 0.255)) ** 2
+      : house
+        ? Math.min(1, 1.55 * k)
+        : k);
   visible(m.body, !soot);
   visible(m.soot, soot);
   transform(
@@ -277,7 +232,7 @@ function pose(m, kind, slot, j, age) {
       `translate(${recoil + 54 * t} ${-50 - 4 * t * (1 - t) * (march ? 48 : 76) + 81 * t * t}) rotate(${389 * t}) scale(${1 - 0.49 * t}) translate(0 50)`,
     );
     m.pop.innerHTML =
-      sparks(age, kind) +
+      (house ? "" : sparks(age, kind)) +
       (age > 0.71 && age < 1.55
         ? at(
             recoil,
@@ -311,7 +266,7 @@ export function castController(layer, kind) {
   }));
   const burrows = layer.ownerSVGElement.querySelectorAll("[data-burrow]");
   const gates = layer.ownerSVGElement.querySelectorAll("[data-fence]");
-  return (slots, hit = -1, t = -1) => {
+  return (slots, hit = -1, t = -1, contact) => {
     for (const g of groups) {
       const s = slots[g.i],
         age = hit === g.i ? t : -1;
@@ -319,10 +274,11 @@ export function castController(layer, kind) {
       let roll = kind === "fleet" ? Math.sin(s.phase * 0.82) * 5 : 0;
       let y = s.y;
       if (kind === "fort" && g.i === 0 && hit === 1) {
-        const drop = unit((t - 0.08) / 0.45);
-        const settle = unit((t - 0.53) / 0.2);
-        y += 180 * drop ** 2 - 9 * Math.sin(settle * Math.PI);
-        roll = 4 * s.flipped * Math.sin(drop * Math.PI);
+        const drop = unit(t / 0.49);
+        const settle = unit((t - 0.49) / 0.2);
+        const towards = (contact?.x ?? s.x) > s.x ? 1 : -1;
+        y += s.drop * drop ** 2 - 9 * Math.sin(settle * Math.PI);
+        roll = 11 * towards * Math.sin(drop * Math.PI);
       }
       if (kind === "fleet" && !isHit && hit >= 0) {
         const ripple = unit((t - 0.1 * Math.abs(hit - g.i)) / 0.85);
@@ -338,11 +294,16 @@ export function castController(layer, kind) {
         gates[g.i].setAttribute("transform", `rotate(${bump} 157 36)`);
       }
       if (isHit) {
-        if (kind === "fort" && g.el !== layer.lastElementChild)
+        if (kind === "fort" && g.debris.parentNode !== layer) {
+          // Keep the falling timbers behind both faces, even at the point
+          // where the surviving storey settles onto the grass.
+          layer.prepend(g.debris);
+          transform(g.debris, s.x, s.y);
           layer.appendChild(g.el);
+        }
         visible(g.rig, false);
         visible(g.front, false);
-        g.debris.innerHTML = fragments(kind, s, age);
+        g.debris.innerHTML = fragments(kind, s, age, contact);
       }
       for (let j = 0; j < g.members.length; j++)
         pose(g.members[j], kind, s, j, age - j * 0.14);

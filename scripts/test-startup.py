@@ -67,7 +67,7 @@ def visit(browser,base,args,index):
         return info
     try:
         cold=load()
-        with p.expect_request(lambda r: r.url.endswith(".mp3")):
+        with p.expect_request(lambda r: r.url.partition('?')[0].endswith(".mp3")):
             p.locator("#welcome-start [data-start]").tap()
         p.wait_for_selector(".companion-links")
         p.wait_for_timeout(550)

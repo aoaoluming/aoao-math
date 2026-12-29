@@ -44,7 +44,7 @@ def page_at(browser, w=1024, h=650):
       window.starts=[];
       const original=HTMLMediaElement.prototype.play;
       HTMLMediaElement.prototype.play=function(...args) {
-        const file=this.src.split("/").pop();
+        const file=new URL(this.src).pathname.split("/").pop();
         const record={file,playing:false};
         window.voiceRequests.push(record);
         this.addEventListener("playing",()=>record.playing=true,{once:true});

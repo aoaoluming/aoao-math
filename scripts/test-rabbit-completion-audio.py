@@ -57,7 +57,7 @@ def check_gesture(start, end, expected):
         points = [{"id":1,"x":coords[0],"y":coords[1]}] if coords else []
         cdp.send("Input.dispatchTouchEvent", {"type":"touch"+kind,"touchPoints":points})
 
-    with page.expect_request(lambda req: req.url.endswith(manifest[expected])):
+    with page.expect_request(lambda req: req.url.partition('?')[0].endswith(manifest[expected])):
         send("Start", start)
         for i in range(1, 13):
             send("Move", [a+(b-a)*i/12 for a,b in zip(start,end)])

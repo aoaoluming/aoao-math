@@ -1,3 +1,5 @@
+import { mountSling } from "./fort-play.js";
+import { blastSpot, forkStand, relaxedBand } from "./fort-art.js";
 import { gestureHand } from "./interaction-art.js";
 import { gardenHud } from "./garden-challenge-art.js";
 import { checkpointMath } from "./checkpoint-art.js";
@@ -35,7 +37,7 @@ const ink = "#534156";
 export function paradeEnding(s, won) {
   const kind = s.parade.kind;
   return (
-    landscape(kind) +
+    landscape(kind, true) +
     gardenHud(s) +
     pennants(s.parade) +
     (kind === "march" ? "" : at(163, 273, rabbit("#f48659"), 1.96, -12)) +
@@ -82,14 +84,7 @@ function pennants(p) {
 }
 function launcher(kind) {
   const base = oval(0, 41, 54, 12, "#46446733");
-  if (kind === "fort")
-    return (
-      base +
-      path("M-11 88L-15 39L-44-12M-12 40L38-19", "none", ink, 27) +
-      path("M-11 88L-15 39L-44-12M-12 40L38-19", "none", "#b87c4d", 18) +
-      path("M-43 1Q0 30 39-8", "none", "#784b54", 12) +
-      path("M-16 65L0 61", "none", "#f2bc68", 10)
-    );
+  if (kind === "fort") return "";
   if (kind === "sky")
     return (
       base +
@@ -112,17 +107,6 @@ function focus(kind, slot) {
     return (
       box(293, y - 63, 690, 125, 27, "#ffde6959", "#fff6b0", 7) +
       path(`M312 ${y}H958l-23-17M958 ${y}l-23 17`, "none", "#fffbca", 6)
-    );
-  if (kind === "fort")
-    return box(
-      x - (slot.i ? 235 : 200),
-      y - 88,
-      slot.i ? 470 : 400,
-      177,
-      26,
-      "#ffd36647",
-      "#fffac4",
-      7,
     );
   if (kind === "fleet")
     return at(
@@ -175,7 +159,7 @@ function paintWave(s, t) {
  </g>`;
 }
 
-export function mountParade(board, run) {
+export function mountParade(board, run, say) {
   const s = run.adventure.garden,
     p = s.parade,
     kind = p.kind,
@@ -202,7 +186,7 @@ export function mountParade(board, run) {
   field.innerHTML =
     landscape(kind) +
     `<g data-focus></g>
-   <g data-cast>${castMarkup(kind, slots, seed + p.wave)}</g>
+   <g data-cast>${castMarkup(kind, slots)}</g>
    <g data-launcher>${launcher(kind)}</g><g data-action></g>
    ${frozen || s.phase === "steal" ? box(0, 0, 1000, 540, 20, "#25355465") : ""}
    <g data-quiz></g>${pennants(p)}<g data-progress>${gardenHud(s)}</g><g data-theft></g>
@@ -217,6 +201,10 @@ export function mountParade(board, run) {
   const focusLayer = layer("focus"),
     quiz = layer("quiz"),
     theft = layer("theft");
+  const sling =
+    kind === "fort" && s.phase === "loaded"
+      ? mountSling(board, slots, guide, tool, effects, focusLayer, say)
+      : null;
   const movable = () => s.phase === "loaded" && !shot;
   function math(q, mark) {
     if (!frozen) return;
@@ -234,12 +222,13 @@ export function mountParade(board, run) {
     idle = 0;
   }
   function teach() {
+    if (sling) return sling.teach();
     hideGuide();
     if (!movable() || held) return;
     const choices = slots.filter((a) => !a.gone);
     const to = choices[0];
     if (!to) return;
-    const dx = kind === "march" ? 278 : kind === "fort" ? 345 : to.x - source.x;
+    const dx = kind === "march" ? 278 : to.x - source.x;
     const dy = kind === "sky" ? (to.i === 1 ? -105 : 0) : to.y - source.y;
     let marks = "";
     if (kind === "march") {
@@ -274,6 +263,10 @@ export function mountParade(board, run) {
     shown = true;
   }
   function drawAim() {
+    if (kind === "fort") {
+      if (s.phase !== "loaded") tool.innerHTML = forkStand() + relaxedBand();
+      return;
+    }
     const target = aim;
     const hot = !!target;
     const x =
@@ -313,25 +306,21 @@ export function mountParade(board, run) {
   }
   function render() {
     const hit = s.phase === "hit" ? p.cleared.at(-1) : -1;
-    draw(slots, hit, time);
+    draw(slots, hit, time, p.contact);
     if (s.phase === "steal") theft.innerHTML = stolen(s.lives, time);
     if (hit !== -1) {
       if (kind === "march") focusLayer.innerHTML = paintWave(slots[hit], time);
+      if (kind === "fort") effects.innerHTML = blastSpot(p.contact, time);
       return;
     }
     if (shot) {
       const k = unit(time / airTime[kind]);
       const { x, y } = pathPoint(kind, shot, k);
-      effects.innerHTML = at(
-        x,
-        y,
-        roundBomb(kind),
-        0.9,
-        kind === "fort" ? (k - 0.5) * 61 : 200 * k,
-      );
+      effects.innerHTML = at(x, y, roundBomb(kind), 0.9, 200 * k);
     }
   }
   function down(pt) {
+    if (sling) return sling.down(pt);
     if (!movable()) return;
     hideGuide();
     const drag = byLauncher(kind, pt);
@@ -340,6 +329,7 @@ export function mountParade(board, run) {
     drawAim();
   }
   function move(pt) {
+    if (sling) return sling.move(pt);
     if (!held) return;
     held.point = pt;
     held.moved ||= Math.hypot(pt.x - held.start.x, pt.y - held.start.y) > 10;
@@ -354,6 +344,7 @@ export function mountParade(board, run) {
     drawAim();
   }
   function cancel() {
+    if (sling) return sling.cancel();
     if (!held) return;
     held = null;
     aim = null;
@@ -362,6 +353,7 @@ export function mountParade(board, run) {
     idle = -0.45;
   }
   function up(pt) {
+    if (sling) return sling.up(pt);
     if (!held) return false;
     move(pt);
     if (!aim) {
@@ -390,6 +382,7 @@ export function mountParade(board, run) {
   }
   function frame(dt) {
     if (frozen) return;
+    if (sling && s.phase === "loaded") return sling.frame(dt);
     time += dt;
     if (opening || (movable() && !held)) {
       p.time = Math.min(60, p.time + dt);
@@ -433,6 +426,7 @@ export function mountParade(board, run) {
     cancel,
     up,
     teach,
-    engaged: () => !!held || !!shot,
+    engaged: () => (sling ? sling.engaged() : !!held || !!shot),
+    contact: () => sling?.contact(),
   };
 }

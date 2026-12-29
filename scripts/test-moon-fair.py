@@ -639,7 +639,7 @@ with sync_playwright() as pw:
         const oldPlay=HTMLMediaElement.prototype.play, expected=__LOCAL_FILES__;
         let embedded;
         const file=e=>{
-          if (!e.src.startsWith('data:')) return e.src.split('/').at(-1);
+          if (!e.src.startsWith('data:')) return new URL(e.src).pathname.split('/').at(-1);
           embedded ??= new Map(Object.entries(window.__AOAO_AUDIO__).map(([line,src])=>[src,expected[line]]));
           return embedded.get(e.src) || 'unknown';
         };

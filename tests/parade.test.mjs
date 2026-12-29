@@ -8,6 +8,13 @@ import {
 import { course, chapters, paradeKind } from "../src/course.js";
 import { displayLevel } from "../src/level-order.js";
 import { paradeCover } from "../src/parade-cover.js";
+import {
+  fortSolids,
+  fortTouch,
+  fork,
+  stretch,
+  flightFor,
+} from "../src/fort-physics.js";
 import { initial, finish, validBackup } from "../src/model.js";
 import {
   answerGarden,
@@ -132,8 +139,8 @@ test("each lane only travels left, keeps its row and stays on screen for any que
   }
 });
 
-test("preview and release use one target at all speeds, including balloon tops, castles and lane gaps", () => {
-  for (const kind of themes) {
+test("direct targeting uses one target at all speeds, including balloon tops and lane gaps", () => {
+  for (const kind of themes.filter((k) => k !== "fort")) {
     const p = newParade(kind);
     for (let seed = 0; seed < 12; seed++)
       for (let wave = 0; wave < 6 / groupSize(p); wave++)
@@ -230,7 +237,7 @@ test("wrong answers, cancellations, and mode switches share one marked target pe
   assert.equal(decks, 344);
 });
 
-test("a lower hit drops the intact upper storey to a new tappable place", () => {
+test("a lower hit drops the intact upper storey to its new physical position", () => {
   const r = start(209),
     s = gardenState(r),
     seed = seedFor(r);
@@ -243,7 +250,11 @@ test("a lower hit drops the intact upper storey to a new tappable place", () => 
   const after = formation(s.parade, seed);
   assert(after[0].fallen && after[1].gone);
   assert.equal(targetAt("fort", after, during[0]), null);
-  assert.equal(targetAt("fort", after, after[0]).i, 0);
+  assert.equal(targetAt("fort", after, after[0]), null);
+  assert.equal(fortTouch(after, after[0]), 0);
+  assert.equal(fortTouch(after, during[0]), undefined);
+  const shot = flightFor(stretch(fork, { x: 114, y: 342 }), fortSolids(after));
+  assert.equal(shot.impact.slot, 0);
   assert(!resolveGardenThrow(r, true, 1));
   assert.equal(s.phase, "loaded");
   assert(resolveGardenThrow(r, true, 0));

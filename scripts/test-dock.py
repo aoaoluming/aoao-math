@@ -32,7 +32,7 @@ def play(browser, base, out, level, engine, width, height, mode):
     errors = []
     pg.on('pageerror', lambda e: errors.append(str(e)))
     pg.add_init_script("""window.clips=[];const play=HTMLMediaElement.prototype.play;
-      HTMLMediaElement.prototype.play=function(){window.clips.push(this.src);return play.call(this)};""")
+      HTMLMediaElement.prototype.play=function(){window.clips.push(new URL(this.src).pathname);return play.call(this)};""")
     if mode in ('cycle','reverse-cycle'):
         # Fix the sampling quantile for a three-beat fixture only.
         pg.add_init_script("Math.random=()=>0.69" if mode=="cycle" else "Math.random=()=>0.94")

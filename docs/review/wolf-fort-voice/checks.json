@@ -1,0 +1,245 @@
+{
+  "baseline": "39e60970125eaa53ffe8807238751bd91532fb59",
+  "checkpoints": {
+    "forts": [
+      45,
+      65,
+      85,
+      105,
+      125,
+      145,
+      165,
+      185,
+      205,
+      225,
+      245
+    ],
+    "otherClears": [
+      35,
+      40,
+      50,
+      55
+    ],
+    "submissions": 96,
+    "clears": 15,
+    "failureAndResume": [
+      45,
+      65,
+      35,
+      40,
+      50,
+      55
+    ],
+    "classicModes": [
+      "add",
+      "sub",
+      "pattern",
+      "quantity"
+    ]
+  },
+  "sling": {
+    "trace-source": {
+      "engine": "chromium",
+      "attempts": 6,
+      "maxPreviewToBoom": 0.0,
+      "maxBoomToSave": 0.0,
+      "missKeptBird": true,
+      "cancel": true,
+      "reward": 4,
+      "samples": 228,
+      "maxArcError": 4e-05,
+      "maxDragError": 3e-05
+    },
+    "trace-live": {
+      "engine": "chromium",
+      "attempts": 6,
+      "maxPreviewToBoom": 0.0,
+      "maxBoomToSave": 0.0,
+      "missKeptBird": true,
+      "cancel": true,
+      "reward": 4,
+      "samples": 229,
+      "maxArcError": 4e-05,
+      "maxDragError": 3e-05
+    },
+    "trace-offline": {
+      "engine": "chromium",
+      "attempts": 6,
+      "maxPreviewToBoom": 0.0,
+      "maxBoomToSave": 0.0,
+      "missKeptBird": true,
+      "cancel": true,
+      "reward": 4,
+      "samples": 228,
+      "maxArcError": 5e-05,
+      "maxDragError": 3e-05
+    },
+    "trace-webkit": {
+      "engine": "webkit",
+      "attempts": 6,
+      "maxPreviewToBoom": 0.0,
+      "maxBoomToSave": 0.0,
+      "missKeptBird": true,
+      "cancel": false,
+      "reward": 4,
+      "samples": 157,
+      "maxArcError": 4e-05,
+      "maxDragError": 0.65219
+    }
+  },
+  "controls": {
+    "edges": {
+      "input": "CDP touch",
+      "tested": [
+        "march",
+        "fort",
+        "fleet",
+        "sky"
+      ],
+      "layouts": 48,
+      "viewports": [
+        "1024×650",
+        "1024×768",
+        "1133×744",
+        "1180×820",
+        "1194×834",
+        "1366×1024"
+      ],
+      "minControlPx": 52,
+      "cancelAndSecond": true
+    },
+    "webkit-edges": {
+      "input": "touch tap and mouse drag",
+      "tested": [
+        "march",
+        "fort",
+        "fleet",
+        "sky"
+      ],
+      "layouts": 48,
+      "viewports": [
+        "1024×650",
+        "1024×768",
+        "1133×744",
+        "1180×820",
+        "1194×834",
+        "1366×1024"
+      ],
+      "minControlPx": 52,
+      "cancelAndSecond": false
+    }
+  },
+  "voice": {
+    "before": 1510,
+    "originalUnchanged": 1047,
+    "revoiced": 463,
+    "priorFormatCounts": {
+      "fff364c4": 1047,
+      "fff380c4": 238,
+      "fffb64c4": 225
+    },
+    "added": 245,
+    "total": 1755,
+    "coverage": {
+      "levels": 250,
+      "decks": 2102,
+      "positions": 7178,
+      "fullPrompts": 801,
+      "hints": 21,
+      "gestures": 51,
+      "oldSplit": 214,
+      "newlyRecorded": 214
+    },
+    "rendered": {
+      "lines": 708,
+      "manifest": 708,
+      "decoded": 708,
+      "sampleRate": 48000,
+      "peak": 0.92692,
+      "filesReachingFullScale": 0,
+      "longestRunAtFullScale": 0,
+      "seconds": 3185.52,
+      "minRms": 0.07323,
+      "maxRms": 0.11956,
+      "longest": 11.688
+    },
+    "all": {
+      "lines": 1755,
+      "manifest": 1755,
+      "decoded": 1755,
+      "sampleRate": 48000,
+      "peak": 0.98458,
+      "filesReachingFullScale": 0,
+      "longestRunAtFullScale": 0,
+      "seconds": 10025.808,
+      "minRms": 0.03971,
+      "maxRms": 0.12323,
+      "longest": 14.856
+    },
+    "playback": {
+      "chromium": {
+        "scenarios": 19,
+        "stubSpeech": true,
+        "moonFair": 100,
+        "webAudio": true,
+        "mute": true,
+        "stopsOnExit": true
+      },
+      "webkit": {
+        "scenarios": 16,
+        "stubSpeech": false,
+        "moonFair": 100,
+        "webAudio": false,
+        "mute": true,
+        "stopsOnExit": true
+      }
+    },
+    "party": {
+      "completionLine": "谢谢你！一起拍张照片吧！还可以再玩一次哦！",
+      "requestedFile": "966ddeaff4c2c768.mp3",
+      "birthday": "1c4a1317a2cbff48.mp3",
+      "opened": "fbbe3c157f4ce28e.mp3",
+      "birthdayScarf": true,
+      "homeHatRestored": true
+    },
+    "startup": {
+      "cold": {
+        "readyMs": 480.0,
+        "resources": 5.0,
+        "network": 5.0,
+        "js": 2.0,
+        "cachedJs": 0.0,
+        "voices": 0.0,
+        "bytes": 146494.0
+      },
+      "home": {
+        "readyMs": 480.0,
+        "resources": 7.0,
+        "network": 7.0,
+        "js": 2.0,
+        "cachedJs": 0.0,
+        "voices": 1.0,
+        "bytes": 235412.0
+      },
+      "warm": {
+        "readyMs": 289.5,
+        "resources": 5.0,
+        "network": 3.0,
+        "js": 2.0,
+        "cachedJs": 2.0,
+        "voices": 0.0,
+        "bytes": 955.0
+      },
+      "firstRoom": {
+        "elapsedMs": 264.0,
+        "scripts": 3.0,
+        "transferBytes": 13139.0
+      },
+      "reopen": {
+        "elapsedMs": 98.5,
+        "scripts": 0.0,
+        "transferBytes": 0.0
+      }
+    }
+  }
+}

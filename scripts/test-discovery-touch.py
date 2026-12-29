@@ -21,7 +21,7 @@ with sync_playwright() as p:
     cdp = c.new_cdp_session(pg)
     errors, requests = [], set()
     pg.on("pageerror", lambda e: errors.append(str(e)))
-    pg.on("request", lambda r: requests.add(r.url.rsplit("/", 1)[-1]))
+    pg.on("request", lambda r: requests.add(r.url.partition('?')[0].rsplit("/", 1)[-1]))
     manifest = json.loads(Path("assets/audio/manifest.json").read_text(encoding="utf8"))
 
     def saved():

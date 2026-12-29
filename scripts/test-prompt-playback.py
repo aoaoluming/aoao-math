@@ -20,6 +20,11 @@ def check(browser, url):
           const {voicePlan}=await import('./src/voice-plan.js');
           const prompt=draw(123)[0][1].prompt;
           const target=draw(172)[0][1].prompt;
+          // This prompt now has its own continuous take. Simulate an old
+          // catalogue to still exercise interrupted multi-part playback.
+          const fullTake=dict[prompt];
+          if(!fullTake)throw Error('whole recording is missing');
+          delete dict[prompt];
           const series=voicePlan(prompt,dict);
           const whole=dict[target];
           const wait=ms=>new Promise(ok=>setTimeout(ok,ms));
@@ -130,11 +135,38 @@ def check(browser, url):
           await wait(80);
           validate("cancel just before timeout",[series[0]]);
           window.setTimeout=timer;
-          if(hasTts) Object.defineProperty(window,"speechSynthesis",{value:undefined});
+          if(hasTts) {
+            // Run only against this context's silent synthesizer. A device
+            // can list a non-Mandarin Chinese voice first.
+            const hk={lang:"zh-HK",name:"Cantonese",default:true};
+            const zh={lang:"zh-CN",name:"Mandarin",default:true};
+            const original={lang:"zh-Hans-CN",name:"Microsoft Xiaoxiao"};
+            const builtIn=window.speechSynthesis;
+            Object.defineProperty(window,"SpeechSynthesisUtterance",{
+              value:class { constructor(text){this.text=text} },configurable:true
+            });
+            for(const [voices,expected] of [[[hk,zh,original],original],[[hk,zh],zh],[[hk],null]]){
+              let actual;
+              builtIn.getVoices=()=>voices;
+              builtIn.speak=u=>{actual=u.voice;u.onend()};
+              await sound.say(fallback);
+              if(actual!==expected)throw Error("wrong Mandarin fallback");
+              validate("selected "+(expected?.name||"zh-CN by language"),[]);
+            }
+            Object.defineProperty(window,"speechSynthesis",{value:undefined});
+          }
           await sound.say(target);
           validate("no device speech",[whole]);
           await sound.say(prompt);
           validate("replay after errors",series);
+          // The same filename may still be cached with yesterday's voice.
+          dict[prompt]=fullTake;
+          for(const line of [prompt,"拉住小鸟，往左下拉，松手发射！","小鸟回来啦，再试一次！"]){
+            await sound.say(line);
+            const url=new URL(played[0].src);
+            if(!url.searchParams.get("voice"))throw Error("unversioned voice clip");
+            validate("restored whole take",[dict[line]]);
+          }
           return {hasTts,rows};
         }""")
         assert not errors, errors
