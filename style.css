@@ -7341,6 +7341,17 @@ canvas:focus-visible {
   font-weight: 750;
   white-space: nowrap;
 }
+.garden-challenge header button[data-parade-mode] {
+  background: #f1e6d4;
+  color: #665571;
+  box-shadow: none;
+  margin-left: 12px;
+  font-size: 14px;
+}
+.garden-challenge header button[data-parade-mode] svg { width: 29px; }
+.garden-board[data-parade][data-garden-phase="loaded"] { cursor: grab; }
+.garden-board[data-parade][data-garden-phase="loaded"]:active { cursor: grabbing; }
+.garden-board[data-parade][data-garden-phase="question"] [data-cast] { pointer-events: none; }
 .courtyard footer [data-yard-undo] {
   margin: 0 clamp(24px, 3vw, 52px) 0 0;
 }

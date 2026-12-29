@@ -1,0 +1,15 @@
+{
+  "id": "fb48bdee64a3",
+  "backend": "claude",
+  "auth": "hub",
+  "model": "gemini-4-neon",
+  "effort": "medium",
+  "round": 3,
+  "session_id": "a0cc8619-0f4c-4b60-9c44-ed6c13edf642",
+  "status": "agent_failed",
+  "sha256": "0523eedee007be9ab4c6c252f9efd85a2564b09aa2d2a80567f3f351f2a4a503",
+  "init_model": "gemini-4-neon",
+  "reported_model": "gemini-4-neon",
+  "elapsed": 7.122,
+  "error": "CLIJSONDecodeError. No final report."
+}

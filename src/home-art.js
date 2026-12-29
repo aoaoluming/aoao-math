@@ -4,6 +4,7 @@ import { coverKind as family } from "./level-kind.js";
 // The four postcard pictures and shield are also the entire first page.
 // Later pages share their pictures with the games. Load only visible families.
 const artists = {
+  parade: async () => (await import("./parade-cover.js")).paradeCover,
   lantern: async () => (await import("./lantern-art.js")).lanternCover,
   nest: async () => (await import("./nest-art.js")).nestCover,
   track: async () => (await import("./track-art.js")).trackCover,

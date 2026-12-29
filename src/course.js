@@ -121,6 +121,18 @@ export const reviewTitle = (id) =>
 export const hasInterlude = id => id >= 4 && id <= 32 && ![9, 22].includes(id);
 export const isCheckpoint = (id) => checkpoints.has(id);
 export const isNewCheckpoint = (id) => id !== 63 && isCheckpoint(id);
+
+// Select by chapter, never by the storage ID printed on an older receipt.
+export const paradeNames = {
+  march: "僵尸狼来了",
+  fort: "炸弹鸟拆狼堡",
+  fleet: "海盗狼抢滩",
+  sky: "气球狼空降",
+};
+export function paradeKind(id) {
+  const chapter = checkpoints.get(id)?.number;
+  return chapter >= 8 ? ["march", "fort", "fleet", "sky"][(chapter - 8) % 4] : null;
+}
 // The night games teach both a repeated quantity and a matching ribbon
 // of shapes. Use exactly these cycles again when revisiting those scenes.
 export const starCycles = [

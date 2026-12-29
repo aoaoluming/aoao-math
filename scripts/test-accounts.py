@@ -44,6 +44,55 @@ def login(p, name='月月'):
     p.locator('dialog button[type=submit]').tap()
 
 
+def parade_handoff(browser, p):
+    # Same temporary account as the greenhouse checks. Finish one row and
+    # leave the next bomb in the launcher, then continue on a new device.
+    def tap_lane(page,y):
+        pt=page.locator('.garden-board').evaluate("""(svg,y)=>{
+            const p=new DOMPoint(591,y).matrixTransform(svg.getScreenCTM())
+            return [p.x,p.y]
+        }""",y)
+        page.touchscreen.tap(*pt)
+    p.locator('[data-grow=home]').tap()
+    p.locator('[data-map]').tap()
+    p.locator('[data-chapter="1"]').tap()
+    for i in range(7):
+        p.locator('[data-adventure-page]').tap()
+    with p.expect_request(lambda req: req.url==base+'/api/save' and req.method=='PUT'
+            and any(r.get('level')==208 for r in req.post_data_json.get('state',{}).get('runs',{}).values())) as write:
+        p.locator('[data-level="208"]').tap()
+        expect(p.locator('[data-garden-answer]')).to_have_count(3)
+    data=write.value.post_data_json['state']
+    run=data['runs'][data['active']]
+    assert run['level']==208
+    for i,q in enumerate(run['questions'][:2]):
+        p.locator(f'[data-garden-answer="{q["answer"]}"]').tap()
+        expect(p.locator('[data-parade-ammo]')).to_be_visible()
+        if i==0:
+            tap_lane(p,310)
+            expect(p.locator('[data-garden-answer]')).to_have_count(3)
+    p.locator('[data-garden-home]').tap()
+    expect(p.locator('.player-pill')).to_contain_text('已同步')
+    other=device(browser,1180,820)
+    with other.expect_response(lambda r:r.url==base+'/api/save' and r.request.method=='GET') as remote:
+        login(other,'围巾')
+    saved=remote.value.json()['state']
+    current=saved['runs'][saved['active']]
+    g=current['adventure']['garden']
+    assert current['id']==run['id'] and current['questions']==run['questions']
+    assert saved['ledger']==data['ledger'] and saved['pet']['nursery']==data['pet']['nursery']
+    assert g['phase']=='loaded' and g['parade']['cleared']==[1] and g['hits']==1 and g['shots']==1
+    assert len([x for x in saved['events'] if x.get('runId')==run['id'] and x['type']=='attempt'])==2
+    other.locator('[data-level="208"]').tap()
+    expect(other.locator('[data-parade-ammo]')).to_be_visible()
+    expect(other.locator('[data-pack]')).to_have_count(2)
+    expect(other.locator('[data-pack="1"]')).to_have_count(0)
+    tap_lane(other,167)
+    expect(other.locator('[data-garden-answer]')).to_have_count(3)
+    expect(other.locator('[data-hit-slot][data-filled=true]')).to_have_count(2)
+    print(engine,'PASS guard handoff, preserved row, questions, unspent action and ledger')
+
+
 def run(browser):
     p = device(browser)
     shot(p, 'welcome')
@@ -268,6 +317,7 @@ def run(browser):
     expect(terrace.locator('[data-seed=rainbow]')).to_have_count(0)
     expect(terrace.locator('[data-slot="31"]')).to_have_attribute('data-kind','empty')
     shot(terrace,'nursery-synced')
+    parade_handoff(browser,terrace)
     assert not errors, errors
     print(engine, 'OK: guest, LAN setup, register, login, sync, conflict, offline, logout, isolation, adventure, small view, wardrobe and garden sync')
 

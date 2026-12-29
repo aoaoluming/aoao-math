@@ -1,0 +1,902 @@
+[
+  {
+    "chapter": 1,
+    "level": 202,
+    "attempts": 7,
+    "moves": [
+      "catch",
+      "catch",
+      "sweep",
+      "sweep",
+      "launch",
+      "launch"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  },
+  {
+    "chapter": 2,
+    "level": 203,
+    "attempts": 7,
+    "moves": [
+      "turn",
+      "turn",
+      "trail",
+      "trail",
+      "launch",
+      "launch"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  },
+  {
+    "chapter": 3,
+    "level": 204,
+    "attempts": 7,
+    "moves": [
+      "sweep",
+      "sweep",
+      "turn",
+      "turn",
+      "launch",
+      "launch"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  },
+  {
+    "chapter": 4,
+    "level": 205,
+    "attempts": 7,
+    "moves": [
+      "trail",
+      "trail",
+      "catch",
+      "catch",
+      "launch",
+      "launch"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  },
+  {
+    "chapter": 5,
+    "level": 206,
+    "attempts": 7,
+    "moves": [
+      "sweep",
+      "sweep",
+      "trail",
+      "trail",
+      "launch",
+      "launch"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  },
+  {
+    "chapter": 6,
+    "level": 207,
+    "attempts": 6,
+    "moves": [
+      "turn",
+      "turn",
+      "catch",
+      "catch",
+      "launch",
+      "launch"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 7,
+    "level": 63,
+    "attempts": 7,
+    "moves": [
+      "launch",
+      "launch",
+      "launch",
+      "launch",
+      "launch",
+      "launch"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  },
+  {
+    "chapter": 8,
+    "level": 208,
+    "attempts": 7,
+    "moves": [
+      "march",
+      "march",
+      "march",
+      "march",
+      "march",
+      "march"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  },
+  {
+    "chapter": 9,
+    "level": 209,
+    "attempts": 7,
+    "moves": [
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  },
+  {
+    "chapter": 10,
+    "level": 210,
+    "attempts": 7,
+    "moves": [
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  },
+  {
+    "chapter": 11,
+    "level": 211,
+    "attempts": 7,
+    "moves": [
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  },
+  {
+    "chapter": 12,
+    "level": 212,
+    "attempts": 6,
+    "moves": [
+      "march",
+      "march",
+      "march",
+      "march",
+      "march",
+      "march"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 13,
+    "level": 213,
+    "attempts": 7,
+    "moves": [
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  },
+  {
+    "chapter": 14,
+    "level": 214,
+    "attempts": 6,
+    "moves": [
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 15,
+    "level": 215,
+    "attempts": 7,
+    "moves": [
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  },
+  {
+    "chapter": 16,
+    "level": 216,
+    "attempts": 6,
+    "moves": [
+      "march",
+      "march",
+      "march",
+      "march",
+      "march",
+      "march"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 17,
+    "level": 217,
+    "attempts": 6,
+    "moves": [
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 18,
+    "level": 218,
+    "attempts": 6,
+    "moves": [
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 19,
+    "level": 219,
+    "attempts": 6,
+    "moves": [
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 20,
+    "level": 220,
+    "attempts": 6,
+    "moves": [
+      "march",
+      "march",
+      "march",
+      "march",
+      "march",
+      "march"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 21,
+    "level": 221,
+    "attempts": 6,
+    "moves": [
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 22,
+    "level": 222,
+    "attempts": 6,
+    "moves": [
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 23,
+    "level": 223,
+    "attempts": 6,
+    "moves": [
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 24,
+    "level": 224,
+    "attempts": 7,
+    "moves": [
+      "march",
+      "march",
+      "march",
+      "march",
+      "march",
+      "march"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  },
+  {
+    "chapter": 25,
+    "level": 225,
+    "attempts": 6,
+    "moves": [
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 26,
+    "level": 226,
+    "attempts": 6,
+    "moves": [
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 27,
+    "level": 227,
+    "attempts": 7,
+    "moves": [
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  },
+  {
+    "chapter": 28,
+    "level": 228,
+    "attempts": 6,
+    "moves": [
+      "march",
+      "march",
+      "march",
+      "march",
+      "march",
+      "march"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 29,
+    "level": 229,
+    "attempts": 6,
+    "moves": [
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 30,
+    "level": 230,
+    "attempts": 6,
+    "moves": [
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 31,
+    "level": 231,
+    "attempts": 6,
+    "moves": [
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 32,
+    "level": 232,
+    "attempts": 6,
+    "moves": [
+      "march",
+      "march",
+      "march",
+      "march",
+      "march",
+      "march"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 33,
+    "level": 233,
+    "attempts": 6,
+    "moves": [
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 34,
+    "level": 234,
+    "attempts": 6,
+    "moves": [
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 35,
+    "level": 235,
+    "attempts": 6,
+    "moves": [
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 36,
+    "level": 236,
+    "attempts": 6,
+    "moves": [
+      "march",
+      "march",
+      "march",
+      "march",
+      "march",
+      "march"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 37,
+    "level": 237,
+    "attempts": 6,
+    "moves": [
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 38,
+    "level": 238,
+    "attempts": 6,
+    "moves": [
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 39,
+    "level": 239,
+    "attempts": 6,
+    "moves": [
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 40,
+    "level": 240,
+    "attempts": 6,
+    "moves": [
+      "march",
+      "march",
+      "march",
+      "march",
+      "march",
+      "march"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 41,
+    "level": 241,
+    "attempts": 6,
+    "moves": [
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 42,
+    "level": 242,
+    "attempts": 6,
+    "moves": [
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 43,
+    "level": 243,
+    "attempts": 6,
+    "moves": [
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 44,
+    "level": 244,
+    "attempts": 6,
+    "moves": [
+      "march",
+      "march",
+      "march",
+      "march",
+      "march",
+      "march"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 45,
+    "level": 245,
+    "attempts": 6,
+    "moves": [
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 46,
+    "level": 246,
+    "attempts": 6,
+    "moves": [
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 47,
+    "level": 247,
+    "attempts": 6,
+    "moves": [
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky",
+      "sky"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 48,
+    "level": 248,
+    "attempts": 6,
+    "moves": [
+      "march",
+      "march",
+      "march",
+      "march",
+      "march",
+      "march"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 49,
+    "level": 249,
+    "attempts": 6,
+    "moves": [
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort",
+      "fort"
+    ],
+    "lives": 4,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": false,
+    "speechAPI": true
+  },
+  {
+    "chapter": 50,
+    "level": 250,
+    "attempts": 7,
+    "moves": [
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet",
+      "fleet"
+    ],
+    "lives": 3,
+    "hits": 6,
+    "reward": 4,
+    "lossAndResume": true,
+    "speechAPI": true
+  }
+]

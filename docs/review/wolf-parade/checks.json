@@ -1,0 +1,793 @@
+{
+  "base": "76713e2",
+  "tests": 450,
+  "firstEntries": 250,
+  "earlyReplay": [
+    {
+      "chapter": 7,
+      "level": 63,
+      "attempts": 7,
+      "moves": [
+        "launch",
+        "launch",
+        "launch",
+        "launch",
+        "launch",
+        "launch"
+      ],
+      "lives": 3,
+      "hits": 6,
+      "reward": 4,
+      "lossAndResume": true,
+      "speechAPI": true
+    }
+  ],
+  "oldMoves": [
+    {
+      "chapter": 8,
+      "level": 208,
+      "attempts": 6,
+      "moves": [
+        "catch",
+        "catch",
+        "turn",
+        "turn",
+        "launch",
+        "launch"
+      ],
+      "lives": 4,
+      "hits": 6,
+      "reward": 4,
+      "lossAndResume": false,
+      "speechAPI": true
+    },
+    {
+      "chapter": 9,
+      "level": 209,
+      "attempts": 6,
+      "moves": [
+        "sweep",
+        "sweep",
+        "catch",
+        "catch",
+        "launch",
+        "launch"
+      ],
+      "lives": 4,
+      "hits": 6,
+      "reward": 4,
+      "lossAndResume": false,
+      "speechAPI": true
+    },
+    {
+      "chapter": 10,
+      "level": 210,
+      "attempts": 6,
+      "moves": [
+        "turn",
+        "turn",
+        "sweep",
+        "sweep",
+        "launch",
+        "launch"
+      ],
+      "lives": 4,
+      "hits": 6,
+      "reward": 4,
+      "lossAndResume": false,
+      "speechAPI": true
+    },
+    {
+      "chapter": 11,
+      "level": 211,
+      "attempts": 6,
+      "moves": [
+        "catch",
+        "catch",
+        "trail",
+        "trail",
+        "launch",
+        "launch"
+      ],
+      "lives": 4,
+      "hits": 6,
+      "reward": 4,
+      "lossAndResume": false,
+      "speechAPI": true
+    }
+  ],
+  "modeSwitch": [
+    {
+      "mode": "add",
+      "level": 204,
+      "shots": 6,
+      "earned": 4,
+      "hits": 6,
+      "retained": true
+    },
+    {
+      "mode": "sub",
+      "level": 205,
+      "shots": 6,
+      "earned": 4,
+      "hits": 6,
+      "retained": true
+    },
+    {
+      "mode": "pattern",
+      "level": 206,
+      "shots": 6,
+      "earned": 4,
+      "hits": 6,
+      "retained": true
+    },
+    {
+      "mode": "quantity",
+      "level": 226,
+      "shots": 6,
+      "earned": 4,
+      "hits": 6,
+      "retained": true
+    }
+  ],
+  "legacy": {
+    "loadedBomb": true,
+    "oldAmounts": true,
+    "oldAttempts": true,
+    "newRunThreeActs": true,
+    "previewTrain": true,
+    "actionRecoveredAfterAbort": true,
+    "originalPet": true,
+    "originalLedger": true,
+    "rewards": 8,
+    "matchedSeedReceipts": 1
+  },
+  "chapters": {
+    "games": 50,
+    "attemptsInWins": 315,
+    "totals": {
+      "march": 11,
+      "fort": 11,
+      "fleet": 11,
+      "sky": 10
+    },
+    "defeatAndResume": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      35,
+      40,
+      45,
+      50,
+      55,
+      65,
+      75,
+      120,
+      135,
+      250
+    ]
+  },
+  "preview": [
+    {
+      "level": 208,
+      "display": "40",
+      "kind": "march",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "chromium"
+    },
+    {
+      "level": 209,
+      "display": "45",
+      "kind": "fort",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "chromium"
+    },
+    {
+      "level": 210,
+      "display": "50",
+      "kind": "fleet",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "chromium"
+    },
+    {
+      "level": 211,
+      "display": "55",
+      "kind": "sky",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "chromium"
+    }
+  ],
+  "touchOnlyWebKit": [
+    {
+      "level": 208,
+      "display": "40",
+      "kind": "march",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "webkit"
+    },
+    {
+      "level": 209,
+      "display": "45",
+      "kind": "fort",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "webkit"
+    },
+    {
+      "level": 210,
+      "display": "50",
+      "kind": "fleet",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "webkit"
+    },
+    {
+      "level": 211,
+      "display": "55",
+      "kind": "sky",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "webkit"
+    }
+  ],
+  "fileOffline": [
+    {
+      "level": 208,
+      "display": "40",
+      "kind": "march",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "chromium"
+    },
+    {
+      "level": 209,
+      "display": "45",
+      "kind": "fort",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "chromium"
+    },
+    {
+      "level": 210,
+      "display": "50",
+      "kind": "fleet",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "chromium"
+    },
+    {
+      "level": 211,
+      "display": "55",
+      "kind": "sky",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "chromium"
+    }
+  ],
+  "fileOfflineAfterWebKitFix": [
+    {
+      "level": 208,
+      "display": "40",
+      "kind": "march",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "chromium"
+    },
+    {
+      "level": 211,
+      "display": "55",
+      "kind": "sky",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "chromium"
+    }
+  ],
+  "webkitBuild": [
+    {
+      "level": 208,
+      "display": "40",
+      "kind": "march",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "webkit"
+    },
+    {
+      "level": 209,
+      "display": "45",
+      "kind": "fort",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "webkit"
+    },
+    {
+      "level": 210,
+      "display": "50",
+      "kind": "fleet",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "webkit"
+    },
+    {
+      "level": 211,
+      "display": "55",
+      "kind": "sky",
+      "hits": 6,
+      "attempts": 6,
+      "paid": 4,
+      "frozen": true,
+      "resumed": true,
+      "engine": "webkit"
+    }
+  ],
+  "touch": {
+    "play": "CDP touch",
+    "sizes": [
+      [
+        1024,
+        650
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1133,
+        744
+      ],
+      [
+        1180,
+        820
+      ],
+      [
+        1194,
+        834
+      ],
+      [
+        1366,
+        1024
+      ]
+    ],
+    "frames": 48,
+    "minButtonCss": 52,
+    "minScale": 0.9111,
+    "tests": [
+      {
+        "level": 208,
+        "kind": "march",
+        "questionFrozen": true,
+        "slideOut": true,
+        "voice": "把萝卜弹拖到路上，轰走一排狼！",
+        "rule": "狼来了！答对拿萝卜弹，一次炸一排。守住六排就赢啦！",
+        "incorrectOne": true,
+        "shots": 2,
+        "cancelAndSecond": true,
+        "hits": 2,
+        "technical": "CDP touch"
+      },
+      {
+        "level": 209,
+        "kind": "fort",
+        "questionFrozen": true,
+        "slideOut": true,
+        "voice": "把小鸟拖向狼堡。松手，飞过去！",
+        "rule": "答对拿炸弹鸟，一起拆掉三座狼堡！",
+        "incorrectOne": true,
+        "shots": 2,
+        "cancelAndSecond": true,
+        "hits": 2,
+        "technical": "CDP touch"
+      },
+      {
+        "level": 210,
+        "kind": "fleet",
+        "questionFrozen": true,
+        "slideOut": true,
+        "voice": "把水花弹拖到海盗船上！",
+        "rule": "答对拿水花弹，赶跑六艘海盗船！",
+        "incorrectOne": true,
+        "shots": 2,
+        "cancelAndSecond": true,
+        "hits": 2,
+        "technical": "CDP touch"
+      },
+      {
+        "level": 211,
+        "kind": "sky",
+        "questionFrozen": true,
+        "slideOut": true,
+        "voice": "左右移动小炮，松手打气球！",
+        "rule": "答对装好冲天炮，打破六个大气球！",
+        "incorrectOne": true,
+        "shots": 2,
+        "cancelAndSecond": true,
+        "hits": 2,
+        "technical": "CDP touch"
+      }
+    ]
+  },
+  "webKit": {
+    "play": "touch tap and mouse drag",
+    "sizes": [
+      [
+        1024,
+        650
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1133,
+        744
+      ],
+      [
+        1180,
+        820
+      ],
+      [
+        1194,
+        834
+      ],
+      [
+        1366,
+        1024
+      ]
+    ],
+    "frames": 48,
+    "minButtonCss": 52,
+    "minScale": 0.9111,
+    "tests": [
+      {
+        "level": 208,
+        "kind": "march",
+        "questionFrozen": true,
+        "slideOut": true,
+        "voice": "把萝卜弹拖到路上，轰走一排狼！",
+        "rule": "狼来了！答对拿萝卜弹，一次炸一排。守住六排就赢啦！",
+        "incorrectOne": true,
+        "shots": 2,
+        "cancelAndSecond": false,
+        "hits": 2,
+        "technical": "touch tap and mouse drag"
+      },
+      {
+        "level": 209,
+        "kind": "fort",
+        "questionFrozen": true,
+        "slideOut": true,
+        "voice": "把小鸟拖向狼堡。松手，飞过去！",
+        "rule": "答对拿炸弹鸟，一起拆掉三座狼堡！",
+        "incorrectOne": true,
+        "shots": 2,
+        "cancelAndSecond": false,
+        "hits": 2,
+        "technical": "touch tap and mouse drag"
+      },
+      {
+        "level": 210,
+        "kind": "fleet",
+        "questionFrozen": true,
+        "slideOut": true,
+        "voice": "把水花弹拖到海盗船上！",
+        "rule": "答对拿水花弹，赶跑六艘海盗船！",
+        "incorrectOne": true,
+        "shots": 2,
+        "cancelAndSecond": false,
+        "hits": 2,
+        "technical": "touch tap and mouse drag"
+      },
+      {
+        "level": 211,
+        "kind": "sky",
+        "questionFrozen": true,
+        "slideOut": true,
+        "voice": "左右移动小炮，松手打气球！",
+        "rule": "答对装好冲天炮，打破六个大气球！",
+        "incorrectOne": true,
+        "shots": 2,
+        "cancelAndSecond": false,
+        "hits": 2,
+        "technical": "touch tap and mouse drag"
+      }
+    ]
+  },
+  "recoveries": {
+    "chromium": [
+      {
+        "level": 204,
+        "aborted": "count",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "answer",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "action",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "loss",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "win",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 63,
+        "aborted": "classic",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 208,
+        "aborted": "parade-legacy",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 208,
+        "aborted": "parade-hit",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 208,
+        "aborted": "parade-win",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 208,
+        "aborted": "parade-loss",
+        "unchangedStorage": true,
+        "recovered": true
+      }
+    ],
+    "webkit": [
+      {
+        "level": 204,
+        "aborted": "count",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "answer",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "action",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "loss",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 204,
+        "aborted": "win",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 63,
+        "aborted": "classic",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 208,
+        "aborted": "parade-legacy",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 208,
+        "aborted": "parade-hit",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 208,
+        "aborted": "parade-win",
+        "unchangedStorage": true,
+        "recovered": true
+      },
+      {
+        "level": 208,
+        "aborted": "parade-loss",
+        "unchangedStorage": true,
+        "recovered": true
+      }
+    ]
+  },
+  "temporaryAccountHandoff": [
+    "chromium",
+    "webkit"
+  ],
+  "voices": {
+    "previousUnchanged": 1499,
+    "lines": 1510,
+    "manifest": 1510,
+    "decoded": 1510,
+    "sampleRate": 48000,
+    "peak": 0.98458,
+    "filesReachingFullScale": 0,
+    "longestRunAtFullScale": 0,
+    "new": [
+      {
+        "text": "大灰狼都被赶跑了！",
+        "file": "14732aaab1c7e6f1.mp3",
+        "seconds": 2.168,
+        "peak": 0.8226,
+        "rms": 0.09019,
+        "over": 0,
+        "longest": 0
+      },
+      {
+        "text": "把水花弹拖到海盗船上！",
+        "file": "2f337ca352bcca72.mp3",
+        "seconds": 2.821,
+        "peak": 0.7954,
+        "rms": 0.09621,
+        "over": 0,
+        "longest": 0
+      },
+      {
+        "text": "换成经典投弹啦。答对一题，投一次。",
+        "file": "3ddb9e099d90e7ac.mp3",
+        "seconds": 5.251,
+        "peak": 0.82773,
+        "rms": 0.05787,
+        "over": 0,
+        "longest": 0
+      },
+      {
+        "text": "答对装好冲天炮，打破六个大气球！",
+        "file": "4294fe091b129857.mp3",
+        "seconds": 4.389,
+        "peak": 0.81599,
+        "rms": 0.09645,
+        "over": 0,
+        "longest": 0
+      },
+      {
+        "text": "狼来了！答对拿萝卜弹，一次炸一排。守住六排就赢啦！",
+        "file": "723432deabea28c3.mp3",
+        "seconds": 8.02,
+        "peak": 0.81621,
+        "rms": 0.06644,
+        "over": 0,
+        "longest": 0
+      },
+      {
+        "text": "打中啦！",
+        "file": "c12172cc9e0be741.mp3",
+        "seconds": 0.94,
+        "peak": 0.81916,
+        "rms": 0.09289,
+        "over": 0,
+        "longest": 0
+      },
+      {
+        "text": "答对拿炸弹鸟，一起拆掉三座狼堡！",
+        "file": "c915b5e2fdd215d5.mp3",
+        "seconds": 4.31,
+        "peak": 0.82783,
+        "rms": 0.09508,
+        "over": 0,
+        "longest": 0
+      },
+      {
+        "text": "把小鸟拖向狼堡。松手，飞过去！",
+        "file": "d0ccaf5ab73ef759.mp3",
+        "seconds": 4.885,
+        "peak": 0.83062,
+        "rms": 0.0673,
+        "over": 0,
+        "longest": 0
+      },
+      {
+        "text": "把萝卜弹拖到路上，轰走一排狼！",
+        "file": "d8b3e0c4980a9cf4.mp3",
+        "seconds": 3.944,
+        "peak": 0.83638,
+        "rms": 0.07677,
+        "over": 0,
+        "longest": 0
+      },
+      {
+        "text": "左右移动小炮，松手打气球！",
+        "file": "e291227fda3d1ea7.mp3",
+        "seconds": 3.683,
+        "peak": 0.82957,
+        "rms": 0.07819,
+        "over": 0,
+        "longest": 0
+      },
+      {
+        "text": "答对拿水花弹，赶跑六艘海盗船！",
+        "file": "f0d996518fe63e1a.mp3",
+        "seconds": 4.206,
+        "peak": 0.82687,
+        "rms": 0.08175,
+        "over": 0,
+        "longest": 0
+      }
+    ]
+  }
+}

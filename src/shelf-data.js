@@ -15,7 +15,7 @@ import { courtyardStories } from "./courtyard-model.js";
 import { familyStories } from "./family-games-model.js";
 import { storyMathStories } from "./story-math-model.js";
 import { bonusStories } from "./bonus-model.js";
-import { isCheckpoint } from "./course.js";
+import { isCheckpoint, paradeKind } from "./course.js";
 
 function levelKind(id) {
   if (isCheckpoint(id)) return "checkpoint";
@@ -34,6 +34,7 @@ function levelKind(id) {
 function family(id) {
   if (id <= 4) return "first";
   if (id === 63) return "garden";
+  if (paradeKind(id)) return "parade";
   if (discoveryStories[id]) return "discovery";
   if (studioStories[id]) return "studio";
   if (playroomStories[id]) return "playroom";

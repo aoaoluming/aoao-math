@@ -38,6 +38,8 @@ def test(t,base):
     t.waiting("[data-garden-aim]")
     assert t.run()["questions"]==prior["runs"]["prior-63"]["questions"]
     assert t.run()["adventure"]["garden"]["lives"]==3
+    assert t.state()["pet"]==prior["pet"]
+    nursery=p.evaluate("async()=> (await import('./src/seed-catalog.js')).newNursery()")
     t.tap("[data-garden-home]")
     t.waiting(".adventure")
     for level in (123,115):
@@ -96,11 +98,30 @@ def test(t,base):
     assert s["balance"]==prior["balance"]+8
     assert s["ledger"][:len(prior["ledger"])]==prior["ledger"]
     assert s["events"][0]==prior["events"][0]
-    assert s["pet"]==prior["pet"]
+    # Completing the two old runs now creates the nursery and awards seeds.
+    # Reconstruct it solely from the two receipts. All original pet values
+    # and all other nursery fields must still be exactly as we found them.
+    receipts=s["ledger"][len(prior["ledger"]):]
+    assert [e["id"] for e in receipts]==["prior-123","prior-115"]
+    assert receipts[0].get("seed")
+    for entry in receipts:
+        packet=entry.get("seed")
+        assert s["runs"][entry["id"]].get("seed")==packet
+        nursery["day"]=entry["day"]
+        if packet:
+            nursery["seeds"][packet]=nursery["seeds"].get(packet,0)+1
+            nursery["pool"].remove(packet)
+            nursery["drops"]+=1
+            nursery["misses"]=0
+            nursery["newest"]=packet
+        else:
+            nursery["misses"]+=1
+    assert s["pet"]==dict(prior["pet"],nursery=nursery)
     assert all(sum(x["id"]==f"prior-{i}" for x in s["ledger"])==1 for i in [115,123])
     assert all(e['hintLevel']==1 for e in s['events'] if e['type']=='attempt')
     return dict(loadedBomb=True,oldAmounts=True,oldAttempts=True,newRunThreeActs=True,previewTrain=True,
-                actionRecoveredAfterAbort=True,originalPet=True,originalLedger=True,rewards=8)
+                actionRecoveredAfterAbort=True,originalPet=True,originalLedger=True,rewards=8,
+                matchedSeedReceipts=nursery["drops"])
 
 
 if __name__=="__main__":

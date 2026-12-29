@@ -1,4 +1,4 @@
-import { chapters, isCheckpoint } from "./course.js";
+import { chapters, isCheckpoint, paradeKind, paradeNames } from "./course.js";
 import {
   displayLevel,
   firstChapter,
@@ -25,6 +25,12 @@ const activity = {
   catch: "接果",
   trail: "踩星",
 };
+const paradeAction = {
+  march: "清一行",
+  fort: "拆狼堡",
+  fleet: "炸海盗船",
+  sky: "打气球",
+};
 const arrow = (left) =>
   `<svg viewBox="0 0 52 38" aria-hidden="true"><path d="${left ? "M31 9L17 19L31 29" : "M19 9L33 19L19 29"}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const mapIcon =
@@ -41,7 +47,7 @@ function thumb(last) {
     q && !q.giftStart && draft?.phase === "free" && count(draft.mask || 0) >= 2
       ? '<svg class="resume-cloud" viewBox="0 0 56 34"><path d="M12 31C0 30 0 14 12 13C15 0 31 -2 36 9C48 5 58 27 43 31Z" fill="#ecf5ff" stroke="#777eb0" stroke-width="3"/></svg>'
       : "";
-  return `<span class="latest-thumb" aria-hidden="true">${homeCover(last.level, q)}${cloud}${continueMark}</span>`;
+  return `<span class="latest-thumb" aria-hidden="true">${homeCover(last.level, q || last.adventure.garden)}${cloud}${continueMark}</span>`;
 }
 function card(l, state, wide, last) {
   const r = Object.values(state.runs).find(
@@ -52,7 +58,15 @@ function card(l, state, wide, last) {
   const stored = lanternStories[l.id]
     ? savedLanternQuestion(r?.questions?.[0])
     : null;
-  const title = stored ? lanternStory(stored).title : l.title;
+  const garden = r?.adventure.garden;
+  const theme = r
+    ? !garden?.slingOnly && garden?.parade?.kind
+    : paradeKind(l.id);
+  const title = stored
+    ? lanternStory(stored).title
+    : theme
+      ? paradeNames[theme]
+      : l.title;
   const styles = [
     l.color,
     gate ? "guard-card" : "",
@@ -69,7 +83,9 @@ function card(l, state, wide, last) {
   const ribbon = gate
     ? l.id === 63
       ? "守菜园"
-      : "三轮守护"
+      : theme
+        ? chapters[l.chapter - 1].title + "守护"
+        : "三轮守护"
     : ({
         1: "补足与分享",
         2: "上车和下车",
@@ -80,16 +96,18 @@ function card(l, state, wide, last) {
       }[l.id] ?? l.topics[0]);
   const track =
     gate && wide && l.id !== 63
-      ? `<span class="guard-route">${routesFor(l.id)
-          .map((k) => `<i>${activity[k]}</i>`)
-          .join("<b>›</b>")}</span>`
+      ? theme
+        ? `<span class="guard-route"><i>答题</i><b>›</b><i>拿弹</i><b>›</b><i>${paradeAction[theme]}</i></span>`
+        : `<span class="guard-route">${routesFor(l.id)
+            .map((k) => `<i>${activity[k]}</i>`)
+            .join("<b>›</b>")}</span>`
       : "";
   return `<button class="level-card ${styles}" data-level="${l.id}" data-number="${number}">
     <div><span class="level-no">${ribbon} · 小冒险 ${number}</span>
     <span class="level-title">${title}${state.completed[l.id] ? '<span class="done">✓</span>' : ""}</span>
     <span class="level-subtitle">${subtitle}</span></div>
     <span class="reward-chip">🥕 ${quoteReward(state, l.id, dayKey()).amount} 根 · ${state.completed[l.id] ? "复习" : "首通"}</span>
-    <div class="level-art">${homeCover(l.id, stored)}${r && r === last ? continueMark : ""}</div>${track}</button>`;
+    <div class="level-art">${homeCover(l.id, stored || garden)}${r && r === last ? continueMark : ""}</div>${track}</button>`;
 }
 function catalog(state) {
   const last = latestAdventure(state);
@@ -155,11 +173,13 @@ export function makeShelf(levels, getState, begin) {
     const root = app.querySelector(".adventure");
     if (!root) return;
     fillCovers(root, (id) => {
-      if (!lanternStories[id]) return null;
+      if (!lanternStories[id] && !paradeKind(id)) return null;
       const run = Object.values(getState().runs).find(
         (r) => r.level === id && !r.settled && r.adventure?.version === 2,
       );
-      return savedLanternQuestion(run?.questions?.[0]);
+      return paradeKind(id)
+        ? run?.adventure.garden
+        : savedLanternQuestion(run?.questions?.[0]);
     });
     const link = (sel, fn) =>
       root

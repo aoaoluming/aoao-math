@@ -1,4 +1,9 @@
-import { isNewCheckpoint } from "./course.js";
+import { isNewCheckpoint, paradeKind } from "./course.js";
+import {
+  clearParadeTarget,
+  nextParadeWave,
+  newParade,
+} from "./parade-model.js";
 import { words, specs } from "./garden-bank.js";
 import { checkpointQuestion } from "./checkpoint-model.js";
 export const GARDEN_ID = 63;
@@ -41,8 +46,9 @@ export const gardenVariants = () =>
   Array.from({ length: 8 }, (_, v) =>
     Array.from({ length: 24 }, (_, i) => gardenQuestion(i, v)),
   );
-export const newGardenState = () => ({
+export const newGardenState = (level) => ({
   version: 1,
+  ...(paradeKind(level) ? { parade: newParade(paradeKind(level)) } : {}),
   phase: "question",
   index: 0,
   lives: 4,
@@ -108,9 +114,10 @@ export function answerGarden(run, value) {
     activeMs: s.activeMs,
   };
 }
-export function resolveGardenThrow(run, hit) {
+export function resolveGardenThrow(run, hit, slot) {
   const s = gardenState(run);
   if (s.phase !== "loaded") return false;
+  if (hit && s.parade && !clearParadeTarget(s.parade, slot)) return false;
   s.shots++;
   if (hit) s.hits++;
   s.phase = hit ? "hit" : "miss";
@@ -127,6 +134,7 @@ export function nextGardenQuestion(run) {
     s.phase = "won";
     return true;
   }
+  if (s.parade) nextParadeWave(s.parade);
   s.index++;
   delete s.mission;
   delete s.counted;

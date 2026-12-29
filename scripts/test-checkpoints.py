@@ -1,6 +1,9 @@
 """Touch win/loss, retry, cancellation and resume using the actual saved deck."""
 import sys
-from adventure_replay import Replay, game, record
+import json
+from adventure_replay import ROOT, Replay, game, record
+
+voices=json.loads((ROOT/"assets/audio/manifest.json").read_text("utf8"))
 
 
 def play(replay, number):
@@ -11,7 +14,9 @@ def play(replay, number):
     assert replay.run()["level"]==level
     balance=replay.state()["balance"]
     first=replay.run()["questions"]
-    sample=number in (1,2,3,4,5,7,13,15,24,27,50)
+    sample=number in (1,2,3,4,5,7,8,9,10,11,13,15,24,27,50)
+    kind=("march","fort","fleet","sky")[(number-8)%4] if number>=8 else None
+    playable="[data-parade-ammo]" if kind else "[data-garden-aim],[data-mission-world]"
     def guard():
         return replay.run()["adventure"]["garden"]
     def answer(correct=True):
@@ -39,16 +44,26 @@ def play(replay, number):
         if sample:
             replay.snap(f"{number}-question-{prior['index']}")
         answer()
-        replay.waiting("[data-garden-aim],[data-mission-world]")
+        replay.waiting(playable)
         if sample and prior["hits"] in [0,4] and prior["shots"]==prior["hits"]:
             loaded=guard()
             replay.resume(level)
-            replay.waiting("[data-garden-aim],[data-mission-world]")
+            replay.waiting(playable)
             assert guard()["lives"]==loaded["lives"] and guard()["phase"]=="loaded"
         current=guard()
         if sample:
             replay.snap(f"{number}-play-{prior['index']}")
-        if current.get("mission"):
+        if kind:
+            assert current['parade']['kind']==kind and not current.get("mission")
+            group=2 if kind=="fort" else 3
+            assert current['parade']['wave']==current['hits']//group
+            assert len(current['parade']['cleared'])==current['hits']%group
+            x,y=p.locator('[data-pack]').first.evaluate("""n=>{
+                const m=n.transform.baseVal.consolidate().matrix;return [m.e,m.f]
+            }""")
+            replay.touch_point(".garden-board",(x,y))
+            actions.append(kind)
+        elif current.get("mission"):
             replay.mission(current["mission"])
             actions.append(current["mission"]["route"])
         else:
@@ -61,9 +76,10 @@ def play(replay, number):
     replay.waiting(".garden-ending")
     assert "菜园守住啦" in p.locator(".garden-result").inner_text()
     has_speech=p.evaluate("()=>typeof window.speechSynthesis!=='undefined'")
-    if number!=7:
-        if replay.cdp or has_speech:
-            assert p.evaluate("()=>window.__prompts.some(u=>u.text==='三轮都完成啦，菜园守住啦！')")
+    if kind:
+        p.wait_for_function("clip=>window.__clips.includes(clip)",arg=voices["大灰狼都被赶跑了！"])
+    elif number!=7 and (replay.cdp or has_speech):
+        assert p.evaluate("()=>window.__prompts.some(u=>u.text==='三轮都完成啦，菜园守住啦！')")
     s=replay.state()
     run=s["runs"][s["active"]]
     attempts=[e for e in s["events"] if e["type"]=="attempt" and e["runId"]==run["id"]]
@@ -75,7 +91,10 @@ def play(replay, number):
     assert sum(int(e["correct"]) for e in attempts)==len(actions)
     if number!=7:
         assert len(set(e["question"]["sourceLevel"] for e in attempts[:4]))==4
-        assert len(set(actions))==3,actions
+        if kind:
+            assert actions==[kind]*6 and [e['round'] for e in attempts if e['correct']]==[i//group+1 for i in range(6)]
+        else:
+            assert len(set(actions))==3,actions
     if sample:
         replay.snap(f"{number}-won")
         replay.tap("[data-garden-restart]")

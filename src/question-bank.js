@@ -87,7 +87,7 @@ export function questionBank(kind, provider, extend) {
     return {
       version: 2,
       ...(kind === "family" ? { family: provider.newFamilyState() } : {}),
-      ...(isCheckpoint(level) ? { garden: provider.newGardenState() } : {}),
+      ...(isCheckpoint(level) ? { garden: provider.newGardenState(level) } : {}),
       flowVersion: 3,
       ...(hasInterlude(level) ? { sideTrip: 1 } : {}),
       beat: 0,

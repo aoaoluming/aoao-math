@@ -91,6 +91,12 @@ class Replay:
         self.page.set_default_timeout(18000)
         self.errors = []
         self.page.on("pageerror", lambda e: self.errors.append(str(e)))
+        self.offline_requests=[]
+        if base.startswith("file:"):
+            def block_network(route):
+                self.offline_requests.append(route.request.url)
+                route.abort()
+            self.context.route("http*://**",block_network)
         self.cdp = self.context.new_cdp_session(self.page) if browser.browser_type.name=="chromium" else None
         self.out = Path(out)
         self.out.mkdir(parents=True, exist_ok=True)
@@ -110,6 +116,7 @@ class Replay:
 
     def close(self):
         self.context.close()
+        assert not getattr(self, "offline_requests", []), self.offline_requests
         assert not self.errors, self.errors
 
     def snap(self, name):
@@ -159,6 +166,13 @@ class Replay:
         self.page.reload()
         self.welcome()
         self.enter(level)
+
+    def touch_point(self, selector, point):
+        x,y=self.page.locator(selector).first.evaluate("""(svg,[x,y])=>{
+          const q=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM());
+          return [q.x,q.y];
+        }""",point)
+        self.page.touchscreen.tap(x,y)
 
     def stroke(self, selector, points, cancel=False, extra=False, delay=0):
         screen = self.page.locator(selector).first.evaluate("""(e,pts)=>{

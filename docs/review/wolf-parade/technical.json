@@ -1,0 +1,15 @@
+{
+  "id": "17e831c14cac",
+  "backend": "claude",
+  "auth": "hub",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "round": 1,
+  "session_id": "c65a5741-fa60-4910-b1c2-ad492069438c",
+  "status": "agent_failed",
+  "sha256": "fdc83ed0f89f8977f0f176e0e287775a9c1a68740a521a4720db6cf229115491",
+  "init_model": "claude-opus-5-5",
+  "reported_model": "<synthetic>",
+  "elapsed": 13.095,
+  "error": "Gateway HTTP 400 model_not_supported. No technical report."
+}
