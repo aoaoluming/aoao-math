@@ -1,0 +1,492 @@
+{
+  "date": "2026-12-30",
+  "base": "d497a131acb48573ee41eabc2f7d49a4f101529b",
+  "platform": "Windows",
+  "profiles": "Isolated guest and temporary accounts",
+  "rules": {
+    "price": 128,
+    "original": 1,
+    "maxPurchased": 3,
+    "perHouse": 32,
+    "startPerHouse": 8,
+    "totalPots": 128,
+    "allFlowersDistinct": 73,
+    "costToHoldAllSpecies": 450,
+    "costToMax": 768,
+    "watering": "visible house only"
+  },
+  "node": {
+    "version": "v24.14.0",
+    "tests": 469,
+    "passed": 469,
+    "failed": 0,
+    "houseTests": 7,
+    "otherNurseryTests": 21
+  },
+  "build": {
+    "staticPacks": 96,
+    "offlineBytes": 83794794,
+    "verifiedAudio": 1814
+  },
+  "audio": {
+    "all": {
+      "lines": 1814,
+      "manifest": 1814,
+      "decoded": 1814,
+      "sampleRate": 48000,
+      "peak": 0.98458,
+      "filesReachingFullScale": 0,
+      "longestRunAtFullScale": 0
+    },
+    "previousMappingsPreserved": 1804,
+    "newClips": {
+      "lines": 10,
+      "manifest": 10,
+      "decoded": 10,
+      "sampleRate": 48000,
+      "peak": 0.64523,
+      "filesReachingFullScale": 0,
+      "longestRunAtFullScale": 0
+    },
+    "newTotalSeconds": 32.808,
+    "durationRange": [
+      1.944,
+      5.784
+    ]
+  },
+  "chromium": [
+    {
+      "method": "walk",
+      "engine": "chromium",
+      "visibleAt32": true,
+      "emptyCounts": true,
+      "cancel": true,
+      "doubleTapDebit": 128,
+      "initialPots": 8,
+      "waterInSameSlot": [
+        0,
+        1
+      ],
+      "otherManual": true,
+      "refresh": true,
+      "remaining": 43
+    },
+    {
+      "method": "bloom",
+      "engine": "chromium",
+      "occupied": 96,
+      "fourthBought": true,
+      "otherRoomsIntact": true,
+      "sameSpecies": true
+    },
+    {
+      "method": "compact",
+      "engine": "chromium",
+      "fourHouses": true,
+      "reserve": true,
+      "remaining": 6
+    },
+    {
+      "method": "midnight",
+      "engine": "chromium",
+      "exact128WhenFed": true,
+      "recheckedOnNewDay": true,
+      "noDebit": true
+    },
+    {
+      "method": "speech",
+      "engine": "chromium",
+      "localInstructions": true,
+      "replay": true,
+      "muted": true,
+      "webAudio": true
+    },
+    {
+      "method": "layout",
+      "engine": "chromium",
+      "layouts": [
+        {
+          "view": [
+            760,
+            360
+          ],
+          "minButton": 44,
+          "homeGap": 23.5
+        },
+        {
+          "view": [
+            844,
+            390
+          ],
+          "minButton": 44,
+          "homeGap": 26.2
+        },
+        {
+          "view": [
+            1024,
+            650
+          ],
+          "minButton": 46,
+          "homeGap": 31.7
+        },
+        {
+          "view": [
+            1024,
+            768
+          ],
+          "minButton": 46,
+          "homeGap": 31.7
+        },
+        {
+          "view": [
+            1133,
+            744
+          ],
+          "minButton": 46,
+          "homeGap": 35.1
+        },
+        {
+          "view": [
+            1180,
+            820
+          ],
+          "minButton": 47.2,
+          "homeGap": 36.6
+        },
+        {
+          "view": [
+            1366,
+            1024
+          ],
+          "minButton": 54.6,
+          "homeGap": 42.3
+        }
+      ]
+    },
+    {
+      "method": "failures",
+      "engine": "chromium",
+      "failedRoomRollback": true,
+      "failedWaterRollback": true,
+      "backup": true,
+      "retryOnce": true
+    },
+    {
+      "method": "safety",
+      "engine": "chromium",
+      "firstPointer": true,
+      "dragCancel": true,
+      "offTarget": true,
+      "lostCapture": true,
+      "hidden": true,
+      "background": true,
+      "selectionBlocked": true,
+      "rapidConfirm": 5,
+      "roomCharges": 1,
+      "rapidPages": 30,
+      "reducedMotion": true
+    },
+    {
+      "method": "all",
+      "engine": "chromium",
+      "owned": 128,
+      "rooms": 4,
+      "potDebits": 96,
+      "roomDebits": 3,
+      "cost": 768,
+      "balanceBeforeHarvest": 2,
+      "sharedAlbum": true,
+      "sharedSeeds": true,
+      "separateUndo": true,
+      "selectedOnly": true,
+      "singlePot": true,
+      "harvestOnce": true,
+      "backwardsDate": true
+    }
+  ],
+  "webkit": [
+    {
+      "method": "walk",
+      "engine": "webkit",
+      "visibleAt32": true,
+      "emptyCounts": true,
+      "cancel": true,
+      "doubleTapDebit": 128,
+      "initialPots": 8,
+      "waterInSameSlot": [
+        0,
+        1
+      ],
+      "otherManual": true,
+      "refresh": true,
+      "remaining": 43
+    },
+    {
+      "method": "compact",
+      "engine": "webkit",
+      "fourHouses": true,
+      "reserve": true,
+      "remaining": 6
+    },
+    {
+      "method": "bloom",
+      "engine": "webkit",
+      "occupied": 96,
+      "fourthBought": true,
+      "otherRoomsIntact": true,
+      "sameSpecies": true
+    },
+    {
+      "method": "layout",
+      "engine": "webkit",
+      "layouts": [
+        {
+          "view": [
+            760,
+            360
+          ],
+          "minButton": 44,
+          "homeGap": 23.5
+        },
+        {
+          "view": [
+            844,
+            390
+          ],
+          "minButton": 44,
+          "homeGap": 26.2
+        },
+        {
+          "view": [
+            1024,
+            650
+          ],
+          "minButton": 46,
+          "homeGap": 31.7
+        },
+        {
+          "view": [
+            1024,
+            768
+          ],
+          "minButton": 46,
+          "homeGap": 31.7
+        },
+        {
+          "view": [
+            1133,
+            744
+          ],
+          "minButton": 46,
+          "homeGap": 35.1
+        },
+        {
+          "view": [
+            1180,
+            820
+          ],
+          "minButton": 47.2,
+          "homeGap": 36.6
+        },
+        {
+          "view": [
+            1366,
+            1024
+          ],
+          "minButton": 54.6,
+          "homeGap": 42.3
+        }
+      ]
+    },
+    {
+      "method": "midnight",
+      "engine": "webkit",
+      "exact128WhenFed": true,
+      "recheckedOnNewDay": true,
+      "noDebit": true
+    },
+    {
+      "method": "speech",
+      "engine": "webkit",
+      "localInstructions": true,
+      "replay": true,
+      "muted": true,
+      "webAudio": false
+    },
+    {
+      "method": "failures",
+      "engine": "webkit",
+      "failedRoomRollback": true,
+      "failedWaterRollback": true,
+      "backup": true,
+      "retryOnce": true
+    }
+  ],
+  "preview": [
+    {
+      "method": "walk",
+      "engine": "chromium",
+      "visibleAt32": true,
+      "emptyCounts": true,
+      "cancel": true,
+      "doubleTapDebit": 128,
+      "initialPots": 8,
+      "waterInSameSlot": [
+        0,
+        1
+      ],
+      "otherManual": true,
+      "refresh": true,
+      "remaining": 43
+    },
+    {
+      "method": "bloom",
+      "engine": "chromium",
+      "occupied": 96,
+      "fourthBought": true,
+      "otherRoomsIntact": true,
+      "sameSpecies": true
+    }
+  ],
+  "offline": [
+    {
+      "method": "walk",
+      "engine": "chromium",
+      "visibleAt32": true,
+      "emptyCounts": true,
+      "cancel": true,
+      "doubleTapDebit": 128,
+      "initialPots": 8,
+      "waterInSameSlot": [
+        0,
+        1
+      ],
+      "otherManual": true,
+      "refresh": true,
+      "remaining": 43,
+      "httpRequests": 0
+    },
+    {
+      "method": "compact",
+      "engine": "chromium",
+      "fourHouses": true,
+      "reserve": true,
+      "remaining": 6,
+      "httpRequests": 0
+    },
+    {
+      "method": "speech",
+      "engine": "chromium",
+      "localInstructions": true,
+      "replay": true,
+      "muted": true,
+      "webAudio": true,
+      "httpRequests": 0
+    }
+  ],
+  "regression": [
+    {
+      "method": "tour",
+      "engine": "chromium",
+      "firstFive": true,
+      "stroke99": true,
+      "compared100": true,
+      "pickedSeed": true
+    },
+    {
+      "method": "planting",
+      "engine": "chromium",
+      "giftOnce": true,
+      "previewDoesNotMigrate": true,
+      "emptyPotsKept": true,
+      "allHarvested": 13,
+      "carrots": 26,
+      "noAttempts": true
+    },
+    {
+      "method": "wishes",
+      "engine": "chromium",
+      "preview": [
+        "rainbow",
+        "moon",
+        "banana",
+        "apple",
+        "strawberry",
+        "grape",
+        "bubbles",
+        "pinwheel",
+        "umbrella",
+        "lantern",
+        "boat",
+        "icecream"
+      ],
+      "legacyGiftOnce": true,
+      "inventoryKept": true,
+      "days": 5,
+      "allHarvested": 12,
+      "carrots": 24,
+      "noAttempts": true
+    },
+    {
+      "method": "safety",
+      "engine": "chromium",
+      "multi": true,
+      "cancel": true,
+      "capture": true,
+      "edge": 9,
+      "pause": true,
+      "holds": true,
+      "swapped": true,
+      "disjoint": true,
+      "midnight": true,
+      "rollback": true,
+      "skipped": true,
+      "harvest": 3,
+      "pot": -2,
+      "dew": true
+    },
+    {
+      "method": "failures",
+      "engine": "chromium",
+      "buy": true,
+      "harvest": true,
+      "plant": true,
+      "water": true,
+      "backup": true
+    },
+    {
+      "method": "audio",
+      "engine": "chromium",
+      "files": 10,
+      "muted": true,
+      "local": true,
+      "compound": true
+    }
+  ],
+  "accountHandoff": {
+    "chromium": "passed",
+    "webkit": "passed",
+    "simulatedWallet": [
+      3,
+      131,
+      -128
+    ],
+    "balance": 6,
+    "firstRoomMoonWater": 0,
+    "secondRoomNumber0Water": 1,
+    "sharedInventory": true,
+    "parentSelectAndCopyEvent": true,
+    "exports": [
+      "json",
+      "csv"
+    ]
+  },
+  "reviews": {
+    "neon": "design and five in-game reports. The final price 128 was checked in play-5.",
+    "technical": "Claude route returned gpt-6-luna. No Claude report."
+  },
+  "limitations": [
+    "No physical iPad or child playtest",
+    "Windows WebKit used touch taps and mouse strokes. No Web Audio."
+  ]
+}

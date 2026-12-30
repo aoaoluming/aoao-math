@@ -9,6 +9,11 @@ import {
   wishSeeds,
   numberSeeds,
   fruitSeeds,
+  houseCount,
+  housePots,
+  housePrice,
+  freePots,
+  canExpand,
 } from "./seed-catalog.js";
 import {
   plantArt,
@@ -25,6 +30,7 @@ import {
   flowerIcon,
   habitat,
   undoIcon,
+  emptyPotArt,
 } from "./nursery-art.js";
 import { packetIcon } from "./seed-entry.js";
 import { words } from "./nursery-lines.js";
@@ -45,13 +51,26 @@ const btn = (part, name, body, extra = "") =>
 const repeat = (n, art) => art.repeat(n);
 const shut = btn("close", "收起来", "×");
 const replay = btn("listen", "再听一次", actionArt("listen"));
+const rabbitFace = `<svg viewBox="-25 -38 50 61" aria-hidden="true">
+  <g stroke="#825848" stroke-width="2.5" stroke-linecap="round">
+    <path d="M-13-7C-29-44-9-49-3-12H3C9-49 29-44 13-7" fill="#fff8e6"/>
+    <path d="M-10-12L-15-29M10-12L15-29" stroke="#f6b4a7" stroke-width="4"/>
+    <ellipse rx="22" ry="17" cy="3" fill="#fffaeb"/>
+    <path d="M-9 1v2M9 1v2M-4 8Q0 13 4 8" fill="none" stroke="#573d3d" stroke-width="3.3"/>
+    <path d="M-16 7h3M13 7h3" stroke="#ffb0a2" stroke-width="4"/>
+  </g>
+</svg>`;
+const backArrow = `<svg viewBox="0 0 56 52" class="house-back" aria-hidden="true">
+  <path d="M25 9L8 25L25 41M9 25H34Q47 25 47 38" stroke="#256958" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
 export const nurseryView = () => `<section class="nursery">
   <style>${nurserySkin}</style>
   ${glassHouse()}
   <div class="nursery-base">
     <header>
-      ${btn("home", "回家", actionArt("home"))}
+      ${btn("home", "回家", actionArt("home") + backArrow)}
       <h1>月团团的花房</h1>
+      <nav class="house-tray" aria-label="我的花房"></nav>
       <span class="nursery-capacity"></span>
       ${btn("numbers", "看数字花", flowerIcon("number8") + "<span>数字花</span>")}
       ${btn("album", "看花图鉴", albumArt + "<span>花图鉴</span>")}
@@ -72,7 +91,7 @@ export const nurseryView = () => `<section class="nursery">
       .join("")}
     </main>
     <footer>
-      ${btn("water", "一键浇水", wateringCan + "<span>全浇水</span><i></i>")}
+      ${btn("water", "一键浇水", wateringCan + '<span>全浇水</span><i></i><b class="can-house"></b>')}
       <div class="seed-tray">
         ${btn("prev", "上一页花种", nextIcon)}
         <div class="seed-packets"></div>
@@ -86,6 +105,40 @@ export const nurseryView = () => `<section class="nursery">
   <div class="greenhouse-effects"></div>
   <svg class="grow-demo" aria-hidden="true"></svg>
  </section>`;
+
+// The large numbered roofs are independent of the packet paging arrows.
+export function roof(n) {
+  return `<svg viewBox="0 0 76 64" aria-hidden="true" class="house-roof roof-${n}">
+    <path d="M9 27L38 7L67 27V54Q67 60 61 60H15Q9 60 9 54Z" fill="#ffefb5" stroke="#644539" stroke-width="3"/>
+    <path d="M13 30H23V52H13ZM53 30H63V52H53Z" fill="#91ddd2" stroke="#378080" stroke-width="2"/>
+    <path d="M8 52H68V59H8Z" fill="var(--roof)" stroke="#644539" stroke-width="2.6"/>
+    <path d="M4 26L33 5Q38 1 43 5L72 26Q76 30 71 34Q68 36 64 33L38 15L12 33Q7 36 4 32Q1 29 4 26" fill="var(--roof)" stroke="#644539" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M13 24L33 10" stroke="#fff6cf" stroke-width="3" stroke-linecap="round"/>
+    <rect x="22" y="22" width="32" height="37" rx="12" fill="#fff9e2" stroke="#734931" stroke-width="2.6"/>
+    <text x="38" y="51" text-anchor="middle" font-size="30" font-weight="900" fill="#50352f">${n}</text>
+  </svg>`;
+}
+
+export function houseTabs(g, active, day) {
+  const count = houseCount(g),
+    add = canExpand(g);
+  if (count === 1 && !add) return "";
+  const roofs = Array.from({ length: count }, (_, i) => {
+    const dry = housePots(g, i).filter((p) => thirsty(p, day)).length;
+    const status = dry ? `，${dry}盆要浇水` : "";
+    return `<button data-house="${i + 1}" data-dry="${dry}" aria-label="第${i + 1}间花房${status}" aria-pressed="${active === i}">${roof(i + 1)}${dry ? `<i>${waterIcon}</i>` : ""}</button>`;
+  }).join("");
+  return (
+    roofs +
+    (add
+      ? btn(
+          "add-house",
+          `添第${count + 1}间花房，${housePrice}根胡萝卜`,
+          `<span>${roof(count + 1)}${plusIcon}</span>${housePrice}${carrotIcon}`,
+        )
+      : "")
+  );
+}
 
 export function placeView(p, index, day, plus, price) {
   const flower = p && flowers[p.seed];
@@ -191,6 +244,51 @@ export function potOffer(q) {
      ${btn("buy", "确认买一个花盆，花" + q.price + "根胡萝卜", actionArt("confirm") + carrotIcon + " −" + q.price, q.canBuy ? "" : "disabled")}
     </div>`;
   return { html: dialog("添一个新花盆", cards, line, "grow-shop"), line };
+}
+
+export function houseOffer(q) {
+  const line = q.canBuy
+    ? words.buyHouse
+    : q.balance >= q.price
+      ? words.short
+      : words.shortHouse;
+  const remaining = q.balance - q.price;
+  const missing = q.price + q.reserve - q.balance;
+  const amount = (n, icon = carrotIcon) => `<strong>${icon}${n}</strong>`;
+  const showReserve = !q.canBuy && q.reserve > 0 && q.balance >= q.reserve;
+  const money = q.canBuy
+    ? `<div class="room-money"><span>现在${amount(q.balance, basket)}</span><b>→</b><span>买完${amount(remaining, basket)}</span></div>
+      <div class="room-spend" aria-hidden="true"><i style="width:${(100 * remaining) / q.balance}%"></i></div>`
+    : `<div class="room-money">${
+        showReserve
+          ? `<span>现在${amount(q.balance, basket)}</span><b>−</b><span>留饭${amount(q.reserve, rabbitFace)}</span><b>＝</b>`
+          : ""
+      }<span>可用${amount(q.available, basket)}</span></div>
+      <span class="missing-carrots">还差 ${missing} 根${missing <= 3 ? repeat(missing, carrotIcon) : carrotIcon}</span>`;
+  const content = `<div class="room-offer">
+    <div class="room-gift roof-${q.number}">${roof(q.number)}
+      <div class="empty-row">${repeat(freePots, emptyPotArt)}</div>
+      <b>带 ${freePots} 个空花盆</b>
+    </div>
+    <div class="room-budget">
+      <div class="room-cost">花费${amount(q.price)}</div>
+      ${money}
+      ${showReserve ? "" : `<span class="room-reserve">${rabbitFace}${q.reserve ? "给小兔留 " + q.reserve + " 根" + repeat(q.reserve, carrotIcon) : "小兔吃饱啦"}</span>`}
+    </div>
+  </div>
+  <div class="grow-choices">
+    ${btn("no", "先不买花房", "×　先不买")}
+    ${btn("buy-house", `确认花${q.price}根胡萝卜买第${q.number}间花房`, actionArt("confirm") + " −" + q.price + carrotIcon, q.canBuy ? "" : "disabled")}
+  </div>`;
+  return {
+    html: dialog(
+      `添第 ${q.number} 间花房`,
+      content,
+      line,
+      "grow-shop room-shop",
+    ),
+    line,
+  };
 }
 
 export function albumPage(g, page) {

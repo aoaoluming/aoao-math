@@ -1,4 +1,9 @@
-import { varieties, flowers, seedAnnouncement } from "./seed-catalog.js";
+import {
+  varieties,
+  flowers,
+  seedAnnouncement,
+  housePrice,
+} from "./seed-catalog.js";
 
 export const words = {
   found: seedAnnouncement,
@@ -35,6 +40,16 @@ export const words = {
   buy6: "要用六根胡萝卜，买一个花盆吗？",
   short: "先给月团团留好饭，再攒些胡萝卜吧。",
   bought: "新花盆到啦！",
+  buyHouse: `花${numeral(housePrice)}根胡萝卜，买一间带八个花盆的新花房吗？`,
+  shortHouse: `新花房要${numeral(housePrice)}根胡萝卜，再攒一攒吧！`,
+  newHouse: "新花房里有八个空花盆！",
+  switchHouse: "点上面的小屋，换一间花房。",
+  waterHouse: "点水壶，只浇这间花房。",
+  otherThirsty: "还有花要浇水，点带水滴的小屋吧。",
+  house1: "第一间花房。",
+  house2: "第二间花房。",
+  house3: "第三间花房。",
+  house4: "第四间花房。",
   wishes: "点一点，看看花盆里长出了什么。",
   fruit: "果子熟啦！点开看看吧。",
   fruitReady: "点点果子，看看能收几根胡萝卜。",
@@ -67,12 +82,19 @@ export const flavors = [
   "薄荷味。",
   "巧克力味。",
 ];
-function numeral(n) {
+function numeral(n, afterHundreds = false) {
   const digits = "零一二三四五六七八九";
-  if (n === 100) return "一百";
+  if (n >= 100) {
+    const rest = n % 100;
+    return (
+      digits[Math.floor(n / 100)] +
+      "百" +
+      (rest ? (rest < 10 ? "零" : "") + numeral(rest, true) : "")
+    );
+  }
   if (n < 10) return digits[n];
   return (
-    (n < 20 ? "" : digits[Math.floor(n / 10)]) +
+    (n < 20 && !afterHundreds ? "" : digits[Math.floor(n / 10)]) +
     "十" +
     (n % 10 ? digits[n % 10] : "")
   );

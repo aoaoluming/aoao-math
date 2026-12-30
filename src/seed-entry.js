@@ -42,8 +42,9 @@ export function seedPrize(run) {
 }
 
 export function nurseryEntry(g, day) {
-  const n = g?.pots.filter(ripe).length || 0;
-  const dry = g?.pots.filter((p) => thirsty(p, day)).length || 0;
+  const plants = g ? [g.pots, ...(g.extraRooms || [])].flat() : [];
+  const n = plants.filter(ripe).length;
+  const dry = plants.filter((p) => thirsty(p, day)).length;
   const count = g
     ? Object.values(upgradedSeeds(g)).reduce((a, b) => a + b, 0)
     : starterCount;

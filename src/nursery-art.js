@@ -161,6 +161,7 @@ function pot(kind, wet) {
     )
   );
 }
+export const emptyPotArt = svg(pot("soil", false), "-48 -14 96 67");
 function leaf(side = 1, k = 1, x = 0, y = 0, a = 0) {
   return at(
     x,

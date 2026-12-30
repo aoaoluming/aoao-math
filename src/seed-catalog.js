@@ -146,14 +146,24 @@ export const flowers = Object.fromEntries([
 export const varieties = Object.keys(flowers);
 export const rackSize = 32;
 export const freePots = 8;
+export const maxHouses = 4; // One original and at most three purchases.
+export const housePrice = 128;
 export const dropPolicy = { first: 0.6, repeat: 0.4, maxMisses: 2, daily: 4 };
 export const seedAnnouncement = "找到花种啦，去大花房种花吧！";
 
+// Preserve the original pots field. Additional rooms have no inventory,
+// watering clock or gifts of their own. false = stand, null = empty pot.
+export const emptyHouse = () =>
+  Array(rackSize).fill(false).fill(null, 0, freePots);
+export const houseCount = (g) => 1 + (g.extraRooms?.length || 0);
+export function housePots(g, house = 0) {
+  if (!Number.isInteger(house) || house < 0 || house >= houseCount(g))
+    return null;
+  return house === 0 ? g.pots : g.extraRooms[house - 1];
+}
 export function newNursery() {
-  // false = bare stand. null = an owned, empty pot. The three welcome
-  // plants are a one-time gift, never granted again on an empty shelf.
-  const pots = Array(rackSize).fill(false);
-  for (let i = 0; i < freePots; i++) pots[i] = null;
+  // Only the first house gets the welcome plants and seed packets.
+  const pots = emptyHouse();
   const gift = (seed, water) => ({
     id: "welcome-" + seed,
     seed,
@@ -185,7 +195,7 @@ export function newNursery() {
 // the first real action or level settlement, just like the original gifts.
 // An explicit zero in a seed inventory means it has already been used.
 export function upgradedSeeds(g) {
-  if (g.version === 3) return g.seeds;
+  if (g.version >= 3) return g.seeds;
   return {
     ...(g.version === 1 ? wishPackets : {}),
     ...numberPackets,
@@ -195,7 +205,7 @@ export function upgradedSeeds(g) {
 export function nursery(s) {
   const old = s.pet.nursery;
   if (!old) return newNursery();
-  if (old.version === 3) return old;
+  if (old.version >= 3) return old;
   const next = structuredClone(old);
   next.seeds = upgradedSeeds(old);
   next.version = 3;
@@ -211,7 +221,10 @@ const unique = (a) =>
   a.length <= varieties.length &&
   a.every(isVariety) &&
   new Set(a).size === a.length;
-export const potCount = (g) => g.pots.filter((p) => p !== false).length;
+export const potCount = (g, house = 0) =>
+  housePots(g, house)?.filter((p) => p !== false).length ?? 0;
+export const canExpand = (g) =>
+  houseCount(g) < maxHouses && potCount(g, houseCount(g) - 1) === rackSize;
 export const ripe = (p) => !!p && p.water === flowers[p.seed].days;
 export const thirsty = (p, day) => !!p && !ripe(p) && p.last < day;
 
@@ -219,10 +232,12 @@ export function validNursery(g) {
   if (g === undefined) return true; // Backups made before this room existed.
   if (
     !g ||
-    ![1, 2, 3].includes(g.version) ||
-    !Array.isArray(g.pots) ||
-    g.pots.length !== rackSize ||
-    potCount(g) < freePots ||
+    ![1, 2, 3, 4].includes(g.version) ||
+    (g.version === 4
+      ? !Array.isArray(g.extraRooms) ||
+        !g.extraRooms.length ||
+        g.extraRooms.length >= maxHouses
+      : g.extraRooms !== undefined) ||
     !date(g.day) ||
     !within(g.drops, dropPolicy.daily) ||
     !within(g.misses, dropPolicy.maxMisses) ||
@@ -237,19 +252,28 @@ export function validNursery(g) {
   for (const [k, n] of Object.entries(g.seeds))
     if (!isVariety(k) || !within(n, Number.MAX_SAFE_INTEGER)) return false;
   const ids = new Set();
-  for (const p of g.pots) {
-    if (p === false || p === null) continue;
+  for (let house = 0; house < houseCount(g); house++) {
+    const pots = housePots(g, house);
     if (
-      !p ||
-      !isVariety(p.seed) ||
-      !within(p.water, flowers[p.seed].days) ||
-      !date(p.last) ||
-      typeof p.id !== "string" ||
-      !p.id ||
-      ids.has(p.id)
+      !Array.isArray(pots) ||
+      pots.length !== rackSize ||
+      potCount(g, house) < (house === houseCount(g) - 1 ? freePots : rackSize)
     )
       return false;
-    ids.add(p.id);
+    for (const p of pots) {
+      if (p === false || p === null) continue;
+      if (
+        !p ||
+        !isVariety(p.seed) ||
+        !within(p.water, flowers[p.seed].days) ||
+        !date(p.last) ||
+        typeof p.id !== "string" ||
+        !p.id ||
+        ids.has(p.id)
+      )
+        return false;
+      ids.add(p.id);
+    }
   }
   return true;
 }

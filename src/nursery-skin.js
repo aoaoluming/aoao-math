@@ -1,4 +1,5 @@
 import { numberSkin } from "./nursery-number-skin.js";
+import { houseSkin } from "./nursery-house-skin.js";
 // Kept with the lazy room, so the menu does not download the greenhouse.
 export const nurserySkin = `
 .nursery{position:relative;isolation:isolate;height:100vh;height:100dvh;width:100%;color:#265d54;overflow:hidden;background:#34796d;--ink:#21574d;--gold:#ffdd81;--tool:clamp(50px,8dvh,73px);--edge:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));--aqua:#257f78}
@@ -204,4 +205,5 @@ export const nurserySkin = `
 }
 @media(prefers-reduced-motion:reduce){.nursery .bonus-gesture{opacity:1;animation:none}}
 ${numberSkin}
+${houseSkin}
 `;

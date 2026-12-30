@@ -4,6 +4,9 @@ import {
   fruitSeeds,
   wishSeeds,
   rackSize,
+  houseCount,
+  housePots,
+  maxHouses,
   ripe,
   thirsty,
   dropPolicy,
@@ -11,6 +14,8 @@ import {
 import {
   nursery,
   quotePot,
+  quoteHouse,
+  buyHouse,
   sow,
   waterPlants,
   takeBackSeed,
@@ -26,6 +31,9 @@ import {
   albumPage,
   specimenView,
   potOffer,
+  houseTabs,
+  houseOffer,
+  roof,
   numberPage,
   seedPages,
 } from "./nursery-view.js";
@@ -69,7 +77,18 @@ function mount(root, state, options, dress) {
     selected = null,
     page = 0,
     sheet = 0;
+  // Browsing a sibling room must not create a cloud write or a purchase.
+  const houseKey = "aoao:flower-room:" + state.profileId;
+  let house = 0;
+  try {
+    const saved = Number(sessionStorage.getItem(houseKey));
+    if (housePots(g, saved)) house = saved;
+  } catch {
+    /* Private browsing can disable session storage. */
+  }
+  let pots = housePots(g, house);
   let modal = null,
+    lastHouseTap = null,
     dead = false,
     frozen = false,
     leaving = false;
@@ -86,9 +105,13 @@ function mount(root, state, options, dress) {
   });
   const ready = () =>
     !closed() && !gate.buying && !gate.failed && !document.hidden;
-  const undo = [];
+  const histories = Array.from({ length: maxHouses }, () => []);
+  let undo = histories[house];
+  const waterLine = () => (houseCount(g) > 1 ? words.waterHouse : words.water);
+  const otherDry = () =>
+    get('.house-tray [aria-pressed=false]:not([data-dry="0"])');
   const slotMemo = [];
-  const pending = () => g.pots.findIndex((p) => thirsty(p, today));
+  const pending = () => pots.findIndex((p) => thirsty(p, today));
   const touch = gardenTouches(room, {
     ready,
     awake: clearGuide,
@@ -100,11 +123,17 @@ function mount(root, state, options, dress) {
 
   function paint() {
     g = nursery(state);
+    pots = housePots(g, house);
+    undo = histories[house];
     today = dayKey();
-    const q = quotePot(state, today);
-    const first = g.pots.indexOf(false);
+    const q = quotePot(state, today, house);
+    const tabs = get(".house-tray");
+    tabs.innerHTML = houseTabs(g, house, today);
+    room.classList.toggle("has-houses", !!tabs.childElementCount);
+    room.dataset.currentHouse = String(house + 1);
+    const first = pots.indexOf(false);
     let dry = 0;
-    g.pots.forEach((p, i) => {
+    pots.forEach((p, i) => {
       const el = slot(i);
       if (thirsty(p, today)) dry++;
       const signature =
@@ -127,13 +156,26 @@ function mount(root, state, options, dress) {
     wallet.querySelector("b").textContent = state.balance;
     wallet.setAttribute("aria-label", "胡萝卜库存 " + state.balance);
     tool("water").dataset.count = String(dry);
-    tool("water").querySelector("i").textContent = dry || "✓";
-    tool("water").querySelector("span").textContent = dry
-      ? "一起浇水"
-      : "浇好啦";
+    const emptyHouse = !pots.some(Boolean);
+    tool("water").querySelector(".can-house").innerHTML =
+      houseCount(g) > 1 ? roof(house + 1) : "";
+    tool("water").querySelector("i").innerHTML = dry
+      ? (houseCount(g) > 1 ? waterIcon : "") + dry
+      : emptyHouse
+        ? ""
+        : "✓";
+    tool("water").querySelector("span").textContent = emptyHouse
+      ? "先种花"
+      : dry
+        ? houseCount(g) > 1
+          ? "浇这间"
+          : "一起浇水"
+        : houseCount(g) > 1
+          ? "这间浇好啦"
+          : "浇好啦";
     tool("water").setAttribute(
       "aria-label",
-      dry ? `一键浇水，${dry}盆需要水` : "今天浇好啦",
+      `第${house + 1}间花房，${emptyHouse ? "先种花" : dry ? `一键浇水，${dry}盆需要水` : "今天浇好啦"}`,
     );
     updateUndo();
     paintBag();
@@ -151,26 +193,28 @@ function mount(root, state, options, dress) {
   }
   function hints() {
     if (modal) return [modal.line, modal.target];
-    const empty = g.pots.indexOf(null);
-    const fresh = g.pots.findIndex((p) => p && p.water === 0);
-    const open = g.pots.findIndex(ripe);
+    const empty = pots.indexOf(null);
+    const fresh = pots.findIndex((p) => p && p.water === 0);
+    const open = pots.findIndex(ripe);
     if (selected && empty !== -1) return [words.pick, slot(empty)];
-    if (fresh !== -1) return [words.water, tool("water")];
+    if (fresh !== -1 || (houseCount(g) > 1 && pending() !== -1))
+      return [waterLine(), tool("water")];
     if (empty !== -1 && get("[data-seed]"))
       return [words.plant, get("[data-seed]"), slot(empty)];
-    if (pending() !== -1) return [words.water, tool("water")];
+    if (pending() !== -1) return [waterLine(), tool("water")];
+    if (otherDry()) return [words.otherThirsty, otherDry()];
     if (open !== -1)
       return [
-        fruitSeeds.includes(g.pots[open].seed) ? words.fruitReady : words.ripe,
+        fruitSeeds.includes(pots[open].seed) ? words.fruitReady : words.ripe,
         slot(open),
       ];
     if (!bagKeys(g).length && empty !== -1) {
       const max = g.day === today && g.drops >= dropPolicy.daily;
       return [max ? words.tomorrow : words.explore, max ? null : tool("hunt")];
     }
-    if (empty === -1 && g.pots.some(Boolean)) {
-      const from = g.pots.findIndex(Boolean),
-        to = g.pots.indexOf(false);
+    if (empty === -1 && pots.some(Boolean)) {
+      const from = pots.findIndex(Boolean),
+        to = pots.indexOf(false);
       if (to !== -1) return [words.arrange, slot(from), slot(to)];
     }
     return [words.sleep];
@@ -191,12 +235,12 @@ function mount(root, state, options, dress) {
     clearTimeout(idle);
     hand.replaceChildren();
   }
-  function guide(delay = 4700) {
+  function guide(delay = 4700, firstHint = null) {
     clearGuide();
     if (!ready() || touch.held) return;
     idle = setTimeout(() => {
       if (!ready() || touch.held) return;
-      const [sentence, from, to] = hints();
+      const [sentence, from, to] = firstHint || hints();
       if (!modal) line.textContent = sentence;
       if (!from || !from.isConnected || from.disabled) return;
       if (modal?.pond && from.dataset.grow === "pond") {
@@ -319,6 +363,7 @@ function mount(root, state, options, dress) {
     if (!ready()) return false;
     const ok = await gate.transaction(fn, {
       part: "nursery",
+      house: house + 1,
       action,
       runId: null,
       level: null,
@@ -356,8 +401,8 @@ function mount(root, state, options, dress) {
     tell(voice || info.line, true);
   }
   function openFlower(seed, index = null, litRows = []) {
-    const plant = index === null ? null : g.pots[index];
-    const info = specimenView(seed, plant, today, g);
+    const plant = index === null ? null : pots[index];
+    const info = specimenView(seed, plant, today, { seeds: g.seeds, pots });
     const full = litRows.length > 0 && litRows.every(Boolean);
     if (full) info.line = words.another;
     showPanel(
@@ -414,17 +459,21 @@ function mount(root, state, options, dress) {
     guide();
   }
   function openShop(index) {
-    const q = quotePot(state);
-    if (g.pots[index] !== false || q.price === null) return;
+    const q = quotePot(state, dayKey(), house);
+    if (pots[index] !== false || q.price === null) return;
     showPanel(potOffer(q), { type: "shop", index, price: q.price });
   }
   async function confirmPot() {
     const { index, price } = modal;
     if (
-      await change("buy-pot", () => buyPot(state, index, price), {
-        index,
-        price,
-      })
+      await change(
+        "buy-pot",
+        () => buyPot(state, index, price, new Date(), house),
+        {
+          index,
+          price,
+        },
+      )
     ) {
       blank();
       react(slot(index), "just-planted");
@@ -432,13 +481,71 @@ function mount(root, state, options, dress) {
       tell(words.bought);
     } else if (ready()) openShop(index);
   }
+  function openExpansion() {
+    const q = quoteHouse(state);
+    if (!q) return;
+    showPanel(houseOffer(q), {
+      type: "expansion",
+      number: q.number,
+      price: q.price,
+    });
+  }
+  function visitHouse(next, opened = false) {
+    if (!ready() || !housePots(g, next)) return;
+    const previous = house;
+    house = next;
+    try {
+      sessionStorage.setItem(houseKey, String(house));
+    } catch {
+      /* Optional tab preference. */
+    }
+    selected = null;
+    clearGuide();
+    effects.replaceChildren();
+    for (const el of room.querySelectorAll("[data-slot]"))
+      el.classList.remove("just-grown", "just-planted", "bounce");
+    slotMemo.length = 0;
+    paint();
+    const aisle = get(".garden-aisle");
+    aisle.style.setProperty("--door-step", next > previous ? "2%" : "-2%");
+    if (next !== previous) react(aisle, "enter-house");
+    sound.effect(opened ? "sparkle" : "tap");
+    if (opened) {
+      happy();
+      for (const el of room.querySelectorAll('[data-kind="empty"]'))
+        react(el, "just-planted");
+      line.textContent = words.newHouse;
+      speak(words.newHouse + words.switchHouse, true);
+      guide(2400, [words.switchHouse, get(`[data-house="${previous + 1}"]`)]);
+    } else {
+      const [hint] = hints();
+      line.textContent = hint;
+      speak(words["house" + (next + 1)] + hint, true);
+      guide(600);
+    }
+  }
+  async function confirmHouse() {
+    const { number, price } = modal;
+    if (
+      await change("buy-house", () => buyHouse(state, number, price), {
+        house: number,
+        price,
+      })
+    ) {
+      visitHouse(number - 1, true);
+    } else if (ready()) openExpansion();
+  }
   async function pick() {
     const { id, index, seed } = modal;
     if (
-      !(await change("harvest", () => harvest(state, index, id), {
-        seed,
-        index,
-      }))
+      !(await change(
+        "harvest",
+        () => harvest(state, index, id, new Date(), house),
+        {
+          seed,
+          index,
+        },
+      ))
     )
       return;
     blank();
@@ -462,7 +569,7 @@ function mount(root, state, options, dress) {
     }
     if (
       wishSeeds.includes(k) &&
-      (modal.index === null || ripe(g.pots[modal.index]))
+      (modal.index === null || ripe(pots[modal.index]))
     ) {
       const result = playWish(b, k, point, reduced.matches);
       if (result) {
@@ -503,7 +610,7 @@ function mount(root, state, options, dress) {
 
   function updateUndo() {
     tool("undo").disabled =
-      !undo.length && !g.pots.some((p) => p && p.water === 0);
+      !undo.length && !pots.some((p) => p && p.water === 0);
   }
   function remember(step) {
     undo.push(step);
@@ -519,15 +626,18 @@ function mount(root, state, options, dress) {
     if (on !== null) react(slot(on), "bounce");
     paintBag();
     if (on === null) guide();
-    else tell(g.pots[on] === false ? words.stand : words.wrong);
+    else tell(pots[on] === false ? words.stand : words.wrong);
   }
   async function plant(index, seed) {
-    if (g.pots[index] !== null) return giveBack(index);
+    if (pots[index] !== null) return giveBack(index);
     if (
-      !(await change("plant", () => sow(state, index, seed), { seed, index }))
+      !(await change("plant", () => sow(state, index, seed, house), {
+        seed,
+        index,
+      }))
     )
       return;
-    remember({ type: "plant", index, id: g.pots[index].id });
+    remember({ type: "plant", index, id: pots[index].id });
     react(slot(index), "just-planted");
     sound.effect("place");
     const message =
@@ -537,14 +647,14 @@ function mount(root, state, options, dress) {
           ? words.trellis
           : seed === "cactus"
             ? words.sand
-            : words.water;
+            : waterLine();
     tell(message);
   }
   async function unplant(index, isUndo = false) {
-    const seed = g.pots[index]?.seed;
+    const seed = pots[index]?.seed;
     if (
       !seed ||
-      !(await change("return-seed", () => takeBackSeed(state, index), {
+      !(await change("return-seed", () => takeBackSeed(state, index, house), {
         seed,
         index,
       }))
@@ -562,7 +672,10 @@ function mount(root, state, options, dress) {
   async function relocate(from, to, isUndo = false) {
     if (
       from === to ||
-      !(await change("move-pot", () => arrange(state, from, to), { from, to }))
+      !(await change("move-pot", () => arrange(state, from, to, house), {
+        from,
+        to,
+      }))
     )
       return giveBack();
     if (isUndo) {
@@ -577,22 +690,30 @@ function mount(root, state, options, dress) {
   function takeBack() {
     const op = undo.at(-1);
     if (op?.type === "move") return relocate(op.to, op.from, true);
-    if (op?.type === "plant" && op.id === g.pots[op.index]?.id)
+    if (op?.type === "plant" && op.id === pots[op.index]?.id)
       return unplant(op.index, true);
-    return unplant(g.pots.findIndex((p) => p && p.water === 0));
+    return unplant(pots.findIndex((p) => p && p.water === 0));
+  }
+  function pointToDryHouse(next, announcement = "") {
+    line.textContent = words.otherThirsty;
+    react(next, "needs-water");
+    speak(announcement + words.otherThirsty);
+    guide(1150, [words.otherThirsty, next]);
   }
   async function water(target = "all") {
     const day = dayKey();
-    const ids = g.pots.flatMap((p, i) =>
+    const ids = pots.flatMap((p, i) =>
       (target === "all" || target === i) && thirsty(p, day) ? [i] : [],
     );
     if (!ids.length) {
       selected = null;
       paintBag();
-      return tell(g.pots.some(Boolean) ? words.sleep : hints()[0]);
+      const next = otherDry();
+      if (next) return pointToDryHouse(next);
+      return tell(pots.some(Boolean) ? words.sleep : hints()[0]);
     }
     if (
-      !(await change("water", () => waterPlants(state, target, day), {
+      !(await change("water", () => waterPlants(state, target, day, house), {
         slots: ids,
       }))
     )
@@ -608,20 +729,22 @@ function mount(root, state, options, dress) {
         size: Math.max(14, Math.min(30, elm.clientHeight * 0.26)),
       });
     }
-    const bloomed = ids.filter((i) => ripe(g.pots[i]));
+    const bloomed = ids.filter((i) => ripe(pots[i]));
     if (bloomed.length) happy();
-    tell(
-      bloomed.length
-        ? bloomed.every((i) => fruitSeeds.includes(g.pots[i].seed))
-          ? words.fruit
-          : words.bloom
-        : ids.some((i) => g.pots[i].water === 1)
-          ? words.grow
-          : words.sleep,
-    );
+    const message = bloomed.length
+      ? bloomed.every((i) => fruitSeeds.includes(pots[i].seed))
+        ? words.fruit
+        : words.bloom
+      : ids.some((i) => pots[i].water === 1)
+        ? words.grow
+        : words.sleep;
+    const next = otherDry();
+    if (pending() === -1 && next)
+      pointToDryHouse(next, bloomed.length ? message : "");
+    else tell(message);
   }
   function handleSlot(index) {
-    const p = g.pots[index];
+    const p = pots[index];
     if (selected) return plant(index, selected);
     if (p === false) return openShop(index);
     if (!p) {
@@ -634,7 +757,7 @@ function mount(root, state, options, dress) {
   function drop(button, index, back) {
     if (modal || !ready()) return;
     const from = Number(button.dataset.slot);
-    if (back && g.pots[from]?.water === 0) return unplant(from);
+    if (back && pots[from]?.water === 0) return unplant(from);
     if (index === null) return giveBack();
     if (button.dataset.seed) return plant(index, button.dataset.seed);
     return relocate(from, index);
@@ -644,6 +767,26 @@ function mount(root, state, options, dress) {
     checkDate();
     if (!button.isConnected) return;
     const key = button.dataset.grow;
+    // A second tap on the vanishing confirmation would otherwise land on
+    // a new stand (or a plant in the old room after cancelling).
+    if (point && lastHouseTap) {
+      const { x, y, time } = lastHouseTap;
+      lastHouseTap = null;
+      if (
+        !modal &&
+        performance.now() - time < 520 &&
+        Math.hypot(point.x - x, point.y - y) < 48
+      ) {
+        lastHouseTap = { ...point, time: performance.now() };
+        return guide();
+      }
+    }
+    if (
+      point &&
+      modal?.type === "expansion" &&
+      ["no", "close", "buy-house"].includes(key)
+    )
+      lastHouseTap = { ...point, time: performance.now() };
     if (key === "listen") {
       clearTimeout(responseTimer);
       if (modal?.type === "flower") tell(nameOf[modal.seed] + modal.line, true);
@@ -654,6 +797,8 @@ function mount(root, state, options, dress) {
       if (!button.closest(".nursery-modal")) return;
       if (["close", "no", "book-back"].includes(key)) return dismiss();
       if (key === "buy" && modal.type === "shop") return confirmPot();
+      if (key === "buy-house" && modal.type === "expansion")
+        return confirmHouse();
       if (key === "touch" && modal.type === "flower") return admire(point);
       if (modal.pond) {
         if (key === "pond") return admire(point);
@@ -665,7 +810,7 @@ function mount(root, state, options, dress) {
           return openFlower(button.dataset.pair, null, modal.pond.litRows());
         if (key === "choose" && modal.index === null) {
           const seed = modal.seed;
-          if (!g.seeds[seed] || !g.pots.includes(null)) return;
+          if (!g.seeds[seed] || !pots.includes(null)) return;
           closePanel();
           page = seedPages(g).findIndex((items) => items.includes(seed));
           return chooseSeed(seed);
@@ -690,6 +835,9 @@ function mount(root, state, options, dress) {
       stop();
       return options.home();
     }
+    if (key === "add-house") return openExpansion();
+    if (button.dataset.house)
+      return visitHouse(Number(button.dataset.house) - 1);
     if (key === "numbers" || key === "album") {
       if (key === "numbers") sheet = numberPage;
       else if (sheet === numberPage) sheet = 0;
@@ -712,7 +860,7 @@ function mount(root, state, options, dress) {
   }
   function chooseSeed(seed, clear = false) {
     sound.effect("pickup");
-    const empty = g.pots.includes(null);
+    const empty = pots.includes(null);
     selected = clear || !empty ? null : seed;
     paintBag();
     const sentence = selected ? words.pick : empty ? words.plant : words.full;
@@ -725,6 +873,7 @@ function mount(root, state, options, dress) {
     touch.cancel();
     paint();
     if (modal?.type === "shop") openShop(modal.index);
+    else if (modal?.type === "expansion") openExpansion();
     else if (modal?.type === "flower" && modal.index !== null) dismiss();
     if (!modal) line.textContent = hints()[0];
   }

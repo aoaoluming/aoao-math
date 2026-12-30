@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 from quiet_playback import quiet_playback
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import sync_playwright, expect, Error as PlaywrightError
 
 engine = sys.argv[1] if len(sys.argv) > 1 else 'chromium'
 if engine == 'webkit':
@@ -42,6 +42,62 @@ def login(p, name='月月'):
     p.locator('dialog [name=name]').fill(name)
     p.locator('dialog [name=password]').fill(password)
     p.locator('dialog button[type=submit]').tap()
+
+def house_handoff(browser):
+    # This account and database exist only inside this test. Seed the isolated
+    # guest on an inert page, then use the real UI for payment and watering.
+    first=device(browser)
+    first.goto(base+'/style.css')
+    first.evaluate("""async()=>{
+      const {openStore,write}=await import('./src/store.js');
+      const {newNursery}=await import('./src/seed-catalog.js');
+      const s=await openStore();
+      s.balance+=131;
+      s.ledger.push({id:'guest-topup',amount:131,reason:'隔离测试'});
+      const g=s.pet.nursery=newNursery();
+      g.pots.fill(null,8);
+      await write(s)
+    }""")
+    first.goto(base)
+    login(first,'花架')
+    expect(first.locator('.player-pill')).to_contain_text('已同步')
+    first.locator('[data-act=pet-nursery]').tap()
+    first.locator('[data-seed=moon]').tap()
+    first.locator('[data-slot="1"]').tap()
+    first.locator('[data-grow=add-house]').tap()
+    first.locator('[data-grow=buy-house]').tap()
+    expect(first.locator('[data-house="2"]')).to_have_attribute('aria-pressed','true')
+    first.locator('[data-grow=numbers]').tap()
+    first.locator('[data-specimen=number0]').tap()
+    first.locator('[data-grow=choose]').tap()
+    first.locator('[data-slot="1"]').tap()
+    first.locator('[data-grow=water]').tap()
+    expect(first.locator('[data-slot="1"]')).to_have_attribute('data-kind','rest')
+    first.locator('[data-grow=home]').tap()
+    expect(first.locator('.player-pill')).to_contain_text('已同步')
+    other=device(browser,1180,820)
+    with other.expect_response(lambda r:r.url==base+'/api/save' and r.request.method=='GET') as synced:
+        login(other,'花架')
+    state=synced.value.json()['state']
+    assert state['balance']==6 and [e['amount'] for e in state['ledger']]==[3,131,-128]
+    g=state['pet']['nursery']
+    assert g['version']==4 and len(g['extraRooms'])==1
+    assert g['pots'][1]['seed']=='moon' and g['pots'][1]['water']==0
+    assert g['extraRooms'][0][1]['seed']=='number0' and g['extraRooms'][0][1]['water']==1
+    assert g['seeds']['number0']==g['seeds']['moon']==0
+    assert not any(e['type']=='attempt' for e in state['events'])
+    other.locator('[data-act=pet-nursery]').tap()
+    expect(other.locator('[data-house="1"]')).to_have_attribute('aria-pressed','true')
+    expect(other.locator('[data-house="2"]')).to_have_attribute('data-dry','0')
+    expect(other.locator('[data-slot="1"]')).to_have_attribute('data-kind','dry')
+    other.locator('[data-house="2"]').tap()
+    expect(other.locator('[data-slot="1"]')).to_have_attribute('data-kind','rest')
+    expect(other.locator('[data-slot="1"]')).to_have_attribute('data-plant','number0')
+    expect(other.locator('[data-grow=add-house]')).to_have_count(0)
+    shot(other,'second-house')
+    first.context.close()
+    other.context.close()
+    print(engine,'PASS second house, one debit, shared packets and independent water')
 
 
 def parade_handoff(browser, p):
@@ -116,7 +172,7 @@ def run(browser):
     p.locator('dialog [name=again]').fill(parent_pass)
     p.locator('dialog button[type=submit]').tap()
     expect(p.locator('.empty-players')).to_be_visible()
-    for name in ['月月', '团团', '围巾']:
+    for name in ['月月', '团团', '围巾', '花架']:
         p.locator('.register-form [name=name]').fill(name)
         if name=='月月':
             field=p.locator('.register-form [name=name]')
@@ -332,6 +388,7 @@ def run(browser):
     expect(terrace.locator('[data-slot="31"]')).to_have_attribute('data-kind','empty')
     shot(terrace,'nursery-synced')
     parade_handoff(browser,terrace)
+    house_handoff(browser)
     assert not errors, errors
     print(engine, 'OK: guest, LAN setup, register, login, sync, conflict, offline, logout, isolation, adventure, small view, wardrobe and garden sync')
 
@@ -351,7 +408,10 @@ with tempfile.TemporaryDirectory(prefix='aoao-qa-') as directory:
                 print('Browser errors:', errors)
                 for i, context in enumerate(b.contexts):
                     if context.pages:
-                        shot(context.pages[0], 'last-' + str(i))
+                        try:
+                            shot(context.pages[0], 'last-' + str(i))
+                        except PlaywrightError as capture:
+                            print('Diagnostic screenshot unavailable:', capture)
                 raise
             finally:
                 b.close()
