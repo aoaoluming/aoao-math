@@ -1,0 +1,17 @@
+{
+  "id": "021e0f81709a",
+  "session_id": "e0fb5563-5bb6-420a-9359-97cf1dace5d0",
+  "round": 1,
+  "backend": "claude",
+  "auth": "hub",
+  "model": "auto_claude_1m",
+  "init_model": "auto_claude_1m",
+  "reported_model": "gpt-6.2-sol",
+  "effort": "medium",
+  "status": "agent_failed",
+  "started": 1798599934.9575937,
+  "ended": 1798599940.8187635,
+  "elapsed": 5.861,
+  "sha256": "ee0b6a6cf6f05bccf347b292a32d86f038f66c9227a3e945ff5b034edba17016",
+  "reason": "CLIJSONDecodeError"
+}

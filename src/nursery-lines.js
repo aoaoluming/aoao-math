@@ -51,6 +51,14 @@ export const words = {
   lantern: "点亮小灯笼吧！",
   boat: "点一点，让小纸船摇一摇。",
   icecream: "点一下，换个口味加颗糖。",
+  numbers: "挑一朵数字花，听听它是几。",
+  fireflies: "点点花，或者摸摸萤火虫。",
+  rows: "每排十只，用手划一划。",
+  shortRow: "最后一排有九只，划一划吧！",
+  pondEmpty: "没有萤火虫，划一划水面吧！",
+  zero: "零，一只也没有。",
+  asleep: "萤火虫都睡着了。",
+  another: "点月亮，让萤火虫睡觉吧。",
 };
 export const flavors = [
   "草莓味。",
@@ -59,6 +67,28 @@ export const flavors = [
   "薄荷味。",
   "巧克力味。",
 ];
+function numeral(n) {
+  const digits = "零一二三四五六七八九";
+  if (n === 100) return "一百";
+  if (n < 10) return digits[n];
+  return (
+    (n < 20 ? "" : digits[Math.floor(n / 10)]) +
+    "十" +
+    (n % 10 ? digits[n % 10] : "")
+  );
+}
 export const nameOf = Object.fromEntries(
-  varieties.map((k) => [k, `这是${flowers[k].name}。`]),
+  varieties.map((k) => {
+    const { number, name } = flowers[k];
+    return [
+      k,
+      number == null ? `这是${name}。` : `这是数字${numeral(number)}。`,
+    ];
+  }),
+);
+// A 99 pond can also light its short row first (9, 19, ... 99).
+export const fireflyCounts = Object.fromEntries(
+  Array.from({ length: 100 }, (_, i) => i + 1)
+    .filter((n) => n <= 10 || n % 10 === 0 || n % 10 === 9)
+    .map((n) => [n, `亮了${n === 2 ? "两" : numeral(n)}只。`]),
 );

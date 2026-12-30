@@ -6,8 +6,9 @@ import sys
 from adventure_replay import Replay,game,record,ROOT
 
 facts = json.loads(subprocess.check_output(["node","--input-type=module","-e", """
-import { newNursery, flowers, wishSeeds } from './src/seed-catalog.js';
-console.log(JSON.stringify({garden:newNursery(),flowers,wishSeeds}));
+import { newNursery, flowers, wishSeeds, numberSeeds } from './src/seed-catalog.js';
+import { nameOf, words, fireflyCounts } from './src/nursery-lines.js';
+console.log(JSON.stringify({garden:newNursery(),flowers,wishSeeds,numberSeeds,nameOf,words,fireflyCounts}));
 """],cwd=ROOT,encoding="utf-8"))
 manifest=json.loads((ROOT/"assets/audio/manifest.json").read_text(encoding="utf8"))
 names=facts["flowers"]
@@ -61,7 +62,7 @@ class House(Replay):
         if self.page.locator(seed(key)).count():return
         while self.page.locator(tool("prev")).is_enabled() and self.page.locator(tool("prev")).is_visible():
             self.press("prev")
-        for _ in range(12):
+        for _ in range(len(names)):
             if self.page.locator(seed(key)).count():return
             if not self.page.locator(tool("next")).is_enabled():break
             self.press('next')
@@ -83,8 +84,10 @@ class House(Replay):
             s['pet']['nursery']=g
         if legacy:
             g=json.loads(json.dumps(facts['garden']))
-            for key in facts["wishSeeds"]:del g["seeds"][key]
-            g.update(version=1,day="2029-12-31",drops=2,misses=1)
+            for key in facts["numberSeeds"]:del g["seeds"][key]
+            if legacy==1:
+                for key in facts["wishSeeds"]:del g["seeds"][key]
+            g.update(version=int(legacy),day="2029-12-31",drops=2,misses=1)
             g['seeds']['lotus']=3
             g['seeds']['glory']=0
             s['pet']['nursery']=g
@@ -227,7 +230,7 @@ def wishes(t,base):
         assert t.saved()==old
     t.stroke_to(seed('rainbow'),stand(1),offset=(13,8),slow=True)
     g=t.saved()
-    assert g['version']==2 and g['seeds']['rainbow']==0
+    assert g['version']==3 and g['seeds']['rainbow']==0
     assert g['seeds']['lotus']==3 and g['seeds']['glory']==0
     assert all(g[k]==old[k] for k in ('day','drops','misses','pool','album'))
     t.press("undo")
@@ -377,7 +380,7 @@ def fill(t,base):
     choices="lotus sunflower hyacinth tulip bells hearts dandelion gold glory iris daisy hydrangea orchid poppy lavender rose cactus waterlily cosmos lily snapdragon bird wisteria fuchsia daffodil hibiscus pansy dahlia cyclamen peony calla cornflower".split()
     t.order=choices+[k for k in names if k not in choices]
     t.setup(base,100,True)
-    assert len(t.order)==60 and len(set(t.order))==60
+    assert len(t.order)==73 and len(set(t.order))==73
     t.press("next")
     t.waiting(seed('bubbles'))
     t.press("next")
@@ -444,29 +447,36 @@ def fill(t,base):
     assert t.state()['balance']==7+total
     # The remaining species go through the same real gestures, even when the
     # packets list contracts to the last page.
-    for i,k in enumerate(t.order[32:]):
-        t.show_seed(k)
-        t.tap(seed(k))
-        t.tap(stand(i))
+    for start,day0 in [(32,17),(64,22)]:
+        for i,k in enumerate(t.order[start:start+32]):
+            t.show_seed(k)
+            t.tap(seed(k))
+            t.tap(stand(i))
+        for day in range(day0,day0+5):
+            t.day(day); t.press("water")
+        p.wait_for_timeout(720)
+        t.snap("second-crop" if start==32 else "third-crop")
+        if start==32:
+            for i in range(len(t.order)-64):
+                t.tap(stand(i))
+                t.press('harvest')
+                total+=names[t.order[32+i]]['yieldCount']
     assert p.locator('[data-seed]').count()==0
-    for day in range(17,22):
-        t.day(day); t.press("water")
-    p.wait_for_timeout(720)
-    t.snap("second-crop")
     assert set(t.saved()['album'])==set(names)
     t.press("album")
-    for page in range(5):
-        assert p.locator('[data-grown=true][data-specimen]').count()==12
+    for page in range(6):
+        items=facts['numberSeeds'] if page==5 else list(names)[12*page:12*(page+1)]
+        assert p.locator('[data-grown=true][data-specimen]').count()==len(items)
         visible(p)
         t.snap('book'+str(page))
-        for k in list(names)[12*page:12*(page+1)]:
+        for k in items:
             t.tap(f'[data-specimen="{k}"]')
             assert p.locator('.grow-look h2').inner_text()==names[k]['name']
             assert p.locator(tool('harvest')).count()==0
             assert p.evaluate("a=>__clips.slice(-2).includes(a[0])||__clips.slice(-2).includes(a[1])",
-                [manifest["这是"+names[k]['name']+"。"],"这是"+names[k]['name']+"。"]),k
+                [manifest[facts["nameOf"][k]],facts["nameOf"][k]]),k
             t.press("book-back")
-        if page<4:t.press("album-next")
+        if page<5:t.press("album-next")
     t.press("close")
     t.press("home")
     t.enter_room()
@@ -474,7 +484,8 @@ def fill(t,base):
     assert not s["runs"] and not s["completed"]
     assert not any(e['type'] in ('attempt','hint') for e in s["events"])
     assert sum(e['amount'] for e in s['ledger'])==s['balance']
-    return dict(full=32,flowerNames=len(names),spent=96,earned=total,ledger=len(s['ledger']),days=21)
+    assert s['balance']==7+total
+    return dict(full=32,flowerNames=len(names),spent=96,earned=total,ledger=len(s['ledger']),days=26)
 
 
 def safety(t,base):
@@ -708,20 +719,447 @@ def audio(t,base):
     return dict(files=n,muted=True,local=True,compound=True)
 
 
+def numbers(t,base):
+    p=t.page
+    t.enter_room()
+    t.snap("room")
+    visible(p)
+    t.press("numbers")
+    assert p.locator(".number-page [data-specimen]").count()==13
+    t.snap("numbers")
+    visible(p)
+    cases=[]
+    for k in facts["numberSeeds"]:
+        n=names[k]["number"]
+        t.tap(f'[data-specimen="{k}"]')
+        assert p.locator('.grow-look h2').inner_text()==names[k]['name']
+        visible(p)
+        assert p.locator(tool('harvest')).count()==0
+        assert p.locator(tool('choose')).count()==1
+        name=facts["nameOf"][k]
+        assert p.evaluate("a=>a.some(x=>__clips.slice(-2).includes(x))",[name,manifest[name]]),name
+        pond=p.locator(tool('pond'))
+        assert pond.locator(".glow-bug").count()==n
+        assert pond.locator(".missing-fly").count()==int(n==99)
+        if n in (0,5,20,99,100):t.snap(f"pond-{n}")
+        t.press("touch")
+        assert int(pond.get_attribute("data-count"))==(10 if n>=20 else int(n!=0))
+        if n:
+            t.press('lull')
+            assert pond.get_attribute('data-count')=='0'
+            units=pond.locator('[data-flies]')
+            for i in reversed(range(units.count())):
+                units.nth(i).tap()
+                wait_ui(t)
+                if n==99 and i==9:assert pond.get_attribute('data-count')=='9'
+                if n==5 and i==3:
+                    p.wait_for_timeout(340)
+                    t.snap("two-lit")
+            assert int(pond.get_attribute('data-count'))==n,n
+            assert pond.locator('[data-lit=true] .glow-bug').count()==n
+            t.press('touch')
+            assert int(pond.get_attribute('data-count'))==n,n
+        p.wait_for_timeout(525)
+        line=facts["fireflyCounts"][str(n)] if n else facts['words']['zero']
+        assert p.evaluate("a=>a.includes(__clips.at(-1))",[line,manifest[line]]),(n,p.evaluate("__clips.slice(-4)"))
+        if n in (0,1,5,8,20,99,100):t.snap(f"lit-{n}")
+        if n in (99,100):
+            t.press("compare")
+            assert int(pond.get_attribute("data-count"))==199-n
+            assert p.locator('.grow-instruction').inner_text()==facts["words"]["another"]
+            t.press("compare")
+            assert int(pond.get_attribute("data-count"))==n
+        cases.append(n)
+        t.press("book-back")
+    t.press('close')
+    assert t.saved() is None
+    t.press('home')
+    assert len(t.state()["ledger"])==1
+    return dict(preview=cases,localNames=True,localCounts=True,collectionUnchanged=True)
+
+def planting(t,base):
+    """An existing wishes profile can use the new gifts exactly once."""
+    p=t.page
+    t.setup(base,50,legacy=2)
+    old=t.saved()
+    assert old["version"]==2 and not any(k in old["seeds"] for k in facts["numberSeeds"])
+    keys=facts["numberSeeds"]
+    def preview(k):
+        t.press("numbers")
+        t.tap(f'[data-specimen="{k}"]')
+        assert p.locator(tool('choose')).count()==1
+        t.press("choose")
+        assert p.locator(seed(k)).get_attribute("aria-pressed")=="true"
+    preview("number0")
+    t.snap("choose-zero")
+    if t.cdp:t.stroke_to(seed("number0"),stand(1),cancel=True,second=True)
+    assert t.saved()==old
+    t.stroke_to(seed('number0'),stand(1),offset=(-15,12),slow=True)
+    g=t.saved()
+    assert g['version']==3 and g['seeds']['number0']==0
+    assert all(g[k]==old[k] for k in ('day','drops','misses','pool','album'))
+    assert all(g['seeds'][k]==v for k,v in old['seeds'].items())
+    t.press("undo")
+    t.again()
+    assert all(t.saved()['seeds'][k]==1 for k in keys)
+    positions=[1,3,4,6,7,*range(8,16)]
+    for i in positions[5:]:
+        t.tap(stand(i))
+        t.press('buy')
+    for i,(pos,k) in enumerate(zip(positions,keys)):
+        if i % 3 == 1:
+            t.show_seed(k)
+            t.stroke_to(seed(k),stand(pos),offset=(11,12),second=bool(t.cdp))
+        else:
+            preview(k)
+            t.tap(stand(pos))
+        assert t.saved()['pots'][pos]['seed']==k
+    t.again()
+    assert all(t.saved()['seeds'][k]==0 for k in keys)
+    t.snap('numbers-sown')
+    t.press('numbers')
+    t.tap('[data-specimen=number100]')
+    assert not p.locator(tool('choose')).count()
+    t.press('book-back')
+    t.press('close')
+    for day in range(1,6):
+        t.day(day)
+        t.press("water")
+        before=t.saved()
+        t.press("water")
+        assert t.saved()==before
+        for pos,k in zip(positions,keys):
+            assert before['pots'][pos]['water']==min(day,names[k]['days'])
+            assert (k in before['album'])==(day>=names[k]['days'])
+        if day==2:
+            t.again()
+            assert t.saved()==before
+        p.wait_for_timeout(770)
+        t.snap("flowers-"+str(day))
+        visible(p)
+    t.press("numbers")
+    assert p.locator(".number-page [data-grown=true]").count()==13
+    t.snap("collected")
+    t.press("close")
+    before=t.state()
+    for pos,k in zip(positions,keys):
+        t.tap(stand(pos))
+        t.press("touch")
+        visible(p)
+        assert p.locator(tool("harvest")).count()==1
+        assert not p.locator(tool("compare")).count()
+        a=position(p,stand(pos))
+        assert not p.locator(tool("harvest")).evaluate("(el,a)=>el.contains(document.elementFromPoint(a.x,a.y))",a)
+        if k=="number99":t.snap("ripe")
+        t.press("close")
+    assert t.state()==before
+    for pos,k in zip(positions,keys):
+        t.tap(stand(pos))
+        t.press('harvest')
+        assert t.saved()['pots'][pos] is None
+        receipt=t.state()['ledger'][-1]
+        assert receipt['seed']==k and receipt["amount"]==names[k]['yieldCount']
+    t.again()
+    after=t.state()
+    assert after['balance']==before['balance']+26
+    assert len(after['ledger'])==len(before['ledger'])+13
+    assert all(after['pet']['nursery']['seeds'][k]==0 for k in keys)
+    assert not after['runs'] and not any(e['type'] in ('attempt','hint') for e in after['events'])
+    return dict(giftOnce=True,previewDoesNotMigrate=True,emptyPotsKept=True,allHarvested=13,carrots=26,noAttempts=True)
+
+
+def pond_tour(t,base):
+    p=t.page
+    p.set_viewport_size(dict(width=1024,height=650))
+    def shot(name):
+        visible(p)
+        p.screenshot(path=t.out/(name+".jpg"),quality=89,type="jpeg")
+    def look(n):t.tap(f'[data-specimen=number{n}]')
+    t.enter_room()
+    t.press('numbers')
+    shot('choose')
+    look(5)
+    p.wait_for_timeout(980)
+    shot('first')
+    p.wait_for_timeout(2860)
+    shot('guide')
+    pond=p.locator(tool("pond"))
+    def tap_group(i):
+        a=position(p,f'.pond-row:nth-child({i}) [data-flies]')
+        p.touchscreen.tap(a['x'],a['y'])
+    tap_group(1)
+    tap_group(2)
+    p.wait_for_timeout(450)
+    shot('fireflies')
+    t.press("book-back")
+    look(0)
+    p.wait_for_timeout(1050)
+    shot('still')
+    t.stroke_to(tool("pond"),position(p,tool("pond"),(96,-68)),slow=True)
+    shot('zero')
+    t.press("book-back")
+    look(99)
+    t.stroke_to(".pond-row:first-child",'.pond-row:last-child',delay=320)
+    assert pond.get_attribute("data-count")=='99'
+    p.wait_for_timeout(420)
+    shot('ninety-nine')
+    t.press("compare")
+    p.wait_for_timeout(275)
+    shot('hundred')
+    assert pond.get_attribute("data-count")=='100'
+    assert p.locator(".grow-instruction").inner_text()==facts["words"]["another"]
+    assert not p.locator(".grow-demo g").count()
+    t.press("choose")
+    shot('bag')
+    t.tap(stand(1))
+    assert t.saved()['pots'][1]['seed']=='number100'
+    return dict(firstFive=True,stroke99=True,compared100=True,pickedSeed=True)
+
+def number_layout(t,base):
+    p=t.page
+    t.enter_room()
+    sizes=[(760,360),(844,390),(1024,650),(1024,768),(1180,820),(1366,1024)]
+    checks=[]
+    for w,h in sizes:
+        p.set_viewport_size(dict(width=w,height=h))
+        wait_ui(t)
+        short=visible(p)
+        t.press("numbers")
+        short=min(short,visible(p))
+        t.snap(f"cards-{w}-{h}")
+        t.tap("[data-specimen=number99]")
+        pond=p.locator(tool("pond"))
+        assert p.locator(tool("lull")).is_disabled()
+        for n in [99,100]:
+            short=min(short,visible(p))
+            assert int(pond.get_attribute('data-total'))==n
+            assert pond.locator(".glow-bug").count()==n
+            assert pond.evaluate("""p=>{
+                const a=p.getBoundingClientRect()
+                return [...p.querySelectorAll('.glow-bug')].every(e=>{
+                  const b=e.getBoundingClientRect()
+                  return b.width>10&&b.height>10&&b.left>=a.left-1&&b.top>=a.top-1&&
+                    b.right<=a.right+1&&b.bottom<=a.bottom+1
+                })}""")
+            panel=p.locator(".number-look")
+            assert panel.evaluate("""e=>{const r=e.getBoundingClientRect();
+               return r.top>=0 && r.bottom<=innerHeight && r.left>=0 && r.right<=innerWidth}""")
+            if n==99:
+                t.stroke_to(".pond-row:first-child",".pond-row:last-child")
+                assert int(pond.get_attribute("data-count"))==99
+                p.wait_for_timeout(580)
+                t.snap(f"compare-{w}-{h}")
+                t.press('compare')
+        assert int(pond.get_attribute("data-count"))==100
+        p.wait_for_timeout(580)
+        t.snap(f"full-{w}-{h}")
+        boxes=[p.locator(tool(k)).bounding_box() for k in ('compare','lull')]
+        gap=boxes[1]['x']-boxes[0]['x']-boxes[0]['width']
+        assert gap>5
+        t.press("lull")
+        assert int(pond.get_attribute("data-count"))==0
+        t.press("choose")
+        short=min(short,visible(p))
+        t.snap(f"bag-{w}-{h}")
+        t.tap(seed("number100"))
+        t.press("numbers")
+        t.tap('[data-specimen=number0]')
+        short=min(short,visible(p))
+        assert not pond.locator('.glow-bug').count()
+        t.press("book-back")
+        t.press("close")
+        assert not t.saved()
+        checks.append(dict(view=[w,h],minButton=round(short,1),gap=round(gap,1)))
+    return dict(layouts=checks)
+
+def pond_safety(t,base):
+    """CDP touch, including first-finger ownership, cancellation and fast strokes."""
+    assert t.cdp
+    p=t.page
+    t.enter_room()
+    original=t.state()
+    t.press('numbers')
+    def open_n(n):t.tap(f'[data-specimen=number{n}]')
+    open_n(9)
+    pond=p.locator(tool("pond"))
+    def count(expected):
+        assert int(pond.get_attribute("data-count"))==expected
+        assert int(p.locator(".pond-head output b").inner_text())==expected
+        assert pond.locator("[data-lit=true] .glow-bug").count()==expected
+    a='.pond-row:first-child [data-flies]:first-child'
+    b='.pond-row:first-child [data-flies]:last-child'
+    c='.pond-row:last-child [data-flies]:last-child'
+    t.stroke_to(a,b,offset=(20,14))
+    count(3)
+    t.stroke_to(b,a,slow=True,delay=220)
+    count(0)
+    t.stroke_to(a,c,slow=True,delay=240,cancel=True,second=True)
+    count(0)
+    t.stroke_to(a,b,second=True)
+    count(3)
+    t.stroke_to(b,a,cancel=True)
+    count(3)
+    p.locator(".nursery").evaluate("""el=>el.addEventListener('gotpointercapture',
+        e=>el.releasePointerCapture(e.pointerId),{once:true})""")
+    t.stroke_to(a,b,slow=True)
+    count(3)
+    t.send("Start",[position(p,a)])
+    t.send("Move",[position(p,b)])
+    count(0)
+    t.send("Move",[position(p,a)])
+    count(0)
+    p.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    t.send("End",[])
+    p.evaluate("window.dispatchEvent(new Event('pageshow'))")
+    wait_ui(t)
+    count(3)
+    t.press("lull")
+    t.stroke_to(a,a,delay=800)
+    count(1)
+    p.keyboard.press('Control+a')
+    for selector in [".number-look h2",".glow-bug",".pond-head output",".grow-instruction"]:
+        assert p.locator(selector).first.evaluate("""e=>['contextmenu','selectstart','dragstart'].every(
+            type=>!e.dispatchEvent(new Event(type,{bubbles:true,cancelable:true})))""")
+    assert not p.evaluate("()=>getSelection().toString() || scrollX || scrollY")
+    t.press("book-back")
+    open_n(99)
+    first=".pond-row:first-child"
+    last=".pond-row:last-child"
+    t.stroke_to(first,last,cancel=True)
+    count(0)
+    t.stroke_to(first,last,second=True)
+    count(99)
+    t.stroke_to(last,first,slow=True)
+    count(0)
+    t.tap(last)
+    count(9)
+    t.press("compare")
+    count(10)
+    t.press("compare")
+    count(9)
+    t.stroke_to(first,tool("book-back"),cancel=True)
+    count(9)
+    t.press("book-back")
+    open_n(0)
+    assert p.locator('.pond-fish').evaluate("e=>+getComputedStyle(e).opacity===0")
+    t.stroke_to(tool("pond"),position(p,tool("pond"),(-121,89)),cancel=True)
+    assert not pond.get_attribute('style')
+    count(0)
+    mid=position(p,tool("pond"))
+    t.send('Start',[mid])
+    t.send('Move',[dict(x=mid['x']+62,y=mid['y']-30,id=0)])
+    assert pond.evaluate("e=>e.classList.contains('splash') && parseFloat(e.style.getPropertyValue('--pond-x'))>50")
+    t.send('End',[])
+    p.wait_for_timeout(1330)
+    assert p.locator('.pond-fish').evaluate("e=>+getComputedStyle(e).opacity===0")
+    p.emulate_media(reduced_motion='reduce')
+    t.press("book-back")
+    open_n(100)
+    t.stroke_to(first,last)
+    count(100)
+    assert pond.evaluate("e=>!e.getAnimations({subtree:true}).length")
+    t.press("book-back")
+    t.press("close")
+    assert original==t.state()
+    return dict(fast=True,slow=True,offset=[20,14],multi=True,cancel=True,lost=True,pagehide=True,
+                longPress=True,selectionBlocked=True,reversible=True,compareLastRow=True,
+                emptyPond=True,reduced=True,stateUnchanged=True)
+
+
+def number_audio(t,base):
+    p=t.page
+    t.enter_room()
+    t.press('numbers')
+    t.tap('[data-specimen=number99]')
+    clips=facts["fireflyCounts"]
+    def numbers_played():
+        lookup={v:int(k) for k,line in clips.items() for v in (line,manifest[line])}
+        return [lookup[x] for x in p.evaluate("__clips") if x in lookup]
+    def tap(pt):p.touchscreen.tap(pt["x"],pt["y"])
+    last=position(p,".pond-row:last-child")
+    tap(last)
+    p.wait_for_function("a=>a.includes(__clips.at(-1))",arg=[clips['9'],manifest[clips['9']]])
+    assert numbers_played()==[9]
+    flower=position(p,tool('touch'))
+    for _ in range(4):tap(flower)
+    p.wait_for_function("a=>a.includes(__clips.at(-1))",arg=[clips['49'],manifest[clips['49']]])
+    assert numbers_played()==[9,49],numbers_played()
+    tap(flower)
+    tap(position(p,'.grow-look [data-grow=listen]'))
+    p.wait_for_timeout(490)
+    assert numbers_played()==[9,49]
+    name=facts["nameOf"]['number99']
+    assert p.evaluate("a=>a.some(x=>__clips.slice(-2).includes(x))",[name,manifest[name]])
+    tap(flower)
+    tap(position(p,tool('book-back')))
+    p.wait_for_timeout(490)
+    assert numbers_played()==[9,49]
+    t.tap('[data-specimen=number5]')
+    tap(position(p,tool('touch')))
+    p.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    p.wait_for_timeout(550)
+    p.evaluate("window.dispatchEvent(new Event('pageshow'))")
+    assert numbers_played()==[9,49]
+    t.press("book-back")
+    t.press("close")
+    t.press("home")
+    t.tap('[data-act=mute]')
+    before=p.evaluate("__clips.length")
+    t.enter_room()
+    t.press("numbers")
+    t.tap("[data-specimen=number100]")
+    t.press("touch")
+    p.wait_for_timeout(490)
+    assert before==p.evaluate("__clips.length")
+    assert not p.evaluate("window.__prompts?.length")
+    return dict(heard=numbers_played(),lastOnly=True,replay=True,close=True,pagehide=True,muted=True,
+                webAudio=p.evaluate("!!(window.AudioContext||window.webkitAudioContext)"))
+
+
+def migration_failure(t,base):
+    t.setup(base,0,legacy=2)
+    p=t.page
+    before=t.state()
+    t.press("numbers")
+    t.tap("[data-specimen=number0]")
+    t.press("choose")
+    t.abort_write()
+    t.tap(stand(1))
+    t.waiting(".saving-error")
+    assert t.state()==before
+    t.again()
+    assert t.saved()==before['pet']['nursery']
+    t.show_seed("number0")
+    t.tap(seed("number0"))
+    t.tap(stand(1))
+    g=t.saved()
+    assert g['version']==3 and g['seeds']['number0']==0
+    assert all(g['seeds'][k]==1 for k in facts['numberSeeds'] if k!='number0')
+    assert t.state()['ledger']==before['ledger']
+    return dict(rollback=True,retryOnce=True)
+
+
 if __name__=="__main__":
     out=Path(sys.argv[1])
     method=sys.argv[2]
     engine=sys.argv[3] if len(sys.argv)>3 else 'chromium'
     rows=[]
-    with game(engine,sys.argv[4] if len(sys.argv)>4 else "") as (browser,base):
+    target=sys.argv[4] if len(sys.argv)>4 else ""
+    with game(engine,target) as (browser,base):
+        if target=="file":base=(ROOT/"release/index.html").as_uri()
+        if target=="preview":base="http://localhost:4174/"
         names_of_tests=method.split(',')
         for name in names_of_tests:
             t=House(browser,base,out/name,1180,820)
             t.page.set_default_timeout(7000)
             try:
                 tests = dict(fill=fill,safety=safety,failures=failures,audio=audio,wishes=wishes,
-                             rapid=rapid,flavors=flavor_audio)
+                             rapid=rapid,flavors=flavor_audio,numbers=numbers,planting=planting,tour=pond_tour,
+                             layout=number_layout,pond=pond_safety,readout=number_audio,migration=migration_failure)
                 result=tests[name](t,base)
+                if target=="file":
+                    assert not t.offline_requests,t.offline_requests
+                    result['httpRequests']=0
                 rows.append(dict(method=name,engine=engine,**result))
                 record(out,rows)
                 print("PASS",rows[-1],flush=True)

@@ -3,7 +3,7 @@ import {
   ripe,
   thirsty,
   starterCount,
-  wishSeeds,
+  upgradedSeeds,
 } from "./seed-catalog.js";
 
 const house = `<svg viewBox="0 0 94 90" aria-hidden="true">
@@ -45,10 +45,7 @@ export function nurseryEntry(g, day) {
   const n = g?.pots.filter(ripe).length || 0;
   const dry = g?.pots.filter((p) => thirsty(p, day)).length || 0;
   const count = g
-    ? Object.values(g.seeds).reduce((a, b) => a + b, 0) +
-      (g.version === 1
-        ? wishSeeds.filter((k) => !Object.hasOwn(g.seeds, k)).length
-        : 0)
+    ? Object.values(upgradedSeeds(g)).reduce((a, b) => a + b, 0)
     : starterCount;
   const action = g?.newest
     ? packetIcon

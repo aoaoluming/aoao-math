@@ -93,14 +93,41 @@ const wishes = [
 ];
 export const wishSeeds = wishes.map(([id]) => id);
 export const fruitSeeds = ["banana", "apple", "strawberry", "grape"];
-const giftPackets = Object.fromEntries(wishSeeds.map((id) => [id, 1]));
+// The numeral belongs to the blossom. Its water and harvest use the same
+// four tiers as the other flowers, including zero and one hundred.
+const numbers = [
+  [1, 2],
+  [2, 2],
+  [3, 3],
+  [4, 3],
+  [5, 3],
+  [6, 4],
+  [7, 4],
+  [8, 4],
+  [9, 4],
+  [0, 2],
+  [20, 5],
+  [99, 5],
+  [100, 5],
+].map(([number, days]) => ({
+  id: "number" + number,
+  number,
+  name: "数字花 " + number,
+  days,
+  yieldCount: days === 2 ? 1 : days === 5 ? 3 : 2,
+}));
+export const numberSeeds = numbers.map((f) => f.id);
+const packets = (keys) => Object.fromEntries(keys.map((id) => [id, 1]));
+const wishPackets = packets(wishSeeds);
+const numberPackets = packets(numberSeeds);
 const starterPackets = {
-  ...giftPackets,
+  ...wishPackets,
   lotus: 1,
   gold: 1,
   tulip: 1,
   hyacinth: 1,
   glory: 1,
+  ...numberPackets,
 };
 export const starterCount = Object.keys(starterPackets).length;
 export const flowers = Object.fromEntries([
@@ -114,6 +141,7 @@ export const flowers = Object.fromEntries([
       { id, name, days, yieldCount },
     ]),
   ),
+  ...numbers.map((f) => [f.id, f]),
 ]);
 export const varieties = Object.keys(flowers);
 export const rackSize = 32;
@@ -141,7 +169,7 @@ export function newNursery() {
     ...pots.filter(Boolean).map((p) => p.seed),
   ];
   return {
-    version: 2,
+    version: 3,
     pots,
     seeds,
     album: ["sunflower"],
@@ -156,13 +184,21 @@ export function newNursery() {
 // Visiting a room must not dirty a guest profile. Commit the upgrade with
 // the first real action or level settlement, just like the original gifts.
 // An explicit zero in a seed inventory means it has already been used.
+export function upgradedSeeds(g) {
+  if (g.version === 3) return g.seeds;
+  return {
+    ...(g.version === 1 ? wishPackets : {}),
+    ...numberPackets,
+    ...g.seeds,
+  };
+}
 export function nursery(s) {
   const old = s.pet.nursery;
   if (!old) return newNursery();
-  if (old.version === 2) return old;
+  if (old.version === 3) return old;
   const next = structuredClone(old);
-  next.version = 2;
-  next.seeds = { ...giftPackets, ...old.seeds };
+  next.seeds = upgradedSeeds(old);
+  next.version = 3;
   return next;
 }
 
@@ -183,7 +219,7 @@ export function validNursery(g) {
   if (g === undefined) return true; // Backups made before this room existed.
   if (
     !g ||
-    (g.version !== 1 && g.version !== 2) ||
+    ![1, 2, 3].includes(g.version) ||
     !Array.isArray(g.pots) ||
     g.pots.length !== rackSize ||
     potCount(g) < freePots ||

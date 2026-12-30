@@ -1,0 +1,684 @@
+{
+  "date": "2026-12-30",
+  "base": "00c4bc9f08db7c746bb3d0a6b3306b3794cc4494",
+  "platform": "Windows",
+  "profiles": "Temporary guest and local test accounts",
+  "node": {
+    "version": "v24.14.0",
+    "tests": 462,
+    "passed": 462,
+    "failed": 0,
+    "nursery": 21
+  },
+  "build": {
+    "staticPacks": 96,
+    "offlineBytes": 83510331,
+    "verifiedAudio": 1804
+  },
+  "audio": {
+    "all": {
+      "lines": 1804,
+      "manifest": 1804,
+      "decoded": 1804,
+      "sampleRate": 48000,
+      "peak": 0.98458,
+      "filesReachingFullScale": 0,
+      "longestRunAtFullScale": 0
+    },
+    "previousMappingsPreserved": 1755,
+    "newClips": {
+      "lines": 49,
+      "manifest": 49,
+      "decoded": 49,
+      "sampleRate": 48000,
+      "peak": 0.79462,
+      "filesReachingFullScale": 0,
+      "longestRunAtFullScale": 0
+    },
+    "seconds": 106.656,
+    "durationRange": [
+      1.704,
+      3.552
+    ]
+  },
+  "releaseWeb": {
+    "chromium": [
+      {
+        "method": "layout",
+        "engine": "chromium",
+        "layouts": [
+          {
+            "view": [
+              760,
+              360
+            ],
+            "minButton": 44,
+            "gap": 38.0
+          },
+          {
+            "view": [
+              844,
+              390
+            ],
+            "minButton": 44,
+            "gap": 52.5
+          },
+          {
+            "view": [
+              1024,
+              650
+            ],
+            "minButton": 46,
+            "gap": 85.6
+          },
+          {
+            "view": [
+              1024,
+              768
+            ],
+            "minButton": 46,
+            "gap": 76.2
+          },
+          {
+            "view": [
+              1180,
+              820
+            ],
+            "minButton": 47.2,
+            "gap": 105.3
+          },
+          {
+            "view": [
+              1366,
+              1024
+            ],
+            "minButton": 54.6,
+            "gap": 80.8
+          }
+        ]
+      },
+      {
+        "method": "tour",
+        "engine": "chromium",
+        "firstFive": true,
+        "stroke99": true,
+        "compared100": true,
+        "pickedSeed": true
+      },
+      {
+        "method": "numbers",
+        "engine": "chromium",
+        "preview": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          0,
+          20,
+          99,
+          100
+        ],
+        "localNames": true,
+        "localCounts": true,
+        "collectionUnchanged": true
+      },
+      {
+        "method": "planting",
+        "engine": "chromium",
+        "giftOnce": true,
+        "previewDoesNotMigrate": true,
+        "emptyPotsKept": true,
+        "allHarvested": 13,
+        "carrots": 26,
+        "noAttempts": true
+      },
+      {
+        "method": "pond",
+        "engine": "chromium",
+        "fast": true,
+        "slow": true,
+        "offset": [
+          20,
+          14
+        ],
+        "multi": true,
+        "cancel": true,
+        "lost": true,
+        "pagehide": true,
+        "longPress": true,
+        "selectionBlocked": true,
+        "reversible": true,
+        "compareLastRow": true,
+        "emptyPond": true,
+        "reduced": true,
+        "stateUnchanged": true
+      },
+      {
+        "method": "readout",
+        "engine": "chromium",
+        "heard": [
+          9,
+          49
+        ],
+        "lastOnly": true,
+        "replay": true,
+        "close": true,
+        "pagehide": true,
+        "muted": true,
+        "webAudio": true
+      },
+      {
+        "method": "migration",
+        "engine": "chromium",
+        "rollback": true,
+        "retryOnce": true
+      },
+      {
+        "method": "fill",
+        "engine": "chromium",
+        "full": 32,
+        "flowerNames": 73,
+        "spent": 96,
+        "earned": 85,
+        "ledger": 67,
+        "days": 26
+      }
+    ],
+    "webkit": [
+      {
+        "method": "layout",
+        "engine": "webkit",
+        "layouts": [
+          {
+            "view": [
+              760,
+              360
+            ],
+            "minButton": 44,
+            "gap": 38.0
+          },
+          {
+            "view": [
+              844,
+              390
+            ],
+            "minButton": 44,
+            "gap": 52.5
+          },
+          {
+            "view": [
+              1024,
+              650
+            ],
+            "minButton": 46,
+            "gap": 85.5
+          },
+          {
+            "view": [
+              1024,
+              768
+            ],
+            "minButton": 46,
+            "gap": 76.2
+          },
+          {
+            "view": [
+              1180,
+              820
+            ],
+            "minButton": 47.2,
+            "gap": 105.3
+          },
+          {
+            "view": [
+              1366,
+              1024
+            ],
+            "minButton": 54.6,
+            "gap": 80.8
+          }
+        ]
+      },
+      {
+        "method": "readout",
+        "engine": "webkit",
+        "heard": [
+          9,
+          49
+        ],
+        "lastOnly": true,
+        "replay": true,
+        "close": true,
+        "pagehide": true,
+        "muted": true,
+        "webAudio": false
+      },
+      {
+        "method": "migration",
+        "engine": "webkit",
+        "rollback": true,
+        "retryOnce": true
+      },
+      {
+        "method": "numbers",
+        "engine": "webkit",
+        "preview": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          0,
+          20,
+          99,
+          100
+        ],
+        "localNames": true,
+        "localCounts": true,
+        "collectionUnchanged": true
+      },
+      {
+        "method": "planting",
+        "engine": "webkit",
+        "giftOnce": true,
+        "previewDoesNotMigrate": true,
+        "emptyPotsKept": true,
+        "allHarvested": 13,
+        "carrots": 26,
+        "noAttempts": true
+      },
+      {
+        "method": "wishes",
+        "engine": "webkit",
+        "preview": [
+          "rainbow",
+          "moon",
+          "banana",
+          "apple",
+          "strawberry",
+          "grape",
+          "bubbles",
+          "pinwheel",
+          "umbrella",
+          "lantern",
+          "boat",
+          "icecream"
+        ],
+        "legacyGiftOnce": true,
+        "inventoryKept": true,
+        "days": 5,
+        "allHarvested": 12,
+        "carrots": 24,
+        "noAttempts": true
+      },
+      {
+        "method": "flavors",
+        "engine": "webkit",
+        "lastOnly": true,
+        "wrap": true,
+        "dismiss": true,
+        "pagehide": true,
+        "clips": [
+          4,
+          0
+        ]
+      }
+    ],
+    "chromiumLegacy": [
+      {
+        "method": "wishes",
+        "engine": "chromium",
+        "preview": [
+          "rainbow",
+          "moon",
+          "banana",
+          "apple",
+          "strawberry",
+          "grape",
+          "bubbles",
+          "pinwheel",
+          "umbrella",
+          "lantern",
+          "boat",
+          "icecream"
+        ],
+        "legacyGiftOnce": true,
+        "inventoryKept": true,
+        "days": 5,
+        "allHarvested": 12,
+        "carrots": 24,
+        "noAttempts": true
+      },
+      {
+        "method": "rapid",
+        "engine": "chromium",
+        "bubbles": 3,
+        "frontWins": true,
+        "umbrellaTaps": 8,
+        "pinwheelTaps": 40,
+        "simultaneous": 1,
+        "revolutions": 14.01,
+        "stopped": true,
+        "flavors": 5,
+        "maxCandies": 5,
+        "reduced": true
+      },
+      {
+        "method": "flavors",
+        "engine": "chromium",
+        "lastOnly": true,
+        "wrap": true,
+        "dismiss": true,
+        "pagehide": true,
+        "clips": [
+          4,
+          0
+        ]
+      },
+      {
+        "method": "safety",
+        "engine": "chromium",
+        "multi": true,
+        "cancel": true,
+        "capture": true,
+        "edge": 9,
+        "pause": true,
+        "holds": true,
+        "swapped": true,
+        "disjoint": true,
+        "midnight": true,
+        "rollback": true,
+        "skipped": true,
+        "harvest": 3,
+        "pot": -2,
+        "dew": true
+      },
+      {
+        "method": "failures",
+        "engine": "chromium",
+        "buy": true,
+        "harvest": true,
+        "plant": true,
+        "water": true,
+        "backup": true
+      },
+      {
+        "method": "audio",
+        "engine": "chromium",
+        "files": 10,
+        "muted": true,
+        "local": true,
+        "compound": true
+      }
+    ]
+  },
+  "house": {
+    "chromium": [
+      {
+        "view": {
+          "width": 1024,
+          "height": 650
+        },
+        "engine": "chromium",
+        "count": 46,
+        "min": 46
+      },
+      {
+        "view": {
+          "width": 760,
+          "height": 360
+        },
+        "engine": "chromium",
+        "count": 46,
+        "min": 44
+      },
+      {
+        "view": {
+          "width": 1180,
+          "height": 820
+        },
+        "engine": "chromium",
+        "count": 46,
+        "min": 47.1875
+      },
+      {
+        "view": {
+          "width": 1024,
+          "height": 768
+        },
+        "engine": "chromium",
+        "count": 46,
+        "min": 46
+      },
+      {
+        "view": {
+          "width": 1366,
+          "height": 1024
+        },
+        "engine": "chromium",
+        "count": 46,
+        "min": 54.625
+      },
+      {
+        "view": {
+          "width": 844,
+          "height": 390
+        },
+        "engine": "chromium",
+        "count": 46,
+        "min": 44
+      }
+    ],
+    "webkit": [
+      {
+        "view": {
+          "width": 1024,
+          "height": 650
+        },
+        "engine": "webkit",
+        "count": 46,
+        "min": 46
+      },
+      {
+        "view": {
+          "width": 760,
+          "height": 360
+        },
+        "engine": "webkit",
+        "count": 46,
+        "min": 44
+      },
+      {
+        "view": {
+          "width": 1180,
+          "height": 820
+        },
+        "engine": "webkit",
+        "count": 46,
+        "min": 47.1875
+      },
+      {
+        "view": {
+          "width": 1024,
+          "height": 768
+        },
+        "engine": "webkit",
+        "count": 46,
+        "min": 46
+      },
+      {
+        "view": {
+          "width": 1366,
+          "height": 1024
+        },
+        "engine": "webkit",
+        "count": 46,
+        "min": 54.625
+      },
+      {
+        "view": {
+          "width": 844,
+          "height": 390
+        },
+        "engine": "webkit",
+        "count": 46,
+        "min": 44
+      }
+    ]
+  },
+  "offlineChromium": [
+    {
+      "method": "numbers",
+      "engine": "chromium",
+      "preview": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0,
+        20,
+        99,
+        100
+      ],
+      "localNames": true,
+      "localCounts": true,
+      "collectionUnchanged": true,
+      "httpRequests": 0
+    },
+    {
+      "method": "readout",
+      "engine": "chromium",
+      "heard": [
+        9,
+        49
+      ],
+      "lastOnly": true,
+      "replay": true,
+      "close": true,
+      "pagehide": true,
+      "muted": true,
+      "webAudio": true,
+      "httpRequests": 0
+    },
+    {
+      "method": "tour",
+      "engine": "chromium",
+      "firstFive": true,
+      "stroke99": true,
+      "compared100": true,
+      "pickedSeed": true,
+      "httpRequests": 0
+    }
+  ],
+  "previewChromium": [
+    {
+      "method": "tour",
+      "engine": "chromium",
+      "firstFive": true,
+      "stroke99": true,
+      "compared100": true,
+      "pickedSeed": true
+    }
+  ],
+  "accounts": {
+    "chromium": "passed",
+    "webkit": "passed unchanged on dedicated rerun. Previous guard board check timed out after the successful nursery sync.",
+    "crossDevicePlants": [
+      "rainbow",
+      "lotus",
+      "number100"
+    ],
+    "ledger": [
+      3,
+      -1,
+      2,
+      -2
+    ],
+    "firstWater": 1,
+    "availableNumber0": 1,
+    "availableNumber100": 0,
+    "parentSelection": true,
+    "exports": [
+      "json",
+      "csv"
+    ]
+  },
+  "adventures": {
+    "levels": {
+      "1": {
+        "reward": 3,
+        "homeAfterReward": [
+          1,
+          2,
+          3,
+          4,
+          202
+        ],
+        "attempts": 3,
+        "correct": 2
+      },
+      "2": {
+        "reward": 5,
+        "homeAfterReward": [
+          1,
+          2,
+          3,
+          4,
+          202
+        ],
+        "attempts": 3,
+        "correct": 3
+      },
+      "3": {
+        "reward": 8,
+        "homeAfterReward": [
+          1,
+          2,
+          3,
+          4,
+          202
+        ],
+        "attempts": 2,
+        "correct": 2
+      }
+    },
+    "balance": 19,
+    "errors": [],
+    "input": "Chromium touch",
+    "seeded_stages": false
+  },
+  "loading": {
+    "music": true,
+    "bubbles": true,
+    "walk": true,
+    "box": true,
+    "sharedDrawingAndBlocks": true,
+    "nurseryCached": true,
+    "wardrobeAfterTap": true,
+    "wearRestored": true,
+    "charges": [
+      -2,
+      -1
+    ],
+    "noDuplicate": true
+  },
+  "limits": [
+    "No physical iPad or child playtest",
+    "Windows WebKit used touch taps and mouse strokes and lacks Web Audio",
+    "No Claude report. Hub returned gpt-6.2-sol and CLIJSONDecodeError."
+  ]
+}

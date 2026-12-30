@@ -52,6 +52,10 @@ export function gardenTouches(room, actions) {
       y: e.clientY,
       drag,
       moved: false,
+      stroke:
+        button.dataset.grow === "pond"
+          ? actions.stroke(e.clientX, e.clientY)
+          : null,
     };
     room.setPointerCapture(e.pointerId);
   }
@@ -76,6 +80,7 @@ export function gardenTouches(room, actions) {
     if (!p || e.pointerId !== p.id) return;
     const x = e.clientX,
       y = e.clientY;
+    if (p.stroke) return p.stroke.move(x, y);
     p.moved ||= Math.hypot(x - p.x, y - p.y) > (p.drag ? 12 : 17);
     if (!p.moved || !p.drag) return;
     if (!p.ghost) lift(p);
@@ -116,6 +121,10 @@ export function gardenTouches(room, actions) {
     move(e);
     const p = finger;
     clear(p);
+    if (p.stroke) {
+      p.stroke.end(!actions.ready() || !p.button.isConnected);
+      return actions.rest();
+    }
     if (!actions.ready() || !p.button.isConnected) return;
     if (p.ghost) actions.drop(p.button, p.target, p.back);
     else if (
@@ -128,6 +137,7 @@ export function gardenTouches(room, actions) {
   }
   function cancel(e) {
     if (!finger || (e?.pointerId != null && e.pointerId !== finger.id)) return;
+    finger.stroke?.end(true);
     clear(finger);
     actions.rest();
   }

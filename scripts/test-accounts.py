@@ -118,6 +118,11 @@ def run(browser):
     expect(p.locator('.empty-players')).to_be_visible()
     for name in ['月月', '团团', '围巾']:
         p.locator('.register-form [name=name]').fill(name)
+        if name=='月月':
+            field=p.locator('.register-form [name=name]')
+            field.press("Control+a")
+            assert field.evaluate("""e=>e.selectionStart===0 && e.selectionEnd===e.value.length &&
+                e.dispatchEvent(new Event('copy',{bubbles:true,cancelable:true}))""")
         p.locator('.register-form [name=password]').fill(password)
         p.locator('.register-form button').tap()
         expect(p.locator('.players-list')).to_contain_text(name)
@@ -286,6 +291,11 @@ def run(browser):
     other.locator('[data-seed=lotus]').tap()
     other.locator('[data-slot="1"]').tap()
     expect(other.locator('[data-slot="1"]')).to_have_attribute('data-bed','pond')
+    other.locator('[data-grow=numbers]').tap()
+    other.locator('[data-specimen=number100]').tap()
+    other.locator('[data-grow=choose]').tap()
+    other.locator('[data-slot="4"]').tap()
+    expect(other.locator('[data-slot="4"]')).to_have_attribute('data-plant','number100')
     other.locator('[data-grow=water]').tap()
     expect(other.locator('[data-slot="1"]')).to_have_attribute('data-kind','rest')
     other.locator('[data-slot="0"]').tap()
@@ -306,7 +316,9 @@ def run(browser):
     shelf=new_state['pet']['nursery']
     assert shelf['pots'][0] is None and shelf['pots'][31] is None
     assert shelf['pots'][1]['seed']=='lotus' and shelf['pots'][1]['water']==1
-    assert shelf['version']==2 and shelf['pots'][3]['seed']=='rainbow'
+    assert shelf['version']==3 and shelf['pots'][3]['seed']=='rainbow'
+    assert shelf['pots'][4]['seed']=='number100' and shelf['pots'][4]['water']==1
+    assert shelf['seeds']['number100']==0 and shelf['seeds']['number0']==1
     assert shelf['pots'][3]['water']==1 and shelf['seeds']['rainbow']==0
     assert shelf['seeds']['icecream']==1
     assert not [e for e in new_state['events'] if e['type']=='attempt']
@@ -314,6 +326,8 @@ def run(browser):
     expect(terrace.locator('[data-slot="1"]')).to_have_attribute('data-kind','rest')
     expect(terrace.locator('[data-slot="3"]')).to_have_attribute('data-plant','rainbow')
     expect(terrace.locator('[data-slot="3"]')).to_have_attribute('data-kind','rest')
+    expect(terrace.locator('[data-slot="4"]')).to_have_attribute('data-plant','number100')
+    expect(terrace.locator('[data-slot="4"]')).to_have_attribute('data-kind','rest')
     expect(terrace.locator('[data-seed=rainbow]')).to_have_count(0)
     expect(terrace.locator('[data-slot="31"]')).to_have_attribute('data-kind','empty')
     shot(terrace,'nursery-synced')

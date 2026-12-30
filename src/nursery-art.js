@@ -1,5 +1,6 @@
 import { blossom, goldenPuff } from "./botany.js";
 import { wishPlant } from "./nursery-wishes.js";
+import { numberPlant } from "./nursery-number-art.js";
 import { dot, oval, group as at, line, spark } from "./moon-art.js";
 import { flowers, ripe } from "./seed-catalog.js";
 
@@ -286,6 +287,7 @@ function leavesFor(id, progress) {
   );
 }
 function sprout(p) {
+  if (flowers[p.seed].number != null && p.water) return numberPlant(p);
   const wish = wishPlant(p);
   if (wish) return wish;
   const spec = flowers[p.seed],
@@ -389,11 +391,13 @@ export function plantArt(p, { today = "", rest = false, detail = false } = {}) {
             dot(0, 0, 13, "#496796", cream, 2.1) +
               solid("M-1-9A9 9 0 1 0 9 2Q-2 4-1-9", "#ffe577"),
           )
-        : at(
+        : '<g class="thirst-mark">' +
+          at(
             41,
             -34,
             dot(0, 0, 18, "#edffff", "#287d95", 2.3) + drop(0, -1, 0.85),
-          )
+          ) +
+          "</g>"
       : "";
   return svg(
     shadow +

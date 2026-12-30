@@ -2,6 +2,7 @@
 // They are shared by the seed envelopes, the greenhouse and the field guide.
 import { group as at, line, dot, oval } from "./moon-art.js";
 import { wishHead } from "./nursery-wishes.js";
+import { numberHead } from "./nursery-number-art.js";
 
 const repeat = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
 const rotate = (angle, body) => `<g transform="rotate(${angle})">${body}</g>`;
@@ -767,7 +768,7 @@ function draw(id) {
 
 const cache = new Map();
 export function blossom(id) {
-  if (!cache.has(id)) cache.set(id, wishHead(id) ?? draw(id));
+  if (!cache.has(id)) cache.set(id, numberHead(id) ?? wishHead(id) ?? draw(id));
   return cache.get(id);
 }
 export function goldenPuff() {

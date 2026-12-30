@@ -124,3 +124,11 @@ Chromium 对 1,510 个音频文件执行离线 48 kHz 解码，峰值 0.98458，
 - Chromium 和 Windows WebKit 在静音上下文分别通过 19 和 16 个调度场景，涵盖整题、旧分句、重听、停止、切后台与异常。两边各测玩具箱 100 句起播和静音退出。Chromium 另测玩具演示先后顺序、晚餐、生日与拆礼物请求。Windows WebKit 这次没有 Web Audio 和设备语音，不用它判断听感。抽听本地片段，未调系统音量。iPad 外放与儿童理解仍待陪玩。
 
 后续补录使用 `scripts/mandarin_audio.py`，默认检查两种已识别的历史批次。额外台词用 `--extra 路径 --extra-only` 暂存到 `test-results/xiaoxiao`。先以 `scripts/check-voice-clips.py 输出目录 --staged test-results/xiaoxiao` 离线核对，再给原补录命令加 `--apply`。只发公开游戏文字。新的玩具、守护战等补句入口 `scripts/moon-fair-audio.py` 也使用同一旁白。详见[录音与播放验证](../review/wolf-fort-voice/checks.json)和[玩法交接](../review/wolf-fort-voice/README.md)。
+
+## 2026-12-30　数字花和萤火虫
+
+保留原有 1,755 条映射和 MP3，新增 49 条。包括 13 个数字、8 句操作和状态、28 个能点亮的数量。99 的最后一排只有九只，先摸这一排，再亮整排，会听到九、十九、二十九，直至九十九。数字 2 念「数字二」，数量 2 念「亮了两只」。摸 0 的水面会听到「零，一只也没有」。
+
+继续使用 zh-CN-XiaoxiaoNeural，语速 −12%。用 `scripts/mandarin_audio.py` 将新句单独暂存和解码，逐句核对本地音频，再比对文件。49 个片段共 106.656 秒，最短 1.704 秒，最长 3.552 秒，峰值 0.79462。全部 1,804 个文件以 48 kHz 离线解码，峰值 0.98458，无静音、非数值或满幅样本。网页文件与单文件内嵌音频逐一比较。以后可用 `python -B -X utf8 scripts/moon-fair-audio.py --nursery` 补齐缺句。
+
+停手约 310 毫秒后报最后的数量。连续点亮四排只播最终的四十九只。重听、换图、切后台和静音会取消等待。Chromium 与 Windows WebKit 均在隔离静音页面记录播放请求。Windows WebKit 缺 Web Audio。已听本地素材，未在真 iPad 上检查外放和连续点按时的混音。没有调系统音量。[试玩与核对记录](../review/number-flowers/README.md)

@@ -1,0 +1,17 @@
+{
+  "id": "e3144714e63d",
+  "session_id": "f8c6c7cc-9766-4574-ae02-67fe7790ad55",
+  "round": 2,
+  "backend": "claude",
+  "auth": "hub",
+  "model": "gemini-4-neon",
+  "init_model": "gemini-4-neon",
+  "reported_model": "gemini-4-neon",
+  "effort": "medium",
+  "status": "agent_failed",
+  "started": 1798599890.1922686,
+  "ended": 1798599895.8680139,
+  "elapsed": 5.676,
+  "sha256": "c974430c3cc84fe3b6d1ee5c6f85ed92531373f616bd44b11ed632772f87ac00",
+  "reason": "CLIJSONDecodeError"
+}

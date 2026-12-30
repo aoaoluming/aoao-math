@@ -3,7 +3,6 @@ import {
   flowers,
   fruitSeeds,
   wishSeeds,
-  varieties,
   rackSize,
   ripe,
   thirsty,
@@ -27,7 +26,7 @@ import {
   albumPage,
   specimenView,
   potOffer,
-  albumSize,
+  numberPage,
   seedPages,
 } from "./nursery-view.js";
 import { gardenTouches } from "./nursery-touch.js";
@@ -42,6 +41,7 @@ import {
 } from "./nursery-art.js";
 import { words, nameOf } from "./nursery-lines.js";
 import { playWish } from "./nursery-wish-play.js";
+import { playPond } from "./nursery-fireflies.js";
 import { gestureHand } from "./interaction-art.js";
 import { purchaseGate } from "./companion-purchase.js";
 import * as sound from "./audio.js";
@@ -74,7 +74,7 @@ function mount(root, state, options, dress) {
     frozen = false,
     leaving = false;
   let idle,
-    flavorTimer,
+    responseTimer,
     clock,
     smile,
     lastVoice = "",
@@ -95,6 +95,7 @@ function mount(root, state, options, dress) {
     rest: guide,
     tap,
     drop,
+    stroke: (x, y) => modal?.pond?.stroke(x, y),
   });
 
   function paint() {
@@ -198,6 +199,32 @@ function mount(root, state, options, dress) {
       const [sentence, from, to] = hints();
       if (!modal) line.textContent = sentence;
       if (!from || !from.isConnected || from.disabled) return;
+      if (modal?.pond && from.dataset.grow === "pond") {
+        const b = from.getBoundingClientRect();
+        const vertical = Number(from.dataset.total) >= 20;
+        const boxes = [
+          ...from.querySelectorAll(
+            vertical ? ".pond-row" : ".pond-row:first-child [data-flies]",
+          ),
+        ].map((el) => el.getBoundingClientRect());
+        const first = boxes[0],
+          last = boxes.at(-1);
+        const x = first
+          ? first.left + first.width * (vertical ? 0.35 : 0.5)
+          : b.left + b.width * 0.25;
+        const y = first
+          ? first.top + first.height * 0.5
+          : b.top + b.height * 0.5;
+        hand.innerHTML = gestureHand(
+          x,
+          y,
+          first ? last.left - first.left : b.width * 0.5,
+          first ? last.top - first.top : 0,
+          boxes.length === 1 ? "tap" : "swipe",
+        );
+        idle = setTimeout(() => guide(3600), 2700);
+        return;
+      }
       const middle = (el) => {
         const r = el.getBoundingClientRect();
         return [r.left + r.width * 0.5, r.top + r.height * 0.5 + 5];
@@ -213,7 +240,9 @@ function mount(root, state, options, dress) {
         : "";
       hand.innerHTML =
         route + gestureHand(x, y, ex - x, ey - y, to ? "drag" : "tap");
-      idle = setTimeout(() => guide(3600), 2700);
+      const nextPond = modal?.pond && from === tool("touch");
+      if (nextPond) modal.target = tool("pond");
+      idle = setTimeout(() => guide(nextPond ? 200 : 3600), 2700);
     }, delay);
   }
   function tell(text = null, force = false) {
@@ -304,7 +333,7 @@ function mount(root, state, options, dress) {
     return true;
   }
   function closePanel() {
-    clearTimeout(flavorTimer);
+    clearTimeout(responseTimer);
     effects.replaceChildren();
     get(".nursery-modal")?.remove();
     base.inert = false;
@@ -326,14 +355,52 @@ function mount(root, state, options, dress) {
       get(".nursery-modal [data-grow=close]").focus({ preventScroll: true });
     tell(voice || info.line, true);
   }
-  function openFlower(seed, index = null) {
+  function openFlower(seed, index = null, litRows = []) {
     const plant = index === null ? null : g.pots[index];
-    const info = specimenView(seed, plant, today);
+    const info = specimenView(seed, plant, today, g);
+    const full = litRows.length > 0 && litRows.every(Boolean);
+    if (full) info.line = words.another;
     showPanel(
       info,
       { type: "flower", seed, index, id: plant?.id, message: info.message },
       nameOf[seed] + info.line,
     );
+    const pond = tool("pond");
+    if (pond) {
+      modal.target =
+        flowers[seed].number >= 20 || flowers[seed].number === 0
+          ? pond
+          : tool("touch");
+      modal.pond = playPond(
+        pond,
+        {
+          effect: sound.effect,
+          quiet() {
+            clearTimeout(responseTimer);
+            sound.stopSpeech();
+          },
+          report(voice, full) {
+            modal.line = full ? words.another : info.message;
+            modal.target = full ? tool("lull") : pond;
+            get(".grow-instruction").textContent = modal.line;
+            respond(pond, voice);
+          },
+        },
+        litRows,
+      );
+      if (full) {
+        modal.target = tool("lull");
+        get(".grow-instruction").textContent = info.line;
+      }
+      // Leave the two pond corners in view during a comparison.
+      if (litRows.length) guide();
+    }
+  }
+  function respond(button, voice) {
+    clearTimeout(responseTimer);
+    responseTimer = setTimeout(() => {
+      if (ready() && button.isConnected) speak(voice, true);
+    }, 310);
   }
   function album() {
     showPanel(albumPage(g, sheet), { type: "book" });
@@ -388,6 +455,11 @@ function mount(root, state, options, dress) {
   function admire(point) {
     const b = tool("touch"),
       k = modal.seed;
+    if (modal.pond) {
+      react(b, "play");
+      modal.pond.step();
+      return guide();
+    }
     if (
       wishSeeds.includes(k) &&
       (modal.index === null || ripe(g.pots[modal.index]))
@@ -397,12 +469,7 @@ function mount(root, state, options, dress) {
         sound.effect(result.effect);
         modal.line = result.flavor || modal.message;
         get(".grow-instruction").textContent = modal.line;
-        if (result.flavor) {
-          clearTimeout(flavorTimer);
-          flavorTimer = setTimeout(() => {
-            if (ready() && b.isConnected) speak(result.flavor, true);
-          }, 310);
-        }
+        if (result.flavor) respond(b, result.flavor);
       }
       guide();
       return;
@@ -578,7 +645,7 @@ function mount(root, state, options, dress) {
     if (!button.isConnected) return;
     const key = button.dataset.grow;
     if (key === "listen") {
-      clearTimeout(flavorTimer);
+      clearTimeout(responseTimer);
       if (modal?.type === "flower") tell(nameOf[modal.seed] + modal.line, true);
       else tell(null, true);
       return;
@@ -588,6 +655,22 @@ function mount(root, state, options, dress) {
       if (["close", "no", "book-back"].includes(key)) return dismiss();
       if (key === "buy" && modal.type === "shop") return confirmPot();
       if (key === "touch" && modal.type === "flower") return admire(point);
+      if (modal.pond) {
+        if (key === "pond") return admire(point);
+        if (key === "lull") {
+          modal.pond.reset();
+          return guide();
+        }
+        if (key === "compare" && modal.index === null)
+          return openFlower(button.dataset.pair, null, modal.pond.litRows());
+        if (key === "choose" && modal.index === null) {
+          const seed = modal.seed;
+          if (!g.seeds[seed] || !g.pots.includes(null)) return;
+          closePanel();
+          page = seedPages(g).findIndex((items) => items.includes(seed));
+          return chooseSeed(seed);
+        }
+      }
       if (key === "harvest" && modal.type === "flower" && modal.index !== null)
         return pick();
       if (modal.type === "book") {
@@ -595,10 +678,7 @@ function mount(root, state, options, dress) {
         if (key === "album-prev" || key === "album-next") {
           sheet = Math.max(
             0,
-            Math.min(
-              Math.ceil(varieties.length / albumSize) - 1,
-              sheet + (key === "album-prev" ? -1 : 1),
-            ),
+            Math.min(numberPage, sheet + (key === "album-prev" ? -1 : 1)),
           );
           return album();
         }
@@ -610,7 +690,11 @@ function mount(root, state, options, dress) {
       stop();
       return options.home();
     }
-    if (key === "album") return album();
+    if (key === "numbers" || key === "album") {
+      if (key === "numbers") sheet = numberPage;
+      else if (sheet === numberPage) sheet = 0;
+      return album();
+    }
     if (key === "undo") return takeBack();
     if (key === "water") return water();
     if (key === "prev" || key === "next") {
@@ -621,23 +705,20 @@ function mount(root, state, options, dress) {
       line.textContent = hints()[0];
       return guide();
     }
-    if (button.dataset.seed) {
-      sound.effect("pickup");
-      const seed = button.dataset.seed;
-      selected = selected === seed ? null : seed;
-      if (g.pots.indexOf(null) === -1) selected = null;
-      paintBag();
-      const sentence = selected
-        ? words.pick
-        : g.pots.includes(null)
-          ? words.plant
-          : words.full;
-      line.textContent = flowers[seed].name + "　" + sentence;
-      speak(nameOf[seed] + sentence);
-      return guide(390);
-    }
+    if (button.dataset.seed)
+      return chooseSeed(button.dataset.seed, selected === button.dataset.seed);
     if (button.hasAttribute("data-slot"))
       return handleSlot(Number(button.dataset.slot));
+  }
+  function chooseSeed(seed, clear = false) {
+    sound.effect("pickup");
+    const empty = g.pots.includes(null);
+    selected = clear || !empty ? null : seed;
+    paintBag();
+    const sentence = selected ? words.pick : empty ? words.plant : words.full;
+    line.textContent = flowers[seed].name + "　" + sentence;
+    speak(nameOf[seed] + sentence);
+    guide(390);
   }
   function checkDate() {
     if (!ready() || today === dayKey()) return;
@@ -649,7 +730,7 @@ function mount(root, state, options, dress) {
   }
   function stop() {
     touch.cancel();
-    clearTimeout(flavorTimer);
+    clearTimeout(responseTimer);
     clearGuide();
     clearTimeout(smile);
     clearInterval(clock);
