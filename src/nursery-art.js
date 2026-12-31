@@ -1,8 +1,9 @@
 import { blossom, goldenPuff } from "./botany.js";
+import { botanicalPlant } from "./botanical-plant.js";
 import { wishPlant } from "./nursery-wishes.js";
 import { numberPlant } from "./nursery-number-art.js";
 import { dot, oval, group as at, line, spark } from "./moon-art.js";
-import { flowers, ripe } from "./seed-catalog.js";
+import { flowers, gardenSheets, ripe } from "./seed-catalog.js";
 
 const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
 const ink = (d, c, w) => line(d, "none", c, w);
@@ -12,7 +13,14 @@ const cream = "#fff8d9",
 const svg = (art, view = "-60 -60 120 120", extra = "") =>
   `<svg viewBox="${view}" aria-hidden="true" ${extra}>${art}</svg>`;
 export const waterFlowers = ["lotus", "waterlily", "boat"];
-export const climbers = ["glory", "wisteria", "clematis", "grape"];
+export const climbers = [
+  "glory",
+  "wisteria",
+  "clematis",
+  "grape",
+  "pea",
+  ...gardenSheets.at(-1).seeds,
+];
 export function habitat(seed) {
   return waterFlowers.includes(seed)
     ? "pond"
@@ -193,11 +201,19 @@ function pad(x, y, s, a) {
     `rotate(${a}) scale(${s})`,
   );
 }
-function support() {
+function support(p) {
   const wood = "M-26 3L-31-71M26 3L31-71M-36-23H36M-37-59H37";
+  const frame = ink(wood, "#835139", 6) + ink(wood, "#efb850", 3.3);
+  if (p.seed !== "grape") {
+    if (!p.water) return frame;
+    const climbing = p.water * 2 >= flowers[p.seed].days;
+    const tendril = climbing
+      ? "M-14 4Q-37-6-24-21T-29-42T-28-66Q-27-73-21-68Q-15-63-22-61M12 4Q37-12 25-20T30-58Q36-69 41-60Q45-54 37-54"
+      : "M0 4Q-21-3-25-14T-32-22Q-38-17-33-16";
+    return frame + ink(tendril, "#38714b", 3.6) + ink(tendril, "#93c754", 1.5);
+  }
   return (
-    ink(wood, "#835139", 6) +
-    ink(wood, "#efb850", 3.3) +
+    frame +
     ink(
       "M-20 5Q-39-5-23-19T-29-40T-26-63M23 5Q37-12 25-20T30-58",
       "#47803b",
@@ -208,86 +224,60 @@ function support() {
     leaf(1, 0.42, -27, -46, 18)
   );
 }
-// Young plants should already be distinguishable on a crowded bench.
-function leavesFor(id, progress) {
-  const up = progress > 0.5;
-  const scale = 0.51 + 0.49 * progress;
-  if (waterFlowers.includes(id))
-    return pad(-20, 0, 0.8, 10) + pad(22, 6, 0.67, -12);
-  if (
-    [
-      "tulip",
-      "hyacinth",
-      "iris",
-      "daffodil",
-      "bells",
-      "calla",
-      "lily",
-      "freesia",
-    ].includes(id)
-  ) {
-    const blade =
-      line("M0 3Q-29-7-28-47Q-12-43 0 3Z", "#78bd69", "#2c6d51", 2.4) +
-      ink("M-2 0L-21-32", "#bfe06d", 2.6);
-    return [-1, 1]
-      .map(
-        (side) =>
-          at(0, 4, blade, `scale(${side * scale} ${scale}) rotate(-17)`) +
-          (up ? at(0, 4, blade, `scale(${side * 0.69} .95) rotate(11)`) : ""),
-      )
-      .join("");
-  }
-  if (
-    [
-      "gold",
-      "daisy",
-      "cosmos",
-      "dandelion",
-      "cornflower",
-      "lavender",
-      "zinnia",
-      "dahlia",
-    ].includes(id)
-  ) {
-    const saw =
-      line(
-        "M-1 2L-18-1L-14-6L-29-5L-26-11L-42-12L-37-18L-47-28L-32-26L-33-31L-21-23L-21-28L-11-17L-9-21Z",
-        "#90ce4b",
-        "#35713f",
-        2.4,
-      ) + ink("M-2-1L-36-21", "#57964c", 2.2);
-    return [-1, 1]
-      .map(
-        (side) =>
-          at(
-            0,
-            4,
-            saw,
-            `scale(${scale * side} ${scale}) rotate(${up ? -4 : 12})`,
-          ) + (up ? at(0, 3, saw, `scale(${0.67 * side} .72) rotate(32)`) : ""),
-      )
-      .join("");
-  }
-  if (["hearts", "cyclamen", "clover", "glory", "violet"].includes(id)) {
-    const heart =
-      line(
-        "M0 0C-71 4-44-39-26-22C-37-44 7-54 0 0Z",
-        "#51b481",
-        "#23654d",
-        2.4,
-      ) + ink("M-2-2L-21-19", "#bde36b", 2.8);
-    return (
-      at(0, 4, heart, `scale(${scale})`) +
-      at(0, 6, heart, `scale(${-scale} ${scale}) rotate(-7)`)
-    );
-  }
-  return (
-    leaf(1, scale, 0, 5, -7) +
-    leaf(-1, scale, 0, 5, 4) +
-    (up ? leaf(-1, 0.77, -1, -7, -22) + leaf(1, 0.7, -2, -7, 23) : "")
-  );
+function pondPlant(id, progress, done) {
+  const lotus = id === "lotus",
+    top = lotus ? -50 : -31;
+  const waterLeaf = (x, y, s, a) =>
+    lotus
+      ? at(
+          x,
+          y,
+          oval(0, 0, 29, 19, "#74cb78", "#276d53", 2.5) +
+            solid("M-27-2Q-12 16 25 2Q4 28-27-2", "#37a873") +
+            ink(
+              "M0 1L-23-5M0 1L-9-14M0 1L15-11M0 1L22 4M0 1L5 13M0 1L-16 10",
+              "#cbeb87",
+              1.85,
+            ) +
+            dot(0, 0, 3, "#d9f49c") +
+            dot(-13, 0, 4, "#adf9ef", "#4abaaa", 1) +
+            dot(-14, -1, 1.7, "white"),
+          `rotate(${a}) scale(${s})`,
+        )
+      : pad(x, y, s, a);
+  if (!progress) return waterLeaf(22, -1, 0.68, -14);
+  const rise = lotus ? 17 * progress : 0;
+  const foliage =
+    (lotus
+      ? ink(`M-4 5L-22 ${-rise}M2 6L22 ${-rise * 0.43}`, "#317e56", 3.5)
+      : "") +
+    waterLeaf(-24, -rise, 0.55 + progress * 0.38, -18) +
+    waterLeaf(23, 4 - rise * 0.43, 0.45 + progress * 0.35, 15);
+  const height = done ? top : -10 - 35 * progress;
+  const head = done
+    ? at(0, height, blossom(id), lotus ? "scale(.98)" : "scale(1)")
+    : progress > 0.6
+      ? at(
+          0,
+          height,
+          line(
+            "M0 17Q-26-1 0-26Q27-2 0 17",
+            lotus ? "#ff95bc" : "#c7acfc",
+            "#994572",
+            2.5,
+          ) +
+            ink("M-1 13Q-11 1 0-22Q12-1-1 13", "#ffefec", 2.4) +
+            line(
+              "M-15-2Q-4 1 0 10Q6 0 15-2Q13 15 0 18Q-13 15-15-2",
+              "#6fb961",
+              "#35704b",
+              1.9,
+            ),
+        )
+      : waterLeaf(0, height, 0.5, -10);
+  return ink(`M0 8Q0-14 0 ${height}`, "#387545", 5) + foliage + head;
 }
-function sprout(p) {
+function sprout(p, detail) {
   if (flowers[p.seed].number != null && p.water) return numberPlant(p);
   const wish = wishPlant(p);
   if (wish) return wish;
@@ -296,14 +286,9 @@ function sprout(p) {
     wet = type === "pond";
   const progress = p.water / spec.days,
     done = ripe(p);
-  const top = done ? -44 : Math.round(-8 - 43 * progress);
-  const upright =
-    ink(`M0 4Q-6 ${top / 2} 0 ${top}`, "#295f46", 6) +
-    ink(`M0 4Q-6 ${top / 2} 0 ${top}`, "#92ca4e", 2.5);
-  const foliage = leavesFor(p.seed, progress);
   if (p.water === 0)
     return (
-      (wet ? pad(22, -1, 0.68, -14) : "") +
+      (wet ? pondPlant(p.seed, 0, false) : "") +
       at(
         -2,
         -5,
@@ -328,44 +313,34 @@ function sprout(p) {
           1,
           oval(0, -20, 18, 26, "#99d45c", "#32734f", 3) +
             ink("M0 4V-44M-8-13L-12-17M9-26L14-32", "#467849", 2.6) +
+            ink("M-13-30L-9-26L-6-31M5-17L9-13L13-17", cream, 1.9) +
             (progress >= 0.5
               ? oval(18, -28, 10, 15, "#94cc54", "#2c7049", 2.8)
               : "") +
             (progress > 0.65 ? dot(-4, -45, 7, "#ff7fa3", "#ab3d5f") : ""),
           `scale(${0.52 + progress * 0.6})`,
         );
-  let head = "";
-  if (done)
-    head = at(
-      0,
-      p.seed === "waterlily" ? -23 : top,
-      blossom(p.seed),
-      wet ? "scale(1.05)" : "scale(.93)",
-    );
-  else if (p.seed === "dandelion")
-    head = at(0, -34, goldenPuff(), "scale(.68)");
-  else if (p.water === spec.days - 1) {
-    head = at(
-      0,
-      top,
-      oval(0, 0, 15, 21, wet ? "#ff95bc" : "#ffe197", "#a44c50", 2.6) +
-        at(0, -3, blossom(p.seed), "scale(.37)") +
-        line(
-          "M-20 0Q-3 3 0 13Q5 1 20 0Q12 32-3 23Q-19 20-20 0",
-          "#7bc85b",
-          "#39784b",
-          2.2,
-        ),
-    );
-  } else head = leaf(-1, 0.47, 0, top + 5, -24) + leaf(1, 0.46, 0, top + 4, 28);
-  return upright + foliage + head;
+  if (wet) return pondPlant(p.seed, progress, done);
+  const head = done
+    ? blossom(p.seed, detail)
+    : p.seed === "dandelion"
+      ? at(0, 6, goldenPuff(), "scale(.8)")
+      : null;
+  return botanicalPlant(p.seed, progress, head, detail);
+}
+
+// Show stem, leaves and bloom together in the book. The small tabs and
+// envelopes keep an uncluttered flower head for quick recognition.
+export function specimenIcon(seed) {
+  const body = sprout({ seed, water: flowers[seed].days }, false);
+  return svg(body, "-64 -99 128 123", 'class="botanical-portrait"');
 }
 
 export function plantArt(p, { today = "", rest = false, detail = false } = {}) {
   const type = habitat(p?.seed);
   const ready = ripe(p);
   const shadow = oval(0, 41, 46, 10, "#78351c51");
-  const crown = p ? sprout(p) : "";
+  const crown = p ? sprout(p, detail) : "";
   const food = ready ? flowers[p.seed].yieldCount : 0;
   const face =
     p && !detail
@@ -402,7 +377,7 @@ export function plantArt(p, { today = "", rest = false, detail = false } = {}) {
       : "";
   return svg(
     shadow +
-      (type === "vine" ? support() : "") +
+      (type === "vine" ? support(p) : "") +
       pot(type, !!today && p?.last === today) +
       `<g class="plant-foliage">${crown}</g>` +
       face +

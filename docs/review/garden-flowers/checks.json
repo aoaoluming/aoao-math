@@ -1,0 +1,602 @@
+{
+  "date": "2026-12-31",
+  "node": "v24.14.0",
+  "npmTest": {
+    "tests": 504,
+    "pass": 504,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "visual": {
+    "ordinaryFlowers": 112,
+    "oldFlowers": 48,
+    "newFlowers": 64,
+    "oldHeadsChanged": [
+      "tulip",
+      "hearts",
+      "protea"
+    ],
+    "oldHeadsRetained": 45,
+    "reference": "0bb0251",
+    "stages": 504,
+    "rackAndDetail": 1008,
+    "portraitPacketAndIcon": 336,
+    "svgChecksPerEngine": 1344,
+    "clippedByEngine": {
+      "chromium": 0,
+      "webkit": 0
+    }
+  },
+  "speech": {
+    "retained": 2582,
+    "new": {
+      "lines": 578,
+      "manifest": 578,
+      "decoded": 578,
+      "sampleRate": 48000,
+      "peak": 0.78086,
+      "filesReachingFullScale": 0,
+      "longestRunAtFullScale": 0
+    },
+    "seconds": 1469.952,
+    "bytes": 8819712,
+    "minSeconds": 1.752,
+    "maxSeconds": 5.352,
+    "combined": {
+      "lines": 3160,
+      "manifest": 3160,
+      "decoded": 3160,
+      "sampleRate": 48000,
+      "peak": 0.98458,
+      "filesReachingFullScale": 0,
+      "longestRunAtFullScale": 0
+    }
+  },
+  "build": {
+    "script": "scripts/check-release.mjs",
+    "entryBytes": 112968166,
+    "inlineAndWebVoicesVerified": 3160
+  },
+  "localPreview": [
+    {
+      "method": "tour",
+      "engine": "chromium",
+      "views": [
+        {
+          "view": [
+            1024,
+            768
+          ],
+          "minButton": 46
+        }
+      ],
+      "cards": 137,
+      "unwritten": true,
+      "webAudio": true
+    }
+  ],
+  "detachedFile": [
+    {
+      "method": "tour",
+      "engine": "chromium",
+      "views": [
+        {
+          "view": [
+            1024,
+            768
+          ],
+          "minButton": 46
+        }
+      ],
+      "cards": 137,
+      "unwritten": true,
+      "webAudio": true
+    }
+  ],
+  "web": [
+    {
+      "method": "layout",
+      "engine": "chromium",
+      "views": [
+        {
+          "view": [
+            1024,
+            768
+          ],
+          "minButton": 46
+        },
+        {
+          "view": [
+            760,
+            360
+          ],
+          "minButton": 44
+        },
+        {
+          "view": [
+            844,
+            390
+          ],
+          "minButton": 44
+        },
+        {
+          "view": [
+            1024,
+            650
+          ],
+          "minButton": 46
+        },
+        {
+          "view": [
+            1180,
+            820
+          ],
+          "minButton": 47.1875
+        },
+        {
+          "view": [
+            1366,
+            1024
+          ],
+          "minButton": 54.625
+        }
+      ],
+      "cards": 137,
+      "unwritten": true,
+      "webAudio": true
+    },
+    {
+      "method": "migration",
+      "engine": "chromium",
+      "fourthVersion": true,
+      "giftOnce": true,
+      "unspent": true,
+      "rollbackAndCancel": true,
+      "selectedRoom": 2,
+      "secondFinger": true
+    },
+    {
+      "method": "growth",
+      "engine": "chromium",
+      "sown": 64,
+      "rooms": 2,
+      "flowerNames": 64,
+      "days": 5,
+      "album": 64,
+      "receipts": 1
+    },
+    {
+      "method": "layout",
+      "engine": "webkit",
+      "views": [
+        {
+          "view": [
+            1024,
+            768
+          ],
+          "minButton": 46
+        },
+        {
+          "view": [
+            760,
+            360
+          ],
+          "minButton": 44
+        },
+        {
+          "view": [
+            844,
+            390
+          ],
+          "minButton": 44
+        },
+        {
+          "view": [
+            1024,
+            650
+          ],
+          "minButton": 46
+        },
+        {
+          "view": [
+            1180,
+            820
+          ],
+          "minButton": 47.1875
+        },
+        {
+          "view": [
+            1366,
+            1024
+          ],
+          "minButton": 54.625
+        }
+      ],
+      "cards": 137,
+      "unwritten": true,
+      "webAudio": false
+    },
+    {
+      "method": "migration",
+      "engine": "webkit",
+      "fourthVersion": true,
+      "giftOnce": true,
+      "unspent": true,
+      "rollbackAndCancel": false,
+      "selectedRoom": 2,
+      "secondFinger": false
+    },
+    {
+      "method": "growth",
+      "engine": "webkit",
+      "sown": 64,
+      "rooms": 2,
+      "flowerNames": 64,
+      "days": 5,
+      "album": 64,
+      "receipts": 1
+    }
+  ],
+  "guest": [
+    {
+      "method": "wishes",
+      "engine": "chromium",
+      "preview": [
+        "rainbow",
+        "moon",
+        "banana",
+        "apple",
+        "strawberry",
+        "grape",
+        "bubbles",
+        "pinwheel",
+        "umbrella",
+        "lantern",
+        "boat",
+        "icecream"
+      ],
+      "legacyGiftOnce": true,
+      "inventoryKept": true,
+      "days": 5,
+      "allHarvested": 12,
+      "carrots": 24,
+      "noAttempts": true
+    },
+    {
+      "method": "rapid",
+      "engine": "chromium",
+      "bubbles": 3,
+      "frontWins": true,
+      "umbrellaTaps": 8,
+      "pinwheelTaps": 40,
+      "simultaneous": 1,
+      "revolutions": 14.13,
+      "stopped": true,
+      "flavors": 5,
+      "maxCandies": 5,
+      "reduced": true
+    },
+    {
+      "method": "flavors",
+      "engine": "chromium",
+      "lastOnly": true,
+      "wrap": true,
+      "dismiss": true,
+      "pagehide": true,
+      "clips": [
+        4,
+        0
+      ]
+    },
+    {
+      "method": "safety",
+      "engine": "chromium",
+      "multi": true,
+      "cancel": true,
+      "capture": true,
+      "edge": 9,
+      "pause": true,
+      "holds": true,
+      "swapped": true,
+      "disjoint": true,
+      "midnight": true,
+      "rollback": true,
+      "skipped": true,
+      "harvest": 3,
+      "pot": -2,
+      "dew": true
+    },
+    {
+      "method": "failures",
+      "engine": "chromium",
+      "buy": true,
+      "harvest": true,
+      "plant": true,
+      "water": true,
+      "backup": true
+    },
+    {
+      "method": "audio",
+      "engine": "chromium",
+      "files": 10,
+      "muted": true,
+      "local": true,
+      "compound": true
+    },
+    {
+      "method": "layout",
+      "engine": "chromium",
+      "layouts": [
+        {
+          "view": [
+            760,
+            360
+          ],
+          "minButton": 44,
+          "gap": 38.0
+        },
+        {
+          "view": [
+            844,
+            390
+          ],
+          "minButton": 44,
+          "gap": 52.5
+        },
+        {
+          "view": [
+            1024,
+            650
+          ],
+          "minButton": 46,
+          "gap": 85.6
+        },
+        {
+          "view": [
+            1024,
+            768
+          ],
+          "minButton": 46,
+          "gap": 76.2
+        },
+        {
+          "view": [
+            1180,
+            820
+          ],
+          "minButton": 47.2,
+          "gap": 105.3
+        },
+        {
+          "view": [
+            1366,
+            1024
+          ],
+          "minButton": 54.6,
+          "gap": 80.8
+        }
+      ]
+    },
+    {
+      "method": "tour",
+      "engine": "chromium",
+      "firstFive": true,
+      "stroke99": true,
+      "compared100": true,
+      "pickedSeed": true
+    },
+    {
+      "method": "numbers",
+      "engine": "chromium",
+      "preview": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0,
+        20,
+        99,
+        100
+      ],
+      "localNames": true,
+      "localCounts": true,
+      "collectionUnchanged": true
+    },
+    {
+      "method": "planting",
+      "engine": "chromium",
+      "giftOnce": true,
+      "previewDoesNotMigrate": true,
+      "emptyPotsKept": true,
+      "allHarvested": 13,
+      "carrots": 26,
+      "noAttempts": true
+    },
+    {
+      "method": "pond",
+      "engine": "chromium",
+      "fast": true,
+      "slow": true,
+      "offset": [
+        20,
+        14
+      ],
+      "multi": true,
+      "cancel": true,
+      "lost": true,
+      "pagehide": true,
+      "longPress": true,
+      "selectionBlocked": true,
+      "reversible": true,
+      "compareLastRow": true,
+      "emptyPond": true,
+      "reduced": true,
+      "stateUnchanged": true
+    },
+    {
+      "method": "readout",
+      "engine": "chromium",
+      "heard": [
+        9,
+        49
+      ],
+      "lastOnly": true,
+      "replay": true,
+      "close": true,
+      "pagehide": true,
+      "muted": true,
+      "webAudio": true
+    },
+    {
+      "method": "migration",
+      "engine": "chromium",
+      "rollback": true,
+      "retryOnce": true
+    },
+    {
+      "method": "fill",
+      "engine": "chromium",
+      "full": 32,
+      "flowerNames": 137,
+      "spent": 96,
+      "earned": 211,
+      "ledger": 131,
+      "days": 36
+    }
+  ],
+  "houses": [
+    {
+      "method": "walk",
+      "engine": "chromium",
+      "visibleAt32": true,
+      "emptyCounts": true,
+      "cancel": true,
+      "doubleTapDebit": 128,
+      "initialPots": 8,
+      "waterInSameSlot": [
+        0,
+        1
+      ],
+      "otherManual": true,
+      "refresh": true,
+      "remaining": 43
+    },
+    {
+      "method": "bloom",
+      "engine": "chromium",
+      "occupied": 96,
+      "fourthBought": true,
+      "otherRoomsIntact": true,
+      "sameSpecies": true
+    },
+    {
+      "method": "all",
+      "engine": "chromium",
+      "owned": 128,
+      "rooms": 4,
+      "potDebits": 96,
+      "roomDebits": 3,
+      "cost": 768,
+      "balanceBeforeHarvest": 2,
+      "sharedAlbum": true,
+      "sharedSeeds": true,
+      "separateUndo": true,
+      "selectedOnly": true,
+      "singlePot": true,
+      "harvestOnce": true,
+      "backwardsDate": true
+    },
+    {
+      "method": "safety",
+      "engine": "chromium",
+      "firstPointer": true,
+      "dragCancel": true,
+      "offTarget": true,
+      "lostCapture": true,
+      "hidden": true,
+      "background": true,
+      "selectionBlocked": true,
+      "rapidConfirm": 5,
+      "roomCharges": 1,
+      "rapidPages": 30,
+      "reducedMotion": true
+    }
+  ],
+  "friendVisits": {
+    "botanical": {
+      "legacy": true,
+      "replica": true,
+      "seed": "cherry",
+      "sharedVoice": true,
+      "harvestOnce": true
+    },
+    "voice": {
+      "lines": 44,
+      "nameOnDevice": false,
+      "nonlocalSilent": true,
+      "muted": true,
+      "actualWebAudio": true,
+      "guestLogin": true
+    },
+    "bunch": {
+      "twoSenders": true,
+      "selectedOverPages": 5,
+      "sendOnce": true,
+      "continuous": 5,
+      "namedClips": true
+    }
+  },
+  "webkitFriendVisits": {
+    "botanical": {
+      "legacy": true,
+      "replica": true,
+      "seed": "cherry",
+      "sharedVoice": true,
+      "harvestOnce": true
+    }
+  },
+  "accounts": {
+    "chromium": "passed",
+    "webkit": "passed",
+    "coverage": [
+      "temporary accounts",
+      "guest migration",
+      "login",
+      "sync",
+      "offline",
+      "conflicts",
+      "wardrobe and greenhouse",
+      "second house",
+      "shared inventory",
+      "independent watering",
+      "parent controls",
+      "guard handoff"
+    ]
+  },
+  "limits": [
+    "No real iPad or child playtest",
+    "Windows WebKit uses a mouse for drag and has no Web Audio",
+    "No external project screenshots or source review. Two text-only botany consultations."
+  ],
+  "loading": {
+    "music": true,
+    "bubbles": true,
+    "walk": true,
+    "box": true,
+    "sharedDrawingAndBlocks": true,
+    "nurseryCached": true,
+    "wardrobeAfterTap": true,
+    "wearRestored": true,
+    "charges": [
+      -2,
+      -1
+    ],
+    "noDuplicate": true
+  }
+}

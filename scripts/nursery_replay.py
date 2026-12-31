@@ -1,12 +1,13 @@
 """Use synthetic guest profiles, never the user's browser or account."""
 import json
+from datetime import date, timedelta
 import subprocess
 from adventure_replay import Replay,ROOT
 
 facts = json.loads(subprocess.check_output(["node","--input-type=module","-e", """
-import { newNursery, flowers, wishSeeds, numberSeeds } from './src/seed-catalog.js';
+import { newNursery, flowers, wishSeeds, numberSeeds, gardenSeeds, gardenSheets } from './src/seed-catalog.js';
 import { nameOf, words, fireflyCounts } from './src/nursery-lines.js';
-console.log(JSON.stringify({garden:newNursery(),flowers,wishSeeds,numberSeeds,nameOf,words,fireflyCounts}));
+console.log(JSON.stringify({garden:newNursery(),flowers,wishSeeds,numberSeeds,gardenSeeds,gardenSheets,nameOf,words,fireflyCounts}));
 """],cwd=ROOT,encoding="utf-8"))
 manifest=json.loads((ROOT/"assets/audio/manifest.json").read_text(encoding="utf8"))
 names=facts["flowers"]
@@ -49,7 +50,8 @@ class House(Replay):
     def saved(self):
         return self.state()['pet'].get('nursery')
     def day(self,day,hour=4):
-        self.page.clock.set_fixed_time(f"2030-01-{day:02d}T{hour:02d}:00:00Z")
+        plant_day = date(2030, 1, 1) + timedelta(days=day-1)
+        self.page.clock.set_fixed_time(f"{plant_day.isoformat()}T{hour:02d}:00:00Z")
         self.page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
         wait_ui(self)
     def again(self):
@@ -86,7 +88,10 @@ class House(Replay):
             s['pet']['nursery']=g
         if legacy:
             g=json.loads(json.dumps(facts['garden']))
-            for key in facts["numberSeeds"]:del g["seeds"][key]
+            del g["gardenGift"]
+            for key in facts["gardenSeeds"]:del g["seeds"][key]
+            if int(legacy)<3:
+                for key in facts["numberSeeds"]:del g["seeds"][key]
             if legacy==1:
                 for key in facts["wishSeeds"]:del g["seeds"][key]
             g.update(version=int(legacy),day="2029-12-31",drops=2,misses=1)

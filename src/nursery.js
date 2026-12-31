@@ -35,6 +35,7 @@ import {
   houseOffer,
   roof,
   numberPage,
+  albumCount,
   seedPages,
 } from "./nursery-view.js";
 import { gardenTouches } from "./nursery-touch.js";
@@ -94,7 +95,7 @@ function mount(root, state, options, dress) {
   }
   let pots = housePots(g, house);
   let modal = null,
-    lastHouseTap = null,
+    lastPanelTap = null,
     dead = false,
     frozen = false,
     leaving = false;
@@ -457,7 +458,11 @@ function mount(root, state, options, dress) {
     // pick a flower. Keep the explicit confirmation on the opposite side.
     if (data.index != null && data.index % 8 >= 4)
       get(".nursery-modal").classList.add("confirm-left");
-    if (data.type === "flower") modal.target = get("[data-grow=touch]");
+    if (data.type === "flower")
+      modal.target =
+        info.line === words.chooseFlower ? tool("choose") : tool("touch");
+    if (data.type === "book" && info.line === words.bookmarks)
+      modal.target = get(`[data-bookmark="${numberPage + 1}"]`);
     // No automated hand over a payment or a harvest.
     if (room.matches(":focus-within"))
       get(".nursery-modal [data-grow=close]").focus({ preventScroll: true });
@@ -698,6 +703,7 @@ function mount(root, state, options, dress) {
       scatter(heartPetal, b, { count: 4, size: 39 });
     else if (!wet) scatter(flowerIcon(k), b, { count: 4, size: 31 });
     modal.line = message;
+    modal.target = b;
     get(".grow-instruction").textContent = message;
     speak(nameOf[k]);
     guide();
@@ -866,15 +872,15 @@ function mount(root, state, options, dress) {
     const key = button.dataset.grow;
     // A second tap on the vanishing confirmation would otherwise land on
     // a new stand (or a plant in the old room after cancelling).
-    if (point && lastHouseTap) {
-      const { x, y, time } = lastHouseTap;
-      lastHouseTap = null;
+    if (point && lastPanelTap) {
+      const { x, y, time, radius = 48 } = lastPanelTap;
+      lastPanelTap = null;
       if (
         !modal &&
         performance.now() - time < 520 &&
-        Math.hypot(point.x - x, point.y - y) < 48
+        Math.hypot(point.x - x, point.y - y) < radius
       ) {
-        lastHouseTap = { ...point, time: performance.now() };
+        lastPanelTap = { ...point, time: performance.now(), radius };
         return guide();
       }
     }
@@ -887,7 +893,7 @@ function mount(root, state, options, dress) {
             ["deliver", "take-out"].includes(button.dataset.visit))) ||
         button.dataset.visit === "put-back")
     )
-      lastHouseTap = { ...point, time: performance.now() };
+      lastPanelTap = { ...point, time: performance.now() };
     if (key === "listen") {
       clearTimeout(responseTimer);
       if (modal?.type === "flower") tell(nameOf[modal.seed] + modal.line, true);
@@ -910,22 +916,41 @@ function mount(root, state, options, dress) {
         }
         if (key === "compare" && modal.index === null)
           return openFlower(button.dataset.pair, null, modal.pond.litRows());
-        if (key === "choose" && modal.index === null) {
-          const seed = modal.seed;
-          if (!g.seeds[seed] || !pots.includes(null)) return;
-          closePanel();
-          page = seedPages(g).findIndex((items) => items.includes(seed));
-          return chooseSeed(seed);
-        }
+      }
+      if (key === "choose" && modal.type === "flower" && modal.index === null) {
+        const seed = modal.seed;
+        if (!g.seeds[seed] || !pots.includes(null)) return;
+        const tray = seedPages(g).findIndex((items) => items.includes(seed));
+        if (tray < 0) return;
+        // Repeated taps on the packet must not plant through the modal.
+        // A deliberate tap on the nearby pot centre should still work.
+        if (point)
+          lastPanelTap = { ...point, time: performance.now(), radius: 18 };
+        closePanel();
+        page = tray;
+        return chooseSeed(seed);
       }
       if (key === "harvest" && modal.type === "flower" && modal.index !== null)
         return pick();
       if (modal.type === "book") {
         if (button.dataset.specimen) return openFlower(button.dataset.specimen);
+        if (key === "bookmark") {
+          const next = Number(button.dataset.bookmark);
+          if (
+            Number.isInteger(next) &&
+            next >= 0 &&
+            next < albumCount &&
+            next !== sheet
+          ) {
+            sheet = next;
+            return album();
+          }
+          return;
+        }
         if (key === "album-prev" || key === "album-next") {
           sheet = Math.max(
             0,
-            Math.min(numberPage, sheet + (key === "album-prev" ? -1 : 1)),
+            Math.min(albumCount - 1, sheet + (key === "album-prev" ? -1 : 1)),
           );
           return album();
         }

@@ -638,6 +638,63 @@ def voice():
     tell("guest login, local MP3, generic fallback, no device speech, mute",checks['voice'])
     guest.close()
 
+def botanical():
+    """A pre-packet recipient can open a new flower and share it across devices."""
+    for name in ["妈妈","爸爸"]:make(name)
+    own=copy.deepcopy(facts["garden"])
+    own["pots"]=[None]*8+[False]*24
+    old=copy.deepcopy(own)
+    old.pop("gardenGift")
+    for k in facts["gardenSeeds"]:del old["seeds"][k]
+    own["pots"][0]=mature("cherry",0)
+    mom=Player("妈妈",own)
+    dad=Player("爸爸",old)
+    mom.go("爸爸")
+    mom.touch("give")
+    mom.stroke_to(visit("flower"),visit("deliver"),slow=True)
+    mom.no_panel()
+    assert not mom.saved()["pots"][0] and mom.state()["balance"]==3
+    assert dad.saved()["gifts"][0]["seed"]=="cherry"
+    dad.reload_home()
+    dad.tap(".home-present")
+    dad.waiting(".surprise-panel")
+    dad.page.wait_for_function("clip=>__clips.includes(clip)",arg=manifest["妈妈送你一朵樱花！"])
+    dad.shot("cherry-gift",1180)
+    dad.touch("take-out")
+    dad.tap(stand(1))
+    dad.waiting(stand(1)+" .pot-sender")
+    dad.press("home")
+    expect(dad.page.locator(".player-pill")).to_contain_text("已同步")
+    dad.close()
+    dad=Player("爸爸")
+    dad.enter_room()
+    g=dad.saved()
+    assert g["gardenGift"] and g["seeds"]["cherry"]==1 and not g["gifts"]
+    assert g["pots"][1]["from"]=="妈妈" and "cherry" in g["album"]
+    dad.tap(stand(1))
+    dad.shot("cherry-signed",450)
+    dad.press("close")
+    dad.press("home")
+    mom.reload_home()
+    mom.go("爸爸")
+    mom.tap(stand(1))
+    mom.touch("flower")
+    mom.touch("deliver")
+    mom.no_panel()
+    dad.reload_home()
+    dad.tap(".home-present")
+    dad.waiting(".visit-report")
+    dad.page.wait_for_function("clip=>__clips.includes(clip)",arg=manifest["妈妈来摘了一朵樱花！"])
+    dad.shot("cherry-picked",1170)
+    assert dad.saved()["pots"][1] is None and dad.state()["balance"]==3
+    assert mom.state()["balance"]==3+facts["flowers"]["cherry"]["yieldCount"]
+    assert mom.state()["ledger"][-1]["seed"]=="cherry"
+    assert len(mom.state()["ledger"])==2
+    checks["botanical"]=dict(legacy=True,replica=True,seed="cherry",sharedVoice=True,harvestOnce=True)
+    tell("New flower in old profile, second device and single paid harvest",checks["botanical"])
+    mom.close()
+    dad.close()
+
 def bunch():
     for name in ["爸爸","妈妈","yoyo"]:make(name)
     g=copy.deepcopy(facts["garden"])
@@ -896,7 +953,7 @@ def run(suite):
                 post(admin,"/manage/open",dict(password=secrets.token_hex(16)))
                 browser=getattr(pw,engine).launch()
                 try:
-                    {f.__name__:f for f in [play,layout,reports,safety,fault,days,voice,bunch,retention]}[suite]()
+                    {f.__name__:f for f in [play,layout,reports,safety,fault,days,voice,bunch,retention,botanical]}[suite]()
                     assert not errors,errors
                     (out/"checks.json").write_text(json.dumps(checks,ensure_ascii=False,indent=2),encoding="utf8")
                 except Exception:

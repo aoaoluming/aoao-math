@@ -1,0 +1,198 @@
+{
+  "days": 30,
+  "samples": 1000,
+  "dropPolicy": {
+    "first": 0.6,
+    "repeat": 0.4,
+    "maxMisses": 2,
+    "daily": 4
+  },
+  "total": 96,
+  "results": [
+    {
+      "kind": "repeat",
+      "count": 1,
+      "display": 0,
+      "drops": 15.6,
+      "income": 221.63,
+      "spent": 96,
+      "balance": 128.63,
+      "pots": 32,
+      "planted": 1.26,
+      "waiting": 0,
+      "firstPurchaseDay": 1,
+      "fullDay": 8,
+      "allInBloom": null
+    },
+    {
+      "kind": "repeat",
+      "count": 1,
+      "display": 32,
+      "drops": 15.71,
+      "income": 0,
+      "spent": 2,
+      "balance": 1,
+      "pots": 9,
+      "planted": 9,
+      "waiting": 103.71,
+      "firstPurchaseDay": 1,
+      "fullDay": null,
+      "allInBloom": null
+    },
+    {
+      "kind": "repeat",
+      "count": 3,
+      "display": 0,
+      "drops": 46.19,
+      "income": 277.42,
+      "spent": 96,
+      "balance": 304.42,
+      "pots": 32,
+      "planted": 3.9,
+      "waiting": 0,
+      "firstPurchaseDay": 1,
+      "fullDay": 7,
+      "allInBloom": null
+    },
+    {
+      "kind": "repeat",
+      "count": 3,
+      "display": 32,
+      "drops": 46.23,
+      "income": 0,
+      "spent": 96,
+      "balance": 27,
+      "pots": 32,
+      "planted": 32,
+      "waiting": 111.23,
+      "firstPurchaseDay": 1,
+      "fullDay": 24,
+      "allInBloom": 28
+    },
+    {
+      "kind": "first",
+      "count": 3,
+      "display": 0,
+      "drops": 58.15,
+      "income": 299.25,
+      "spent": 96,
+      "balance": 506.25,
+      "pots": 32,
+      "planted": 4.8,
+      "waiting": 0,
+      "firstPurchaseDay": 1,
+      "fullDay": 5,
+      "allInBloom": null
+    },
+    {
+      "kind": "first",
+      "count": 3,
+      "display": 32,
+      "drops": 58.02,
+      "income": 0,
+      "spent": 96,
+      "balance": 207,
+      "pots": 32,
+      "planted": 32,
+      "waiting": 123.02,
+      "firstPurchaseDay": 1,
+      "fullDay": 10,
+      "allInBloom": 14
+    },
+    {
+      "kind": "repeat",
+      "count": 8,
+      "display": 0,
+      "drops": 109.58,
+      "income": 392.12,
+      "spent": 96,
+      "balance": 479.12,
+      "pots": 32,
+      "planted": 9.15,
+      "waiting": 0,
+      "firstPurchaseDay": 1,
+      "fullDay": 6,
+      "allInBloom": null
+    },
+    {
+      "kind": "repeat",
+      "count": 8,
+      "display": 32,
+      "drops": 109.66,
+      "income": 0,
+      "spent": 96,
+      "balance": 87,
+      "pots": 32,
+      "planted": 32,
+      "waiting": 174.66,
+      "firstPurchaseDay": 1,
+      "fullDay": 16,
+      "allInBloom": 20
+    },
+    {
+      "kind": "repeat",
+      "count": 15,
+      "display": 0,
+      "drops": 120,
+      "income": 411.23,
+      "spent": 96,
+      "balance": 498.23,
+      "pots": 32,
+      "planted": 9.97,
+      "waiting": 0,
+      "firstPurchaseDay": 1,
+      "fullDay": 6,
+      "allInBloom": null
+    },
+    {
+      "kind": "repeat",
+      "count": 15,
+      "display": 32,
+      "drops": 120,
+      "income": 0,
+      "spent": 96,
+      "balance": 87,
+      "pots": 32,
+      "planted": 32,
+      "waiting": 185,
+      "firstPurchaseDay": 1,
+      "fullDay": 16,
+      "allInBloom": 20
+    }
+  ],
+  "comparison": [
+    {
+      "prices": [
+        1,
+        2,
+        3
+      ],
+      "fullDay": 12,
+      "blooming": 16,
+      "percentFull": 100,
+      "meanPots": 32
+    },
+    {
+      "prices": [
+        2,
+        4,
+        6
+      ],
+      "fullDay": 24,
+      "blooming": 28,
+      "percentFull": 100,
+      "meanPots": 32
+    },
+    {
+      "prices": [
+        4,
+        8,
+        12
+      ],
+      "fullDay": null,
+      "blooming": null,
+      "percentFull": 0,
+      "meanPots": 26
+    }
+  ]
+}

@@ -117,9 +117,113 @@ const numbers = [
   yieldCount: days === 2 ? 1 : days === 5 ? 3 : 2,
 }));
 export const numberSeeds = numbers.map((f) => f.id);
+// Album order is independent of the old seed IDs and of any in-progress
+// shuffle bag. Each sheet has equal numbers of 2, 3, 4 and 5 day plants.
+const garden = [
+  [
+    "枝头春花",
+    [
+      ["cherry", "樱花", 3],
+      ["magnolia", "玉兰花", 5],
+      ["winterjasmine", "迎春花", 2],
+      ["peach", "桃花", 3],
+      ["pear", "梨花", 4],
+      ["redbud", "紫荆花", 5],
+      ["plum", "梅花", 2],
+      ["lilac", "丁香花", 4],
+      ["crabapple", "海棠花", 4],
+      ["forsythia", "连翘", 2],
+      ["azalea", "杜鹃花", 5],
+      ["apricot", "杏花", 3],
+    ],
+  ],
+  [
+    "小院花香",
+    [
+      ["osmanthus", "桂花", 2],
+      ["jasmine", "茉莉花", 3],
+      ["gardenia", "栀子花", 4],
+      ["wintersweet", "腊梅", 2],
+      ["kapok", "木棉花", 5],
+      ["silktree", "合欢花", 4],
+      ["frangipani", "鸡蛋花", 3],
+      ["pomegranate", "石榴花", 5],
+      ["crape", "紫薇花", 4],
+      ["sharon", "木槿花", 5],
+      ["michelia", "含笑花", 3],
+      ["murraya", "九里香", 2],
+    ],
+  ],
+  [
+    "花店花束",
+    [
+      ["carnation", "康乃馨", 4],
+      ["gypsophila", "满天星", 2],
+      ["gerbera", "非洲菊", 3],
+      ["lisianthus", "洋桔梗", 5],
+      ["anthurium", "红掌", 4],
+      ["gladiolus", "剑兰", 5],
+      ["paeonia", "芍药花", 5],
+      ["gomphrena", "千日红", 2],
+      ["echinacea", "松果菊", 3],
+      ["alstroemeria", "六出花", 4],
+      ["delphinium", "飞燕草", 2],
+      ["chrysanthemum", "菊花", 3],
+    ],
+  ],
+  [
+    "田野花丛",
+    [
+      ["rapeseed", "油菜花", 2],
+      ["balsam", "凤仙花", 3],
+      ["cockscomb", "鸡冠花", 4],
+      ["pea", "豌豆花", 2],
+      ["pumpkin", "南瓜花", 5],
+      ["sesame", "芝麻花", 3],
+      ["eggplant", "茄子花", 4],
+      ["cotton", "棉花", 5],
+      ["salvia", "一串红", 3],
+      ["hollyhock", "蜀葵", 5],
+      ["marigold", "万寿菊", 4],
+      ["milkvetch", "紫云英", 2],
+    ],
+  ],
+  [
+    "阳台花盆",
+    [
+      ["clivia", "君子兰", 5],
+      ["amaryllis", "朱顶红", 4],
+      ["geranium", "天竺葵", 3],
+      ["kalanchoe", "长寿花", 2],
+      ["schlumbergera", "蟹爪兰", 4],
+      ["chinarose", "月季花", 5],
+      ["nasturtium", "旱金莲", 3],
+      ["rainlily", "风雨兰", 2],
+    ],
+  ],
+  [
+    "爬藤花架",
+    [
+      ["bougainvillea", "三角梅", 3],
+      ["honeysuckle", "金银花", 2],
+      ["campsis", "凌霄花", 4],
+      ["multiflora", "蔷薇花", 5],
+      ["flamevine", "炮仗花", 4],
+      ["cypressvine", "茑萝花", 2],
+      ["banksia", "木香花", 3],
+      ["passionflower", "西番莲", 5],
+    ],
+  ],
+];
+export const gardenSheets = garden.map(([title, entries]) => ({
+  title,
+  seeds: entries.map(([id]) => id),
+}));
+export const gardenSeeds = gardenSheets.flatMap(({ seeds }) => seeds);
 const packets = (keys) => Object.fromEntries(keys.map((id) => [id, 1]));
 const wishPackets = packets(wishSeeds);
 const numberPackets = packets(numberSeeds);
+const gardenPackets = packets(gardenSeeds);
 const starterPackets = {
   ...wishPackets,
   lotus: 1,
@@ -128,6 +232,7 @@ const starterPackets = {
   hyacinth: 1,
   glory: 1,
   ...numberPackets,
+  ...gardenPackets,
 };
 export const starterCount = Object.keys(starterPackets).length;
 export const flowers = Object.fromEntries([
@@ -142,6 +247,12 @@ export const flowers = Object.fromEntries([
     ]),
   ),
   ...numbers.map((f) => [f.id, f]),
+  ...garden.flatMap(([, entries]) =>
+    entries.map(([id, name, days]) => [
+      id,
+      { id, name, days, yieldCount: days === 2 ? 1 : days === 5 ? 3 : 2 },
+    ]),
+  ),
 ]);
 export const varieties = Object.keys(flowers);
 export const rackSize = 32;
@@ -180,6 +291,7 @@ export function newNursery() {
   ];
   return {
     version: 3,
+    gardenGift: true,
     pots,
     seeds,
     album: ["sunflower"],
@@ -195,20 +307,23 @@ export function newNursery() {
 // the first real action or level settlement, just like the original gifts.
 // An explicit zero in a seed inventory means it has already been used.
 export function upgradedSeeds(g) {
-  if (g.version >= 3) return g.seeds;
+  if (g.version >= 3 && g.gardenGift) return g.seeds;
   return {
     ...(g.version === 1 ? wishPackets : {}),
-    ...numberPackets,
+    ...(g.version < 3 ? numberPackets : {}),
+    ...(!g.gardenGift ? gardenPackets : {}),
     ...g.seeds,
   };
 }
 export function nursery(s) {
   const old = s.pet.nursery;
   if (!old) return newNursery();
-  if (old.version >= 3) return old;
+  if (old.version >= 3 && old.gardenGift) return old;
   const next = structuredClone(old);
   next.seeds = upgradedSeeds(old);
-  next.version = 3;
+  // v4 denotes extra houses, independently of which packet sets were given.
+  next.version = Math.max(old.version, 3);
+  next.gardenGift = true;
   return next;
 }
 
@@ -235,6 +350,7 @@ export function validNursery(g) {
   if (
     !g ||
     ![1, 2, 3, 4].includes(g.version) ||
+    (g.gardenGift !== undefined && g.gardenGift !== true) ||
     (g.version === 4
       ? !Array.isArray(g.extraRooms) ||
         !g.extraRooms.length ||

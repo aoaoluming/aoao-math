@@ -31,22 +31,24 @@ def wishes(t,base):
         assert p.locator(".grow-look h2").inner_text()==names[key]["name"]
         assert p.evaluate("s=>__clips.includes(s[0])||__clips.includes(s[1])",
             [manifest["这是"+names[key]["name"]+"。"],"这是"+names[key]["name"]+"。"]),key
+        # The matching seed envelope also contains miniature SVG parts.
+        # Only the full-size plant inside the touch button can animate.
         b=p.locator(tool('touch'))
         if key=='bubbles':
             for i in [0,1,2]:
-                a=position(p,f'[data-orb="{i}"] circle')
+                a=position(p,f'.grow-look [data-grow=touch] [data-orb="{i}"] circle')
                 p.touchscreen.tap(a["x"],a["y"])
                 wait_ui(t)
                 assert b.get_attribute("data-popped")==str(i)
             t.snap('popped')
             p.wait_for_timeout(910)
-            assert p.locator(".wish-bubble").evaluate_all("els=>els.every(e=>getComputedStyle(e).opacity==='1')")
+            assert p.locator(".grow-look [data-grow=touch] .wish-bubble").evaluate_all("els=>els.every(e=>getComputedStyle(e).opacity==='1')")
         elif key=='icecream':
             tones=[]
             for n in range(1,8):
                 t.press('touch')
                 assert b.get_attribute('data-candies')==str(min(5,n))
-                assert p.locator('.wish-candy').evaluate_all("els=>els.filter(e=>getComputedStyle(e).opacity==='1').length")==min(5,n)
+                assert p.locator('.grow-look [data-grow=touch] .wish-candy').evaluate_all("els=>els.filter(e=>getComputedStyle(e).opacity==='1').length")==min(5,n)
                 tones.append(b.get_attribute("data-flavor"))
                 if n in (1,5):
                     p.wait_for_timeout(510)
@@ -60,16 +62,16 @@ def wishes(t,base):
                 t.snap("folded")
                 t.press('touch')
                 assert b.get_attribute('data-folded')=='false'
-                assert p.locator('.wish-drip').count()==2
+                assert p.locator('.grow-look [data-grow=touch] .wish-drip').count()==2
             if key=='umbrella':
-                p.wait_for_function("""()=>[...document.querySelectorAll('.wish-drip')].filter(
+                p.wait_for_function("""()=>[...document.querySelectorAll('.grow-look [data-grow=touch] .wish-drip')].filter(
                     e=>+getComputedStyle(e).opacity>.35).length===2""")
             elif key=='lantern':
-                p.wait_for_function("()=>+getComputedStyle(document.querySelector('.wish-light')).opacity>.6")
+                p.wait_for_function("()=>+getComputedStyle(document.querySelector('.grow-look [data-grow=touch] .wish-light')).opacity>.6")
             else:
                 p.wait_for_timeout({'rainbow':490,'moon':370,'pinwheel':305,'boat':300}.get(key,290))
             if key=='pinwheel':
-                assert p.locator('.wish-rotor').evaluate("e=>getComputedStyle(e).transform!=='none'")
+                assert p.locator('.grow-look [data-grow=touch] .wish-rotor').evaluate("e=>getComputedStyle(e).transform!=='none'")
         t.snap(key)
         t.press('book-back')
         tested.append(key)
@@ -165,9 +167,9 @@ def rapid(t,base):
         visible(p)
         return p.locator(tool("touch"))
     panel=focus('bubbles')
-    centers=[position(p,f'[data-orb="{i}"] circle') for i in range(3)]
+    centers=[position(p,f'.grow-look [data-grow=touch] [data-orb="{i}"] circle') for i in range(3)]
     center=centers[0]
-    radius=p.locator('[data-orb="0"] circle').bounding_box()["width"]/2
+    radius=p.locator('.grow-look [data-grow=touch] [data-orb="0"] circle').bounding_box()["width"]/2
     # The small orb is closer by centre, but it sits behind the large one.
     p.touchscreen.tap(center['x']+radius*.85,center['y'])
     wait_ui(t)
@@ -177,7 +179,7 @@ def rapid(t,base):
         wait_ui(t)
     assert panel.get_attribute("data-popped")=="2"
     p.wait_for_timeout(1100)
-    assert p.locator('.wish-bubble').evaluate_all("els=>els.every(e=>getComputedStyle(e).opacity==='1')")
+    assert p.locator('.grow-look [data-grow=touch] .wish-bubble').evaluate_all("els=>els.every(e=>getComputedStyle(e).opacity==='1')")
     t.press("book-back")
     panel=focus("umbrella")
     t.repeat_position(tool("touch"),7)
@@ -187,7 +189,7 @@ def rapid(t,base):
     t.press("book-back")
     panel=focus("pinwheel")
     p.evaluate("""()=>{
-      const rotor=document.querySelector('.wish-rotor')
+      const rotor=document.querySelector('.grow-look [data-grow=touch] .wish-rotor')
       window.spin={samples:[],maxActive:0,stop:false}
       function track(){
         const m=getComputedStyle(rotor).transform
@@ -228,7 +230,7 @@ def rapid(t,base):
     p.emulate_media(reduced_motion="reduce")
     panel=focus("pinwheel")
     t.press("touch")
-    assert not p.locator('.wish-rotor').evaluate("e=>e.getAnimations().length")
+    assert not p.locator('.grow-look [data-grow=touch] .wish-rotor').evaluate("e=>e.getAnimations().length")
     t.press("book-back")
     t.press("close")
     assert t.saved() is None and t.state()["balance"]==3 and len(t.state()['ledger'])==1
@@ -241,7 +243,7 @@ def fill(t,base):
     choices="lotus sunflower hyacinth tulip bells hearts dandelion gold glory iris daisy hydrangea orchid poppy lavender rose cactus waterlily cosmos lily snapdragon bird wisteria fuchsia daffodil hibiscus pansy dahlia cyclamen peony calla cornflower".split()
     t.order=choices+[k for k in names if k not in choices]
     t.setup(base,100,True)
-    assert len(t.order)==73 and len(set(t.order))==73
+    assert len(t.order)==137 and len(set(t.order))==137
     t.press("next")
     t.waiting(seed('bubbles'))
     t.press("next")
@@ -308,7 +310,8 @@ def fill(t,base):
     assert t.state()['balance']==7+total
     # The remaining species go through the same real gestures, even when the
     # packets list contracts to the last page.
-    for start,day0 in [(32,17),(64,22)]:
+    for start in range(32,len(t.order),32):
+        day0=17+(start//32-1)*5
         for i,k in enumerate(t.order[start:start+32]):
             t.show_seed(k)
             t.tap(seed(k))
@@ -316,17 +319,18 @@ def fill(t,base):
         for day in range(day0,day0+5):
             t.day(day); t.press("water")
         p.wait_for_timeout(720)
-        t.snap("second-crop" if start==32 else "third-crop")
-        if start==32:
-            for i in range(len(t.order)-64):
+        t.snap(f"crop-{start//32+1}")
+        if start+32<len(t.order):
+            for i in range(min(32,len(t.order)-start-32)):
                 t.tap(stand(i))
                 t.press('harvest')
-                total+=names[t.order[32+i]]['yieldCount']
+                total+=names[t.order[start+i]]['yieldCount']
     assert p.locator('[data-seed]').count()==0
     assert set(t.saved()['album'])==set(names)
     t.press("album")
-    for page in range(6):
-        items=facts['numberSeeds'] if page==5 else list(names)[12*page:12*(page+1)]
+    sheets=[list(names)[i:i+12] for i in range(0,60,12)]+[facts['numberSeeds']]
+    sheets.extend(group["seeds"] for group in facts["gardenSheets"])
+    for page,items in enumerate(sheets):
         assert p.locator('[data-grown=true][data-specimen]').count()==len(items)
         visible(p)
         t.snap('book'+str(page))
@@ -337,7 +341,7 @@ def fill(t,base):
             assert p.evaluate("a=>__clips.slice(-2).includes(a[0])||__clips.slice(-2).includes(a[1])",
                 [manifest[facts["nameOf"][k]],facts["nameOf"][k]]),k
             t.press("book-back")
-        if page<5:t.press("album-next")
+        if page+1<len(sheets):t.press("album-next")
     t.press("close")
     t.press("home")
     t.enter_room()
@@ -346,7 +350,7 @@ def fill(t,base):
     assert not any(e['type'] in ('attempt','hint') for e in s["events"])
     assert sum(e['amount'] for e in s['ledger'])==s['balance']
     assert s['balance']==7+total
-    return dict(full=32,flowerNames=len(names),spent=96,earned=total,ledger=len(s['ledger']),days=26)
+    return dict(full=32,flowerNames=len(names),spent=96,earned=total,ledger=len(s['ledger']),days=day0+4)
 
 
 def safety(t,base):

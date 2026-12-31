@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { dayKey, feed, initial, validBackup } from "../src/model.js";
 import {
   awardSeed,
+  gardenSeeds,
   canExpand,
   houseCount,
   housePots,
@@ -158,7 +159,7 @@ test("three extra rooms cost 384, four independent sets of pots cost 384, the fi
   assert.deepEqual(s, before);
 });
 
-test("all 73 species can be kept at once for 450 carrots, without buying a fourth house", () => {
+test("the original 73 species can still be kept together for 450 carrots, without buying a fourth house", () => {
   const s = profile(452);
   const g = (s.pet.nursery = newNursery());
   fill(s, 0);
@@ -177,7 +178,8 @@ test("all 73 species can be kept at once for 450 carrots, without buying a fourt
       null,
     );
   }
-  const seeds = Object.keys(g.seeds);
+  const originals = varieties.filter((k) => !gardenSeeds.includes(k));
+  const seeds = Object.keys(g.seeds).filter((k) => originals.includes(k));
   for (let h = 0; h < 3; h++) {
     housePots(g, h).forEach((p, i) => {
       if (p === null) assert.ok(sow(s, i, seeds.shift(), h));
@@ -186,7 +188,8 @@ test("all 73 species can be kept at once for 450 carrots, without buying a fourt
   assert.equal(seeds.length, 0);
   for (let i = 9; i < 14; i++)
     for (let h = 0; h < 3; h++) waterPlants(s, "all", day(i), h);
-  assert.deepEqual(new Set(g.album), new Set(varieties));
+  assert.deepEqual(new Set(g.album), new Set(originals));
+  for (const k of gardenSeeds) assert.equal(g.seeds[k], 1);
   assert.match(nurseryEntry(g, day(14)), /73盆可以收获/);
   assert.equal(s.balance, 2);
   check(s);
@@ -237,6 +240,8 @@ test("old saves get the same upgrades once and keep inventory, pity, draw order 
     const s = profile();
     const old = s.pet.nursery;
     old.version = version;
+    delete old.gardenGift;
+    for (const k of gardenSeeds) delete old.seeds[k];
     if (version < 3) for (const k of numberSeeds) delete old.seeds[k];
     if (version < 2) for (const k of wishSeeds) delete old.seeds[k];
     old.seeds.gold = 0;
@@ -361,4 +366,37 @@ test("no operation can fall back to a real room for an invalid page, and invalid
     corrupt(clone);
     assert.equal(validNursery(clone), false);
   }
+});
+
+test("128 stands suffice to grow all 137 varieties in batches and keep every album entry", () => {
+  const s = profile(770, 8),
+    g = nursery(s);
+  for (let h = 0; h < 4; h++) {
+    if (h) assert.ok(buy(s, h + 1));
+    fill(s, h);
+  }
+  assert.equal(s.balance, 2);
+  assert.equal(canExpand(g), false);
+  const date = (offset) => new Date(now.getTime() + offset * 86400000);
+  const grow = (start) => {
+    for (let d = 0; d < 5; d++)
+      for (let h = 0; h < 4; h++)
+        waterPlants(s, "all", dayKey(date(start + d)), h);
+  };
+  for (const [n, k] of varieties.entries()) {
+    g.seeds[k] = 1;
+    if (n < 128) assert.ok(sow(s, n % 32, k, Math.floor(n / 32)));
+  }
+  grow(1);
+  assert.equal(g.album.length, 128);
+  assert.equal(quoteHouse(s), null);
+  for (const [i, k] of varieties.slice(128).entries()) {
+    assert.ok(harvest(s, i, g.pots[i].id, date(6)));
+    assert.ok(sow(s, i, k));
+  }
+  grow(7);
+  const restored = check(s);
+  assert.deepEqual(new Set(nursery(restored).album), new Set(varieties));
+  assert.equal(s.ledger.filter((e) => e.kind === "flower-harvest").length, 9);
+  assert.equal(houseCount(nursery(restored)), 4);
 });

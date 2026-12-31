@@ -2,6 +2,13 @@
 // They are shared by the seed envelopes, the greenhouse and the field guide.
 import { group as at, line, dot, oval } from "./moon-art.js";
 import { wishHead } from "./nursery-wishes.js";
+import { tulip, hearts, protea } from "./botanical-signatures.js";
+import { spring } from "./botanical-spring.js";
+import { courtyard } from "./botanical-courtyard.js";
+import { bouquet } from "./botanical-bouquet.js";
+import { field } from "./botanical-field.js";
+import { balcony } from "./botanical-balcony.js";
+import { vines } from "./botanical-vines.js";
 import { numberHead } from "./nursery-number-art.js";
 
 const repeat = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
@@ -84,19 +91,6 @@ function lotus(water = false) {
       .map((a) => at(0, 25, rotate(a, petal), "scale(1.08 .7)"))
       .join("") +
     line("M-21 14Q0 25 21 14Q18 36 0 38Q-17 35-21 14Z", shade, edge, 2)
-  );
-}
-function tulip() {
-  return (
-    line(
-      "M-33-26Q-19-24-15-11Q-12-29 1-42Q16-30 18-12Q24-21 36-27C47 57-42 57-33-26Z",
-      "#ff788b",
-      "#9e3454",
-      3.4,
-    ) +
-    line("M-33-26Q5-5 16 26Q-33 51-33-26Z", "#ff9e79", "#b24451", 2.7) +
-    line("M36-27Q-2-3-13 31Q35 46 36-27Z", "#ed496f", "#aa3153", 2.5) +
-    ink("M-25-9Q-23 6-17 10M1-28L-1-24", "#fff1c9", 4)
   );
 }
 function rose(c, shade, edge) {
@@ -218,11 +212,7 @@ function spikes(id) {
     at(0, -1, stalk(snap ? 1.2 : lavender ? 0.72 : 1), "scale(1.03)")
   );
 }
-function pendants(id) {
-  const heart =
-    line("M0 17C-40-7-11-24 0-10C12-25 39-7 0 17Z", "#ff7798", "#9f3758", 1.9) +
-    line("M0-3Q-11 5 0 22Q11 5 0-3Z", "#fff7e3", "#b94e76", 1.6) +
-    ink("M-10-9L-12-5", "#fff2e2", 3);
+function pendants() {
   const fuchsia =
     spin(3, oval(0, 6, 9, 13, "#9a4ebe", "#6f3682", 1.5)) +
     line(
@@ -241,9 +231,7 @@ function pendants(id) {
       [28, -15, 0.84],
       [22, 21, 0.78],
     ]
-      .map(([x, y, s]) =>
-        at(x, y, id === "hearts" ? heart : fuchsia, `scale(${s})`),
-      )
+      .map(([x, y, s]) => at(x, y, fuchsia, `scale(${s})`))
       .join("")
   );
 }
@@ -638,13 +626,6 @@ function exotic(id) {
         ) +
         central(11)
       );
-    case "protea":
-      return (
-        wheel(12, "ray", "#ff8e9e", "#e03a72", "#a93556", 1.2) +
-        spin(18, oval(0, -19, 4.6, 12, "#fff5ce", "#d78577", 1.6)) +
-        central(21, "#f2aa87", "#b04859") +
-        spin(10, dot(0, -15, 2.4, cream))
-      );
     case "peony":
       return (
         wheel(7, "heart", "#f77f9b", "#de3965", "#ad385c", 0.96) +
@@ -670,13 +651,24 @@ function exotic(id) {
       );
   }
 }
-function draw(id) {
+const garden = {
+  ...spring,
+  ...courtyard,
+  ...bouquet,
+  ...field,
+  ...balcony,
+  ...vines,
+};
+function draw(id, detail) {
+  if (Object.hasOwn(garden, id)) return garden[id](detail);
   switch (id) {
     case "lotus":
     case "waterlily":
       return lotus(id === "waterlily");
     case "tulip":
-      return tulip();
+      return tulip(detail);
+    case "protea":
+      return protea(detail);
     case "rose":
       return rose("#ff97ae", "#ef416c", "#aa2448");
     case "dandelion":
@@ -690,8 +682,9 @@ function draw(id) {
     case "snapdragon":
       return spikes(id);
     case "hearts":
+      return hearts(detail);
     case "fuchsia":
-      return pendants(id);
+      return pendants();
     case "wisteria":
       return wisteria();
     case "orchid":
@@ -767,9 +760,11 @@ function draw(id) {
 }
 
 const cache = new Map();
-export function blossom(id) {
-  if (!cache.has(id)) cache.set(id, numberHead(id) ?? wishHead(id) ?? draw(id));
-  return cache.get(id);
+export function blossom(id, detail = false) {
+  const key = detail ? id + ":large" : id;
+  if (!cache.has(key))
+    cache.set(key, numberHead(id) ?? wishHead(id) ?? draw(id, detail));
+  return cache.get(key);
 }
 export function goldenPuff() {
   return (

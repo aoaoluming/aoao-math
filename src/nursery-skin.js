@@ -126,7 +126,19 @@ export const nurserySkin = `
 .nursery [data-species=icecream] .wish-scoop path{transition:fill .22s}
 .nursery .flora-page i{position:absolute;right:3px;top:3px;color:#fff;background:#288e62;font-size:19px;font-style:normal;width:24px;border-radius:30px}
 .flora-page svg{height:78%;width:90%}
-.grow-page-dots{margin-top:1.8dvh;letter-spacing:3px;color:#277d67}
+.flora-page .botanical-portrait{height:82%}
+.nursery .flora-page.botanical-page button:not([data-grown=true]){background:radial-gradient(ellipse at 50% 36%,#fffef1,#ffebc9);border-color:#edbd76}
+.nursery .flora-page.botanical-page button span{margin-top:-3%}
+.flora-page.double-row{grid-template-rows:repeat(2,minmax(0,1fr))}
+.flower-tabs{display:grid;grid-template-columns:repeat(12,minmax(44px,1fr));margin:1.7dvh auto 0;gap:clamp(3px,.62vw,10px);width:96%}
+.nursery .flower-tabs button{height:clamp(46px,8.5dvh,82px);border-radius:38% 38% 25% 25%;background:linear-gradient(#fffef0,#ffebba);border:2px solid #e7b471;box-shadow:0 3px #ad6a3c66}
+.nursery .flower-tabs button:nth-child(n+7){background:linear-gradient(#f9ffef,#cef2cb);border-color:#80c69a}
+.nursery .flower-tabs button[aria-pressed=true]{background:#fffbd9;border-color:#236558;box-shadow:inset 0 0 0 2px #4dba88,0 4px #236558;transform:translateY(-5%)}
+.flower-tabs svg{height:85%;width:92%}
+.nursery .grow-look.with-seed .specimen-body{height:min(50dvh,500px)}
+.nursery .with-seed .specimen-side{gap:1.5dvh}
+.nursery .specimen-side [data-grow=choose]{background:linear-gradient(#ccfbaa,#78deb1);border-color:#53af86}
+.nursery .with-seed .specimen-side [data-grow=choose] svg{width:36%;height:112%}
 .nursery-modal .grow-look{width:min(88vw,103dvh,900px)}
 .nursery .specimen-body{height:min(41dvh,400px);gap:5%;margin:3dvh 0;justify-content:center}
 .grow-look h2{display:flex;align-items:center;gap:10px}
@@ -185,13 +197,19 @@ export const nurserySkin = `
  .nursery [data-slot]:after{inset:2px}
  .nursery .new-pot small{font-size:12px}
  .nursery-modal section,.nursery-modal .grow-look{width:min(90vw,120dvh);border-radius:24px}
- .nursery .grow-book{width:min(93vw,160dvh)}
- .flora-page{height:53dvh;gap:4px}
+ .nursery .grow-book{width:min(95vw,max(610px,166dvh))}
+ .flora-page{height:49dvh;gap:4px}
  .nursery .flora-page button{font-size:12px;border-radius:9px;flex-direction:row}
  .flora-page svg{width:49%;height:90%}
+ .flora-page .botanical-portrait{width:50%;height:96%}
+ .nursery .flora-page.botanical-page button span{margin-top:0}
  .nursery .flora-page i{font-size:12px;width:14px}
  .nursery .grow-instruction{margin:1dvh 0 .5dvh;font-size:14px}
- .grow-page-dots{margin-top:3px;font-size:13px}
+ .flower-tabs{margin-top:7px;gap:3px;width:100%}
+ .nursery .flower-tabs button{height:44px}
+ .nursery .with-seed .specimen-side button{height:clamp(44px,10dvh,56px)}
+ .nursery .with-seed .specimen-stats{gap:1dvh}
+ .nursery .grow-look.with-seed .specimen-body{height:54dvh}
  .nursery .grow-price{height:23dvh}
  .nursery .grow-shop .grow-instruction{margin-top:9px}
  .nursery .grow-shop{width:min(93vw,135dvh)}
@@ -205,6 +223,10 @@ export const nurserySkin = `
  .nursery [data-grow=album]{margin-left:auto;padding:2px}
  .nursery .seed-tray>button{min-width:44px}
  .nursery footer [data-grow=water]{width:68px}
+}
+@media(max-width:630px){
+ .flower-tabs{grid-template-columns:repeat(6,minmax(44px,1fr))}
+ .flower-tabs button:nth-child(-n+6){display:none}
 }
 @media(prefers-reduced-motion:reduce){.nursery .bonus-gesture{opacity:1;animation:none}}
 ${numberSkin}

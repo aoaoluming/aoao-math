@@ -8,6 +8,8 @@ import {
   dropPolicy,
   wishSeeds,
   numberSeeds,
+  gardenSeeds,
+  gardenSheets,
   fruitSeeds,
   houseCount,
   housePots,
@@ -17,6 +19,7 @@ import {
 } from "./seed-catalog.js";
 import {
   plantArt,
+  specimenIcon,
   stand,
   waterIcon,
   glassHouse,
@@ -41,13 +44,33 @@ import { avatar } from "./friend-avatar.js";
 
 export const pageSize = 6,
   albumSize = 12;
-const ordinary = varieties.filter((k) => !numberSeeds.includes(k));
+const newFlowers = new Set(gardenSeeds);
+const ordinary = varieties.filter(
+  (k) => !numberSeeds.includes(k) && !newFlowers.has(k),
+);
 const sheets = Array.from(
   { length: Math.ceil(ordinary.length / albumSize) },
   (_, i) => ordinary.slice(i * albumSize, (i + 1) * albumSize),
 );
 export const numberPage = sheets.length;
-sheets.push(numberSeeds);
+sheets.push(numberSeeds, ...gardenSheets.map(({ seeds }) => seeds));
+export const albumCount = sheets.length;
+// The front five sheets and the numeral shortcut keep their old positions.
+const tabs = [
+  "rainbow",
+  "primrose",
+  "tulip",
+  "hyacinth",
+  "lotus",
+  "number8",
+  ...gardenSheets.map(({ seeds }) => seeds[0]),
+];
+const pageTitle = (i) =>
+  i === 0
+    ? "心愿花果"
+    : i === numberPage
+      ? "数字花"
+      : gardenSheets[i - numberPage - 1]?.title || "花图鉴";
 const btn = (part, name, body, extra = "") =>
   `<button data-grow="${part}" aria-label="${name}" ${extra}>${body}</button>`;
 const repeat = (n, art) => art.repeat(n);
@@ -195,10 +218,14 @@ const numberGroups = [
   numberSeeds.slice(5, 10),
   numberSeeds.slice(10),
 ];
+const gardenGroups = gardenSheets.flatMap(({ seeds }) => [
+  seeds.slice(0, seeds.length / 2),
+  seeds.slice(seeds.length / 2),
+]);
 export function seedPages(g) {
   const groups = [[], [], []];
   for (const key of bagKeys(g)) {
-    if (numberSeeds.includes(key)) continue;
+    if (numberSeeds.includes(key) || newFlowers.has(key)) continue;
     const i = wishSeeds.indexOf(key);
     groups[i < 0 ? 2 : Math.floor(i / pageSize)].push(key);
   }
@@ -207,7 +234,7 @@ export function seedPages(g) {
     for (let i = 0; i < group.length; i += pageSize)
       pages.push(group.slice(i, i + pageSize));
   }
-  for (const group of numberGroups) {
+  for (const group of [...gardenGroups, ...numberGroups]) {
     const items = group.filter((key) => g.seeds[key]);
     if (items.length) pages.push(items);
   }
@@ -307,6 +334,14 @@ export function houseOffer(q) {
 export function albumPage(g, page) {
   const items = sheets[page];
   const numbers = page === numberPage;
+  const className = numbers
+    ? "number-page"
+    : page === 0
+      ? "wish-page"
+      : items.length === 8
+        ? "botanical-page double-row"
+        : "botanical-page";
+  const picture = numbers || page === 0 ? flowerIcon : specimenIcon;
   const found = numbers
     ? numberSeeds.filter((k) => g.album.includes(k)).length
     : g.album.length;
@@ -314,19 +349,28 @@ export function albumPage(g, page) {
   const line = numbers
     ? words.numbers
     : page === 0
-      ? words.wishes
+      ? words.bookmarks
       : words.album;
   const content = `<div class="flora-pages">
      ${btn("album-prev", "上一页图鉴", nextIcon, page === 0 ? "disabled" : "")}
-     <div class="flora-page${numbers ? " number-page" : page === 0 ? " wish-page" : ""}">
-       ${items.map((k) => `<button data-specimen="${k}" data-grown="${g.album.includes(k)}" aria-label="${flowers[k].name}，${g.album.includes(k) ? "已经种出" : "还没种出"}">${flowerIcon(k)}<span>${flowers[k].name}</span>${g.album.includes(k) ? "<i>✓</i>" : ""}</button>`).join("")}
+     <div class="flora-page ${className}">
+       ${items.map((k) => `<button data-specimen="${k}" data-grown="${g.album.includes(k)}" aria-label="${flowers[k].name}，${g.album.includes(k) ? "已经种出" : "还没种出"}">${picture(k)}<span>${flowers[k].name}</span>${g.album.includes(k) ? "<i>✓</i>" : ""}</button>`).join("")}
      </div>
      ${btn("album-next", "下一页图鉴", nextIcon, page + 1 === sheets.length ? "disabled" : "")}
     </div>
-    <div class="grow-page-dots">${sheets.map((_, i) => (i === page ? "●" : "○")).join(" ")}</div>`;
+    <nav class="flower-tabs" aria-label="花图鉴书签">${tabs
+      .map((id, i) =>
+        btn(
+          "bookmark",
+          `第${i + 1}页，${pageTitle(i)}，${flowers[id].name}`,
+          flowerIcon(id),
+          `data-bookmark="${i}" aria-pressed="${i === page}"`,
+        ),
+      )
+      .join("")}</nav>`;
   return {
     html: dialog(
-      `${numbers ? "数字花" : page === 0 ? "心愿花果" : "花图鉴"}　${found} / ${total}`,
+      `${pageTitle(page)}　${found} / ${total}`,
       content,
       line,
       "grow-book",
@@ -341,10 +385,39 @@ function flowerAction(seed, example) {
   if (!ripe(example)) return words.watch;
   if (seed === "dandelion") return words.blow;
   if (seed === "hearts") return words.hearts;
-  if (["sunflower", "daisy", "lavender", "clover"].includes(seed))
+  if (
+    [
+      "sunflower",
+      "daisy",
+      "lavender",
+      "clover",
+      "cherry",
+      "pear",
+      "osmanthus",
+      "silktree",
+      "echinacea",
+      "rapeseed",
+      "milkvetch",
+      "geranium",
+      "honeysuckle",
+    ].includes(seed)
+  )
     return words.visitor;
-  if (["bells", "fuchsia"].includes(seed)) return words.chime;
+  if (["bells", "fuchsia", "sesame", "campsis", "flamevine"].includes(seed))
+    return words.chime;
   return words.watch;
+}
+
+function albumChoices(id, canSelect) {
+  return (
+    (canSelect
+      ? btn(
+          "choose",
+          "选取" + flowers[id].name + "种子",
+          envelope(id) + "种一盆",
+        )
+      : "") + btn("book-back", "回图鉴", albumArt + "回图鉴")
+  );
 }
 
 export function specimenView(seed, plant, day, garden) {
@@ -356,10 +429,14 @@ export function specimenView(seed, plant, day, garden) {
     return numberView(f, example, canPick, garden);
   const kind = habitat(seed);
   const message = flowerAction(seed, example);
+  const canSelect =
+    preview && garden?.seeds[seed] && garden.pots.includes(null);
   const line = canPick
     ? words.gather
     : preview
-      ? message
+      ? canSelect && message === words.watch
+        ? words.chooseFlower
+        : message
       : fruitSeeds.includes(seed)
         ? words.fruitSleep
         : words.sleep;
@@ -379,7 +456,7 @@ export function specimenView(seed, plant, day, garden) {
               basket + "采收 +" + f.yieldCount,
             )
           : preview
-            ? btn("book-back", "回图鉴", albumArt + "回图鉴")
+            ? albumChoices(seed, canSelect)
             : `<span class="water-progress">浇水 ${plant.water} / ${f.days}</span>`
       }
      </div>
@@ -389,7 +466,7 @@ export function specimenView(seed, plant, day, garden) {
       f.name,
       content,
       line,
-      "grow-look",
+      canSelect ? "grow-look with-seed" : "grow-look",
       ripe(example) ? "" : flowerIcon(seed),
     ),
     line,
@@ -420,9 +497,7 @@ function numberView(f, example, canPick, garden) {
         `采收${yieldCount}根胡萝卜`,
         basket + "采收 +" + yieldCount,
       )
-    : (canSelect
-        ? btn("choose", "选取" + f.name + "种子", envelope(id) + "种一盆")
-        : "") + btn("book-back", "回图鉴", albumArt + "回图鉴");
+    : albumChoices(id, canSelect);
   const body = `<div class="specimen-body number-body${canPick ? " picking" : ""}">
       <div class="number-bloom">
         ${btn("touch", message, plantArt(example, { detail: true }), `data-species="${id}"`)}

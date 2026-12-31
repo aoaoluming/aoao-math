@@ -1,0 +1,17 @@
+{
+  "id": "f5b4344f68b8",
+  "session_id": "be8acc4b-a741-4b65-b4d8-b8a59efb992b",
+  "round": 1,
+  "backend": "claude",
+  "auth": "hub",
+  "model": "claude-opus-5-5",
+  "init_model": "claude-opus-5-5",
+  "reported_model": "<synthetic>",
+  "effort": "medium",
+  "status": "agent_failed",
+  "started": 1798713211.4062812,
+  "ended": 1798713226.2921612,
+  "elapsed": 14.886,
+  "reason": "Claude rejected turn: success",
+  "sha256": "c0f35841018d4fdf4d809c69c8a5f903a4fe58aeb0e0aac6032b36a8b49a63ea"
+}

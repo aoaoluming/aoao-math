@@ -26,6 +26,8 @@ export const words = {
   returned: "种子放回去啦！",
   arrange: "拖动花盆，给它换个位置。",
   album: "点一朵花，听听它叫什么。",
+  bookmarks: "点下面的小花换一页，点大花听名字。",
+  chooseFlower: "喜欢这朵花？点种子袋，再选一个空花盆。",
   watch: "点点花朵，看看会发生什么。",
   pond: "小水盆里有荷叶啦！点水壶浇水吧。",
   trellis: "小藤蔓有架子爬啦！",
