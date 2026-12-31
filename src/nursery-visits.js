@@ -615,7 +615,16 @@ export function flowerVisits(state, { sync, login, save }, ui) {
     }
     if (key === "friends") return friends();
     if (key === "list") return list();
-    if (key === "history") return report(0);
+    if (key === "history") {
+      // Older batches belong only in manual replay. Leave the new-arrival
+      // page and its narration focused on visits the child hasn't opened.
+      if (people.history?.length) {
+        people.reports.push(...people.history);
+        people.reports.sort((a, b) => b.through - a.through);
+        delete people.history;
+      }
+      return report(0);
+    }
     if (key === "visitor-name") return tell(null, true);
     if (key === "visitor") return report(+b.dataset.page);
     if (key === "report-back") return report(modal.index);

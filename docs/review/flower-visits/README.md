@@ -33,14 +33,23 @@
 
 ![小花跨多次帮忙浇水和摘花，两个动作各演一次](screens/report.jpg)
 
-同一位朋友的水壶和篮子只各演一次，错开约 0.67 秒，可以分别点小画重看。其他来访者需要孩子自己换页。已读后，点好友下面[来过我家](screens/revisit.jpg)查看各人的最近一批。摘花 1 到 2 朵可听到具体品种，多朵报总数和代表花名，点[花篮](screens/six.jpg)查看[全部品种](screens/types.jpg)，再点品种能听名字。未打开的来访只计入下一次提醒，不按天清空。[妈妈摘走月亮花](screens/mom-picks.jpg)
+同一位朋友的水壶和篮子只各演一次，错开约 0.67 秒，可以分别点小画重看。其他来访者需要孩子自己换页。摘花 1 到 2 朵可听到具体品种，多朵报总数和代表花名，点[花篮](screens/six.jpg)查看[全部品种](screens/types.jpg)，再点品种能听名字。[妈妈摘走月亮花](screens/mom-picks.jpg)
+
+## 最近八条来访
+
+在好友页点[来过我家](screens/revisit.jpg)，从最近的一批往前翻。同一人可以有好几页。新来访只展示还没看过的内容。比如看完妈妈浇水 20 次之后，妈妈又来摘了月亮花，这次只演摘花。妈妈帮你浇水时你刚好在看上一张小画，新浇的这次会留到下一张。
+
+![妈妈的来访和第 1 / 8 页](screens/latest-eight.jpg)
+
+每个账号的浇水和摘花记录合计最多 8 条，已读和未读共用。每位朋友的未读操作合成一条，跨天也合并。按每批最后一次操作排序。增加第 9 条时移除最早的一条，即使它还没被打开。礼盒另放，收到的花会一直留到孩子自己摆好。清理旧画面不会撤销浇水、恢复被摘掉的花或改变胡萝卜余额。
 
 ## 开发与验证
 
 [设计分镜、Neon 轮次和改动](decisions.md) · [检查数据](checks.json) · [收成和冲突](../../economy.md#2026-12-31-好友花房) · [家庭服务和网关](../../DEPLOYMENT.md#好友花房版本的更新范围)
 
 - 只加一个登录玩家接口 `POST /api/friends`。`server/friends.mjs` 管身份、好友、互动收据和重复请求。花房规则与可读花架在 `server/garden-visits.mjs`。通过 `garden.view` 看花，`garden.water`、`garden.pick`、`garden.give` 发起动作。服务器独立计算日期、成熟、空位和收成。请求不接收另一位玩家的完整存档。新玩法可以定义自己的动作前缀、可见字段和对双方产生的变更。喂养和对战未开放。
-- 每次互动在 SQLite 事务内校验并留下收据。整束先校验全部植株，发送与收到共享收据。服务器读取与保存时、客户端在首页和花房时按 `friendCursor` 应用缺少的变更。优先按植株 ID 匹配，移动位置不会给另一朵花浇水。`shown` 只标记主人看到的那批来访。看到之后才发生的新动作留到下一批。旧进度里没有这些可选字段仍可读。
+- 互动、进度变化和淘汰旧记录在同一个 SQLite 事务内提交。整束先校验全部植株。每个发送账号只保留最近 8 个请求标识。`interactions` 只留来访汇总，`friend_progress` 暂存尚未进入设备存档的变化。服务器与客户端按 `friendCursor` 补齐变化，按植株 ID 匹配。设备提交已包含变化的存档后，服务端清理相应的待同步内容。若旧备份早于已确认的进度，会要求核对两份进度。
+- [保留上限测试](../../../tests/visit-retention.test.mjs)覆盖旧版迁移、抢先到达的新来访、多个访客、重启、事务回滚、收成与礼盒。连续查看 256 批并存档后，实查为 8 条来访汇总、8 个重试标识、0 项待同步变化。Chromium 和 WebKit 用临时账号点开 10 批、翻完 8 页，页面刷新后没有自动重演，30 盆花都已浇水。
 - 483 项 Node 测试通过。用独立浏览器和临时 SQLite 账号走完串门、一次送五朵、妈妈单送、同束连摆、回赠、采收、重听和断网。用测试进程日期及临时浏览器时钟验证跨天，另一个登录设备也能区分已看与新来访。捕获到一次 `one-pour` 和一次 `one-pick`。手动再看浇水不重演摘花。未用实际家庭进度。
 - 检查两个引擎的七种横屏，从 760 × 360 到 1366 × 1024。Chromium 通过触摸检查拖偏、指尖在礼盒外 14 像素松手、慢拖、取消、丢失捕获、第二指、长按、切后台和连点四次。Windows WebKit 使用触摸点击和鼠标拖动，缺少 Web Audio。两个引擎均在接收时中止写入，刷新恢复并成功摆花。断网测试第一版让后台同步抢先取消了过期的送花选项，复测保留断网直到再次选择，才恢复连接验证不重复送。静态版和单文件版保留游客玩法，离线版实触无网络请求。
 - 爸爸、妈妈和呦呦的 73 种送花与采摘均有随包录音。超过两朵时按人汇总，2～20、50 和 100 有专门的报数，其他较大数量可用「好多」并保留屏幕上的准确数字。其他账号名只交给设备本地的普通话音色，设备未提供时播放通用旁白，头像仍保留原名。测试中的设备语音是静音替身，尚未在真 iPad 外放或与孩子实际试玩。站点未部署。
@@ -54,8 +63,8 @@ npm.cmd test
 npm.cmd run build
 node scripts/release.mjs
 node scripts/check-release.mjs
-python -B -X utf8 scripts/test-flower-visits.py chromium test-results/flower-visits/replay-chromium bunch,days,play,voice,reports,safety,fault,layout
-python -B -X utf8 scripts/test-flower-visits.py webkit test-results/flower-visits/replay-webkit bunch,days,play,voice,reports,safety,fault,layout
+python -B -X utf8 scripts/test-flower-visits.py chromium test-results/flower-visits/replay-chromium retention,bunch,days,play,voice,reports,safety,fault,layout
+python -B -X utf8 scripts/test-flower-visits.py webkit test-results/flower-visits/replay-webkit retention,bunch,days,play,voice,reports,safety,fault,layout
 python -B -X utf8 scripts/test-accounts.py chromium
 python -B -X utf8 scripts/test-accounts.py webkit
 python -B -X utf8 scripts/test-nursery-houses.py test-results/flower-visits/offline walk,compact,speech chromium file

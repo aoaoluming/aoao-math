@@ -194,7 +194,7 @@ export function openAccounts(path, setupDigest = "") {
       uid,
     );
   }
-  const friends = openFriends(db, { read, fail });
+  const friends = transaction(() => openFriends(db, { read, fail }));
   function read(uid, meta = false) {
     const row = latest(uid, !meta);
     const { body, ...info } = row || { rev: 0, updated: null };
@@ -236,7 +236,7 @@ export function openAccounts(path, setupDigest = "") {
       if ((prev?.rev ?? 0) !== rev) fail(409, "其他设备有新进度。");
       // A local game or offline draft may predate a visit. Fold in only
       // missing receipts so saving an unrelated level cannot undo a gift.
-      const body = JSON.stringify(friends.merge(uid, state));
+      const body = JSON.stringify(friends.merge(uid, state, true));
       const updated = now();
       run(
         "INSERT INTO saves VALUES (?,?,?,?,?)",

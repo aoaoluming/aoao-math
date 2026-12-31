@@ -522,6 +522,49 @@ def days():
     tell("real touch 6+8+6 across three days, one pour, next 3 only, no replay after reload")
     for t in (a,y):t.close()
 
+def retention():
+    for name in ("妈妈","yoyo"):make(name)
+    g=copy.deepcopy(facts["garden"])
+    g["pots"]=[dict(id=f"lotus-{i}",seed="lotus",water=0,last="") for i in range(32)]
+    owner=Player("yoyo",g)
+    guest=Player("妈妈")
+    owner.enter_room()
+    p=owner.page
+    pots=guest.actor("garden.view",owner)["garden"]["pots"]
+    batches=[7,6,1,2,3,1,2,3,4,1]
+    index=0
+    for n in batches:
+        for _ in range(n):
+            guest.interact(owner,"water",house=0,index=index,plant=pots[index]["id"])
+            index+=1
+        with p.expect_response(lambda r:r.url.endswith("/api/friends") and r.request.post_data_json["action"]=="seen") as ack:
+            owner.touch("friends")
+        assert ack.value.ok
+        assert p.locator(".pour em").inner_text()==str(n)
+        assert not p.locator(".visit-arrow").count()
+        if index<sum(batches):owner.press("close")
+    owner.touch("list")
+    owner.touch("history")
+    for i,n in enumerate(reversed(batches[-8:])):
+        expect(p.locator(".visit-report h2")).to_contain_text(f"{i+1} / 8")
+        assert p.locator(".pour em").inner_text()==str(n)
+        visible(p)
+        if i==0:owner.shot("latest-eight",1250)
+        if i<7:owner.touch("next")
+    expect(p.locator(visit("next"))).to_be_disabled()
+    owner.press("close")
+    owner.reload_home()
+    owner.enter_room()
+    owner.touch("friends")
+    owner.waiting(".friend-list")
+    owner.touch("history")
+    expect(p.locator(".visit-report h2")).to_contain_text("1 / 8")
+    assert sum(pot["water"] for pot in owner.saved()["pots"])==sum(batches)
+    checks["retention"]=dict(opened=len(batches),kept=batches[-8:][::-1],watered=index)
+    tell("ten opened visits, only eight available for manual replay, all plants watered")
+    guest.close()
+    owner.close()
+
 def voice():
     make("yoyo")
     make("小花")
@@ -851,7 +894,7 @@ def run(suite):
                 post(admin,"/manage/open",dict(password=secrets.token_hex(16)))
                 browser=getattr(pw,engine).launch()
                 try:
-                    {f.__name__:f for f in [play,layout,reports,safety,fault,days,voice,bunch]}[suite]()
+                    {f.__name__:f for f in [play,layout,reports,safety,fault,days,voice,bunch,retention]}[suite]()
                     assert not errors,errors
                     (out/"checks.json").write_text(json.dumps(checks,ensure_ascii=False,indent=2),encoding="utf8")
                 except Exception:

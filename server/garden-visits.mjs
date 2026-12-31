@@ -96,10 +96,10 @@ export function gardenVisits(db, { read, fail }) {
   }
 
   function changeFor(row, uid) {
-    const { seq, kind, name } = row,
-      data = JSON.parse(row.data);
+    const { seq, kind, name, data } = row;
     const { at, day, seed, id } = data;
     if (row.actor === uid) {
+      if (kind === "garden.water") return null;
       if (kind === "garden.pick")
         return { seq, kind: "garden.harvest", seed, at, day };
       if (kind === "garden.give")
@@ -112,76 +112,11 @@ export function gardenVisits(db, { read, fail }) {
     if (kind === "garden.give") return { seq, kind: "garden.gift", seed, name };
     throw Error("Unknown garden interaction");
   }
-  // The owner opens one picture per visitor. Its boundary is a receipt,
-  // never a date: an unread weekend still makes one watering animation.
-  const visits = `FROM interactions i JOIN users u ON u.id=i.actor
-    WHERE i.target=? AND u.enabled=1 AND i.kind IN ('garden.water','garden.pick')`;
-  const unread = db.prepare(`SELECT MAX(i.seq) AS seq,u.name,
-    MAX(i.kind='garden.water') AS water, MAX(i.kind='garden.pick') AS picked
-    ${visits} AND i.shown=0 GROUP BY i.actor ORDER BY seq DESC LIMIT 1`);
-  const history =
-    db.prepare(`SELECT i.actor,i.seq,i.shown,i.kind,u.name,i.data ${visits}
-    AND (i.shown=0 OR i.shown IN (SELECT MAX(shown) FROM interactions WHERE target=? GROUP BY actor))
-    ORDER BY i.seq DESC`);
-  const mark =
-    db.prepare(`UPDATE interactions SET shown=? WHERE target=? AND actor=?
-    AND kind IN ('garden.water','garden.pick') AND seq<=? AND shown=0`);
-  function reports(uid) {
-    const groups = new Map();
-    for (const row of history.iterate(uid, uid)) {
-      const { actor, seq, shown, name, kind } = row;
-      if (!groups.has(actor))
-        groups.set(actor, {
-          id: actor,
-          through: seq,
-          name,
-          unread: !shown,
-          water: 0,
-          pots: 0,
-          picked: 0,
-          flowers: {},
-        });
-      const group = groups.get(actor);
-      if (group.unread !== !shown) continue;
-      const { plants, seed } = JSON.parse(row.data);
-      if (kind === "garden.water") {
-        group.wetSeed ??= plants[0].seed;
-        group.water++;
-        group.pots += plants.length;
-      } else {
-        group.picked++;
-        group.flowers[seed] = (group.flowers[seed] || 0) + 1;
-      }
-    }
-    return [...groups.values()].sort(
-      (a, b) => Number(b.unread) - Number(a.unread),
-    );
-  }
-
-  function seen(player, d) {
-    // Advance only through the picture the owner actually saw. A new
-    // visit between opening the picture and this ack remains unread.
-    if (
-      !Number.isSafeInteger(d.through) ||
-      typeof d.target !== "string" ||
-      !db
-        .prepare(
-          `SELECT 1 FROM interactions WHERE seq=? AND target=? AND actor=?
-          AND kind IN ('garden.water','garden.pick')`,
-        )
-        .get(d.through, player.id, d.target)
-    )
-      fail(400, "无效的来访记录。");
-    mark.run(d.through, player.id, d.target, d.through);
-  }
   return {
     commands,
     command,
     changeFor,
     flags,
-    reports,
-    seen,
-    notice: (uid) => unread.get(uid) || null,
     view: (id, day) => ({ garden: gardenView(gardenOf(id), day) }),
   };
 }
