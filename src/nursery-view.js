@@ -36,6 +36,8 @@ import { packetIcon } from "./seed-entry.js";
 import { words } from "./nursery-lines.js";
 import { pondView } from "./nursery-fireflies.js";
 import { nurserySkin } from "./nursery-skin.js";
+import { friendsArt, ribbon } from "./friend-art.js";
+import { avatar } from "./friend-avatar.js";
 
 export const pageSize = 6,
   albumSize = 12;
@@ -70,8 +72,11 @@ export const nurseryView = () => `<section class="nursery">
     <header>
       ${btn("home", "回家", actionArt("home") + backArrow)}
       <h1>月团团的花房</h1>
+      <div class="visit-title"></div>
       <nav class="house-tray" aria-label="我的花房"></nav>
       <span class="nursery-capacity"></span>
+      <button data-visit="friends" aria-label="好友花房" hidden>${friendsArt}<span>好友</span></button>
+      <button data-visit="gifts" hidden></button>
       ${btn("numbers", "看数字花", flowerIcon("number8") + "<span>数字花</span>")}
       ${btn("album", "看花图鉴", albumArt + "<span>花图鉴</span>")}
       <div class="nursery-wallet">${basket}<b></b></div>
@@ -98,6 +103,7 @@ export const nurseryView = () => `<section class="nursery">
         ${btn("next", "下一页花种", nextIcon)}
       </div>
       ${btn("undo", "拿回还没浇水的种子，或撤回移盆", undoIcon + "<span>撤回</span>")}
+      <div class="visit-tools"></div>
       <div class="nursery-bunny">${rabbit()}</div>
     </footer>
     <p class="nursery-line" aria-live="polite"></p>
@@ -119,9 +125,9 @@ export function roof(n) {
   </svg>`;
 }
 
-export function houseTabs(g, active, day) {
+export function houseTabs(g, active, day, visiting = false) {
   const count = houseCount(g),
-    add = canExpand(g);
+    add = !visiting && canExpand(g);
   if (count === 1 && !add) return "";
   const roofs = Array.from({ length: count }, (_, i) => {
     const dry = housePots(g, i).filter((p) => thirsty(p, day)).length;
@@ -168,7 +174,14 @@ export function placeView(p, index, day, plus, price) {
           ? `<b class="new-pot">${plusIcon}<small>${price}${carrotIcon}</small></b>`
           : "")
       : plantArt(p, { today: day, rest: kind === "rest" });
-  return { kind, art, name: `位置${index + 1}，${state[kind]}${watered}` };
+  const signature = p?.from
+    ? `<span class="pot-sender">${ribbon}${avatar(p.from)}</span>`
+    : "";
+  return {
+    kind,
+    art: art + signature,
+    name: `位置${index + 1}，${state[kind]}${watered}${p?.from ? "，" + p.from + "送的" : ""}`,
+  };
 }
 
 export function bagKeys(g) {
@@ -222,7 +235,7 @@ export function bagView(g, page, selected, day) {
   return { page, pages, html: buttons || empty };
 }
 
-function dialog(title, content, line, kind = "", art = "") {
+export function dialog(title, content, line, kind = "", art = "") {
   return `<div class="nursery-modal">
    <section role="dialog" aria-modal="true" aria-label="${title}" class="${kind}">
     <div class="grow-head">${replay}<h2>${art}${title}</h2>${shut}</div>

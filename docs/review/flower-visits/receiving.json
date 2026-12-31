@@ -1,0 +1,16 @@
+{
+  "id": "303df8a2ce8e",
+  "session_id": "a3b1d032-ce1a-41ce-91f8-18583fb245c3",
+  "round": 2,
+  "backend": "claude",
+  "auth": "hub",
+  "model": "gemini-4-neon",
+  "init_model": "gemini-4-neon",
+  "reported_model": "gemini-4-neon",
+  "effort": "medium",
+  "status": "completed",
+  "started": 1798704343.528072,
+  "ended": 1798704414.39303,
+  "elapsed": 70.865,
+  "sha256": "907ad8f4890b1e70e3cd02b0c11ab5231b23ab4604535f28af78f21ee33babfe"
+}

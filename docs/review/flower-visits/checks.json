@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-31",
+  "base": "9a021f1",
+  "node": "24.14.0",
+  "logicalTests": 483,
+  "chromium": {
+    "bunch": {
+      "twoSenders": true,
+      "selectedOverPages": 5,
+      "sendOnce": true,
+      "continuous": 5,
+      "namedClips": true
+    },
+    "days": {
+      "visits": [
+        6,
+        8,
+        6
+      ],
+      "unread": 20,
+      "oneAnimation": true,
+      "afterSeen": 3,
+      "autoRepeatAfterReload": false,
+      "otherDeviceSeen": true
+    },
+    "play": {
+      "waterOne": true,
+      "waterAll": true,
+      "guestCarrots": 2,
+      "delivered": 2,
+      "openAgain": true,
+      "placeAndMove": true,
+      "tag": "小花",
+      "recipientCarrots": 2,
+      "mathAttempts": 0
+    },
+    "voice": {
+      "lines": 44,
+      "nameOnDevice": true,
+      "nonlocalSilent": true,
+      "muted": true,
+      "actualWebAudio": true,
+      "guestLogin": true
+    },
+    "reports": {
+      "taps": 20,
+      "firstAnimations": [
+        "one-pour",
+        "one-shower",
+        "one-drink",
+        "one-pick"
+      ],
+      "manualReplays": 1,
+      "afterSeen": 3,
+      "visitors": 2,
+      "kinds": 6
+    },
+    "safety": {
+      "missed": true,
+      "edge": true,
+      "cancelLostAndMulti": true,
+      "abortReload": true,
+      "fastTaps": 4
+    },
+    "fault": {
+      "competingPicks": true,
+      "offlineBeforeCommit": true,
+      "missingGiftAck": true,
+      "reconnectOneGift": true
+    },
+    "layout": {
+      "cases": 112,
+      "sizes": [
+        [
+          760,
+          360
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          1024,
+          650
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          1133,
+          744
+        ],
+        [
+          1180,
+          820
+        ],
+        [
+          1366,
+          1024
+        ]
+      ],
+      "smallest": 44,
+      "longName": "花房里的小朋友甲乙丙丁一二三四五六七八九十号",
+      "full": true,
+      "thirdRoomAuto": true
+    }
+  },
+  "webkit": {
+    "bunch": {
+      "twoSenders": true,
+      "selectedOverPages": 5,
+      "sendOnce": true,
+      "continuous": 5,
+      "namedClips": true
+    },
+    "days": {
+      "visits": [
+        6,
+        8,
+        6
+      ],
+      "unread": 20,
+      "oneAnimation": true,
+      "afterSeen": 3,
+      "autoRepeatAfterReload": false,
+      "otherDeviceSeen": true
+    },
+    "voice": {
+      "lines": 44,
+      "nameOnDevice": true,
+      "nonlocalSilent": true,
+      "muted": true,
+      "actualWebAudio": false,
+      "guestLogin": true
+    },
+    "play": {
+      "waterOne": true,
+      "waterAll": true,
+      "guestCarrots": 2,
+      "delivered": 2,
+      "openAgain": true,
+      "placeAndMove": true,
+      "tag": "小花",
+      "recipientCarrots": 2,
+      "mathAttempts": 0
+    },
+    "reports": {
+      "taps": 20,
+      "firstAnimations": [
+        "one-pour",
+        "one-shower",
+        "one-drink",
+        "one-pick"
+      ],
+      "manualReplays": 1,
+      "afterSeen": 3,
+      "visitors": 2,
+      "kinds": 6
+    },
+    "safety": {
+      "missed": true,
+      "edge": false,
+      "cancelLostAndMulti": false,
+      "abortReload": true,
+      "fastTaps": 4
+    },
+    "fault": {
+      "competingPicks": true,
+      "offlineBeforeCommit": true,
+      "missingGiftAck": true,
+      "reconnectOneGift": true
+    },
+    "layout": {
+      "cases": 112,
+      "sizes": [
+        [
+          760,
+          360
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          1024,
+          650
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          1133,
+          744
+        ],
+        [
+          1180,
+          820
+        ],
+        [
+          1366,
+          1024
+        ]
+      ],
+      "smallest": 44,
+      "longName": "花房里的小朋友甲乙丙丁一二三四五六七八九十号",
+      "full": true,
+      "thirdRoomAuto": true
+    }
+  },
+  "release": {
+    "chunks": 96,
+    "standaloneKiB": 98123,
+    "embedded": 2581
+  },
+  "voices": {
+    "previousUnchanged": 1814,
+    "full": {
+      "lines": 2581,
+      "manifest": 2581,
+      "decoded": 2581,
+      "sampleRate": 48000,
+      "peak": 0.98458,
+      "filesReachingFullScale": 0,
+      "longestRunAtFullScale": 0
+    },
+    "new": {
+      "count": 767,
+      "seconds": 2066.184,
+      "shortest": 1.896,
+      "longest": 5.304,
+      "peak": 0.82282,
+      "bytes": 12397104
+    },
+    "xiaoxiao": {
+      "count": 575,
+      "seconds": 1557.072,
+      "shortest": 1.896,
+      "longest": 5.304,
+      "peak": 0.79585,
+      "bytes": 9342432
+    },
+    "huihui": {
+      "count": 192,
+      "seconds": 509.112,
+      "shortest": 1.992,
+      "longest": 4.392,
+      "peak": 0.82282,
+      "bytes": 3054672
+    },
+    "parentSample": "6d490c11bf010ec2.mp3",
+    "previewIdentical": true
+  },
+  "regressions": {
+    "file": [
+      "walk",
+      "compact",
+      "speech"
+    ],
+    "web": [
+      "planting",
+      "wishes",
+      "tour"
+    ],
+    "web-rest": [
+      "safety",
+      "failures",
+      "audio"
+    ],
+    "preview": [
+      "walk",
+      "bloom"
+    ],
+    "webkit-rooms": [
+      "walk",
+      "compact",
+      "speech"
+    ]
+  },
+  "accountRegression": [
+    "chromium",
+    "webkit"
+  ],
+  "audioScheduling": {
+    "chromium": 19,
+    "webkit": 16
+  },
+  "iPadPhysical": false,
+  "childPlay": false,
+  "productionDeployment": false
+}

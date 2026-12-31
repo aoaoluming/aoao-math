@@ -82,7 +82,7 @@ export const flavors = [
   "薄荷味。",
   "巧克力味。",
 ];
-function numeral(n, afterHundreds = false) {
+export function numeral(n, afterHundreds = false) {
   const digits = "零一二三四五六七八九";
   if (n >= 100) {
     const rest = n % 100;

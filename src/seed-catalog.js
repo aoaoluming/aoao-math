@@ -213,6 +213,8 @@ export function nursery(s) {
 }
 
 const isVariety = (k) => typeof k === "string" && Object.hasOwn(flowers, k);
+const sender = (name) =>
+  typeof name === "string" && /^[\p{Script=Han}A-Za-z0-9_-]{1,24}$/u.test(name);
 const date = (d) =>
   typeof d === "string" && (!d || /^\d{4}-\d\d-\d\d$/.test(d));
 const within = (n, max) => Number.isSafeInteger(n) && n >= 0 && n <= max;
@@ -252,6 +254,21 @@ export function validNursery(g) {
   for (const [k, n] of Object.entries(g.seeds))
     if (!isVariety(k) || !within(n, Number.MAX_SAFE_INTEGER)) return false;
   const ids = new Set();
+  if (g.gifts !== undefined) {
+    if (!Array.isArray(g.gifts)) return false;
+    for (const p of g.gifts) {
+      if (
+        !p ||
+        typeof p.id !== "string" ||
+        !/^gift-[1-9]\d*$/.test(p.id) ||
+        ids.has(p.id) ||
+        !isVariety(p.seed) ||
+        !sender(p.from)
+      )
+        return false;
+      ids.add(p.id);
+    }
+  }
   for (let house = 0; house < houseCount(g); house++) {
     const pots = housePots(g, house);
     if (
@@ -269,6 +286,7 @@ export function validNursery(g) {
         !date(p.last) ||
         typeof p.id !== "string" ||
         !p.id ||
+        (p.from !== undefined && (!sender(p.from) || !ripe(p))) ||
         ids.has(p.id)
       )
         return false;

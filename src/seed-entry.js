@@ -48,23 +48,27 @@ export function nurseryEntry(g, day) {
   const count = g
     ? Object.values(upgradedSeeds(g)).reduce((a, b) => a + b, 0)
     : starterCount;
-  const action = g?.newest
-    ? packetIcon
-    : dry
-      ? "💧"
-      : n
-        ? "🥕"
-        : count
-          ? packetIcon
-          : "";
-  const text = g?.newest
-    ? "新花种，" + flowers[g.newest].name
-    : dry
-      ? `${dry}盆可以浇水`
-      : n
-        ? `${n}盆可以收获`
-        : count
-          ? `${count}包花种`
-          : "";
+  const action = g?.gifts?.length
+    ? "🎁"
+    : g?.newest
+      ? packetIcon
+      : dry
+        ? "💧"
+        : n
+          ? "🥕"
+          : count
+            ? packetIcon
+            : "";
+  const text = g?.gifts?.length
+    ? `${g.gifts.length}朵朋友送来的花`
+    : g?.newest
+      ? "新花种，" + flowers[g.newest].name
+      : dry
+        ? `${dry}盆可以浇水`
+        : n
+          ? `${n}盆可以收获`
+          : count
+            ? `${count}包花种`
+            : "";
   return `<button class="nursery-link" data-act="pet-nursery" aria-label="月团团的大花房 ${text}">${house}<span>大花房</span>${action && `<i aria-hidden="true">${action}</i>`}</button>`;
 }

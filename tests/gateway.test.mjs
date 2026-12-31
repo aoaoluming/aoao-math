@@ -45,6 +45,8 @@ test("only game paths, methods and one player cookie cross the two gateways", as
   ])
     assert.equal((await send(path)).status, 404, path);
   assert.equal((await send("/api/session", { method: "POST" })).status, 405);
+  assert.equal((await send("/api/friends")).status, 405);
+  assert.equal((await send("/api/friends", { method: "POST" })).status, 403);
   assert.equal(
     (
       await send("/api/login", {
@@ -95,8 +97,16 @@ test("real backend behind both gateways: private registration, secure public log
     200,
   );
   const send = gateway({
-    fetch: (url, opts) =>
-      fetch(origin + new URL(url).pathname, { ...opts, duplex: "half" }),
+    // The real service binding can return a 401 for a POST. Node's
+    // browser-style fetch refuses that status with a non-replayable stream
+    // ("expected non-null body source"). Buffer only this loopback adapter.
+    fetch: async (url, opts) =>
+      fetch(origin + new URL(url).pathname, {
+        ...opts,
+        body: opts.body
+          ? await new Response(opts.body).arrayBuffer()
+          : undefined,
+      }),
   });
   const outside = await send("/api/session", { headers: { Cookie: c } });
   assert.deepEqual(await outside.json(), { user: null, lan: false });
@@ -111,6 +121,34 @@ test("real backend behind both gateways: private registration, secure public log
   const state = initial();
   feed(state);
   const headers = { ...mutate, Cookie: token };
+  const visit = (payload, opts = headers) =>
+    send("/api/friends", {
+      method: "POST",
+      headers: opts,
+      body: JSON.stringify({ id, after: 0, ...payload }),
+    });
+  assert.equal((await visit({ action: "list" }, mutate)).status, 401);
+  assert.equal(
+    (
+      await visit(
+        { action: "list" },
+        { ...headers, Origin: "https://example.invalid" },
+      )
+    ).status,
+    403,
+  );
+  const friends = await visit({ action: "list" });
+  assert.equal(friends.status, 200);
+  assert.equal(friends.headers.get("cache-control"), "private, no-store");
+  assert.deepEqual((await friends.json()).friends, []);
+  assert.equal(
+    (await visit({ action: "garden.view", target: id })).status,
+    404,
+  );
+  assert.equal(
+    (await visit({ action: "garden.view", id: randomUUID() })).status,
+    409,
+  );
   const r = await send("/api/save", {
     method: "PUT",
     headers,

@@ -6774,6 +6774,28 @@ canvas:focus-visible {
 .welcome-buttons svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .player-pill { display: grid; padding: 7px 17px; gap: 2px; min-height: 46px; align-items: center; justify-items: center; }
 .player-pill b { max-width: 9em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.player-pill.signed-in { grid-template-columns:auto auto; padding:3px 13px 3px 5px; column-gap:6px; }
+.player-pill .friend-avatar { grid-row:1 / span 2; width:clamp(38px,5.5dvh,54px); height:auto; }
+.topbar .home-present { display:flex; align-items:center; justify-content:center; gap:6px; position:relative; border-radius:38px; height:clamp(46px,7dvh,66px); min-width:0; padding:1px 9px 2px 3px; color:#813743; border:3px solid #fff3c1; background:linear-gradient(#fff8e2,#ffca96); box-shadow:0 4px #a4574d,0 0 15px #ffcf776b; }
+.topbar .home-present svg { width:clamp(39px,6dvh,57px); height:100%; overflow:visible; }
+.home-present span,.home-present b { display:block; font-weight:800; font-size:clamp(13px,1.9dvh,19px); line-height:1.13; white-space:nowrap; max-width:10vw; overflow:hidden; text-overflow:ellipsis; }
+.home-present b { font-size:1.05em }
+.home-present .friend-avatar + .friend-avatar { margin-left:-15px; }
+.home-present i { position:absolute; top:-4px; right:-6px; border-radius:50px; padding:2px 6px; font-size:15px; font-style:normal; color:white; background:#d83554; }
+@media(prefers-reduced-motion:no-preference){
+  .home-present>.flower-box {animation:open-present .86s ease-in-out 3}
+  @keyframes open-present { 25% {transform:translateY(-10%) rotate(-10deg)} 60% {transform:rotate(9deg)} }
+}
+@media(max-width:900px){
+  .home-present span {display:none}
+  .topbar .home-present {gap:0;padding:0 4px}
+  .home .player-pill b {max-width:12vw}
+}
+@media(max-width:760px){
+  .home .topbar {gap:5px}
+  .home .top-actions {gap:5px}
+  .home .brand small {display:none}
+}
 .player-pill small { font-size: 12px; color: #daf0e5; line-height: 1.2; }
 .player-pill.attention { border-color: #ffd184; }
 .player-pill.attention small { color: #ffe49a; }

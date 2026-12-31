@@ -1,6 +1,8 @@
 import { homeSky, moonWindow } from "./moon-postcards.js";
 import { homeFlower } from "./dew-flowers.js";
 import { nurseryEntry, seedPrize } from "./seed-entry.js";
+import { avatar } from "./friend-avatar.js";
+import { homeGifts } from "./friend-home.js";
 import { seedAnnouncement } from "./seed-catalog.js";
 import { isCheckpoint } from "./course.js";
 import { storyLight } from "./story-light.js";
@@ -133,7 +135,7 @@ const sync = createSync({
     document.querySelectorAll(".player-pill").forEach(b => b.classList.toggle("attention", !!issue));
   },
 });
-function account() {
+function account(returnToNursery = false) {
   accountDialog(sync, state, (next) => {
     state = next;
     rollDay(state);
@@ -142,11 +144,12 @@ function account() {
     document.querySelector("#welcome-start")?.remove();
     transition("home");
     toast(`欢迎，${sync.user.name} · ${sync.message}`);
+    if (returnToNursery) act("pet-nursery");
   }, download);
 }
 function playerEntry() {
   if (!sync.available) return "";
-  return `<button class="pill player-pill ${sync.issue?"attention":""}" data-act="account"><b>${esc(sync.user?.name || "登录账号")}</b>${sync.user || sync.issue?`<small data-sync-message>${esc(sync.message)}</small>`:""}</button>${sync.lan?'<button class="pill" data-act="parent-gate">家长</button>':""}`;
+  return `<button class="pill player-pill ${sync.user?"signed-in":""} ${sync.issue?"attention":""}" data-act="account">${sync.user ? avatar(sync.user.name) : ""}<b>${esc(sync.user?.name || "登录账号")}</b>${sync.user || sync.issue?`<small data-sync-message>${esc(sync.message)}</small>`:""}</button>${sync.lan?'<button class="pill" data-act="parent-gate">家长</button>':""}`;
 }
 async function persist(passive = false) {
   if (storageFailed) return false;
@@ -231,7 +234,9 @@ function transition(v) {
   view = v;
   render();
 }
+let stopGifts = () => {};
 function render() {
+  stopGifts();
   if (storageFailed) return;
   destroyCompanion();
   destroyCompanion = () => {};
@@ -259,8 +264,12 @@ function render() {
     else destroyParty = mountPartyPlay(app.querySelector(".party-play-host"), { state, save: persist, log: event, dressRabbit, canPlay: () => !busy });
   }
   if (view === "companion")
-    destroyCompanion = companion.mount(app, state, {save:persist,savePurchase:persistCompanionPurchase,log:event,home:goHome,openPet:act});
+    destroyCompanion = companion.mount(app, state, {save:persist,savePurchase:persistCompanionPurchase,log:event,home:goHome,openPet:act,sync,login:()=>account(true),arrival:companion.arrival});
   if (view === "home") {
+    stopGifts=homeGifts(app.querySelector(".topbar"),state,{
+      sync, open:gift=>act(gift?"open-gift":"open-visit"), save:persist,
+      canUpdate:()=>view==="home"&&!busy&&!storageFailed&&!document.querySelector("dialog"),
+    });
     dressRabbit(app.querySelector(".rabbit-button svg"), state.pet);
     petLife = mountPet(app.querySelector(".pet-stage"), {
       onFeed: () => act("feed"),
@@ -652,6 +661,8 @@ function bind() {
 async function act(a) {
   sound.unlock();
   if (busy) return;
+  const arrival = ["open-gift","open-visit"].includes(a) ? a : null;
+  if (arrival) a = "pet-nursery";
   if (a === "home") return goHome();
   if (
     [
@@ -675,7 +686,7 @@ async function act(a) {
       return scene;
     });
     if (!next) return;
-    companion = next;
+    companion = arrival ? {...next,arrival} : next;
     return transition("companion");
   }
   if (a === "account") return account();

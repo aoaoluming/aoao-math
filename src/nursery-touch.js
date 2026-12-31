@@ -43,7 +43,10 @@ export function gardenTouches(room, actions) {
     actions.awake();
     const drag =
       button.hasAttribute("data-seed") ||
-      (button.hasAttribute("data-slot") && button.dataset.kind !== "stand");
+      button.hasAttribute("data-carry") ||
+      (button.hasAttribute("data-slot") &&
+        button.dataset.kind !== "stand" &&
+        !button.hasAttribute("data-fixed"));
     finger = {
       id: e.pointerId,
       button,
@@ -65,14 +68,22 @@ export function gardenTouches(room, actions) {
       rect: el.getBoundingClientRect(),
     }));
     p.tray = tray.getBoundingClientRect();
+    if (p.button.hasAttribute("data-carry"))
+      p.parcel = room.querySelector("[data-parcel]");
     p.ghost = document.createElement("div");
     p.ghost.className = "growth-ghost";
-    p.ghost.innerHTML = p.button.querySelector("svg").outerHTML;
+    p.ghost.innerHTML = (
+      p.button.querySelector(".carry-art svg") || p.button.querySelector("svg")
+    ).outerHTML;
     p.size = Math.min(115, Math.max(58, p.box.height * 1.05));
+    if (p.parcel) p.ghost.style.zIndex = "10";
     p.ghost.style.width = p.ghost.style.height = p.size + "px";
     room.append(p.ghost);
     p.button.classList.add("grow-drag-source");
-    room.classList.toggle("can-plant", !!p.button.dataset.seed);
+    room.classList.toggle(
+      "can-plant",
+      !!p.button.dataset.seed || p.button.dataset.carry === "place",
+    );
     sound.effect("pickup");
   }
   function move(e) {
@@ -88,11 +99,19 @@ export function gardenTouches(room, actions) {
     const left = Math.max(0, Math.min(innerWidth - p.size, x - p.size / 2));
     const top = Math.max(0, Math.min(innerHeight - p.size, y - p.size * 0.84));
     p.ghost.style.transform = `translate(${left}px,${top}px) rotate(-6deg)`;
+    if (p.parcel) {
+      const r = p.parcel.getBoundingClientRect();
+      p.target = at(x, y, r, Math.min(24, r.width * 0.18, r.height * 0.18));
+      p.parcel.classList.toggle("parcel-ready", p.target);
+      return;
+    }
     p.target = dropTarget(x, y, p.slots);
     p.back = p.target === null && at(x, y, p.tray);
     for (const el of slots) {
       const active = +el.dataset.slot === p.target;
-      const invalid = !!p.button.dataset.seed && el.dataset.kind !== "empty";
+      const invalid =
+        (!!p.button.dataset.seed || p.button.dataset.carry === "place") &&
+        el.dataset.kind !== "empty";
       el.classList.toggle("hover-pot", active && !invalid);
       el.classList.toggle("invalid-pot", active && invalid);
     }
@@ -107,10 +126,13 @@ export function gardenTouches(room, actions) {
     if (room.hasPointerCapture(p.id)) room.releasePointerCapture(p.id);
     if (p.ghost) {
       p.ghost.remove();
+      p.parcel?.classList.remove("parcel-ready");
       p.button.classList.remove("grow-drag-source");
       room.classList.toggle(
         "can-plant",
-        !!room.querySelector("[data-seed][aria-pressed=true]"),
+        !!room.querySelector(
+          '[data-seed][aria-pressed=true],[data-carry="place"]',
+        ),
       );
       for (const el of slots) el.classList.remove("hover-pot", "invalid-pot");
       tray.classList.remove("return-seed");

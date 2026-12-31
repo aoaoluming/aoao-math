@@ -3,7 +3,7 @@ const site = "https://aoao-nas.pages.dev";
 const files = /^\/(?:index\.html|style\.css|src\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.js|assets\/audio\/(?:manifest\.json|[a-z0-9_-]+\.mp3))$/;
 const methods = new Map([
   ["/api/session", ["GET"]], ["/api/login", ["POST"]], ["/api/logout", ["POST"]],
-  ["/api/save", ["GET","PUT"]], ["/api/revision", ["GET"]]
+  ["/api/save", ["GET","PUT"]], ["/api/revision", ["GET"]], ["/api/friends", ["POST"]]
 ]);
 const stop = status => new Response(null,{status,headers:{"Cache-Control":"no-store"}});
 export default {
@@ -21,7 +21,7 @@ export default {
       if(write) {
         if(request.headers.get("Origin")!==site || request.headers.get("X-Aoao-Request")!=="game" ||
             !/^application\/json(?:;|$)/i.test(request.headers.get("Content-Type")||"")) return stop(403);
-        if(Number(request.headers.get("Content-Length"))>(method==="PUT"?20971520:4096)) return stop(413);
+        if(Number(request.headers.get("Content-Length"))>(method==="PUT"?20971520:path==="/api/friends"?8192:4096)) return stop(413);
         headers.set("Content-Type","application/json");
         headers.set("Origin",site);
         headers.set("X-Aoao-Request","game");

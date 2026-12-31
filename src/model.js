@@ -133,6 +133,9 @@ export function validBackup(s) {
   return (
     s?.schemaVersion === VERSION &&
     typeof s.profileId === "string" &&
+    (s.friendCursor === undefined ||
+      (typeof s.friendCursor?.account === "string" &&
+        Number.isSafeInteger(s.friendCursor.seq) && s.friendCursor.seq > 0)) &&
     Number.isInteger(s.balance) &&
     s.balance >= 0 &&
     s.pet &&

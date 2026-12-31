@@ -8,6 +8,7 @@ import {
 } from "node:crypto";
 import { promisify } from "node:util";
 import { validBackup } from "../src/model.js";
+import { openFriends } from "./friends.mjs";
 
 const derive = promisify(scrypt);
 const digest = (s) => createHash("sha256").update(s).digest("hex");
@@ -193,11 +194,23 @@ export function openAccounts(path, setupDigest = "") {
       uid,
     );
   }
+  const friends = openFriends(db, { read, fail });
   function read(uid, meta = false) {
     const row = latest(uid, !meta);
-    if (!row) return { id: uid, rev: 0, updated: null };
-    const { body, ...info } = row;
-    return { id: uid, ...info, ...(meta ? {} : { state: JSON.parse(body) }) };
+    const { body, ...info } = row || { rev: 0, updated: null };
+    const state = !meta && friends.merge(uid, body && JSON.parse(body));
+    return { id: uid, ...info, ...(state ? { state } : {}) };
+  }
+  function transaction(fn) {
+    db.exec("BEGIN IMMEDIATE");
+    try {
+      const outcome = fn();
+      db.exec("COMMIT");
+      return outcome;
+    } catch (e) {
+      db.exec("ROLLBACK");
+      throw e;
+    }
   }
   // A revision check, the snapshot and history pruning commit together.
   function save(uid, { id, rev, op, state }) {
@@ -217,15 +230,13 @@ export function openAccounts(path, setupDigest = "") {
       )
     )
       fail(400, "进度格式不正确，本机进度已保留。");
-    const body = JSON.stringify(state);
-    db.exec("BEGIN IMMEDIATE");
-    try {
+    return transaction(() => {
       const prev = latest(uid, false);
-      if (prev?.op === op) {
-        db.exec("COMMIT");
-        return { id: uid, ...prev };
-      }
+      if (prev?.op === op) return { id: uid, ...prev };
       if ((prev?.rev ?? 0) !== rev) fail(409, "其他设备有新进度。");
+      // A local game or offline draft may predate a visit. Fold in only
+      // missing receipts so saving an unrelated level cannot undo a gift.
+      const body = JSON.stringify(friends.merge(uid, state));
       const updated = now();
       run(
         "INSERT INTO saves VALUES (?,?,?,?,?)",
@@ -236,12 +247,8 @@ export function openAccounts(path, setupDigest = "") {
         updated,
       );
       run("DELETE FROM saves WHERE uid=? AND rev<=?", uid, rev + 1 - 8);
-      db.exec("COMMIT");
       return { id: uid, rev: rev + 1, op, updated };
-    } catch (e) {
-      db.exec("ROLLBACK");
-      throw e;
-    }
+    });
   }
   return {
     session,
@@ -254,6 +261,7 @@ export function openAccounts(path, setupDigest = "") {
     list,
     read,
     save,
+    visit: (player, data) => transaction(() => friends.visit(player, data)),
     close: () => db.close(),
   };
 }

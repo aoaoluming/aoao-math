@@ -50,9 +50,15 @@ import {
 import { words, nameOf } from "./nursery-lines.js";
 import { playWish } from "./nursery-wish-play.js";
 import { playPond } from "./nursery-fireflies.js";
-import { gestureHand } from "./interaction-art.js";
+import { gestureHand, actionArt } from "./interaction-art.js";
 import { purchaseGate } from "./companion-purchase.js";
 import * as sound from "./audio.js";
+import { flowerVisits } from "./nursery-visits.js";
+import { friendWords, giftArrival, giftGroups } from "./friend-lines.js";
+import { giftSentence } from "./flower-names.js";
+import { person } from "./nursery-visit-view.js";
+import { ribbon } from "./friend-art.js";
+import { avatar } from "./friend-avatar.js";
 
 export const nurseryRoom = (dress) => ({
   view: nurseryView,
@@ -104,7 +110,11 @@ function mount(root, state, options, dress) {
     customFeedback: true,
   });
   const ready = () =>
-    !closed() && !gate.buying && !gate.failed && !document.hidden;
+    !closed() &&
+    !gate.buying &&
+    !gate.failed &&
+    !visits.busy &&
+    !document.hidden;
   const histories = Array.from({ length: maxHouses }, () => []);
   let undo = histories[house];
   const waterLine = () => (houseCount(g) > 1 ? words.waterHouse : words.water);
@@ -120,15 +130,42 @@ function mount(root, state, options, dress) {
     drop,
     stroke: (x, y) => modal?.pond?.stroke(x, y),
   });
+  const visits = flowerVisits(state, options, {
+    room,
+    get,
+    tool,
+    slot,
+    ready,
+    closed,
+    guide,
+    tell,
+    react,
+    scatter,
+    happy,
+    clearGuide,
+    change,
+    showPanel,
+    closePanel,
+    current: () => ({ house, pots, modal, held: touch.held || !!selected }),
+    redraw(next = house) {
+      closePanel();
+      selected = null;
+      house = next;
+      slotMemo.length = 0;
+      paint();
+      line.textContent = hints()[0];
+    },
+  });
 
   function paint() {
-    g = nursery(state);
+    const visiting = !!visits.garden;
+    g = visits.garden || nursery(state);
     pots = housePots(g, house);
     undo = histories[house];
-    today = dayKey();
+    today = visiting ? g.day : dayKey();
     const q = quotePot(state, today, house);
     const tabs = get(".house-tray");
-    tabs.innerHTML = houseTabs(g, house, today);
+    tabs.innerHTML = houseTabs(g, house, today, visiting);
     room.classList.toggle("has-houses", !!tabs.childElementCount);
     room.dataset.currentHouse = String(house + 1);
     const first = pots.indexOf(false);
@@ -144,7 +181,7 @@ function mount(root, state, options, dress) {
             : "empty";
       if (slotMemo[i] !== signature) {
         slotMemo[i] = signature;
-        const v = placeView(p, i, today, i === first, q.price);
+        const v = placeView(p, i, today, !visiting && i === first, q.price);
         el.innerHTML = v.art;
         el.dataset.kind = v.kind;
         el.dataset.bed = habitat(p?.seed);
@@ -177,8 +214,11 @@ function mount(root, state, options, dress) {
       "aria-label",
       `第${house + 1}间花房，${emptyHouse ? "先种花" : dry ? `一键浇水，${dry}盆需要水` : "今天浇好啦"}`,
     );
-    updateUndo();
-    paintBag();
+    if (!visiting) {
+      updateUndo();
+      paintBag();
+    } else room.classList.remove("can-plant");
+    visits.paint();
   }
   function paintBag() {
     if (selected && !g.seeds[selected]) selected = null;
@@ -192,7 +232,11 @@ function mount(root, state, options, dress) {
     tool("next").disabled = page >= pages - 1;
   }
   function hints() {
-    if (modal) return [modal.line, modal.target];
+    if (modal) return [modal.line, modal.target, modal.to];
+    if (!selected) {
+      const hint = visits.hint();
+      if (hint) return hint;
+    }
     const empty = pots.indexOf(null);
     const fresh = pots.findIndex((p) => p && p.water === 0);
     const open = pots.findIndex(ripe);
@@ -228,7 +272,26 @@ function mount(root, state, options, dress) {
     ) {
       lastVoice = text;
       saidAt = now;
-      sound.say(text, { preserveEffects: true });
+      let localText = modal?.localText || "";
+      if (
+        modal?.sender &&
+        (text.startsWith(friendWords.ribbon) ||
+          text.startsWith(nameOf[modal.seed] + friendWords.ribbon))
+      ) {
+        localText = giftSentence(modal.sender, modal.seed);
+      } else if (
+        !modal &&
+        text === friendWords.arrived &&
+        g.gifts?.length &&
+        giftGroups(g.gifts).length === 1
+      ) {
+        localText = giftArrival(g.gifts[0].from);
+      }
+      sound.say(text, {
+        preserveEffects: true,
+        localText,
+        recording: modal?.recording,
+      });
     }
   }
   function clearGuide() {
@@ -403,13 +466,32 @@ function mount(root, state, options, dress) {
   function openFlower(seed, index = null, litRows = []) {
     const plant = index === null ? null : pots[index];
     const info = specimenView(seed, plant, today, { seeds: g.seeds, pots });
+    if (plant?.from) info.line = friendWords.ribbon;
     const full = litRows.length > 0 && litRows.every(Boolean);
     if (full) info.line = words.another;
     showPanel(
       info,
-      { type: "flower", seed, index, id: plant?.id, message: info.message },
+      {
+        type: "flower",
+        seed,
+        index,
+        id: plant?.id,
+        sender: plant?.from,
+        message: info.message,
+      },
       nameOf[seed] + info.line,
     );
+    if (plant?.from) {
+      get(".grow-head h2").insertAdjacentHTML(
+        "afterbegin",
+        `<span class="flower-from">${ribbon}${person(plant.from)} 送的</span>`,
+      );
+      tool("touch").insertAdjacentHTML(
+        "beforeend",
+        `<span class="detail-sender">${ribbon}${avatar(plant.from)}${actionArt("listen")}</span>`,
+      );
+      get(".grow-instruction").textContent = info.line;
+    }
     const pond = tool("pond");
     if (pond) {
       modal.target =
@@ -495,7 +577,7 @@ function mount(root, state, options, dress) {
     const previous = house;
     house = next;
     try {
-      sessionStorage.setItem(houseKey, String(house));
+      if (!visits.garden) sessionStorage.setItem(houseKey, String(house));
     } catch {
       /* Optional tab preference. */
     }
@@ -562,6 +644,19 @@ function mount(root, state, options, dress) {
   function admire(point) {
     const b = tool("touch"),
       k = modal.seed;
+    const sender = b.querySelector(".detail-sender");
+    if (sender && point) {
+      const r = sender.getBoundingClientRect();
+      const dx = point.x - r.left - r.width / 2,
+        dy = point.y - r.top - r.height / 2;
+      if (
+        Math.abs(dx) <= Math.max(22, r.width / 2) &&
+        Math.abs(dy) <= Math.max(22, r.height / 2)
+      ) {
+        react(sender, "bounce");
+        return tell(friendWords.ribbon + nameOf[k], true);
+      }
+    }
     if (modal.pond) {
       react(b, "play");
       modal.pond.step();
@@ -755,6 +850,8 @@ function mount(root, state, options, dress) {
     openFlower(p.seed, index);
   }
   function drop(button, index, back) {
+    if (button.hasAttribute("data-carry") && ready())
+      return visits.drop(button, index);
     if (modal || !ready()) return;
     const from = Number(button.dataset.slot);
     if (back && pots[from]?.water === 0) return unplant(from);
@@ -783,8 +880,12 @@ function mount(root, state, options, dress) {
     }
     if (
       point &&
-      modal?.type === "expansion" &&
-      ["no", "close", "buy-house"].includes(key)
+      ((modal?.type === "expansion" &&
+        ["no", "close", "buy-house"].includes(key)) ||
+        (modal?.type === "visit" &&
+          (key === "close" ||
+            ["deliver", "take-out"].includes(button.dataset.visit))) ||
+        button.dataset.visit === "put-back")
     )
       lastHouseTap = { ...point, time: performance.now() };
     if (key === "listen") {
@@ -796,6 +897,7 @@ function mount(root, state, options, dress) {
     if (modal) {
       if (!button.closest(".nursery-modal")) return;
       if (["close", "no", "book-back"].includes(key)) return dismiss();
+      if (modal.type === "visit") return visits.tap(button);
       if (key === "buy" && modal.type === "shop") return confirmPot();
       if (key === "buy-house" && modal.type === "expansion")
         return confirmHouse();
@@ -830,14 +932,20 @@ function mount(root, state, options, dress) {
       }
       return;
     }
+    if (button.dataset.house)
+      return visitHouse(Number(button.dataset.house) - 1);
+    if (
+      button.dataset.visit ||
+      visits.garden ||
+      (visits.receiving && key !== "home")
+    )
+      return visits.tap(button);
     if (key === "home" || key === "hunt") {
       leaving = true;
       stop();
       return options.home();
     }
     if (key === "add-house") return openExpansion();
-    if (button.dataset.house)
-      return visitHouse(Number(button.dataset.house) - 1);
     if (key === "numbers" || key === "album") {
       if (key === "numbers") sheet = numberPage;
       else if (sheet === numberPage) sheet = 0;
@@ -869,7 +977,7 @@ function mount(root, state, options, dress) {
     guide(390);
   }
   function checkDate() {
-    if (!ready() || today === dayKey()) return;
+    if (!ready() || visits.garden || today === dayKey()) return;
     touch.cancel();
     paint();
     if (modal?.type === "shop") openShop(modal.index);
@@ -891,7 +999,11 @@ function mount(root, state, options, dress) {
     if (closed()) return;
     checkDate();
     clearInterval(clock);
-    clock = setInterval(checkDate, 30000);
+    clock = setInterval(() => {
+      checkDate();
+      visits.poll();
+    }, 8000);
+    visits.poll();
     guide();
   }
   function freeze() {
@@ -909,7 +1021,9 @@ function mount(root, state, options, dress) {
   }
   paint();
   wake();
-  tell(null, true);
+  if (options.arrival === "open-gift" && g.gifts?.length) visits.inbox();
+  else if (options.arrival === "open-visit") visits.friends();
+  else tell(null, true);
   return () => {
     dead = true;
     stop();

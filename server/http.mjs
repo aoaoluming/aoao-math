@@ -285,10 +285,18 @@ export function createGameServer({
           setCookie(res, playerKey, "", 0);
           return json(res, { ok: true });
         }
-        if (path !== "/api/save" && path !== "/api/revision")
+        if (!["/api/save", "/api/revision", "/api/friends"].includes(path))
           return res.writeHead(404).end();
         const player = db.session(token);
         if (!player) fail(401, "请重新登录，待同步进度仍在本机。");
+        if (path === "/api/friends") {
+          if (method !== "POST") return res.writeHead(405).end();
+          // A gift can include the IDs of all 128 plants, no profile data.
+          const data = await body(req, 8192);
+          if (db.session(token)?.id !== player.id)
+            fail(401, "账号已退出，请重新登录。");
+          return json(res, db.visit(player, data));
+        }
         if (method === "GET")
           return json(res, db.read(player.id, path === "/api/revision"));
         if (path === "/api/save" && method === "PUT") {

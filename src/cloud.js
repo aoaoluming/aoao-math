@@ -5,7 +5,7 @@ export async function request(path, data, method = data ? "POST" : "GET") {
   const controller = new AbortController();
   const timer = setTimeout(
     () => controller.abort(),
-    path === "/api/session" ? 5500 : 25000,
+    path === "/api/session" ? 5500 : path === "/api/friends" ? 8000 : 25000,
   );
   try {
     const response = await fetch(path, {
@@ -87,6 +87,7 @@ export function reconcile(local, remote) {
   if (local.id !== remote.id) throw Error("账号已切换，请刷新。");
   if (!local.dirty) return local.rev > remote.rev ? "conflict" : "remote";
   if (remote.op === local.op) return "remote"; // Accepted before a disconnect.
+  if (local.conflicted) return "conflict";
   if (
     remote.rev === local.rev ||
     (local.inflight && local.inflight === remote.op)
@@ -162,6 +163,12 @@ export function createSync({ choose, notify, call = request }) {
       if (rec === record) status("已同步");
       return true;
     } catch (e) {
+      // A visit may conflict with an already-spent offline harvest without
+      // changing the normal save revision. Keep both versions recoverable.
+      if (e.status === 409 && rec === record) {
+        rec.conflicted = true;
+        await writeKeys([[key(rec.id), rec]]).catch(() => {});
+      }
       problem(e);
       return false;
     }
@@ -233,7 +240,7 @@ export function createSync({ choose, notify, call = request }) {
     const bind = login && hasPlay(guest);
     if (bind && decision === "remote" && !local?.dirty) {
       const useGuest =
-        !remote.state ||
+        !remote.rev ||
         (await choose(guest, remote.state, "游客进度", player.name));
       if (useGuest) {
         if (remote.state) changes.push([copyKey(id), remote.state]);
@@ -306,6 +313,32 @@ export function createSync({ choose, notify, call = request }) {
       throw e;
     }
   }
+  async function friends(data) {
+    const rec = record;
+    if (!user || !rec || changing) throw Error("请先登录。");
+    if (
+      data.op &&
+      (!(await flush()) ||
+        rec.dirty ||
+        issue === "new" ||
+        changing ||
+        record !== rec)
+    )
+      throw Error("请先同步自己的进度。");
+    try {
+      const result = await call("/api/friends", {
+        ...data,
+        id: rec.id,
+        rev: rec.rev,
+      });
+      if (record !== rec || result.id !== rec.id || changing)
+        throw Error("账号已切换，请刷新。");
+      return result;
+    } catch (e) {
+      if (e.status === 401) problem(e);
+      throw e;
+    }
+  }
   async function check(force = false) {
     if (
       !user ||
@@ -341,6 +374,7 @@ export function createSync({ choose, notify, call = request }) {
     logout,
     flush,
     check,
+    friends,
     get user() {
       return user;
     },

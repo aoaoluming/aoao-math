@@ -266,7 +266,36 @@ function playEffect(kind, percussion, drum = false) {
     return false;
   }
 }
-export async function say(text, { preserveEffects = false } = {}) {
+function mandarinVoices() {
+  if (!globalThis.speechSynthesis || !globalThis.SpeechSynthesisUtterance)
+    return [];
+  return speechSynthesis
+    .getVoices()
+    .filter((v) => /^(?:zh|cmn)(?:[-_]Hans)?[-_]CN\b/i.test(v.lang));
+}
+function readAloud(text, voice, id) {
+  return new Promise((resolve) => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-CN";
+    u.rate = 0.85;
+    u.voice = voice;
+    const timer = setTimeout(() => end(false), 15000);
+    function end(ok) {
+      clearTimeout(timer);
+      if (finishReading === end) finishReading = null;
+      resolve(ok);
+    }
+    u.onend = () => end(true);
+    u.onerror = () => end(false);
+    finishReading = end;
+    if (id === token) speechSynthesis.speak(u);
+    else end(false);
+  });
+}
+export async function say(
+  text,
+  { preserveEffects = false, localText = "", recording = localText } = {},
+) {
   if (preserveEffects) stopSpeech();
   else stop();
   const id = token;
@@ -283,7 +312,15 @@ export async function say(text, { preserveEffects = false } = {}) {
       ]);
       if (id !== token || muted || document.hidden) return;
     }
-    const files = voicePlan(text, manifest || {});
+    // Only the anonymous prompt may use the system fallback below. An
+    // account name needs a bundled clip or a local Mandarin synthesizer.
+    const personal = recording ? voicePlan(recording, manifest || {}) : [];
+    if (!personal.length && localText) {
+      const local = mandarinVoices().find((v) => v.localService === true);
+      if (local && (await readAloud(localText, local, id))) return;
+      if (id !== token || muted || document.hidden) return;
+    }
+    const files = personal.length ? personal : voicePlan(text, manifest || {});
     let played = 0;
     for (const file of files) {
       if (id !== token || muted || document.hidden) return;
@@ -328,27 +365,13 @@ export async function say(text, { preserveEffects = false } = {}) {
     if (id !== token || muted || document.hidden) return;
     // An unavailable local file may still be read on an iPad with a Chinese voice.
     if (globalThis.speechSynthesis && globalThis.SpeechSynthesisUtterance) {
-      await new Promise((resolve) => {
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "zh-CN";
-        u.rate = 0.85;
-        const mandarin = speechSynthesis
-          .getVoices()
-          .filter((v) => /^(?:zh|cmn)(?:[-_]Hans)?[-_]CN\b/i.test(v.lang));
-        u.voice =
-          mandarin.find((v) => /Xiaoxiao|晓晓/i.test(v.name)) ||
-          mandarin.find((v) => v.default) ||
-          mandarin[0] ||
-          null;
-        const timer = setTimeout(end, 15000);
-        function end() {
-          clearTimeout(timer);
-          if (finishReading === end) finishReading = null;
-          resolve();
-        }
-        u.onend = u.onerror = finishReading = end;
-        if (id === token) speechSynthesis.speak(u);
-      });
+      const mandarin = mandarinVoices();
+      const voice =
+        mandarin.find((v) => /Xiaoxiao|晓晓/i.test(v.name)) ||
+        mandarin.find((v) => v.default) ||
+        mandarin[0] ||
+        null;
+      await readAloud(text, voice, id);
     }
   } finally {
     if (id === token) {
