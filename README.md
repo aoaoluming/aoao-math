@@ -16,7 +16,7 @@ npm start
 
 本机开发预览使用 `PORT=4174`、`AOAO_PREVIEW_HOST=127.0.0.1` 时，访问 `http://127.0.0.1:4174/`。局域网预览方法见交接文档。不同域名或端口的浏览器存档不共用。
 
-点击首页“开始玩”解锁声音。游戏优先播放 assets/audio 中的普通话录音，未录制的新句子使用设备的中文朗读。短剧自动播放，也可手动继续、重听、跳过。
+点击首页“开始玩”解锁声音。游戏播放随包普通话录音。未录制的昵称使用通用提示，不调用设备朗读。短剧自动播放，也可手动继续、重听、跳过。
 
 ## 打开游戏和按需加载
 
@@ -94,7 +94,7 @@ node scripts/check-release.mjs
 
 内容在 src/content.js；角色在 src/art.js；存档模型在 src/model.js；音频映射在 assets/audio/manifest.json。
 
-重新生成配音：在 `.tools` 安装 edge-tts（仅制作时需联网），运行 `node scripts/audio-manifest.mjs` 和 `python scripts/make-audio.py`。配音使用 zh-CN-XiaoxiaoNeural / YunxiNeural，非动画原声。
+普通话旁白固定为微软晓晓 zh-CN-XiaoxiaoNeural，语速 -12%，音高 +0Hz，音量 +0%。以[妈妈送你一朵月亮花！](assets/audio/6d490c11bf010ec2.mp3)为准。在 .tools 安装 edge-tts 后，用 node scripts/audio-manifest.mjs 和 python scripts/make-audio.py 补录。仅制作时需要联网。
 
 模型分析由家长导出后进行，新题经人工审阅再加入关卡。
 

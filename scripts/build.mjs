@@ -1,3 +1,4 @@
+import "./check-mandarin.mjs";
 import fs from "node:fs";
 import { writeBrowserBuild } from "./browser-build.mjs";
 for (const f of ["index.html", "style.css", "src", "assets"]) {

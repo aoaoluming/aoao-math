@@ -103,18 +103,18 @@ def check(browser, url):
           const fallback="换一张图，调一调。旧存档里的题目。让这么多星星亮起来。";
           const hasTts=!!window.speechSynthesis && !!window.SpeechSynthesisUtterance;
           await sound.say(fallback);
-          validate("one missing sentence",[],hasTts?[fallback]:[]);
+          validate("one missing sentence",[],[]);
           // A bad media resource must not schedule the remaining two parts.
           const original=dict["换一张图，调一调。"];
           dict["换一张图，调一调。"]="invalid-test-clip.mp3";
           await sound.say(prompt);
-          validate("bad local resource",["invalid-test-clip.mp3"],hasTts?[prompt]:[]);
+          validate("bad local resource",["invalid-test-clip.mp3"],[]);
           dict["换一张图，调一调。"]=original;
           const middle="空格里该放几颗星星？";
           const second=dict[middle];
           dict[middle]="bad-middle.mp3";
           await sound.say(prompt);
-          validate("bad second resource",[series[0],"bad-middle.mp3"],hasTts?[prompt]:[]);
+          validate("bad second resource",[series[0],"bad-middle.mp3"],[]);
           dict[middle]=second;
           // Exercise the watchdog deterministically, including a callback
           // already on the event queue when stopSpeech runs.
@@ -127,7 +127,7 @@ def check(browser, url):
           const {pending:slow}=await begin();
           expire();
           await slow;
-          validate("media timeout",[series[0]],hasTts?[prompt]:[]);
+          validate("media timeout",[series[0]],[]);
           const {pending:late}=await begin();
           sound.stopSpeech();
           expire();
@@ -136,23 +136,10 @@ def check(browser, url):
           validate("cancel just before timeout",[series[0]]);
           window.setTimeout=timer;
           if(hasTts) {
-            // Run only against this context's silent synthesizer. A device
-            // can list a non-Mandarin Chinese voice first.
-            const hk={lang:"zh-HK",name:"Cantonese",default:true};
-            const zh={lang:"zh-CN",name:"Mandarin",default:true};
-            const original={lang:"zh-Hans-CN",name:"Microsoft Xiaoxiao"};
-            const builtIn=window.speechSynthesis;
-            Object.defineProperty(window,"SpeechSynthesisUtterance",{
-              value:class { constructor(text){this.text=text} },configurable:true
-            });
-            for(const [voices,expected] of [[[hk,zh,original],original],[[hk,zh],zh],[[hk],null]]){
-              let actual;
-              builtIn.getVoices=()=>voices;
-              builtIn.speak=u=>{actual=u.voice;u.onend()};
-              await sound.say(fallback);
-              if(actual!==expected)throw Error("wrong Mandarin fallback");
-              validate("selected "+(expected?.name||"zh-CN by language"),[]);
-            }
+            // Even a default Mandarin device voice must never replace a take.
+            speechSynthesis.getVoices=()=>[{lang:"zh-CN",name:"Mandarin",default:true}];
+            await sound.say(fallback);
+            validate("no alternate narrator",[]);
             Object.defineProperty(window,"speechSynthesis",{value:undefined});
           }
           await sound.say(target);

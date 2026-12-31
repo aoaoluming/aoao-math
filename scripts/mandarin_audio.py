@@ -5,7 +5,7 @@ The ordinary launch and builds never use the speech service.
 """
 import argparse
 import asyncio
-from collections import Counter
+import subprocess
 import hashlib
 import json
 from pathlib import Path
@@ -13,24 +13,18 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'assets/audio'
-STAGE = ROOT / 'test-results/xiaoxiao'
 sys.path.insert(0, str(ROOT / '.tools'))
 VOICE = 'zh-CN-XiaoxiaoNeural'
 RATE = '-12%'
-# The original clips (including the existing character dialogue) are
-# 24 kHz, 48 kbps mono. The two later production batches used different
-# encoders. Restrict the repair to those exact encodings in this catalogue.
-BATCHES = {bytes.fromhex('fff380c4'): 'huihui', bytes.fromhex('fffb64c4'): 'sound'}
+PITCH = '+0Hz'
+VOLUME = '+0%'
+STAGE = ROOT / 'test-results' / f'{VOICE}_{RATE}_{PITCH}_{VOLUME}'
+LOCK = ROOT / 'scripts/mandarin-clips.json'
 ORIGINAL = bytes.fromhex('fff364c4')
 
 
 def filename(text):
     return hashlib.sha256(text.encode('utf8')).hexdigest()[:16] + '.mp3'
-
-
-def header(path):
-    with path.open('rb') as f:
-        return f.read(4)
 
 
 def complete(path):
@@ -46,17 +40,11 @@ def read_manifest():
     return json.loads((ASSETS / 'manifest.json').read_text('utf8'))
 
 
-def off_voice(manifest):
-    missing = []
-    for line, name in manifest.items():
-        if filename(line) != name:
-            raise ValueError('Unexpected file mapping ' + name)
-        signature = header(ASSETS / name)
-        if signature in BATCHES:
-            missing.append(line)
-        elif signature != ORIGINAL:
-            raise ValueError('Unrecognized source. Inspect before replacing ' + name)
-    return missing
+def add_model_lines(model, function):
+    command = (f'import {{{function}}} from "./src/{model}-model.js";'
+               f'console.log(JSON.stringify({function}()))')
+    add_missing(json.loads(subprocess.check_output(
+        ['node', '--input-type=module', '-e', command], cwd=ROOT)))
 
 
 async def prepare(lines, workers=3):
@@ -73,7 +61,7 @@ async def prepare(lines, workers=3):
             if not complete(dst):
                 for attempt in range(4):
                     try:
-                        speaker = edge_tts.Communicate(line, VOICE, rate=RATE,
+                        speaker = edge_tts.Communicate(line, VOICE, rate=RATE, pitch=PITCH, volume=VOLUME,
                                                        connect_timeout=15, receive_timeout=25)
                         await asyncio.wait_for(speaker.save(str(temp)), timeout=52)
                         if not complete(temp):
@@ -98,6 +86,7 @@ async def prepare(lines, workers=3):
 
 def apply(lines, manifest):
     from shutil import copyfile
+    hashes = json.loads(LOCK.read_text("utf8"))
     catalog = json.loads((ASSETS/'lines.json').read_text('utf8'))
     for line in lines:
         name = filename(line)
@@ -113,6 +102,8 @@ def apply(lines, manifest):
         if line not in catalog:
             catalog.append(line)
         manifest[line] = name
+        hashes[name] = hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()
+    LOCK.write_text(json.dumps(hashes, indent=2, sort_keys=True) + '\n', 'utf8', newline='\n')
     for name,data in [('lines',catalog),('manifest',manifest)]:
         (ASSETS/(name+'.json')).write_text(
             json.dumps(data,indent=2,ensure_ascii=False),encoding='utf8',newline='\n')
@@ -121,7 +112,7 @@ def apply(lines, manifest):
 def add_missing(prompts):
     """Shared path for room and gesture authors; never replace old recordings."""
     manifest = read_manifest()
-    lines = list(dict.fromkeys(t for t in prompts if t not in manifest))
+    lines = list(dict.fromkeys(t for t in prompts if t not in manifest or not (ASSETS / manifest[t]).is_file()))
     if lines:
         asyncio.run(prepare(lines))
         apply(lines,manifest)
@@ -136,8 +127,10 @@ def main():
     parser.add_argument('--workers',type=int,choices=[1,2,3],default=3)
     args = parser.parse_args()
     manifest = read_manifest()
-    lines = [] if args.extra_only else off_voice(manifest)
-    print('Replacement sources:',dict(Counter(BATCHES[header(ASSETS/manifest[line])] for line in lines)),flush=True)
+    lines = []
+    if not args.extra_only:
+        catalog = json.loads((ASSETS / 'lines.json').read_text('utf8'))
+        lines = [t for t in catalog if t not in manifest or not (ASSETS / manifest[t]).is_file()]
     if args.extra:
         extra=json.loads(args.extra.read_text('utf-8-sig'))
         if not isinstance(extra,list) or not all(isinstance(v,str) and v.strip() for v in extra):

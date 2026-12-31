@@ -539,8 +539,7 @@ def voice():
     clip("surprise")
     a.touch("sender")
     clip("ribbon")
-    # A private, local voice can read a name. A network-only option must
-    # never get it. This spy is silent and has no OS audio dependencies.
+    # Unrecorded names use the generic clip even when local TTS exists.
     p.evaluate("""()=>{
       window.spoken=[];
       window.voiceList=[{name:'nonlocal',lang:'zh-CN',localService:false}];
@@ -549,22 +548,25 @@ def voice():
         cancel(){},speak(u){spoken.push([u.text,u.voice?.name]);queueMicrotask(()=>u.onend?.())}},configurable:true});
     }""")
     a.touch("sender")
+    clip("ribbon")
     assert not p.evaluate("spoken.length")
-    p.evaluate("voiceList.push({name:'local',lang:'zh-CN',localService:true})")
+    p.evaluate("__clips.length=0;voiceList.push({name:'local',lang:'zh-CN',localService:true})")
     a.touch("sender")
-    assert p.evaluate("spoken.at(-1)")==["小花送你一朵向日葵！","local"]
+    clip("ribbon")
+    assert not p.evaluate("spoken.length")
     a.touch("take-out")
     clip("place")
     a.tap(stand(1));a.waiting(stand(1)+" .pot-sender")
     clip("placed")
     a.tap(stand(1))
-    n=p.evaluate("spoken.length")
+    p.evaluate("__clips.length=0")
     p.locator(".detail-sender").evaluate("""el=>{window.targetRect=el.getBoundingClientRect()}""")
     b=p.evaluate("({x:targetRect.left+targetRect.width/2,y:targetRect.top+targetRect.height/2})")
     p.touchscreen.tap(b["x"],b["y"])
-    assert p.evaluate("spoken.length")==n+1
+    p.wait_for_function("__clips.length>0")
+    assert not p.evaluate("spoken.length")
     a.tap(".nursery-modal "+tool("listen"))
-    assert p.evaluate("spoken.at(-1)")==["小花送你一朵向日葵！","local"]
+    assert not p.evaluate("spoken.length")
     a.press("close")
     a.press("home")
     a.tap("[data-act=mute]")
@@ -588,9 +590,9 @@ def voice():
     guest.waiting('.friend-door')
     assert guest.find("yoyo").is_visible()
     assert not guest.find("小花").count()
-    checks["voice"]=dict(lines=len(words),nameOnDevice=True,nonlocalSilent=True,muted=True,
+    checks["voice"]=dict(lines=len(words),nameOnDevice=False,nonlocalSilent=True,muted=True,
        actualWebAudio=guest.page.evaluate("!!(window.AudioContext||window.webkitAudioContext)"),guestLogin=True)
-    tell("guest login, local MP3, mock on-device name, no network name, mute",checks['voice'])
+    tell("guest login, local MP3, generic fallback, no device speech, mute",checks['voice'])
     guest.close()
 
 def bunch():

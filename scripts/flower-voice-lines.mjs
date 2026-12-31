@@ -1,5 +1,5 @@
 // Print the fixed family phrases only. No account file or database is read.
-// The pronunciation override is rendered locally, with an independent list.
+// The historic "local" list now uses the same Xiaoxiao recording profile.
 import { varieties } from "../src/seed-catalog.js";
 import {
   giftArrival,

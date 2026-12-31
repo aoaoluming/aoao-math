@@ -1,3 +1,4 @@
+import "./check-mandarin.mjs";
 import fs from "node:fs";
 import { levels } from "../src/content.js";
 import { wardrobeItems } from "../src/wardrobe-art.js";

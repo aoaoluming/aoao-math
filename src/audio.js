@@ -102,7 +102,6 @@ export function stopSpeech() {
     current.pause();
     current = null;
   }
-  globalThis.speechSynthesis?.cancel();
   duckEffects();
 }
 export function stop() {
@@ -266,32 +265,6 @@ function playEffect(kind, percussion, drum = false) {
     return false;
   }
 }
-function mandarinVoices() {
-  if (!globalThis.speechSynthesis || !globalThis.SpeechSynthesisUtterance)
-    return [];
-  return speechSynthesis
-    .getVoices()
-    .filter((v) => /^(?:zh|cmn)(?:[-_]Hans)?[-_]CN\b/i.test(v.lang));
-}
-function readAloud(text, voice, id) {
-  return new Promise((resolve) => {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "zh-CN";
-    u.rate = 0.85;
-    u.voice = voice;
-    const timer = setTimeout(() => end(false), 15000);
-    function end(ok) {
-      clearTimeout(timer);
-      if (finishReading === end) finishReading = null;
-      resolve(ok);
-    }
-    u.onend = () => end(true);
-    u.onerror = () => end(false);
-    finishReading = end;
-    if (id === token) speechSynthesis.speak(u);
-    else end(false);
-  });
-}
 export async function say(
   text,
   { preserveEffects = false, localText = "", recording = localText } = {},
@@ -312,16 +285,9 @@ export async function say(
       ]);
       if (id !== token || muted || document.hidden) return;
     }
-    // Only the anonymous prompt may use the system fallback below. An
-    // account name needs a bundled clip or a local Mandarin synthesizer.
+    // Unknown names use the recorded generic prompt. Never switch to device TTS.
     const personal = recording ? voicePlan(recording, manifest || {}) : [];
-    if (!personal.length && localText) {
-      const local = mandarinVoices().find((v) => v.localService === true);
-      if (local && (await readAloud(localText, local, id))) return;
-      if (id !== token || muted || document.hidden) return;
-    }
     const files = personal.length ? personal : voicePlan(text, manifest || {});
-    let played = 0;
     for (const file of files) {
       if (id !== token || muted || document.hidden) return;
       const ended = await new Promise((resolve) => {
@@ -330,7 +296,7 @@ export async function say(
         const a = new Audio(
           file.startsWith("data:")
             ? file
-            : "./assets/audio/" + file + "?voice=xiaoxiao-1",
+            : "./assets/audio/" + file + "?voice=xiaoxiao-12-v2",
         );
         current = a;
         const timer = setTimeout(() => end(false), 20000);
@@ -357,21 +323,7 @@ export async function say(
           end(false);
         });
       });
-      if (!ended) break;
-      played++;
-      if (id !== token) return;
-    }
-    if (played && played === files.length) return;
-    if (id !== token || muted || document.hidden) return;
-    // An unavailable local file may still be read on an iPad with a Chinese voice.
-    if (globalThis.speechSynthesis && globalThis.SpeechSynthesisUtterance) {
-      const mandarin = mandarinVoices();
-      const voice =
-        mandarin.find((v) => /Xiaoxiao|晓晓/i.test(v.name)) ||
-        mandarin.find((v) => v.default) ||
-        mandarin[0] ||
-        null;
-      await readAloud(text, voice, id);
+      if (!ended || id !== token) return;
     }
   } finally {
     if (id === token) {
