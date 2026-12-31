@@ -1,5 +1,6 @@
 export const companionLines = {
   clothes: "点衣服、首饰或鞋子试穿。想留下这一件，再点右边带胡萝卜的按钮。",
+  manualMusic: "点一下，或滑过彩色琴键。点月团团，让它跟着弹。",
   music: "点下面的圆鼓。停一下，听听月团团怎么回你。",
 };
 

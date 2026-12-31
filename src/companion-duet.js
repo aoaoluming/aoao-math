@@ -2,7 +2,6 @@ import { companionLines } from "./companion-lines.js";
 import { companionRoom, rabbitAt, react } from "./companion-room.js";
 import { mountLessons } from "./moon-lessons.js";
 import * as sound from "./audio.js";
-import { familyLines } from "./family-games-model.js";
 import { lines as toyLines } from "./moon-fair/lines.js";
 import { bindTap } from "./direct-drag.js";
 import {
@@ -106,7 +105,7 @@ export function mountDuet(board, { pet, bounce, log, save, hint }) {
     beads = [];
   const available = () =>
     !dead && !document.hidden && !board.closest("[inert]");
-  const manualHint = familyLines.music;
+  const manualHint = companionLines.manualMusic;
   function paint({
     phase,
     notes,
@@ -149,7 +148,7 @@ export function mountDuet(board, { pet, bounce, log, save, hint }) {
         ? "再点恢复，就能找回刚才弹的那段。"
         : auto
           ? hint
-          : "点一下，或滑过彩色琴键。点月团团，让它跟着弹。",
+          : manualHint,
       playing: auto ? "停一下，月团团就来接着弹。" : "接着弹，停多久都可以。",
       ready: auto ? "点月团团再听一遍。" : "点月团团从头听，也可以接着弹。",
       waiting: "接着弹，或者点月团团听刚才这一段。",

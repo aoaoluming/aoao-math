@@ -148,10 +148,12 @@ def check(browser, url):
           validate("replay after errors",series);
           // The same filename may still be cached with yesterday's voice.
           dict[prompt]=fullTake;
-          for(const line of [prompt,"拉住小鸟，往左下拉，松手发射！","小鸟回来啦，再试一次！"]){
+          const {levels}=await import('./src/content.js');
+          const dialogue=levels.flatMap(level=>level.story||[]).map(([,text])=>text);
+          for(const line of [prompt,"拉住小鸟，往左下拉，松手发射！","小鸟回来啦，再试一次！",...dialogue]){
             await sound.say(line);
             const url=new URL(played[0].src);
-            if(!url.searchParams.get("voice"))throw Error("unversioned voice clip");
+            if(["",null,"xiaoxiao-1","xiaoxiao-12-v2"].includes(url.searchParams.get("voice")))throw Error("old voice cache key");
             validate("restored whole take",[dict[line]]);
           }
           return {hasTts,rows};

@@ -94,7 +94,7 @@ node scripts/check-release.mjs
 
 内容在 src/content.js；角色在 src/art.js；存档模型在 src/model.js；音频映射在 assets/audio/manifest.json。
 
-普通话旁白固定为微软晓晓 zh-CN-XiaoxiaoNeural，语速 -12%，音高 +0Hz，音量 +0%。以[妈妈送你一朵月亮花！](assets/audio/6d490c11bf010ec2.mp3)为准。在 .tools 安装 edge-tts 后，用 node scripts/audio-manifest.mjs 和 python scripts/make-audio.py 补录。仅制作时需要联网。
+普通话旁白、角色对白、互动提示和重听统一用微软晓晓 zh-CN-XiaoxiaoNeural，语速 -12%，音高 +0Hz，音量 +0%。以[妈妈送你一朵月亮花！](assets/audio/6d490c11bf010ec2.mp3)为准。在 .tools 安装 edge-tts 后，用 node scripts/audio-manifest.mjs 和 python scripts/make-audio.py 补录。仅制作时需要联网。
 
 模型分析由家长导出后进行，新题经人工审阅再加入关卡。
 

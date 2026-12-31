@@ -296,7 +296,7 @@ export async function say(
         const a = new Audio(
           file.startsWith("data:")
             ? file
-            : "./assets/audio/" + file + "?voice=xiaoxiao-12-v2",
+            : "./assets/audio/" + file + "?voice=xiaoxiao-12-v3",
         );
         current = a;
         const timer = setTimeout(() => end(false), 20000);

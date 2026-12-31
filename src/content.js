@@ -89,8 +89,8 @@ for (const l of levels) {
   l.topics=skillLabels(l.id);
 }
 levels.splice(0,levels.length,...orderLevels(levels));
-const pick = (a) => a[Math.floor(Math.random() * a.length)];
-export function questions(level) {
+export function questions(level, random = Math.random) {
+  const pick = (a) => a[Math.floor(random() * a.length)];
   let n = pick([5, 6, 7]),
     a = pick([3, 4, 5]);
   if (level === 1)
@@ -175,6 +175,8 @@ export function allAudioLines() {
     "欢迎来到月团团的小家！点点兔子，或者去找布鲁伊玩吧！",
     "谢谢你！胡萝卜真好吃！",
     "今天吃饱啦，谢谢你照顾我！",
+    "今天吃饱啦，剩下的存起来吧！",
+    "篮子空啦。先一起玩一会儿吧！",
     "再想一想，我们可以摆一摆。",
     "答对啦！",
     "我们一起来数一数。",
@@ -185,10 +187,12 @@ export function allAudioLines() {
     ...Array.from({ length: 21 }, (_, i) => String(i)),
   ];
   for (const l of levels) {
-    lines.push(...l.story.map((x) => x[1]), l.ending);
+    // Later adventures publish their own scripts through the room generators.
+    if (l.story) lines.push(...l.story.map((x) => x[1]), l.ending);
   }
   for (let level = 1; level <= 3; level++)
-    for (let j = 0; j < 150; j++)
-      lines.push(...questions(level).map((q) => q.prompt));
+    // Each variable prompt uses a single choice among three values.
+    for (const choice of [0, 1, 2])
+      lines.push(...questions(level, () => choice / 3).map((q) => q.prompt));
   return [...new Set(lines)];
 }

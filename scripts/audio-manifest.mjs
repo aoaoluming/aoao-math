@@ -6,10 +6,10 @@ fs.writeFileSync(
   JSON.stringify(
     [
       ...new Set([
-        ...allAudioLines(),
         ...(fs.existsSync("assets/audio/lines.json")
           ? JSON.parse(fs.readFileSync("assets/audio/lines.json", "utf8"))
           : []),
+        ...allAudioLines(),
       ]),
     ],
     null,

@@ -162,8 +162,10 @@ Chromium 对 1,510 个音频文件执行离线 48 kHz 解码，峰值 0.98458，
 
 ## 固定旁白
 
-从 2026-12-31 本次统一起，以上早期合成方式仅供追溯。[妈妈送你一朵月亮花！](../../assets/audio/6d490c11bf010ec2.mp3)保留原件。所有旁白使用 zh-CN-XiaoxiaoNeural，rate=-12%，pitch=+0Hz，volume=+0%。角色爸爸的三句旧对白保留。固定「呦呦」词表来自 node scripts/flower-voice-lines.mjs local，不读取玩家资料。未知昵称走已有通用录音。
+从 2026-12-31 本次统一起，以上早期合成方式仅供追溯。[妈妈送你一朵月亮花！](../../assets/audio/6d490c11bf010ec2.mp3)保留原件。所有旁白使用 zh-CN-XiaoxiaoNeural，rate=-12%，pitch=+0Hz，volume=+0%。所有角色对白和互动语音也使用这组设置，不再保留爸爸的旧声线。固定「呦呦」词表来自 node scripts/flower-voice-lines.mjs local，不读取玩家资料。未知昵称走已有通用录音。
 
 新增公开台词用 python scripts/mandarin_audio.py --extra lines.json 生成，试听和解码后用同一命令加 --apply 写入。旧入口也调用相同生成器。暂存目录按发音人和参数区分。scripts/mandarin-clips.json 记录每条成品的 SHA-256，测试、静态构建和单文件打包检查样本与全部录音。哈希用于防止文件被意外替换，无法从文件头或哈希识别说话人。换录已有文本时须同步变更 src/audio.js 的缓存版本。
 
 本轮重录 193 条（192 条呦呦固定句与纸箱巴士背包提示），48 kHz 离线解码峰值 0.7337。全库 2,581 条全部解码成功，无静音或满幅样本。Chromium 和 Windows WebKit 隔离静音检查播放调度分别通过 17 和 16 个场景，另通过花房 voice、bunch 两组触摸测试。WebKit 没有 Web Audio。485 项测试、静态构建、离线单文件检查通过。4174 预览返回的基准、[呦呦送你一朵月亮花！](../../assets/audio/43b98b28eb4a0ba7.mp3)及纸箱巴士提示与本地成品逐字节一致。未做真机外放或儿童试听。
+
+补充验收（2026-12-31）。换录三句爸爸对白，补录[合奏手动提示](../../assets/audio/191b799749113f23.mp3)，更新缓存。全库 2,582 条离线解码通过。scripts/test-interaction-voice.py 在 Chromium、WebKit 各核对 20 次互动播放请求，覆盖欢迎、喂食、合奏、换装、积木、画画、玩具、散步、泡泡和巴士。scripts/test-prompt-playback.py 覆盖全部 9 句早期角色对白，两端分别通过 26 和 25 项。Chromium 合奏 6 种尺寸、486 项自动测试、静态和单文件构建通过。测试静音，未在 iPad 外放。
