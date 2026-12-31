@@ -69,8 +69,9 @@ export function visitReport(reports, index) {
     both = r.water && r.picked;
   const line = both ? w.reportBoth : r.water ? w.reportWater : w.reportPick;
   const n = reports.length;
+  const numbered = n > 4 || new Set(reports.map((entry) => entry.id)).size < n;
   const tabs =
-    n > 1 && n <= 4
+    n > 1 && !numbered
       ? reports
           .map(
             (friend, i) =>
@@ -87,7 +88,7 @@ export function visitReport(reports, index) {
     <div class="report-controls">${tabs}<button data-visit="list">${friendsArt}去朋友家 ${nextIcon}</button></div>`;
   return {
     html: dialog(
-      r.name + " 来过我家" + (n > 4 ? `　${index + 1} / ${n}` : ""),
+      r.name + " 来过我家" + (numbered ? `　${index + 1} / ${n}` : ""),
       body,
       r.picked === 1
         ? pickSentence(r.name, Object.keys(r.flowers)[0]).replace(
